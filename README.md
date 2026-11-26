@@ -11,8 +11,8 @@
 
 CC BY 4.0 に基づき、lean-ja/fp-lean-ja から次の変更を加えています。具体的な差分は git の履歴を参照してください。
 
-1. 未訳だった `title.md` と `acknowledgments.md`、`hello-world/conveniences.md` の 1 文、`getting-to-know/conveniences.md` の見出しを、AI（Anthropic の Claude）による機械翻訳で補完しました。
-2. 訳および原文コメントの誤り 10 項目を修正しました（`both` / `neither` → `choose`、`getLast?` → `last?`、`Validate.error` → `Validate.errors`、`plus_succ_left` → `plusR_succ_left` ほか）。
+1. 未訳だった `title.md` と `acknowledgments.md`、`hello-world/conveniences.md` の 1 文を、Google の Gemini 4 Hydrogen（`gemini-4-hydrogen`）による機械翻訳で補完しました（著作権表記は法的表記のため原文のままです）。
+2. 訳および原文コメントの誤り 10 項目を、Anthropic の Claude により修正しました（`both` / `neither` → `choose`、`getLast?` → `last?`、`Validate.error` → `Validate.errors`、`plus_succ_left` → `plusR_succ_left` ほか）。
 3. `introduction.md` の Lean マニュアルの URL と Lean FRO に関する記述を更新しました。
 
 ### 注意

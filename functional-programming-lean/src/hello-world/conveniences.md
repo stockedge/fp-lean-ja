@@ -116,7 +116,7 @@ However, running the program results in the following output:
 `getNumB` was executed because `test` is equivalent to this definition:
 -->
 
-`getNumB` が実行されたのは、`test` が次の定義と等価だからです：
+`getNumB` が実行されたのは、`test` が次の定義と同値だからです：
 
 ```lean
 {{#example_decl Examples/Cat.lean testEffectsExpanded}}
