@@ -32,6 +32,7 @@ The build runs in [`ci.yml`](.github/workflows/ci.yml) and hands the HTML to [`d
 * 原著: *Functional Programming in Lean*、David Thrane Christiansen。Copyright Microsoft Corporation 2023 および Lean FRO, LLC 2023-2026。
 * ライセンス: [クリエイティブ・コモンズ 表示 4.0 国際(CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.ja)。upstream と同じです。原著者と Lean FRO への帰属表示を残してください。変更(日本語訳、ビルド設定の変更)は、git の履歴で確認できます。
 * 日本語訳の元は、[lean-ja/fp-lean-ja](https://github.com/lean-ja/fp-lean-ja)(アーカイブ済み)の翻訳者の方々による訳です。git の履歴にコミット作者として記録されている名前は、Seasawher、s-taiga、Kitamado、aconite-ac、aconite、Yuki Imamura、imamuray、ihuku、Ondanaoto、nesken7777 です(翻訳以外のコミットも含みます)。
-* 原書に訳がなかった箇所と、upstream の更新で変わった箇所の一部は、AI による機械翻訳です。Google の Gemini 4 Hydrogen で訳した箇所と、Anthropic の Claude で訳の誤りを直した箇所があります。人によるレビューはまだしていません。
+* 流用している訳の出典(lean-ja/fp-lean-ja を元にしたフォークの `gemini-retranslate` ブランチ)には、原書に訳がなかった箇所を Google の Gemini 4 Hydrogen で機械翻訳した部分と、訳の誤り 10 項目を Anthropic の Claude で直した部分が含まれます。人によるレビューはしていません。
+* このブランチには、まだ機械翻訳の文は入っていません。upstream の更新で新しくなった段落や、変わった段落は、今後 Gemini 4 Hydrogen などの AI で訳して埋める予定です。それまで、その段落は英語のままです。
 * 訳文の対応は、upstream の `5c905a9`(Verso 版)の段落ごとに、旧訳の英文と完全に一致したものだけを流用しています。流用できなかった段落は、現時点では英語のままのものがあります。
 * ビルド方法は上の説明と同じです(`book` ディレクトリで `lake exe fp-lean`)。
