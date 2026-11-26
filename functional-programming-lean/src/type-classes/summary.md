@@ -47,7 +47,7 @@ The `OfNat` type class, used to overload natural number literals, takes the over
 型クラスのパラメータは **入力パラメータ** （デフォルト）か **出力パラメータ** （ `outParam` 修飾子で示されます）のどちらかです。Leanはすべての入力パラメータがメタ変数でなくなるまでインスタンスの検索を開始しませんが、出力パラメータはインスタンスの検索中に解決することができます。型クラスのパラメータは型である必要ではなく、通常の値も可能です。自然数リテラルをオーバーロードするために使用される `OfNat` 型クラスは、オーバーロードされた `Nat` 自身をパラメータとして受け取り、これによりインスタンスにその数値を限定させることができます。
 
 <!--
-Istances may be marked with a `@[default_instance]` attribute.
+Instances may be marked with a `@[default_instance]` attribute.
 When an instance is a default instance, then it will be chosen as a fallback when Lean would otherwise fail to find an instance due to the presence of metavariables in the type.
 -->
 

@@ -440,10 +440,10 @@ The solutions that do not contain the head are found with a recursive call on th
 探索プロセスはリストに対して再帰的に行われます。空のリストに対しては、ゴールが `0` であれば探索を成功とし、そうでなければ失敗とします。リストが空でない場合、2つの可能性があります：リストの先頭がゴールより大きい場合とそうでない場合であり、前者の場合はどんな成功した探索にも寄与することができず、対して後者は可能性があります。もしリストの先頭が候補 **ではない** 場合、探索は後続のリストに対して実行されます。もし先頭要素が候補である場合、`Many.union` で組み合わされる2つの可能性があります：すなわち解が先頭要素を含む場合とそうでない場合です。先頭を含まない解は後続のリストに対して再帰することで得られ、先頭を含む解はゴールから先頭の値を引き、それと後続のリストに対する再帰呼び出し結果にもとの先頭要素を付け加えることで得られます。
 
 <!--
-Returning to the arithmetic evaluator that produces multisets of results, the `both` and `neither` operators can be written as follows:
+Returning to the arithmetic evaluator that produces multisets of results, the `choose` operator can be used to nondeterministically select a value, with division by zero rendering prior selections invalid:
 -->
 
-結果の多重集合を生成する算術の評価器に戻ると、`both` と `neither` 演算子は以下のように書くことができます：
+結果の多重集合を生成する算術の評価器に戻ると、`choose` 演算子を使って非決定論的に値を選択でき、0による除算はそれまでの選択を無効にします：
 
 ```lean
 {{#example_decl Examples/Monads/Class.lean NeedsSearch}}

@@ -44,14 +44,14 @@ Similarly, type class instances can be defined using all three syntaxes:
 ```
 
 <!--
-Generally speaking, the `where` syntax should be used for instances, and the curly-brace syntax should be used for structures.
+The `where` syntax is typically used for instances, while structures use either the curly-brace syntax or the `where` syntax.
 The `⟨...⟩` syntax can be useful when emphasizing that a structure type is very much like a tuple in which the fields happen to be named, but the names are not important at the moment.
 However, there are situations where it can make sense to use other alternatives.
 In particular, a library might provide a function that constructs an instance value.
 Placing a call to this function after `:=` in an instance declaration is the easiest way to use such a function.
 -->
 
-一般的に、インスタンスには `where` 構文を使用し、構造体には波括弧構文を使用します。`⟨...⟩` の構文は、構造体型がタプルとよく似ていることを強調する際には便利です。つまり、フィールドに名前がついてはいますが、そのことがあまり重要でない場合です。しかし、ほかの選択肢を使うことが理にかなっている状況もあります。特に、ライブラリがインスタンス値を構築する関数を提供する場合です。このような関数の使い方として最も簡単な方法は、インスタンス宣言の `:=` の後にこの関数を呼び出すのことです。
+インスタンスには通常 `where` 構文が使われ、構造体には波括弧構文か `where` 構文のどちらかが使われます。`⟨...⟩` の構文は、構造体型がタプルとよく似ていることを強調する際には便利です。つまり、フィールドに名前がついてはいますが、そのことがあまり重要でない場合です。しかし、ほかの選択肢を使うことが理にかなっている状況もあります。特に、ライブラリがインスタンス値を構築する関数を提供する場合です。このような関数の使い方として最も簡単な方法は、インスタンス宣言の `:=` の後にこの関数を呼び出すのことです。
 
 <!--
 ## Examples

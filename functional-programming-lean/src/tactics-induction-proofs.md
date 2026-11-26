@@ -552,10 +552,10 @@ Because both branches are using the simplifier, the proof can be reduced to:
 
  <!--
  * Prove `plusR_succ_left` using the `induction ... with` tactic.
- * Rewrite the proof of `plus_succ_left` to use `<;>` in a single line.
+ * Rewrite the proof of `plusR_succ_left` to use `<;>` in a single line.
  * Prove that appending lists is associative using induction on lists: `theorem List.append_assoc (xs ys zs : List α) : xs ++ (ys ++ zs) = (xs ++ ys) ++ zs`
 -->
 
  * `induction ... with` タクティクを使って `plusR_succ_left` を証明してください。
- * `plus_succ_left` の証明を `<;>` を使って一行になるよう書き換えてください。
+ * `plusR_succ_left` の証明を `<;>` を使って一行になるよう書き換えてください。
  * リストについての帰納法を使って、リストの連結が結合的であることを証明してください：`theorem List.append_assoc (xs ys zs : List α) : xs ++ (ys ++ zs) = (xs ++ ys) ++ zs`

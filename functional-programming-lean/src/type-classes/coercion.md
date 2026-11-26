@@ -149,10 +149,10 @@ results in:
 The `Option` type can be used similarly to nullable types in C# and Kotlin: the `none` constructor represents the absence of a value.
 The Lean standard library defines a coercion from any type `α` to `Option α` that wraps the value in `some`.
 This allows option types to be used in a manner even more similar to nullable types, because `some` can be omitted.
-For instance, the function `List.getLast?` that finds the last entry in a list can be written without a `some` around the return value `x`:
+For instance, the function `List.last?` that finds the last entry in a list can be written without a `some` around the return value `x`:
 -->
 
-`Option` 型はC#とKotlinのnullable型と同じように扱えます：`none` コンストラクタは値がないことを表しています。Leanの標準ライブラリは任意の型 `α` から値を `some` で包む `Option α` への型強制が定義されています。これにより、オプション型は `some` を省略することができるため、よりnullable型に似た方法で使うことができます。例えば、リストの最後の要素を見つける関数 `List.getLast?` は戻り値 `x` を `some` で囲むことなく記述することができます：
+`Option` 型はC#とKotlinのnullable型と同じように扱えます：`none` コンストラクタは値がないことを表しています。Leanの標準ライブラリは任意の型 `α` から値を `some` で包む `Option α` への型強制が定義されています。これにより、オプション型は `some` を省略することができるため、よりnullable型に似た方法で使うことができます。例えば、リストの最後の要素を見つける関数 `List.last?` は戻り値 `x` を `some` で囲むことなく記述することができます：
 
 ```lean
 {{#example_decl Examples/Classes.lean lastHuh}}

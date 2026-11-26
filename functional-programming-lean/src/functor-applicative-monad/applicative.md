@@ -364,10 +364,10 @@ This is represented by the `Validate` type:
 ```
 <!--
 It looks very much like `Except`.
-The only difference is that the `error` constructor may contain more than one failure.
+The only difference is that the `errors` constructor may contain more than one failure.
 -->
 
-見た目は `Except` によく似ています。唯一の違いは、`error` コンストラクタに複数の失敗を含めることができる点です。
+見た目は `Except` によく似ています。唯一の違いは、`errors` コンストラクタに複数の失敗を含めることができる点です。
 
 <!--
 Validate is a functor.
@@ -461,10 +461,10 @@ To check that the provided year is in the expected range, nested uses of the evi
 ```
 
 <!--
-Finally, these three components can be combined using `seq`:
+Finally, these three components can be combined using `<*>`:
 -->
 
-最後に、これら3つの要素を `seq` を使って結合します：
+最後に、これら3つの要素を `<*>` を使って結合します：
 
 ```lean
 {{#example_decl Examples/FunctorApplicativeMonad.lean checkInput}}

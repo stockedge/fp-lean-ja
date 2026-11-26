@@ -1,9 +1,10 @@
-<!-- Lean is an interactive theorem prover developed at Microsoft Research, based on dependent type theory.
+<!-- Lean is an interactive theorem prover based on dependent type theory.
+Originally developed at Microsoft Research, development now takes place at the [Lean FRO](https://lean-fro.org).
 Dependent type theory unites the worlds of programs and proofs; thus, Lean is also a programming language.
 Lean takes its dual nature seriously, and it is designed to be suitable for use as a general-purpose programming language—Lean is even implemented in itself.
 This book is about writing programs in Lean. -->
 
-Lean はマイクロソフトリサーチで開発された、**依存型理論**（dependent type theory）に基づく対話型証明支援系です。依存型理論はプログラムと証明の世界を結びつけます：したがって、Lean はプログラミング言語でもあります。Lean はその両面を重視していて、汎用プログラミング言語として使用できるように設計されています。ーー Lean は Lean 自身で実装されています。本書は、Lean でプログラムを書くことをテーマにしています。
+Lean は **依存型理論**（dependent type theory）に基づく対話型証明支援系です。もともとはマイクロソフトリサーチで開発されましたが、現在は [Lean FRO](https://lean-fro.org) で開発が進められています。依存型理論はプログラムと証明の世界を結びつけます：したがって、Lean はプログラミング言語でもあります。Lean はその両面を重視していて、汎用プログラミング言語として使用できるように設計されています。ーー Lean は Lean 自身で実装されています。本書は、Lean でプログラムを書くことをテーマにしています。
 
 <!-- When viewed as a programming language, Lean is a strict pure functional language with dependent types.
 A large part of learning to program with Lean consists of learning how each of these attributes affects the way programs are written, and how to think like a functional programmer.
@@ -55,9 +56,9 @@ Lean でプログラムを書いて実行する前に、自分のコンピュー
  <!-- * Plugins for editors, such as Visual Studio Code or Emacs, that communicate with `lean` and present its information conveniently. -->
  * Visual Studio Code や Emacs などのエディタ用のプラグイン（拡張機能）は、`lean` と情報交換し、その情報を便利な形で表示します。
 
-<!-- Please refer to the [Lean manual](https://leanprover.github.io/lean4/doc/quickstart.html) for up-to-date instructions for installing Lean. -->
+<!-- Please refer to the [Lean manual](https://lean-lang.org/lean4/doc/quickstart.html) for up-to-date instructions for installing Lean. -->
 
-Lean の最新のインストール方法については、[Lean Manual](https://leanprover.github.io/lean4/doc/quickstart.html)を参照してください。
+Lean の最新のインストール方法については、[Lean Manual](https://lean-lang.org/lean4/doc/quickstart.html)を参照してください。
 
 <!-- # Typographical Conventions -->
 # 本書の書式

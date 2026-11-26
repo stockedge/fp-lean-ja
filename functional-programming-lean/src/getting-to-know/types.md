@@ -23,7 +23,7 @@ compute. Types serve a number of roles in a program: -->
 
  3. 型は文字列に数字を足してしまうようなミスを未然に防ぎ、プログラムに必要なテストの数を減らすことができます。
 
- <!-- 5. They help the Lean compiler automate the production of auxiliary code that can save boilerplate. -->
+ <!-- 4. They help the Lean compiler automate the production of auxiliary code that can save boilerplate. -->
 
  4. 型は Lean のコンパイラが補助コードを自動生成するのを助け、ボイラープレートを減らすことができます。
 

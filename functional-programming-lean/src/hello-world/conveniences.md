@@ -112,7 +112,12 @@ However, running the program results in the following output:
 ```output info
 {{#example_out Examples/Cat.lean runTest}}
 ```
+<!--
 `getNumB` was executed because `test` is equivalent to this definition:
+-->
+
+`getNumB` が実行されたのは、`test` が次の定義と等価だからです：
+
 ```lean
 {{#example_decl Examples/Cat.lean testEffectsExpanded}}
 ```

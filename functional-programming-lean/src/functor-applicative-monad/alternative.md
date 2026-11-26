@@ -258,7 +258,7 @@ Just as implementors of `Add α` get `HAdd α α α` instances for free, impleme
 ```
 
 <!--
-The implementation of `Alternative` for `Option` keeps the first none-`none` argument:
+The implementation of `Alternative` for `Option` keeps the first non-`none` argument:
 -->
 
 `Option` に対する `Alternative` は引数のうち一番初めの非 `none` を保持するように実装されます：
@@ -330,12 +330,12 @@ A more structured error report can be used to guide the user through the process
 `<|>` を使用した `Validate` プログラムから返されるエラーは読みにくいものになります。というのも、あるエラーがエラーのリストに含まれているということは、ただ単にそのエラーがバリデーション中の経路の **どこか** で発生したということを意味します。より構造化されたエラーレポートがあれば、ユーザをより正確に導くことができます：
 
  <!--
- * Replace the `NonEmptyList` in `Validate.error` with a bare type variable, and then update the definitions of the `Applicative (Validate ε)` and `OrElse (Validate ε α)` instances to require only that there be an `Append ε` instance available.
+ * Replace the `NonEmptyList` in `Validate.errors` with a bare type variable, and then update the definitions of the `Applicative (Validate ε)` and `OrElse (Validate ε α)` instances to require only that there be an `Append ε` instance available.
  * Define a function `Validate.mapErrors : Validate ε α → (ε → ε') → Validate ε' α` that transforms all the errors in a validation run.
  * Using the datatype `TreeError` to represent errors, rewrite the legacy validation system to track its path through the three alternatives.
  * Write a function `report : TreeError → String` that outputs a user-friendly view of the `TreeError`'s accumulated warnings and errors.
 -->
- * `Validate.error` 内の `NonEmptyList` をただの型変数に置き換え、`Applicative (Validate ε)` と `OrElse (Validate ε α)` インスタンスの定義を更新して `Append ε` インスタンスが利用可能であることだけを要求するようにしてください。
+ * `Validate.errors` 内の `NonEmptyList` をただの型変数に置き換え、`Applicative (Validate ε)` と `OrElse (Validate ε α)` インスタンスの定義を更新して `Append ε` インスタンスが利用可能であることだけを要求するようにしてください。
  * バリデーション中に発生するすべてのエラーを変換する関数 `Validate.mapErrors : Validate ε α → (ε → ε') → Validate ε' α` を定義してください。
  * エラーを表すデータ型 `TypeError` を使って、レガシーなバリデーションシステムを書き換えることで3つの選択肢を通してその経路を追跡できるようにしてください。
  * `TypeError` に蓄積された警告とエラーをユーザフレンドリに出力する関数 `report : TreeError → String` を書いてください。
