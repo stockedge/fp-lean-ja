@@ -1,5 +1,32 @@
 # Functional Programming in Lean 日本語訳
 
+## このフォークについて
+
+このリポジトリは [lean-ja/fp-lean-ja](https://github.com/lean-ja/fp-lean-ja)（アーカイブ済み）のフォークです。公式の lean-ja 版ではありません。
+
+* 原著：*Functional Programming in Lean*、David Thrane Christiansen、Copyright Microsoft Corporation 2023（および Lean FRO）。原典は <https://github.com/leanprover/fp-lean> です。
+* ライセンス：[クリエイティブ・コモンズ 表示 4.0 国際（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/deed.ja)です。詳細はリポジトリの `LICENSE-ASSETS` と `functional-programming-lean/src/title.md` を参照してください。
+
+### 変更点
+
+CC BY 4.0 に基づき、lean-ja/fp-lean-ja から次の変更を加えています。具体的な差分は git の履歴を参照してください。
+
+1. 未訳だった `title.md` と `acknowledgments.md`、`hello-world/conveniences.md` の 1 文、`getting-to-know/conveniences.md` の見出しを、AI（Anthropic の Claude）による機械翻訳で補完しました。
+2. 訳および原文コメントの誤り 10 項目を修正しました（`both` / `neither` → `choose`、`getLast?` → `last?`、`Validate.error` → `Validate.errors`、`plus_succ_left` → `plusR_succ_left` ほか）。
+3. `introduction.md` の Lean マニュアルの URL と Lean FRO に関する記述を更新しました。
+
+### 注意
+
+* 翻訳の基準は upstream の 2024 年 1 月時点（Lean 4.1.0、mdBook 版）です。upstream の最新版（Verso 版、Lean 4.33）には追従していません。
+* 機械翻訳で補完した部分は、人によるレビューを経ていません。
+
+### PDF
+
+日本語版の PDF（490 ページ）を [Releases](https://github.com/stockedge/fp-lean-ja/releases) に添付しています。作成方法は次のとおりです。
+
+* mdBook 0.4.40 で `functional-programming-lean/` を `mdbook build` します（mdBook 0.4.17 は新しい Rust ではビルドできなかったため、0.4.40 を使用しました）。
+* 生成された `print.html` を Chrome のヘッドレスモードで PDF にします。
+
 * [原文](https://leanprover.github.io/functional_programming_in_lean/)
 * [原文のソースコード](https://github.com/leanprover/fp-lean)
 * [対訳表](/functional-programming-lean/GLOSSARY.md)
