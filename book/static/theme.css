@@ -1,6 +1,7 @@
 :root {
-    --verso-structure-font-family: "Source Sans 3","Helvetica Neue","Segoe UI","Roboto",Arial,sans-serif;
-    --verso-text-font-family: "Source Sans 3","Helvetica Neue","Segoe UI","Roboto",Arial,sans-serif;
+    /* 日本語は同梱の Source Sans 3 に字形が無いので、OS の日本語フォントへ明示的にフォールバックする */
+    --verso-structure-font-family: "Source Sans 3","Helvetica Neue","Segoe UI","Roboto",Arial,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans CJK JP","Noto Sans JP",sans-serif;
+    --verso-text-font-family: "Source Sans 3","Helvetica Neue","Segoe UI","Roboto",Arial,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic","Meiryo","Noto Sans CJK JP","Noto Sans JP",sans-serif;
     --verso-code-font-family: "Source Code Pro","Noto Sans Mono",monospace;
     --verso-selected-color: #def;
 }

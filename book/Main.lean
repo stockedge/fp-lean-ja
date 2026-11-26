@@ -4,12 +4,12 @@ import FPLean
 open Verso.Genre Manual
 open Verso Code External
 
-def plausible := html%{
-    <script async src="https://plausible.io/js/pa-RTua_4FfKHhfAvAc3liZd.js"></script>
-    <script>{.raw r#"
-      window.plausible=window.plausible||function(){(plausible.q=plausible.q||[]).push(arguments)},plausible.init=plausible.init||function(i){plausible.o=i||{}};
-      plausible.init()
-    "#}</script>
+/--
+`Verso` が出力する `<html>` に `lang` 属性を付ける設定が無いため、読み込み時に付ける。
+日本語字形(漢字の異体字の選択)と読み上げ・翻訳ツールの判定に使われる。
+-/
+def htmlLangJa := html%{
+    <script>{.raw "document.documentElement.lang = 'ja';"}</script>
   }
 
 
@@ -26,10 +26,10 @@ def config : RenderConfig where
     "/static/fonts/source-sans/source-sans-3.css",
     "/static/fonts/noto-sans-mono/noto-sans-mono.css"
   ]
-  extraHead := #[plausible]
+  extraHead := #[htmlLangJa]
   logo := some "/static/lean_logo.svg"
-  sourceLink := some "https://github.com/leanprover/fp-lean"
-  issueLink := some "https://github.com/leanprover/fp-lean/issues"
+  sourceLink := some "https://github.com/stockedge/fp-lean-ja"
+  issueLink := some "https://github.com/stockedge/fp-lean-ja/issues"
 
 /--
 A script for redirecting a page to its canonical URL.

@@ -3,10 +3,10 @@ name: Deploy
 # Publishes the HTML that CI built. This workflow runs in the base repository,
 # where the Netlify credentials live, and takes the build artifact as its only
 # input.
+# ja-verso のフォークでは Netlify に配備しない(認証情報も配備先も上流のもの)。
+# 手動実行(workflow_dispatch)のときは下の `if` が偽になり、ジョブは常にスキップされる。
 on:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
+  workflow_dispatch:
 
 permissions: {}
 
