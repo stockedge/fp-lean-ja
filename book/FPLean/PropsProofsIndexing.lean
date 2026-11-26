@@ -13,11 +13,12 @@ set_option verso.exampleModule "Examples.Props"
 
 set_option pp.rawOnError true
 
-#doc (Manual) "Interlude: Propositions, Proofs, and Indexing" =>
+#doc (Manual) "休憩：命題・証明・リストの添え字アクセス" =>
 %%%
 tag := "props-proofs-indexing"
 number := false
 htmlSplit := .never
+file := "Interlude___-Propositions___-Proofs___-and-Indexing"
 %%%
 
 Like many languages, Lean uses square brackets for indexing into arrays and lists.
@@ -28,7 +29,7 @@ def woodlandCritters : List String :=
   ["hedgehog", "deer", "snail"]
 ```
 
-then the individual components can be extracted:
+ここで、各要素は次のようにして展開することができます：
 
 ```anchor animals
 def hedgehog := woodlandCritters[0]
@@ -36,7 +37,7 @@ def deer := woodlandCritters[1]
 def snail := woodlandCritters[2]
 ```
 
-However, attempting to extract the fourth element results in a compile-time error, rather than a run-time error:
+しかし、4番目の要素を取り出そうとすると、実行時エラーではなくコンパイル時エラーとなります：
 
 ```anchor outOfBounds
 def oops := woodlandCritters[3]
@@ -54,9 +55,9 @@ failed to prove index is valid, possible solutions:
 This error message is saying Lean tried to automatically mathematically prove that {moduleTerm}`3 < woodlandCritters.length` (i.e. {moduleTerm}`3 < List.length woodlandCritters`), which would mean that the lookup was safe, but that it could not do so.
 Out-of-bounds errors are a common class of bugs, and Lean uses its dual nature as a programming language and a theorem prover to rule out as many as possible.
 
-Understanding how this works requires an understanding of three key ideas: propositions, proofs, and tactics.
+この仕組みを理解するには、命題・証明・タクティクという3つの重要な考え方を理解する必要があります。
 
-# Propositions and Proofs
+# 命題と証明
 %%%
 tag := "propositions-and-proofs"
 %%%
@@ -79,8 +80,7 @@ Despite being grammatical, none of the following are propositions:
  * All capital cities are prime numbers.
  * At least one gorg is a fleep.
 
-Propositions come in two varieties: those that are purely mathematical, relying only on our definitions of concepts, and those that are facts about the world.
-Theorem provers like Lean are concerned with the former category, and have nothing to say about the flight capabilities of penguins or the legal status of cities.
+命題は2つに分類されます：純粋に数学的なもので、私たちの概念の定義にのみ依存するものと、世界に関する事実であるものです。Leanのような定理証明器は前者のカテゴリを扱っており、ペンギンの飛行能力や都市の法的地位について語ることはありません。
 
 A _proof_ is a convincing argument that a proposition is true.
 For mathematical propositions, these arguments make use of the definitions of the concepts that are involved as well as the rules of logical argumentation.
@@ -89,9 +89,7 @@ Computer-aided theorem provers like Lean are designed to allow mathematicians to
 These steps can be mechanically checked.
 This decreases the likelihood of oversights or mistakes.
 
-In Lean, a program's type describes the ways it can be interacted with.
-For instance, a program of type {moduleTerm}`Nat → List String` is a function that takes a {moduleTerm}`Nat` argument and produces a list of strings.
-In other words, each type specifies what counts as a program with that type.
+Leanでは、プログラムの型はそのプログラムがほかのプログラムとどのように相互作用できるかを記述したものです。例えば、{moduleTerm}`Nat → List String` という型のプログラムは、引数 {moduleTerm}`Nat` を受け取り、文字列のリストを生成する関数です。言い換えると、それぞれの型はその型を持つプログラムとしての大事なポイントを指定したものです。
 
 In Lean, propositions are in fact types.
 They specify what counts as evidence that the statement is true.
@@ -122,9 +120,7 @@ but is expected to have type
   1 + 1 = 15
 ```
 
-This error message indicates that {moduleTerm}`rfl` can prove that two expressions are equal when both sides of the equality statement are already the same number.
-Because {moduleTerm}`1 + 1` evaluates directly to {moduleTerm}`2`, they are considered to be the same, which allows {moduleTerm}`onePlusOneIsTwo` to be accepted.
-Just as {moduleTerm}`Type` describes types such as {moduleTerm}`Nat`, {moduleTerm}`String`, and {moduleTerm}`List (Nat × String × (Int → Float))` that represent data structures and functions, {moduleTerm}`Prop` describes propositions.
+このエラーメッセージから、{moduleTerm}`rfl` は等号についての文の両辺がすでに同じ数値である場合に2つの式が等しいことを証明できることがわかります。{moduleTerm}`1 + 1` は {moduleTerm}`2` に直接評価されるので両者は同じとみなされ、 {moduleTerm}`onePlusOneIsTwo` がLeanに受け入れられます。{moduleTerm}`Type` が {moduleTerm}`Nat` や {moduleTerm}`String`、{moduleTerm}`List (Nat × String × (Int → Float))` などのデータ構造や関数を表す型を記述するように、{moduleTerm}`Prop` は命題を記述します。
 
 When a proposition has been proven, it is called a _theorem_.
 In Lean, it is conventional to declare theorems with the {kw}`theorem` keyword instead of {kw}`def`.
@@ -133,7 +129,7 @@ Generally speaking, with a proof, what matters is that there is evidence that a 
 With definitions, on the other hand, it matters very much which particular value is selected—after all, a definition of addition that always returns {anchorTerm SomeNats}`0` is clearly wrong.
 Because the details of a proof don't matter for later proofs, using the {kw}`theorem` keyword enables greater parallelism in the Lean compiler.
 
-The prior example could be rewritten as follows:
+前者の例は以下のように書くこともできます:
 
 ```anchor onePlusOneIsTwoProp
 def OnePlusOneIsTwo : Prop := 1 + 1 = 2
@@ -142,21 +138,14 @@ theorem onePlusOneIsTwo : OnePlusOneIsTwo := rfl
 ```
 
 
-# Tactics
+# タクティク
 %%%
 tag := "tactics"
 %%%
 
-Proofs are normally written using _tactics_, rather than by providing evidence directly.
-Tactics are small programs that construct evidence for a proposition.
-These programs run in a _proof state_ that tracks the statement that is to be proved (called the _goal_) along with the assumptions that are available to prove it.
-Running a tactic on a goal results in a new proof state that contains new goals.
-The proof is complete when all goals have been proven.
+Leanにおける証明は通常、根拠を直接示すのではなく_タクティク_（tactic）を用いて記述されます。タクティクは命題の根拠を構築する小さなプログラムのことです。これらのプログラムは証明したい文（_ゴール_（goal）とよばれます）と利用可能な仮定を用いて証明していく過程である_証明状態_（proof state）の中で実行されます。ゴールに対してタクティクを実行すると、新しいゴールを含む新しい証明状態が生まれます。すべてのゴールが証明されたとき、証明が完了します。
 
-To write a proof with tactics, begin the definition with {kw}`by`.
-Writing {kw}`by` puts Lean into tactic mode until the end of the next indented block.
-While in tactic mode, Lean provides ongoing feedback about the current proof state.
-Written with tactics, {anchorTerm onePlusOneIsTwoTactics}`onePlusOneIsTwo` is still quite short:
+タクティクを使って証明を書くには、定義を {kw}`by` で始めます。{kw}`by` と書くことでこれに続くインデントされたブロックが終わるところまでLeanがタクティクモードになります。タクティクモードでは、Leanは現在の証明状態について継続的なフィードバックを提供します。タクティクを用いた {anchorTerm onePlusOneIsTwoTactics}`onePlusOneIsTwo` もかなり短いものになります：
 
 ```anchor onePlusOneIsTwoTactics
 theorem onePlusOneIsTwo : 1 + 1 = 2 := by
@@ -167,7 +156,7 @@ The {tactic}`decide` tactic invokes a _decision procedure_, which is a program t
 It is primarily used when working with concrete values like {anchorTerm SomeNats}`1` and {anchorTerm SomeNats}`2`.
 The other important tactics in this book are {tactic}`simp`, short for “simplify,” and {tactic}`grind`, which can automatically prove many theorems.
 
-Tactics are useful for a number of reasons:
+タクティクは多くの理由から便利です：
  1. Many proofs are complicated and tedious when written out down to the smallest detail, and tactics can automate these uninteresting parts.
  2. Proofs written with tactics are easier to maintain over time, because flexible automation can paper over small changes to definitions.
  3. Because a single tactic can prove many different theorems, Lean can use tactics behind the scenes to free users from writing proofs by hand. For instance, an array lookup requires a proof that the index is in bounds, and a tactic can typically construct that proof without the user needing to worry about it.
@@ -186,7 +175,7 @@ Unlike {tactic}`simp`, {tactic}`grind` can never make progress towards a proof w
 The {tactic}`grind` tactic is very powerful, customizable, and extensible; due to this power and flexibility, its output when it fails to prove a theorem contains a lot of information that can help trained Lean users diagnose the reason for the failure.
 This can be overwhelming in the beginning, so this chapter uses only {tactic}`decide` and {tactic}`simp`.
 
-# Connectives
+# 論理結合子
 %%%
 tag := "connectives"
 %%%
@@ -277,7 +266,7 @@ theorem falseImpliesTrue : False → True := by decide
 ```
 
 
-# Evidence as Arguments
+# 引数に現れる根拠
 %%%
 tag := "evidence-passing"
 %%%
@@ -302,14 +291,13 @@ xs : List α
 ⊢ 2 < xs.length
 ```
 
-However, the obligation to show that the list has at least three entries can be imposed on the caller by adding an argument that consists of evidence that the indexing operation is safe:
+しかし、インデックス操作が安全であるという証拠からなる引数を追加することで、リストが少なくとも3つの要素を持たなければならないという制約を呼び出し側に課すことができます：
 
 ```anchor third
 def third (xs : List α) (ok : xs.length > 2) : α := xs[2]
 ```
 
-In this example, {anchorTerm third}`xs.length > 2` is not a program that checks _whether_ {anchorTerm third}`xs` has more than 2 entries.
-It is a proposition that could be true or false, and the argument {anchorTerm third}`ok` must be evidence that it is true.
+この例では、{anchorTerm third}`xs.length > 2` は {anchorTerm third}`xs` が2つ以上の要素を_持つかどうか_をチェックするプログラムではありません。これは真でも偽でもありうる命題であり、引数 {anchorTerm third}`ok` はそれが真であることの証拠でなければなりません。
 
 When the function is called on a concrete list, its length is known.
 In these cases, {anchorTerm thirdCritters}`by decide` can construct the evidence automatically:
@@ -323,14 +311,12 @@ In these cases, {anchorTerm thirdCritters}`by decide` can construct the evidence
 ```
 
 
-# Indexing Without Evidence
+# 根拠なしの添え字アクセス
 %%%
 tag := "indexing-without-evidence"
 %%%
 
-In cases where it's not practical to prove that an indexing operation is in bounds, there are other alternatives.
-Adding a question mark results in an {anchorName thirdOption}`Option`, where the result is {anchorName OptionNames}`some` if the index is in bounds, and {anchorName OptionNames}`none` otherwise.
-For example:
+インデックス操作がリストの範囲内であることを証明することが現実的でない場合には、ほかの方法があります。はてなマークを付けると戻り値の型が {anchorName thirdOption}`Option` となり、インデックスが範囲内にあれば {anchorName OptionNames}`some` 、そうでなければ {anchorName OptionNames}`none` となります。例えば以下のようにふるまいます：
 
 
 ```anchor thirdOption
@@ -354,7 +340,7 @@ none
 ```
 
 :::paragraph
-There is also a version that crashes the program when the index is out of bounds, rather than returning an {moduleTerm}`Option`:
+また、インデックスが範囲外になったときに {moduleTerm}`Option` を返すのではなく、プログラムをクラッシュさせるバージョンも存在します：
 
 ```anchor crittersBang
 #eval woodlandCritters[1]!
@@ -366,7 +352,7 @@ There is also a version that crashes the program when the index is out of bounds
 :::
 
 
-# Messages You May Meet
+# 見るかもしれないメッセージ
 %%%
 tag := "props-proofs-indexing-messages"
 %%%
@@ -415,7 +401,7 @@ Hint: Additional diagnostic information may be available using the `set_option d
 
 Defining {anchorName onePlusOneIsStillTwo}`OnePlusOneIsTwo` with {ref "abbrev-vs-def"}[{kw}`abbrev` fixes the problem] by marking the definition for unfolding.
 
-In addition to the error that occurs when Lean is unable to find compile-time evidence that an indexing operation is safe, polymorphic functions that use unsafe indexing may produce the following message:
+Leanがインデックス操作の安全性の根拠をコンパイル時に見つけることができない場合に発生するエラーに加えて、安全でないインデックス操作を使用する多相関数は次のようなメッセージを生成することがあります:
 
 ```anchor unsafeThird
 def unsafeThird (xs : List α) : α := xs[2]!
@@ -429,17 +415,11 @@ failed to synthesize instance of type class
 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 ```
 
-This is due to a technical restriction that is part of keeping Lean usable as both a logic for proving theorems and a programming language.
-In particular, only programs whose types contain at least one value are allowed to crash.
-This is because a proposition in Lean is a kind of type that classifies evidence of its truth.
-False propositions have no such evidence.
-If a program with an empty type could crash, then that crashing program could be used as a kind of fake evidence for a false proposition.
+これは、Leanを定理を証明するための論理としてもプログラミング言語としても使えるようにするための技術的な制限によるものです。特に、少なくとも1つは値を持つような型のプログラムだけがクラッシュすることが許可されています。これは、Leanにおける命題がその真理の根拠を分類する型の一種であるためです。偽の命題にはこのような根拠はありません。もし空である型を持つプログラムがクラッシュするとしたら、そのクラッシュしたプログラムは偽の命題のための偽の根拠の一種として使われている可能性があります。
 
-Internally, Lean contains a table of types that are known to have at least one value.
-This error is saying that some arbitrary type {anchorTerm unsafeThird}`α` is not necessarily in that table.
-The next chapter describes how to add to this table, and how to successfully write functions like {anchorTerm unsafeThird}`unsafeThird`.
+内部的には、Leanは少なくとも1つは値を持つことが知られている型のテーブルを保持しています。このエラーはある任意の型 {anchorTerm unsafeThird}`α` がその表にあるとは限らないと言っているのです。この表に追加する方法と、{anchorTerm unsafeThird}`unsafeThird` のような関数をうまく書く方法については次の章で説明します。
 
-Adding whitespace between a list and the brackets used for lookup can cause another message:
+リストのルックアップに使われる括弧の間にスペースを入れると、別のメッセージが表示されることがあります。
 
 ```anchor extraSpace
 #eval woodlandCritters [1]
@@ -456,10 +436,9 @@ Note: Expected a function because this term is being applied to the argument
   [1]
 ```
 
-Adding a space causes Lean to treat the expression as a function application, and the index as a list that contains a single number.
-This error message results from having Lean attempt to treat {anchorTerm woodlandCritters}`woodlandCritters` as a function.
+スペースを追加すると、Leanは式を関数適用として扱い、インデックスを1つの数値からなるリストとして扱います。このエラーメッセージは、Leanが {anchorTerm woodlandCritters}`woodlandCritters` を関数として扱おうとした結果です。
 
-## Exercises
+## 演習問題
 %%%
 tag := "props-proofs-indexing-exercises"
 %%%

@@ -13,22 +13,22 @@ set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.Intro"
 
 
-#doc (Manual) "Types" =>
+#doc (Manual) "型" =>
 %%%
 tag := "getting-to-know-types"
+file := "Types"
 %%%
 
-Types classify programs based on the values that they can
-compute. Types serve a number of roles in a program:
+型は計算できる値に基づいてプログラムを分類します。型がプログラムの中で果たす役割は多岐に渡ります：
 
- 1. They allow the compiler to make decisions about the in-memory representation of a value.
+ 1. 型により、コンパイラが値のメモリ内表現について判断できるようになります。
 
  2. They help programmers to communicate their intent to others, serving as a lightweight specification for the inputs and outputs of a function.
     The compiler ensures that the program adheres to this specification.
 
- 3. They prevent various potential mistakes, such as adding a number to a string, and thus reduce the number of tests that are necessary for a program.
+ 3. 型は文字列に数字を足してしまうようなミスを未然に防ぎ、プログラムに必要なテストの数を減らすことができます。
 
- 4. They help the Lean compiler automate the production of auxiliary code that can save boilerplate.
+ 4. 型は Lean のコンパイラが補助コードを自動生成するのを助け、ボイラープレートを減らすことができます。
 
 Lean's type system is unusually expressive.
 Types can encode strong specifications like “this sorting function returns a permutation of its input” and flexible specifications like “this function has different return types, depending on the value of its argument”.
@@ -70,7 +70,7 @@ With this type, the result is {anchorInfo oneMinusTwoIntEval}`-1`, as expected.
 :::
 
 :::paragraph
-To check the type of an expression without evaluating it, use {kw}`#check` instead of {kw}`#eval`. For instance:
+式を評価せずに型を確かめるには、{kw}`#eval` の代わりに {kw}`#check` を使います。例えば
 
 ```anchor oneMinusTwoIntType
 #check (1 - 2 : Int)
@@ -80,13 +80,13 @@ reports {anchorInfo oneMinusTwoIntType}`1 - 2 : Int` without actually performing
 :::
 
 :::paragraph
-When a program can't be given a type, an error is returned from both {kw}`#check` and {kw}`#eval`. For instance:
+プログラムに型が与えられない場合、{kw}`#check` も {kw}`#eval` もエラーを返します。例えば：
 
 ```anchor stringAppendList
 #check String.append ["hello", " "] "world"
 ```
 
-outputs
+というコードは下記のエラーを出力します。
 
 ```anchorError stringAppendList
 Application type mismatch: The argument
