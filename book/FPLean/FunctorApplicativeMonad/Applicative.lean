@@ -155,9 +155,9 @@ structure Subtype {α : Type} (p : α → Prop) where
   val : α
   property : p val
 ```
-この構造体には2つの型パラメータがあります。1つはデータの型を表す暗黙パラメータ {anchorName Subtype}`α` で、もう1つは {anchorName Subtype}`α` に対する述語を表す明示的なパラメータ {anchorName Subtype}`p` です。_述語_（predicate）とは実際の文を生成するために値に置き換えることができる変数を持つ論理的な文です。{ref "overloading-indexing"}[{moduleName}`GetElem` のパラメータ] が検索に用いる添え字が範囲内であることの意味を記述するのはその一例です。{anchorName Subtype}`Subtype` の場合、述語は {anchorName Subtype}`α` の値の中で述語が成り立つ部分集合を切り出します。この構造体の2つのフィールドはそれぞれ {anchorName Subtype}`α` の値と、その値が述語 {anchorName Subtype}`p` を満たす根拠です。Lean は {anchorName Subtype}`Subtype` に対して特別な構文を持っています。{anchorName Subtype}`p` が {anchorTerm Subtype}`α → Prop` 型を持つ場合、{anchorTerm subtypeSugarIn}`Subtype p` 型は {anchorTerm subtypeSugar}`{x : α // p x}` と書くこともできます。型 {anchorName Subtype}`α` が自動的に推論される場合は {anchorTerm subtypeSugar2}`{x // p x}` と書くことさえもできます。
+この構造体には2つの型パラメータがあります。1つはデータの型を表す暗黙パラメータ {anchorName Subtype}`α` で、もう1つは {anchorName Subtype}`α` に対する述語を表す明示的なパラメータ {anchorName Subtype}`p` です。_述語_（predicate）とは実際の文を生成するために値に置き換えることができる変数を持つ論理的な文です。{ref "overloading-indexing"}[{moduleName}`GetElem` のパラメータ]が検索に用いる添え字が範囲内であることの意味を記述するのはその一例です。{anchorName Subtype}`Subtype` の場合、述語は {anchorName Subtype}`α` の値の中で述語が成り立つ部分集合を切り出します。この構造体の2つのフィールドはそれぞれ {anchorName Subtype}`α` の値と、その値が述語 {anchorName Subtype}`p` を満たす根拠です。Lean は {anchorName Subtype}`Subtype` に対して特別な構文を持っています。{anchorName Subtype}`p` が {anchorTerm Subtype}`α → Prop` 型を持つ場合、{anchorTerm subtypeSugarIn}`Subtype p` 型は {anchorTerm subtypeSugar}`{x : α // p x}` と書くこともできます。型 {anchorName Subtype}`α` が自動的に推論される場合は {anchorTerm subtypeSugar2}`{x // p x}` と書くことさえもできます。
 
-{ref "positive-numbers"}[正の整数を帰納的な型として表現すること] は明快で、プログラムしやすいです。しかし、これには重要な欠点があります。{anchorName names}`Nat` と {anchorName names}`Int` はLeanプログラムにおいては普通の帰納型の構造を持っていますが、コンパイラはこれらを特別に扱い、高速な任意精度の数値ライブラリを使用して実装します。これは後から追加されるユーサ定義型には当てはまりません。しかし、{anchorName names}`Nat` の部分型を0以外の数に制限することで、コンパイル時に0を除きながら効率的な表現を使用することができます：
+{ref "positive-numbers"}[正の整数を帰納的な型として表現すること]は明快で、プログラムしやすいです。しかし、これには重要な欠点があります。{anchorName names}`Nat` と {anchorName names}`Int` はLeanプログラムにおいては普通の帰納型の構造を持っていますが、コンパイラはこれらを特別に扱い、高速な任意精度の数値ライブラリを使用して実装します。これは後から追加されるユーサ定義型には当てはまりません。しかし、{anchorName names}`Nat` の部分型を0以外の数に制限することで、コンパイル時に0を除きながら効率的な表現を使用することができます：
 
 ```anchor FastPos
 def FastPos : Type := {x : Nat // x > 0}
@@ -178,7 +178,7 @@ instance : OfNat FastPos (n + 1) where
 
 部分型は諸刃の剣です。これによってバリデーションルールの効率的な表現を可能にしますが、これらのルールを維持する負担をライブラリのユーザに移し、ユーザは重要な不変量に違反していないことを_証明_しなければなりません。一般的には、ライブラリの内部で使用し、すべての不変量が満たされていることを自動的に保障するAPIをユーザに提供し、必要な証明はライブラリの内部で行うのが良いでしょう。
 
-ある {anchorName NatFastPosRemarks}`α` 型の値が {anchorTerm NatFastPosRemarks}`{x : α // p x}` の部分型に含まれるかどうかを調べるには、通常 {anchorTerm NatFastPosRemarks}`p x` という命題が決定可能である必要があります。{ref "equality-and-ordering"}[等式と順序クラスについての節] では、決定可能な命題を {kw}`if` と一緒に使用する方法について説明しました。{kw}`if` を決定可能な命題で使用する場合、名前を指定することができます。{kw}`then` ブランチでは、その名前は命題が真であることの根拠に束縛され、{kw}`else` ブランチでは命題が偽であることの根拠に束縛されます。これは、与えられた {anchorName NatFastPos}`Nat` が正であるかどうかをチェックする時に便利です：
+ある {anchorName NatFastPosRemarks}`α` 型の値が {anchorTerm NatFastPosRemarks}`{x : α // p x}` の部分型に含まれるかどうかを調べるには、通常 {anchorTerm NatFastPosRemarks}`p x` という命題が決定可能である必要があります。{ref "equality-and-ordering"}[等式と順序クラスについての節]では、決定可能な命題を {kw}`if` と一緒に使用する方法について説明しました。{kw}`if` を決定可能な命題で使用する場合、名前を指定することができます。{kw}`then` ブランチでは、その名前は命題が真であることの根拠に束縛され、{kw}`else` ブランチでは命題が偽であることの根拠に束縛されます。これは、与えられた {anchorName NatFastPos}`Nat` が正であるかどうかをチェックする時に便利です：
 
 ```anchor NatFastPos
 def Nat.asFastPos? (n : Nat) : Option FastPos :=
@@ -271,7 +271,7 @@ def Validate.andThen (val : Validate ε α)
   | .errors errs => .errors errs
   | .ok x => next x
 ```
-この関数の型シグネチャは {anchorTerm bindType}`Monad` インスタンスの {anchorName bindType}`bind` として使用するのに適していますが、そうしないのにはれっきとした理由があります。それについては {ref "additional-stipulations"}[{anchorName ApplicativeExcept}`Applicative` の約定を説明する節] で説明します。
+この関数の型シグネチャは {anchorTerm bindType}`Monad` インスタンスの {anchorName bindType}`bind` として使用するのに適していますが、そうしないのにはれっきとした理由があります。それについては {ref "additional-stipulations"}[{anchorName ApplicativeExcept}`Applicative` の約定を説明する節]で説明します。
 
 誕生年が数字であることを確認するには、{anchorTerm CheckedInputEx}`String.Slice.toNat? : String.Slice → Option Nat` という組み込み関数が便利です。先に {anchorName CheckedInputEx}`String.trimAscii` を使って先頭と末尾の空白を除去するととてもユーザフレンドリになります：
 

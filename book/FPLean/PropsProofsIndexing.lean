@@ -109,7 +109,7 @@ but is expected to have type
 
 証明されると命題は_定理_（theorem）と呼ばれます。Lean では定理を宣言するときには {kw}`def` の代わりに {kw}`theorem` キーワードを使うのが一般的です。これにより、読者はどの宣言が数学的な証明であり、どの宣言が定義であるかがわかりやすくなります。一般論として、証明で重要なことは命題が真であるという根拠が存在するということであり、_どの_根拠が提示されたかということは特に重要ではありません。一方で、定義の場合、どの特定の値が選択されるかということは非常に重要です。なにしろ、足し算の定義として常に {anchorTerm SomeNats}`0` を返すものは明らかに間違っているからです。証明の詳細は後の証明にとって重要ではないため、{kw}`theorem` キーワードを使うと Lean コンパイラの並列性が高まります。
 
-前者の例は以下のように書くこともできます:
+前者の例は以下のように書くこともできます：
 
 ```anchor onePlusOneIsTwoProp
 def OnePlusOneIsTwo : Prop := 1 + 1 = 2
@@ -178,7 +178,7 @@ theorem andImpliesOr : A ∧ B → A ∨ B :=
 *
   - 結合子
   - Lean の記法
-  - 証拠
+  - 根拠
 *
  -  真
  -  {anchorName connectiveTable}`True`
@@ -245,15 +245,15 @@ xs : List α
 ⊢ 2 < xs.length
 ```
 
-しかし、インデックス操作が安全であるという証拠からなる引数を追加することで、リストが少なくとも3つの要素を持たなければならないという制約を呼び出し側に課すことができます：
+しかし、インデックス操作が安全であるという根拠からなる引数を追加することで、リストが少なくとも3つの要素を持たなければならないという制約を呼び出し側に課すことができます：
 
 ```anchor third
 def third (xs : List α) (ok : xs.length > 2) : α := xs[2]
 ```
 
-この例では、{anchorTerm third}`xs.length > 2` は {anchorTerm third}`xs` が2つ以上の要素を_持つかどうか_をチェックするプログラムではありません。これは真でも偽でもありうる命題であり、引数 {anchorTerm third}`ok` はそれが真であることの証拠でなければなりません。
+この例では、{anchorTerm third}`xs.length > 2` は {anchorTerm third}`xs` が2つ以上の要素を_持つかどうか_をチェックするプログラムではありません。これは真でも偽でもありうる命題であり、引数 {anchorTerm third}`ok` はそれが真であることの根拠でなければなりません。
 
-この関数が具体的なリストで呼ばれた場合、その長さはその時点で既知です。この場合、{anchorTerm thirdCritters}`by decide` は自動的にエビデンスを構築することができます：
+この関数が具体的なリストで呼ばれた場合、その長さはその時点で既知です。この場合、{anchorTerm thirdCritters}`by decide` は自動的に根拠を構築することができます：
 
 ```anchor thirdCritters
 #eval third woodlandCritters (by decide)
@@ -352,7 +352,7 @@ Hint: Additional diagnostic information may be available using the `set_option d
 
 {anchorName onePlusOneIsStillTwo}`OnePlusOneIsTwo` を定義するときに、定義を展開対象としてマークすることで {ref "abbrev-vs-def"}[{kw}`abbrev` によって問題が解決します]。
 
-Leanがインデックス操作の安全性の根拠をコンパイル時に見つけることができない場合に発生するエラーに加えて、安全でないインデックス操作を使用する多相関数は次のようなメッセージを生成することがあります:
+Leanがインデックス操作の安全性の根拠をコンパイル時に見つけることができない場合に発生するエラーに加えて、安全でないインデックス操作を使用する多相関数は次のようなメッセージを生成することがあります：
 
 ```anchor unsafeThird
 def unsafeThird (xs : List α) : α := xs[2]!

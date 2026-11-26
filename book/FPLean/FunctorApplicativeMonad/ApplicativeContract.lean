@@ -98,7 +98,7 @@ def seq [Monad m] (f : m (α → β)) (x : Unit → m α) : m β := do
 ```
 繰り返しになりますが、{anchorName MonadSeq}`Monad` の約定から {anchorName MonadExtends}`Applicative` の約定が導かれることをチェックすることで、{anchorName MonadSeq}`Monad` が {anchorName MonadExtends}`Applicative` を継承していれば上記を {anchorTerm MonadExtends}`seq` のデフォルト定義として使うことができます。
 
-この節の残りは、この {anchorName MonadExtends}`bind` に基づく {anchorTerm MonadExtends}`seq` の実装が実際に {anchorName MonadExtends}`Applicative` の約定を満たすという議論からなります。関数型プログラミングの素晴らしい点の1つは、このような論証が {ref "evaluating"}[式の評価に関する最初の節]　にある評価ルールなどを使って、鉛筆で紙の上に書くことができることです。こうした議論を読みながら操作の意味を考えることは理解の助けになり得ます。
+この節の残りは、この {anchorName MonadExtends}`bind` に基づく {anchorTerm MonadExtends}`seq` の実装が実際に {anchorName MonadExtends}`Applicative` の約定を満たすという議論からなります。関数型プログラミングの素晴らしい点の1つは、このような論証が {ref "evaluating"}[式の評価に関する最初の節]にある評価ルールなどを使って、鉛筆で紙の上に書くことができることです。こうした議論を読みながら操作の意味を考えることは理解の助けになり得ます。
 
 {kw}`do` 記法の代わりに、{lit}`>>=` を明示的に使うことで {anchorName MonadSeqDesugar}`Monad` ルールを適用しやすくなります：
 

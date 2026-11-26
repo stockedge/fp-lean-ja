@@ -285,6 +285,6 @@ tag := "indexed-families-exercises"
 
  * {anchorName Vect}`Vect` の順序を逆にする関数 {anchorName exerciseDefs}`Vect.reverse` を書いてください。
 
- * 次の型を持つ関数 {anchorName exerciseDefs}`Vect.drop` を定義してください：{anchorTerm exerciseDefs}`(n : Nat) → Vect α (k + n) → Vect α k` 。この関数が正しく動作することを検証するには {anchorTerm ejerBavnehoej}`#eval danishPeaks.drop 2` が {anchorInfo ejerBavnehoej}`Vect.cons "Ejer Bavnehøj" (Vect.nil)` を返すことを確認することで行えます。
+ * 次の型を持つ関数 {anchorName exerciseDefs}`Vect.drop` を定義してください：{anchorTerm exerciseDefs}`(n : Nat) → Vect α (k + n) → Vect α k`。この関数が正しく動作することを検証するには {anchorTerm ejerBavnehoej}`#eval danishPeaks.drop 2` が {anchorInfo ejerBavnehoej}`Vect.cons "Ejer Bavnehøj" (Vect.nil)` を返すことを確認することで行えます。
 
  * 型 {anchorTerm take}`(n : Nat) → Vect α (k + n) → Vect α n` で {anchorName Vect}`Vect` の先頭から {anchorName take}`n` 個の要素を返すの関数 {anchorName take}`Vect.take` を定義してください。例をあげて動作することを確認もしてください。

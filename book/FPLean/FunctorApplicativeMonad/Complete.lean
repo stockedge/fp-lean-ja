@@ -81,7 +81,7 @@ class Seq (f : Type u → Type v) : Type (max (u+1) v) where
   seq : {α β : Type u} → f (α → β) → (Unit → f α) → f β
 ```
 
-これらに加えて、{anchorName Applicative}`Applicative` は　{anchorName SeqRight}`SeqRight` とこれに似た {anchorName SeqLeft}`SeqLeft` クラスにも依存しています：
+これらに加えて、{anchorName Applicative}`Applicative` は {anchorName SeqRight}`SeqRight` とこれに似た {anchorName SeqLeft}`SeqLeft` クラスにも依存しています：
 
 ```anchor SeqRight
 class SeqRight (f : Type u → Type v) : Type (max (u+1) v) where
@@ -93,7 +93,7 @@ class SeqLeft (f : Type u → Type v) : Type (max (u+1) v) where
   seqLeft : {α β : Type u} → f α → (Unit → f β) → f α
 ```
 
-{ref "alternative"}[オルタナティブとバリデーションについての節] で紹介した {anchorName SeqRight}`seqRight` 関数は作用の観点から理解するのが最も簡単です。{anchorTerm seqRightSugar (module := Examples.FunctorApplicativeMonad)}`E1 *> E2` は脱糖すると {anchorTerm seqRightSugar (module := Examples.FunctorApplicativeMonad)}`SeqRight.seqRight E1 (fun () => E2)` となります。これは最初に {anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E1` 、次に {anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E2` を実行し、{anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E2` の結果のみを返却するものとして理解できます。{anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E1` から発生する作用によって {anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E2` が実行されなかったり、複数回実行されることがあり得ます。実際、{anchorName SeqRight}`f` が {anchorName Monad}`Monad` インスタンスを持つ場合、{anchorTerm seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E1 *> E2` は {lit}`do let _ ← E1; E2` と等価ですが、{anchorName SeqRight}`seqRight` は　{anchorName Validate (module:=Examples.FunctorApplicativeMonad)}`Validate` のようなモナドではない型でも使用できます。
+{ref "alternative"}[オルタナティブとバリデーションについての節]で紹介した {anchorName SeqRight}`seqRight` 関数は作用の観点から理解するのが最も簡単です。{anchorTerm seqRightSugar (module := Examples.FunctorApplicativeMonad)}`E1 *> E2` は脱糖すると {anchorTerm seqRightSugar (module := Examples.FunctorApplicativeMonad)}`SeqRight.seqRight E1 (fun () => E2)` となります。これは最初に {anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E1` 、次に {anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E2` を実行し、{anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E2` の結果のみを返却するものとして理解できます。{anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E1` から発生する作用によって {anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E2` が実行されなかったり、複数回実行されることがあり得ます。実際、{anchorName SeqRight}`f` が {anchorName Monad}`Monad` インスタンスを持つ場合、{anchorTerm seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E1 *> E2` は {lit}`do let _ ← E1; E2` と等価ですが、{anchorName SeqRight}`seqRight` は {anchorName Validate (module:=Examples.FunctorApplicativeMonad)}`Validate` のようなモナドではない型でも使用できます。
 
 これのいとこである {anchorName SeqLeft}`seqLeft` は一番左の式の値を返すという点を除けば非常に似ています。{anchorTerm seqLeftSugar}`E1 <* E2` は {anchorTerm seqLeftSugar}`SeqLeft.seqLeft E1 (fun () => E2)` に脱糖されます。{anchorTerm seqLeftType}`SeqLeft.seqLeft` は {anchorTerm seqLeftType}`f α → (Unit → f β) → f α` 型を持ち、これが {anchorTerm SeqLeft}`f α` を返すことを除けば {anchorName SeqRight}`seqRight` とそっくりです。{anchorTerm seqLeftSugar}`E1 <* E2` は最初に {anchorName seqLeftSugar}`E1` を、次に {anchorName seqLeftSugar}`E2` を実行し、最初の {anchorName seqLeftSugar}`E1` の結果を返すプログラムだと理解できます。もし {anchorName SeqLeft}`f` が {anchorName Monad}`Monad` インスタンスを持つ場合、{anchorTerm seqLeftSugar}`E1 <* E2` は {lit}`do let x ← E1; _ ← E2; pure x` と等価です。一般的に、{anchorName SeqLeft}`seqLeft` はバリデーションやパーサのような処理にて、値そのものを変化させずに値に対する追加の条件を指定するのに便利です。
 

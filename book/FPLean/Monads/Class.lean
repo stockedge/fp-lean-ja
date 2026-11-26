@@ -138,7 +138,7 @@ def mapM [Monad m] (f : α → m β) : List α → m (List β)
 :::
 
 :::paragraph
-{ref "numbering-tree-nodes"}[本章の導入] で説明したように、{anchorTerm StateEx}`State σ α` という型は {anchorName StateEx}`σ` 型の可変変数を使用し、{anchorName StateEx}`α` 型の値を返すプログラムを表します。これらのプログラムは、実際には初期状態から値と最終状態のペアへの関数です。{anchorName StateMonad}`Monad` クラスは引数がただの型であることを求めます。つまり、それは {anchorTerm StateEx}`Type → Type` であることを要求されます。したがって {anchorName StateMonad}`State` のインスタンスは状態の型 {anchorName StateMonad}`σ` を指定しておく必要があり、これがインスタンスのパラメータになることを意味します：
+{ref "numbering-tree-nodes"}[本章の導入]で説明したように、{anchorTerm StateEx}`State σ α` は {anchorName StateEx}`σ` 型の可変変数を使い、{anchorName StateEx}`α` 型の値を返すプログラムを表します。こうしたプログラムは、実際には開始状態から値と最終状態のペアへの関数です。{anchorName StateMonad}`Monad` クラスでは、パラメータが型引数を1つ取ること、つまり {anchorTerm StateEx}`Type → Type` であることが要求されます。そのため、{anchorName StateMonad}`State` のインスタンスでは状態の型 {anchorName StateMonad}`σ` を指定する必要があり、これがインスタンスのパラメータになります：
 
 ```anchor StateMonad
 instance : Monad (State σ) where
@@ -169,7 +169,7 @@ def increment (howMuch : Int) : State Int Int :=
 :::
 
 :::paragraph
-{ref "logging"}[ロギングの作用] は{anchorName MonadWriter}`WithLog` を使って表現することができました。{anchorName StateEx}`State` と同様に、その {anchorName MonadWriter}`Monad` インスタンスはログに記録されているデータの型に対して多相的です：
+{ref "logging"}[ロギングの作用]は{anchorName MonadWriter}`WithLog` を使って表現することができました。{anchorName StateEx}`State` と同様に、その {anchorName MonadWriter}`Monad` インスタンスはログに記録されているデータの型に対して多相的です：
 
 ```anchor MonadWriter
 instance : Monad (WithLog logged) where

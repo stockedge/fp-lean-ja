@@ -210,7 +210,7 @@ Validate.errors
 tag := "Alternative"
 %%%
 
-多くの型が失敗と復帰の概念をサポートしています。{ref "nondeterministic-search"}[様々なモナドでの算術式の評価] についての節で定義した {anchorName AlternativeMany}`Many` モナドや、{anchorName AlternativeOption}`Option` 型はそのような型の1つです。どちらも失敗に対して理由を付与しません（一方で {anchorName ApplicativeExcept}`Except` と {anchorName Validate}`Validate` では何が間違っていたのかを示す必要があります）。
+多くの型が失敗と復帰の概念をサポートしています。{ref "nondeterministic-search"}[様々なモナドでの算術式の評価]についての節で定義した {anchorName AlternativeMany}`Many` モナドや、{anchorName AlternativeOption}`Option` 型はそのような型の1つです。どちらも失敗に対して理由を付与しません（一方で {anchorName ApplicativeExcept}`Except` と {anchorName Validate}`Validate` では何が間違っていたのかを示す必要があります）。
 
 {anchorName FakeAlternative}`Alternative` クラスはアプリカティブ関手に失敗と復帰のための演算子を追加したものとして記述されます：
 

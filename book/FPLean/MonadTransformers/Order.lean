@@ -136,4 +136,4 @@ tag := "monad-transformer-order-exercises"
  * {anchorName m}`ReaderT` と {anchorName SomeMonads}`StateT` の定義を展開し、得られる型について推論することで、これらが可換になることを確認してください。
  * {anchorName m}`ReaderT` と {anchorName SomeMonads}`ExceptT` は可換になるでしょうか？定義を展開し、結果の型を推論して答えを確認してください。
  * モナド変換子 {lit}`ManyT` を {anchorName Many (module:=Examples.Monads.Many)}`Many` の定義に基づいて構築し、適切な {anchorName AlternativeOptionT}`Alternative` インスタンスを与えてください。また、それが {anchorName AlternativeOptionT}`Monad` の契約を満たすことを確認してください。
- * {lit}`ManyT` は　{anchorName SomeMonads}`StateT` と可換になるでしょうか？もしそうなら、定義を展開し、結果の型を推論して答えを確認してください。もしそうでないなら、{lit}`ManyT (StateT σ Id)` と {lit}`StateT σ (ManyT Id)` のプログラムを書いてください。それぞれのプログラムはモナド変換子の順序に対してより理にかなったものにしてください。
+ * {lit}`ManyT` は {anchorName SomeMonads}`StateT` と可換になるでしょうか？もしそうなら、定義を展開し、結果の型を推論して答えを確認してください。もしそうでないなら、{lit}`ManyT (StateT σ Id)` と {lit}`StateT σ (ManyT Id)` のプログラムを書いてください。それぞれのプログラムはモナド変換子の順序に対してより理にかなったものにしてください。

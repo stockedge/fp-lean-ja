@@ -147,7 +147,7 @@ tag := "overloaded-addition"
 
 Lean の組み込みの足し算の演算子は、{anchorName chapterIntro}`HAdd` と呼ばれる型クラスの糖衣構文であり、加算の2つの引き数が異なる型を持つことを柔軟に許可しています。{anchorName chapterIntro}`HAdd` は heterogeneous addition の略です。例えば、{anchorName chapterIntro}`HAdd` のインスタンスは {anchorName fiveZeros}`Float` に {anchorName chapterIntro}`Nat` を加えて新しい {anchorName fiveZeros}`Float` の値を出力できるように定義されています。プログラマが {anchorTerm plusDesugar}`x + y` と書くと、 {anchorTerm plusDesugar}`HAdd.hAdd x y` という意味に解釈されます。
 
-{anchorName chapterIntro}`HAdd` の汎用性の全貌の理解は {ref "out-params"}[この章の別の節] で説明する機能を学んでからになりますが、そこまで要求せずに、引数の型を混在させない {anchorName AddPos}`Add` というより単純な型クラスも存在します。Leanのライブラリは両方の引数が同じ型である {anchorName chapterIntro}`HAdd` のインスタンスを検索した時に {anchorName AddPos}`Add` のインスタンスが選ばれるように設定されています。
+{anchorName chapterIntro}`HAdd` の汎用性の全貌の理解は {ref "out-params"}[この章の別の節]で説明する機能を学んでからになりますが、そこまで要求せずに、引数の型を混在させない {anchorName AddPos}`Add` というより単純な型クラスも存在します。Leanのライブラリは両方の引数が同じ型である {anchorName chapterIntro}`HAdd` のインスタンスを検索した時に {anchorName AddPos}`Add` のインスタンスが選ばれるように設定されています。
 
 {anchorTerm AddPos}`Add Pos` のインスタンスを定義することで、{anchorTerm AddPos}`Pos` の値を通常の足し算の記法で使うことができるようになります：
 
@@ -164,7 +164,7 @@ def fourteen : Pos := seven + seven
 tag := "conversion-to-strings"
 %%%
 
-便利な組み込みのクラスとして他には {anchorName UglyToStringPos}`ToString` というものがあります。{anchorName UglyToStringPos}`ToString` のインスタンスは、与えられた型の値を文字列に変換する標準的な方法を提供します。例えば、{anchorName UglyToStringPos}`ToString` のインスタンスは文字列中に値を内挿する場合に使用され、 {ref "running-a-program"}[{anchorName readFile}`IO` の説明の最初] で使用されている {anchorName printlnType}`IO.println` 関数が値をどのように表示するかを決定します。
+便利な組み込みのクラスとして他には {anchorName UglyToStringPos}`ToString` というものがあります。{anchorName UglyToStringPos}`ToString` のインスタンスは、与えられた型の値を文字列に変換する標準的な方法を提供します。例えば、{anchorName UglyToStringPos}`ToString` のインスタンスは文字列中に値を内挿する場合に使用され、 {ref "running-a-program"}[{anchorName readFile}`IO` の説明の最初]で使用されている {anchorName printlnType}`IO.println` 関数が値をどのように表示するかを決定します。
 
 {anchorName Pos}`Pos` を {anchorName readFile}`String` に変換する方法の一例として、その内部構造を明らかにするというものがあります。以下の関数 {anchorName posToStringStructure}`posToString` は {anchorName posToStringStructure}`Pos.succ` の使用を括弧で囲むかどうかを決定する {anchorName posToStringStructure}`Bool` を受け取っています。この値は、最初の関数呼び出しでは {anchorName CoeBoolProp}`true`、すべての再帰呼び出しでは {anchorName posToStringStructure}`false` にする必要があります。
 

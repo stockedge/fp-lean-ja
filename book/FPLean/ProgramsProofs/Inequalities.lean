@@ -24,9 +24,9 @@ tag := "merge-sort"
 %%%
 
 
-停止証明が自明でない関数の一例として、{moduleName}`List` のマージソートがあります。マージソートは2つのフェーズから構成されます。まずリストが半分に分割されます。半分になったそれぞれがマージソートでソートされ、その結果を結合してより大きなソート済みリストにする関数を使ってマージされます。基本ケースは空リストと要素が1つのリストで、どちらもすでにソート済みであると見なされます。
+停止証明が自明でない関数の一例として、{moduleName}`List` のマージソートがあります。マージソートは2つのフェーズから構成されます。まずリストが半分に分割されます。半分になったそれぞれがマージソートでソートされ、その結果を結合してより大きなソート済みリストにする関数を使ってマージされます。基底ケースは空リストと要素が1つのリストで、どちらもすでにソート済みであると見なされます。
 
-2つのソート済みのリストをマージするには2つの基本ケースを考慮する必要があります：
+2つのソート済みのリストをマージするには2つの基底ケースを考慮する必要があります：
  1. どちらかのリストが空であれば、結果はもう片方のリストになります。
  2. どちらのリストも空でない場合、それらの先頭を比較します。この関数の結果は2つのリストのどちらか小さい方の先頭に両方のリストの残りの要素をマージした結果が続きます。
 
@@ -56,7 +56,7 @@ def splitList (lst : List α) : (List α × List α) :=
 ```
 この分割関数は構造的再帰です。
 
-マージソートでは基本ケースに到達したかどうかをチェックします。もしそうであれば入力リストを返します。そうでない場合は、入力を分割し、それぞれの半分をソートした結果をマージします：
+マージソートでは基底ケースに到達したかどうかをチェックします。もしそうであれば入力リストを返します。そうでない場合は、入力を分割し、それぞれの半分をソートした結果をマージします：
 ```anchor mergeSortNoTerm
 def mergeSort [Ord α] (xs : List α) : List α :=
   if h : xs.length < 2 then
@@ -140,7 +140,7 @@ unsolved goals
 lst : List α
 ⊢ (splitList lst).fst.length ≤ lst.length ∧ (splitList lst).snd.length ≤ lst.length
 ```
-{anchorName splitList}`splitList` はリスト上において構造的に再帰的であるため、証明は帰納法を使うべきです。{anchorName splitList}`splitList` についての構造的な再帰は帰納法による証明に完璧に合致します：帰納法の基本ケースは再帰の基本ケースに、帰納法のステップは再帰呼び出しに一致します。{kw}`induction` タクティクは2つのゴールを与えます：
+{anchorName splitList}`splitList` はリスト上において構造的に再帰的であるため、証明は帰納法を使うべきです。{anchorName splitList}`splitList` についての構造的な再帰は帰納法による証明に完璧に合致します：帰納法の基底ケースは再帰の基底ケースに、帰納法のステップは再帰呼び出しに一致します。{kw}`induction` タクティクは2つのゴールを与えます：
 ```anchor splitList_shorter_le1a
 theorem splitList_shorter_le (lst : List α) :
     (splitList lst).fst.length ≤ lst.length ∧
@@ -283,7 +283,7 @@ right✝ : (splitList xs).snd.length ≤ xs.length
 tag := "le-succ-of-le"
 %%%
 
-{anchorName splitList_shorter_le}`splitList_shorter_le` の証明に必要な不等式は {anchorTerm le_succ_of_le_statement}`∀(n m : Nat), n ≤ m → n ≤ m + 1` です。{anchorTerm le_succ_of_le_statement}`n ≤ m` という仮定が導入されることで {anchorName le_succ_of_le_apply}`Nat.le.step` コンストラクタの数によって {anchorName le_succ_of_le_statement}`n` と {anchorName le_succ_of_le_statement}`m` の差を本質的に追跡することができます。したがって、この証明は基本ケースに {anchorName le_succ_of_le_apply}`Nat.le.step` を足す必要があります。
+{anchorName splitList_shorter_le}`splitList_shorter_le` の証明に必要な不等式は {anchorTerm le_succ_of_le_statement}`∀(n m : Nat), n ≤ m → n ≤ m + 1` です。{anchorTerm le_succ_of_le_statement}`n ≤ m` という仮定が導入されることで {anchorName le_succ_of_le_apply}`Nat.le.step` コンストラクタの数によって {anchorName le_succ_of_le_statement}`n` と {anchorName le_succ_of_le_statement}`m` の差を本質的に追跡することができます。したがって、この証明は基底ケースに {anchorName le_succ_of_le_apply}`Nat.le.step` を足す必要があります。
 
 最初は、文は次のようになっています：
 ```anchor le_succ_of_le0
@@ -720,7 +720,7 @@ termination_by xs.length
 tag := "division-as-iterated-subtraction"
 %%%
 
-掛け算が足し算の繰り返しであり、累乗が掛け算の繰り返しであるように、割り算は引き算の繰り返しとして理解することができます。{ref "recursive-functions"}[本書における再帰関数の最初の説明] では、除数が0でないときに停止する割り算を紹介していますが、Leanはこれを受け入れません。割り算が終了することを証明するためには、不等式に関する事実を使用する必要があります。
+掛け算が足し算の繰り返しであり、累乗が掛け算の繰り返しであるように、割り算は引き算の繰り返しとして理解することができます。{ref "recursive-functions"}[本書における再帰関数の最初の説明]では、除数が0でないときに停止する割り算を紹介していますが、Leanはこれを受け入れません。割り算が終了することを証明するためには、不等式に関する事実を使用する必要があります。
 
 Lean は、この除算の定義が停止することを証明できません：
 ```anchor divTermination (module := Examples.ProgramsProofs.Div)
@@ -755,7 +755,7 @@ h✝ : ¬n < k
 それはよいことです。実際に停止しないからです！{anchorName divTermination (module:=Examples.ProgramsProofs.Div)}`k` が {anchorTerm divTermination (module:=Examples.ProgramsProofs.Div)}`0` のとき、{anchorName divTermination (module:=Examples.ProgramsProofs.Div)}`n` の値は減少しません。そのため、プログラムは無限ループになります。
 
 :::paragraph
-{anchorName divRecursiveWithProof (module:=Examples.ProgramsProofs.Div)}`k` が {anchorTerm divRecursiveNeedsProof (module:=Examples.ProgramsProofs.Div)}`0` でないという証拠を受け取るように関数を書き換えると、Lean は停止性を自動で証明できます：
+{anchorName divRecursiveWithProof (module:=Examples.ProgramsProofs.Div)}`k` が {anchorTerm divRecursiveNeedsProof (module:=Examples.ProgramsProofs.Div)}`0` でないという根拠を受け取るように関数を書き換えると、Lean は停止性を自動で証明できます：
 
 ```anchor divRecursiveNeedsProof (module := Examples.ProgramsProofs.Div)
 def div (n k : Nat) (ok : k ≠ 0) : Nat :=

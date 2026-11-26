@@ -87,7 +87,7 @@ Tail.sumHelper 6 []
 ===>
 6
 ```
-内部の補助関数は自分自身を再帰的に呼び出しますが、最終的な結果を計算するために何も覚えておく必要はありません。{anchorName TailSum}`Tail.sumHelper` の中間呼び出しは再帰呼び出しの結果をそのまま返すだけであるため、{anchorName TailSum}`Tail.sumHelper` が基本ケースに到達すると制御を直接 {anchorName TailSum}`Tail.sum` に戻すことができます。つまり、{anchorName TailSum}`Tail.sumHelper` を再帰的に呼び出すたびに1つのスタックフレームを再利用することができます。末尾呼び出しの除去とはまさにこのスタックフレームの再利用のことであり、{anchorName TailSum}`Tail.sumHelper` は_末尾再帰関数_と呼ばれます。
+内部の補助関数は自分自身を再帰的に呼び出しますが、最終的な結果を計算するために何も覚えておく必要はありません。{anchorName TailSum}`Tail.sumHelper` の中間呼び出しは再帰呼び出しの結果をそのまま返すだけであるため、{anchorName TailSum}`Tail.sumHelper` が基底ケースに到達すると制御を直接 {anchorName TailSum}`Tail.sum` に戻すことができます。つまり、{anchorName TailSum}`Tail.sumHelper` を再帰的に呼び出すたびに1つのスタックフレームを再利用することができます。末尾呼び出しの除去とはまさにこのスタックフレームの再利用のことであり、{anchorName TailSum}`Tail.sumHelper` は_末尾再帰関数_と呼ばれます。
 
 {anchorName TailSum}`Tail.sumHelper` の最初の引数にはコールスタックで追跡すべき情報がすべて含まれています。すなわち、遭遇してきた数値をすべて加算した値です。各再帰呼び出しでは、コールスタックに新しい情報を追加するのではなく、この引数が新しい情報で更新されます。コールスタックの情報を置き換える {anchorName TailSum}`soFar` のような引数は_アキュムレータ_（accumulator）と呼ばれます。
 
@@ -150,7 +150,7 @@ def Tail.reverseHelper (soFar : List α) : List α → List α
 def Tail.reverse (xs : List α) : List α :=
   Tail.reverseHelper [] xs
 ```
-これは {anchorName NonTailReverse}`NonTail.reverse` で計算している間に各スタックフレームに保存されたコンテキストが基本ケースに至って初めて適用されるためです。コンテキストの各「記憶された」断片は、後入れ先出しの順に実行されます。一方で、アキュムレータ渡し版では、以下の簡約ステップの流れからわかるように、元の基本ケースではなくリストの最初の要素からアキュムレータを更新します：
+これは {anchorName NonTailReverse}`NonTail.reverse` で計算している間に各スタックフレームに保存されたコンテキストが基底ケースに至って初めて適用されるためです。コンテキストの各「記憶された」断片は、後入れ先出しの順に実行されます。一方で、アキュムレータ渡し版では、以下の簡約ステップの流れからわかるように、元の基底ケースではなくリストの最初の要素からアキュムレータを更新します：
 ```anchorEvalSteps TailReverseSteps
 Tail.reverse [1, 2, 3]
 ===>
@@ -164,7 +164,7 @@ Tail.reverseHelper [3, 2, 1] []
 ===>
 [3, 2, 1]
 ```
-つまり、非末尾再帰版は基本ケースから開始し、対象のリストを右から左に走査して再帰の結果を更新します。これらのリストの要素は先入先出の順序でアキュムレータに影響を与えます。アキュムレータを使用する末尾再帰版はリストの先頭から開始し、リストを左から右へ走査し、アキュムレータの初期値を更新します。
+つまり、非末尾再帰版は基底ケースから開始し、対象のリストを右から左に走査して再帰の結果を更新します。これらのリストの要素は先入先出の順序でアキュムレータに影響を与えます。アキュムレータを使用する末尾再帰版はリストの先頭から開始し、リストを左から右へ走査し、アキュムレータの初期値を更新します。
 
 加算は可換であるため、{anchorName TailSum}`Tail.sum` ではこの点を考慮する必要はありません。リストの結合は可換ではないため、逆方向に実行しても同じ効果を持つ演算を見つけるように注意しなければなりません。{anchorName NonTailReverse}`NonTail.reverse` の再帰の結果の後に {anchorTerm NonTailReverse}`[x]` を追加することは、反転されたリストの先頭に {anchorName NonTailReverse}`x` を追加することに似ています。
 

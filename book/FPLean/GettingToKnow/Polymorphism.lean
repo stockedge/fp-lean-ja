@@ -34,7 +34,7 @@ structure PPoint (α : Type) where
 
 :::
 
-関数定義の引数が定義された関数名の直後に書かれるように、構造体の引数も構造体名の直後に書かれます。引数自体から示唆される具体的な名前がない場合には、Lean の型引数名にはギリシャ文字を使うのが通例です。型 {anchorTerm PPoint}`Type` はほかの型を記述する型であるため、{anchorName Nat}`Nat` や {anchorTerm fragments}`List String` 、{anchorTerm fragments}`PPoint Int` はすべて {anchorTerm PPoint}`Type` 型を持ちます。
+関数定義の引数を定義される名前の直後に書くのと同じように、構造体の引数も構造体の名前の直後に書きます。Lean では、これ以上具体的な名前が思い浮かばないときは、型引数の名前にギリシャ文字を使うのが慣例です。{anchorTerm PPoint}`Type` は他の型を記述する型なので、{anchorName Nat}`Nat`、{anchorTerm fragments}`List String`、{anchorTerm fragments}`PPoint Int` の型はすべて {anchorTerm PPoint}`Type` です。
 
 :::paragraph
 {anchorName fragments}`List` 型のように、{anchorName PPoint}`PPoint` も引数に特定の型を指定することで使用できます：
@@ -444,7 +444,7 @@ structure Prod (α : Type) (β : Type) : Type where
 def fives : String × Int := { fst := "five", snd := 5 }
 ```
 
-次のように書けます:
+次のように書けます：
 
 ```anchor fives
 def fives : String × Int := ("five", 5)
@@ -454,7 +454,7 @@ def fives : String × Int := ("five", 5)
 
 :::paragraph
 
-どちらの記法も右結合です。つまり、以下の定義は等価です:
+どちらの記法も右結合です。つまり、以下の定義は等価です：
 
 ```anchor sevens
 def sevens : String × Int × Nat := ("VII", 7, 4 + 3)
@@ -464,7 +464,7 @@ def sevens : String × Int × Nat := ("VII", 7, 4 + 3)
 def sevens : String × (Int × Nat) := ("VII", (7, 4 + 3))
 ```
 
-言い換えれば、2つ以上の型を持つすべての積とそれに対応するコンストラクタは、実際には裏でネストされた積とネストされたペアなのです。
+つまり、3つ以上の型の直積と対応するコンストラクタはすべて、実際には裏側で入れ子になった直積と入れ子になったペアです。
 
 :::
 
@@ -561,7 +561,7 @@ tag := "Empty"
 
 {anchorName fragments}`Empty` は {anchorName fragments}`Unit` ほど頻繁には使われません。しかし、特殊なコンテキストでは役に立ちます。多くの多相データ型では、すべてのコンストラクタですべての型引数を使用するわけではありません。たとえば、{anchorName animals}`Sum.inl` と {anchorName animals}`Sum.inr` はそれぞれ {anchorName fragments}`Sum` の型引数を1つしか使用しません。{anchorName fragments}`Empty` を {anchorName fragments}`Sum` の型引数の1つとして使用することで、プログラムの特定の時点でコンストラクタの1つを除外することができます。これにより、追加の制限があるコンテキストでジェネリックなコードを使用することができます。
 
-## 名前について: 和(Sum)、積(Product)、単位(Unit)
+## 名前について：和(Sum)、積(Product)、単位(Unit)
 %%%
 tag := "sum-products-units"
 %%%
@@ -676,7 +676,7 @@ inductive MyType (α : Type) : Type where
   | ctor : α → MyType
 ```
 
-Leanはこれに対して以下のエラーを返します:
+Leanはこれに対して以下のエラーを返します：
 
 ```anchorError MissingTypeArg
 type expected, got

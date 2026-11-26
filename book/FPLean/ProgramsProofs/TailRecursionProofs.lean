@@ -47,7 +47,7 @@ xs : List Nat
 ⊢ NonTail.sum xs = Tail.sum xs
 ```
 
-このゴールは引数 {anchorName sumEq1}`xs` の帰納法によって証明できます。どちらの {lit}`sum` 関数も、空のリストに適用すると基本ケースに対応する {anchorTerm TailSum}`0` を返します。入力リストの先頭に数値を追加すると、両方の関数でその数値を計算結果に加算します。これは帰納法のステップに対応します。{anchorTerm sumEq2a}`induction` タクティクを実行すると、2つのゴールが得られます：
+このゴールは引数 {anchorName sumEq1}`xs` の帰納法によって証明できます。どちらの {lit}`sum` 関数も、空のリストに適用すると基底ケースに対応する {anchorTerm TailSum}`0` を返します。入力リストの先頭に数値を追加すると、両方の関数でその数値を計算結果に加算します。これは帰納法のステップに対応します。{anchorTerm sumEq2a}`induction` タクティクを実行すると、2つのゴールが得られます：
 ```anchor sumEq2a
 theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
   funext xs
@@ -69,7 +69,7 @@ ih : NonTail.sum ys = Tail.sum ys
 ⊢ NonTail.sum (y :: ys) = Tail.sum (y :: ys)
 ```
 
-{anchorName sumEq3}`nil` に対応する基本ケースは {anchorTerm sumEq3}`rfl` を使って解決できます。というのも、どちらの関数も空のリストを渡すと {anchorTerm TailSum}`0` を返すからです：
+{anchorName sumEq3}`nil` に対応する基底ケースは {anchorTerm sumEq3}`rfl` を使って解決できます。というのも、どちらの関数も空のリストを渡すと {anchorTerm TailSum}`0` を返すからです：
 ```anchor sumEq3
 theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
   funext xs
@@ -143,7 +143,7 @@ xs : List Nat
 n : Nat
 ⊢ n + Tail.sum xs = Tail.sumHelper n xs
 ```
-繰り返しになりますが、これは帰納法による証明であり、基本ケースは {anchorTerm sumEqHelperBad1}`rfl` を使っています：
+繰り返しになりますが、これは帰納法による証明であり、基底ケースは {anchorTerm sumEqHelperBad1}`rfl` を使っています：
 ```anchor sumEqHelperBad1
 theorem helper_add_sum_accum (xs : List Nat) (n : Nat) :
     n + Tail.sum xs = Tail.sumHelper n xs := by
@@ -519,7 +519,7 @@ tag := none
 tag := none
 %%%
 
-{anchorName NonTailSum}`sum` についての証明を {anchorName NonTailReverse}`NonTail.reverse` と {anchorName TailReverse}`Tail.reverse` の証明に適用してください。最初のステップは {anchorName TailReverse}`Tail.reverseHelper` に渡されるアキュムレータの値と非末尾再帰的な反転の間の関係を考えることです。ちょうど {anchorName TailSum}`Tail.sumHelper` でアキュムレータに数値を追加することが全体の合計に追加することと同じように、{anchorName TailReverse}`Tail.reverseHelper` でアキュムレータに新しい要素を追加するために {anchorName names}`List.cons` を使用することは全体の結果に何らかの変更を加えることと同じです。関係性がはっきりするまで、紙と鉛筆を使って3，4例の異なるアキュムレータの値を試してください。この関係を使って適切な補助定理を証明してください。この補助定理を、リストの帰納法と_関数帰納法_（functional induction）の両方で証明してみてください。それから全体の証明を書き下してください。{anchorName reverseEqStart}`NonTail.reverse` と {anchorName TailReverse}`Tail.reverse` は多相であるため、両者が等価であることを示すには Lean が {anchorName reverseEqStart}`α` にどのような型を使うべきかを考えさせないために {lit}`@` を使う必要があります。いったん {anchorName reverseEqStart}`α` が通常の引数として扱われると、{kw}`funext` は {anchorName reverseEqStart}`α` と {anchorName reverseEqStart}`xs` の両方で呼び出されるようになります：
+{anchorName NonTailSum}`sum` についての証明を {anchorName NonTailReverse}`NonTail.reverse` と {anchorName TailReverse}`Tail.reverse` の証明に適用してください。最初のステップは {anchorName TailReverse}`Tail.reverseHelper` に渡されるアキュムレータの値と非末尾再帰的な反転の間の関係を考えることです。ちょうど {anchorName TailSum}`Tail.sumHelper` でアキュムレータに数値を追加することが全体の合計に追加することと同じように、{anchorName TailReverse}`Tail.reverseHelper` でアキュムレータに新しい要素を追加するために {anchorName names}`List.cons` を使用することは全体の結果に何らかの変更を加えることと同じです。関係性がはっきりするまで、紙と鉛筆を使って3、4例の異なるアキュムレータの値を試してください。この関係を使って適切な補助定理を証明してください。この補助定理を、リストの帰納法と_関数帰納法_（functional induction）の両方で証明してみてください。それから全体の証明を書き下してください。{anchorName reverseEqStart}`NonTail.reverse` と {anchorName TailReverse}`Tail.reverse` は多相であるため、両者が等価であることを示すには Lean が {anchorName reverseEqStart}`α` にどのような型を使うべきかを考えさせないために {lit}`@` を使う必要があります。いったん {anchorName reverseEqStart}`α` が通常の引数として扱われると、{kw}`funext` は {anchorName reverseEqStart}`α` と {anchorName reverseEqStart}`xs` の両方で呼び出されるようになります：
 ```anchor reverseEqStart
 theorem non_tail_reverse_eq_tail_reverse :
     @NonTail.reverse = @Tail.reverse := by

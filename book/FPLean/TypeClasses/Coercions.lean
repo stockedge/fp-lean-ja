@@ -28,7 +28,7 @@ Lean では、この2つの目的は {deftech}_型強制_（coercions）とい�
 tag := "string-path-coercion"
 %%%
 
-{ref "handling-input"}[{lit}`feline` のソースコード] では、無名コンストラクタ構文を使って {moduleName}`String` が {moduleName}`FilePath` に変換されています。実は、これは不要でした。Lean では {moduleName}`String` から {moduleName}`FilePath` への型強制が定義されているため、パスが期待される箇所に文字列を使えます。関数 {anchorTerm readFile}`IO.FS.readFile` の型は {anchorTerm readFile}`System.FilePath → IO String` ですが、次のコードは Lean に受理されます：
+{ref "handling-input"}[{lit}`feline` のソースコード]では、無名コンストラクタ構文を使って {moduleName}`String` が {moduleName}`FilePath` に変換されています。実は、これは不要でした。Lean では {moduleName}`String` から {moduleName}`FilePath` への型強制が定義されているため、パスが期待される箇所に文字列を使えます。関数 {anchorTerm readFile}`IO.FS.readFile` の型は {anchorTerm readFile}`System.FilePath → IO String` ですが、次のコードは Lean に受理されます：
 
 ```anchor fileDumper
 def fileDumper : IO Unit := do
@@ -40,7 +40,7 @@ def fileDumper : IO Unit := do
   stdout.putStrLn s!"'The file {f}' contains:"
   stdout.putStrLn (← IO.FS.readFile f)
 ```
-{moduleName}`String.trimAscii` は文字列の先頭と末尾の空白を取り除き、{tech}[文字列スライス] を返します。このスライスは {moduleName}`String.Slice.copy` を使って文字列に戻されます。{anchorName fileDumper}`fileDumper` の最後の行では、{moduleName}`String` から {moduleName}`FilePath` への型強制によって {anchorName fileDumper}`f` が自動的に変換されます。そのため、{lit}`IO.FS.readFile ⟨f⟩` と書く必要はありません。
+{moduleName}`String.trimAscii` は文字列の先頭と末尾の空白を取り除き、{tech}[文字列スライス]を返します。このスライスは {moduleName}`String.Slice.copy` を使って文字列に戻されます。{anchorName fileDumper}`fileDumper` の最後の行では、{moduleName}`String` から {moduleName}`FilePath` への型強制によって {anchorName fileDumper}`f` が自動的に変換されます。そのため、{lit}`IO.FS.readFile ⟨f⟩` と書く必要はありません。
 
 # 正の整数
 %%%
@@ -194,7 +194,7 @@ def perhapsPerhapsPerhapsNat : Option (Option (Option Nat)) :=
 tag := "CoeDep"
 %%%
 
-{anchorTerm chapterIntro}`Coe α β` のインスタンスは、{anchorName chapterIntro}`β` 型が {anchorName chapterIntro}`α` 型の各値を表現できる値を持っているときに意味を成します。{moduleName}`Nat` から　{moduleName}`Int` への強制は、{moduleName}`Int` 型がすべての自然数を保持しているため意味を為します。しかし、{moduleName}`Nat` には負の数が含まれないため、{moduleName}`Int` から {moduleName}`Nat` への強制はよい考えではありません。同様に、{moduleName}`List` 型はすべての空でないリストを表すことができるので、空でないリストから普通のリストへの強制は意味があります：
+{anchorTerm chapterIntro}`Coe α β` のインスタンスは、{anchorName chapterIntro}`β` 型が {anchorName chapterIntro}`α` 型の各値を表現できる値を持っているときに意味を成します。{moduleName}`Nat` から {moduleName}`Int` への強制は、{moduleName}`Int` 型がすべての自然数を保持しているため意味を為します。しかし、{moduleName}`Nat` には負の数が含まれないため、{moduleName}`Int` から {moduleName}`Nat` への強制はよい考えではありません。同様に、{moduleName}`List` 型はすべての空でないリストを表すことができるので、空でないリストから普通のリストへの強制は意味があります：
 
 ```anchor CoeNEList
 instance : Coe (NonEmptyList α) (List α) where
@@ -203,7 +203,7 @@ instance : Coe (NonEmptyList α) (List α) where
 ```
 これによって空でないリストに {moduleName}`List` のすべてのAPIの利用が許可されます。
 
-一方で、 {anchorTerm coeNope}`Coe (List α) (NonEmptyList α)` のインスタンスを書くことは不可能です。なぜなら、空でないリストは空リストを表現できないからです。この制限は_依存強制_（dependent coercions）と呼ばれる別バージョンの強制を使うことで回避できます。依存強制は、ある型から別の型への強制が特定の値の強制がどのように行われるかということに依存する場合に使用できます。ちょうど、{anchorName OfNat}`OfNat` 型クラスがオーバーロードされる特定の {moduleName}`Nat` をパラメータとして受け取るように、依存強制は強制される値をパラメータとして受け取ります：
+一方で、空リストを表せる非空リストは存在しないため、{anchorTerm coeNope}`Coe (List α) (NonEmptyList α)` のインスタンスを書くことはできません。この制限は、_依存強制_（dependent coercions）と呼ばれる別バージョンの強制を使うことで回避できます。依存強制は、ある型から別の型へ強制できるかどうかが、どの値を強制するかに依存する場合に使えます。{anchorName OfNat}`OfNat` 型クラスがオーバーロードされる特定の {moduleName}`Nat` をパラメータとして取るのと同様に、依存強制も強制される値をパラメータとして取ります：
 
 ```anchor CoeDep
 class CoeDep (α : Type) (x : α) (β : Type) where
@@ -255,7 +255,7 @@ def foldMap (M : Monoid) (f : α → M.Carrier) (xs : List α) : M.Carrier :=
 
 {anchorName CoeMonoid}`CoeSort` クラスは {anchorName CoePosNat}`Coe` クラスと似ていますが、強制の対象は {anchorTerm chapterIntro}`Type` や {anchorTerm chapterIntro}`Prop` といった_ソート_（sort）でなければなりません。Leanにおいて_ソート_という用語は型自体を分類する型を指します。ここで分類される型は、それ自体がデータを分類する型を分類する {anchorTerm Coe}`Type` と、それ自体が根拠の真偽を分類する命題を分類する {anchorTerm chapterIntro}`Prop` です。型の不一致が発生した時に {anchorName CoePosNat}`Coe` がチェックされるように、{anchorName CoeMonoid}`CoeSort` はソートが期待されるコンテキストでソート以外のものが提示されたときに使用されます。
 
-モノイドからその台集合への強制はその台の展開で行われます：
+モノイドから台集合への型強制では、台集合を取り出します：
 
 ```anchor CoeMonoid
 instance : CoeSort Monoid Type where
@@ -271,7 +271,7 @@ def foldMap (M : Monoid) (f : α → M) (xs : List α) : M :=
   go M.neutral xs
 ```
 
-{anchorName CoeMonoid}`CoeSort` のもう一つ便利な例は、{anchorName types}`Bool` と {anchorTerm chapterIntro}`Prop` の間のギャップを埋めるために使用されます。{ref "equality-and-ordering"}[順序と同値についての節] で説明したように、Leanの {kw}`if` 式は条件が {anchorName types}`Bool` ではなく、決定可能な命題であることを期待します。しかし、プログラムは通常、真偽値に基づいて分岐する必要があります。2種類の {kw}`if` 式を用意する代わりに、Leanの標準ライブラリは {anchorName types}`Bool` から問題の {anchorName types}`Bool` が {anchorName types}`true` に等しいという命題への強制を定義しています：
+{anchorName CoeMonoid}`CoeSort` のもう一つ便利な例は、{anchorName types}`Bool` と {anchorTerm chapterIntro}`Prop` の間のギャップを埋めるために使用されます。{ref "equality-and-ordering"}[順序と同値についての節]で説明したように、Leanの {kw}`if` 式は条件が {anchorName types}`Bool` ではなく、決定可能な命題であることを期待します。しかし、プログラムは通常、真偽値に基づいて分岐する必要があります。2種類の {kw}`if` 式を用意する代わりに、Leanの標準ライブラリは {anchorName types}`Bool` から問題の {anchorName types}`Bool` が {anchorName types}`true` に等しいという命題への強制を定義しています：
 
 ```anchor CoeBoolProp
 instance : CoeSort Bool Prop where
@@ -478,9 +478,9 @@ Hint: Type class instance resolution failures can be inspected with the `set_opt
 tag := "coercion-design-considerations"
 %%%
 
-強制は強力なツールであるが、責任をもって使用すべきです。一方で、モデル化したいドメインにおける日常的なルールにAPIを自然に従わせることが可能です。これは手動で変換を行う関数の官僚的な濫用と、明確なプログラムとの違いになり得ます。AbelsonとSussmanは_Structure and Interpretation of Computer Programs_ (MIT Press, 1996)の序文でこのように書いています。
+型強制は、責任を持って使うべき強力なツールです。一方で、型強制を使うと、モデル化するドメインの日常的なルールに API を自然に沿わせられます。これにより、手動の変換関数が煩雑に入り乱れた状態になるか、明快なプログラムになるかの違いが生まれます。Abelson と Sussman が『計算機プログラムの構造と解釈』（MIT Press、1996年）の序文で述べているように、
 
-> > プログラムは人間が読むために書かれ、機械が実行するために付随的に書かれなければならない。 （Programs must be written for people to read, and only incidentally for machines to execute.）
+> プログラムは人間が読むために書かれ、機械が実行するために付随的に書かれなければならない。 （Programs must be written for people to read, and only incidentally for machines to execute.）
 
 賢く使用された型強制は、ドメインのエキスパートとの対話の基礎となる、読みやすいコードを実現する貴重な手段です。しかし、強制に大きく依存するAPIには、いくつかの重要な制限があります。読者がライブラリで強制を利用したい際には、その前にこれらの制限についてよく考えてください。
 

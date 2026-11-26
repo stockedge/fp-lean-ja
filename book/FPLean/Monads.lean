@@ -605,7 +605,7 @@ tag := "monad-as-design-pattern"
 
 これらの例は以下のようにまとめられます：
  * {anchorName first}`Option` や {anchorTerm okExcept}`Except ε`、{anchorTerm save}`WithLog α`、{anchorTerm andThenState}`State σ` などの多相型
- * この型を持つプログラム列における繰り返される側面のケアを行う {lit}`andThen` 演算
+ * この型を持つプログラムを順に連結するとき、繰り返しになる部分を引き受ける演算子 {lit}`andThen`
  * この型を扱う中で（ある意味で）もっとも退屈な方法である {lit}`ok` 演算
  * その他、この型を用いる {moduleName}`none` や {anchorName failExcept}`fail` 、{anchorName save}`save` 、{anchorName get}`get` などの演算のあつまり
 

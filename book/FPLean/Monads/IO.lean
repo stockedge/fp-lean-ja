@@ -16,7 +16,7 @@ tag := "io-monad"
 file := "The-IO-Monad"
 %%%
 
-モナドとしての {anchorName names}`IO` は2つの観点から理解することができます。これは {ref "running-a-program"}[プログラムの実行] の節で説明したとおりです。それぞれの観点から、{anchorName names}`IO` における {anchorName names}`pure` と {anchorName names}`bind` の意味の理解が促進されます。
+モナドとしての {anchorName names}`IO` は2つの観点から理解することができます。これは {ref "running-a-program"}[プログラムの実行]の節で説明したとおりです。それぞれの観点から、{anchorName names}`IO` における {anchorName names}`pure` と {anchorName names}`bind` の意味の理解が促進されます。
 
 最初の観点では、{anchorName names}`IO` アクションはLeanのランタイムシステム（RTS）に対する命令として捉えられていました。その命令は、例えば「このファイル記述子から文字列を読み込み、その文字列で純粋なLeanコードを再度呼んでください」などのようなものです。この観点は_外部的な_もので、オペレーティングシステム側からプログラムを見ています。この場合、{anchorName names}`pure` は {anchorName names}`IO` アクションであり、RTSにいかなる作用も要求しません。また、{anchorName names}`bind` はRTSに対して、まず潜在的に作用を持つ操作を実行し、その結果得られた値で残りのプログラムを呼び出すように指示します。
 

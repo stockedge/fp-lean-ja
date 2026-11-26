@@ -3,13 +3,13 @@
 {"file": "Acks.lean", "line": 23, "id": "Acks:L23", "source": "reused", "status": "ok"}
 {"file": "Acks.lean", "line": 27, "id": "Acks:L27", "source": "reused", "status": "ok"}
 {"file": "DependentTypes.lean", "line": 20, "id": "DependentTypes:L20", "source": "reused", "status": "ok"}
-{"file": "DependentTypes.lean", "line": 25, "id": "DependentTypes:L25", "source": "gemini-revised", "status": "ok"}
+{"file": "DependentTypes.lean", "line": 25, "id": "DependentTypes:L25", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "DependentTypes.lean", "line": 32, "id": "DependentTypes:L32", "source": "gemini-revised", "status": "ok"}
 {"file": "DependentTypes.lean", "line": 36, "id": "DependentTypes:L36", "source": "reused", "status": "ok"}
 {"file": "DependentTypes.lean", "line": 47, "id": "DependentTypes:L47", "source": "reused", "status": "ok"}
-{"file": "DependentTypes.lean", "line": 48, "id": "DependentTypes:L48", "source": "gemini-revised", "status": "ok"}
+{"file": "DependentTypes.lean", "line": 48, "id": "DependentTypes:L48", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "DependentTypes.lean", "line": 49, "id": "DependentTypes:L49", "source": "gemini-new", "status": "ok"}
-{"file": "DependentTypes.lean", "line": 50, "id": "DependentTypes:L50", "source": "gemini-revised", "status": "ok"}
+{"file": "DependentTypes.lean", "line": 50, "id": "DependentTypes:L50", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "DependentTypes.lean", "line": 51, "id": "DependentTypes:L51", "source": "gemini-new", "status": "ok"}
 {"file": "DependentTypes.lean", "line": 52, "id": "DependentTypes:L52", "source": "gemini-revised", "status": "ok"}
 {"file": "DependentTypes.lean", "line": 54, "id": "DependentTypes:L54", "source": "reused", "status": "ok"}
@@ -53,7 +53,7 @@
 {"file": "DependentTypes/IndexedFamilies.lean", "line": 315, "id": "DependentTypes/IndexedFamilies:L315", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/IndexedFamilies.lean", "line": 317, "id": "DependentTypes/IndexedFamilies:L317", "source": "gemini-revised", "status": "ok"}
 {"file": "DependentTypes/IndexedFamilies.lean", "line": 319, "id": "DependentTypes/IndexedFamilies:L319", "source": "reused", "status": "ok"}
-{"file": "DependentTypes/IndexedFamilies.lean", "line": 321, "id": "DependentTypes/IndexedFamilies:L321", "source": "gemini-revised", "status": "ok"}
+{"file": "DependentTypes/IndexedFamilies.lean", "line": 321, "id": "DependentTypes/IndexedFamilies:L321", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "DependentTypes/IndexedFamilies.lean", "line": 324, "id": "DependentTypes/IndexedFamilies:L324", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/IndicesParametersUniverses.lean", "line": 13, "id": "DependentTypes/IndicesParametersUniverses:L13", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/IndicesParametersUniverses.lean", "line": 18, "id": "DependentTypes/IndicesParametersUniverses:L18", "source": "reused", "status": "ok"}
@@ -110,11 +110,11 @@
 {"file": "DependentTypes/Pitfalls.lean", "line": 283, "id": "DependentTypes/Pitfalls:L283", "source": "gemini-revised", "status": "ok"}
 {"file": "DependentTypes/Pitfalls.lean", "line": 286, "id": "DependentTypes/Pitfalls:L286", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/Pitfalls.lean", "line": 293, "id": "DependentTypes/Pitfalls:L293", "source": "gemini-revised", "status": "ok"}
-{"file": "DependentTypes/Pitfalls.lean", "line": 309, "id": "DependentTypes/Pitfalls:L309", "source": "reused", "status": "ok"}
+{"file": "DependentTypes/Pitfalls.lean", "line": 309, "id": "DependentTypes/Pitfalls:L309", "source": "reused", "status": "ok:format-fixed"}
 {"file": "DependentTypes/Pitfalls.lean", "line": 313, "id": "DependentTypes/Pitfalls:L313", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/Pitfalls.lean", "line": 318, "id": "DependentTypes/Pitfalls:L318", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/Pitfalls.lean", "line": 322, "id": "DependentTypes/Pitfalls:L322", "source": "reused", "status": "ok"}
-{"file": "DependentTypes/Pitfalls.lean", "line": 328, "id": "DependentTypes/Pitfalls:L328", "source": "gemini-revised", "status": "ok"}
+{"file": "DependentTypes/Pitfalls.lean", "line": 328, "id": "DependentTypes/Pitfalls:L328", "source": "gemini-revised", "status": "ok:term-unified,format-fixed"}
 {"file": "DependentTypes/Pitfalls.lean", "line": 335, "id": "DependentTypes/Pitfalls:L335", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/Pitfalls.lean", "line": 340, "id": "DependentTypes/Pitfalls:L340", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/Pitfalls.lean", "line": 359, "id": "DependentTypes/Pitfalls:L359", "source": "reused", "status": "ok"}
@@ -135,7 +135,7 @@
 {"file": "DependentTypes/Pitfalls.lean", "line": 496, "id": "DependentTypes/Pitfalls:L496", "source": "gemini-revised", "status": "ok"}
 {"file": "DependentTypes/Pitfalls.lean", "line": 500, "id": "DependentTypes/Pitfalls:L500", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/Pitfalls.lean", "line": 511, "id": "DependentTypes/Pitfalls:L511", "source": "reused", "status": "ok"}
-{"file": "DependentTypes/Pitfalls.lean", "line": 517, "id": "DependentTypes/Pitfalls:L517", "source": "reused", "status": "ok"}
+{"file": "DependentTypes/Pitfalls.lean", "line": 517, "id": "DependentTypes/Pitfalls:L517", "source": "reused", "status": "ok:term-unified"}
 {"file": "DependentTypes/Pitfalls.lean", "line": 527, "id": "DependentTypes/Pitfalls:L527", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/Pitfalls.lean", "line": 532, "id": "DependentTypes/Pitfalls:L532", "source": "gemini-revised", "status": "ok"}
 {"file": "DependentTypes/Pitfalls.lean", "line": 533, "id": "DependentTypes/Pitfalls:L533", "source": "gemini-revised", "status": "ok"}
@@ -143,7 +143,7 @@
 {"file": "DependentTypes/Summary.lean", "line": 18, "id": "DependentTypes/Summary:L18", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/Summary.lean", "line": 23, "id": "DependentTypes/Summary:L23", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/Summary.lean", "line": 28, "id": "DependentTypes/Summary:L28", "source": "reused", "status": "ok"}
-{"file": "DependentTypes/Summary.lean", "line": 31, "id": "DependentTypes/Summary:L31", "source": "reused", "status": "ok"}
+{"file": "DependentTypes/Summary.lean", "line": 31, "id": "DependentTypes/Summary:L31", "source": "reused", "status": "ok:format-fixed"}
 {"file": "DependentTypes/Summary.lean", "line": 37, "id": "DependentTypes/Summary:L37", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/Summary.lean", "line": 42, "id": "DependentTypes/Summary:L42", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/Summary.lean", "line": 47, "id": "DependentTypes/Summary:L47", "source": "reused", "status": "ok"}
@@ -175,13 +175,13 @@
 {"file": "DependentTypes/TypedQueries.lean", "line": 107, "id": "DependentTypes/TypedQueries:L107", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 112, "id": "DependentTypes/TypedQueries:L112", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 121, "id": "DependentTypes/TypedQueries:L121", "source": "reused", "status": "ok"}
-{"file": "DependentTypes/TypedQueries.lean", "line": 131, "id": "DependentTypes/TypedQueries:L131", "source": "reused", "status": "ok"}
+{"file": "DependentTypes/TypedQueries.lean", "line": 131, "id": "DependentTypes/TypedQueries:L131", "source": "reused", "status": "ok:format-fixed"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 134, "id": "DependentTypes/TypedQueries:L134", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 139, "id": "DependentTypes/TypedQueries:L139", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 149, "id": "DependentTypes/TypedQueries:L149", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 159, "id": "DependentTypes/TypedQueries:L159", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 176, "id": "DependentTypes/TypedQueries:L176", "source": "reused", "status": "ok"}
-{"file": "DependentTypes/TypedQueries.lean", "line": 181, "id": "DependentTypes/TypedQueries:L181", "source": "reused", "status": "ok"}
+{"file": "DependentTypes/TypedQueries.lean", "line": 181, "id": "DependentTypes/TypedQueries:L181", "source": "reused", "status": "ok:term-unified"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 201, "id": "DependentTypes/TypedQueries:L201", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 219, "id": "DependentTypes/TypedQueries:L219", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 223, "id": "DependentTypes/TypedQueries:L223", "source": "reused", "status": "ok"}
@@ -189,7 +189,7 @@
 {"file": "DependentTypes/TypedQueries.lean", "line": 232, "id": "DependentTypes/TypedQueries:L232", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 235, "id": "DependentTypes/TypedQueries:L235", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 242, "id": "DependentTypes/TypedQueries:L242", "source": "reused", "status": "ok"}
-{"file": "DependentTypes/TypedQueries.lean", "line": 247, "id": "DependentTypes/TypedQueries:L247", "source": "gemini-revised", "status": "ok"}
+{"file": "DependentTypes/TypedQueries.lean", "line": 247, "id": "DependentTypes/TypedQueries:L247", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳「…このカラムが先頭のカラムとなることで発見できます」は文が重なって読みにくかった。最初の文('it can be found by looking past the first two columns with there, after which it is the first column')を、読みやすい文に整理する。"}}
 {"file": "DependentTypes/TypedQueries.lean", "line": 252, "id": "DependentTypes/TypedQueries:L252", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 261, "id": "DependentTypes/TypedQueries:L261", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 267, "id": "DependentTypes/TypedQueries:L267", "source": "reused", "status": "ok"}
@@ -202,7 +202,7 @@
 {"file": "DependentTypes/TypedQueries.lean", "line": 302, "id": "DependentTypes/TypedQueries:L302", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 304, "id": "DependentTypes/TypedQueries:L304", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 310, "id": "DependentTypes/TypedQueries:L310", "source": "reused", "status": "ok"}
-{"file": "DependentTypes/TypedQueries.lean", "line": 318, "id": "DependentTypes/TypedQueries:L318", "source": "gemini-revised", "status": "ok"}
+{"file": "DependentTypes/TypedQueries.lean", "line": 318, "id": "DependentTypes/TypedQueries:L318", "source": "gemini-revised", "status": "ok:term-unified,format-fixed"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 323, "id": "DependentTypes/TypedQueries:L323", "source": "reused", "status": "ok"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 324, "id": "DependentTypes/TypedQueries:L324", "source": "gemini-revised", "status": "ok"}
 {"file": "DependentTypes/TypedQueries.lean", "line": 325, "id": "DependentTypes/TypedQueries:L325", "source": "gemini-revised", "status": "ok"}
@@ -372,7 +372,7 @@
 {"file": "FunctorApplicativeMonad/Alternative.lean", "line": 191, "id": "FunctorApplicativeMonad/Alternative:L191", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Alternative.lean", "line": 211, "id": "FunctorApplicativeMonad/Alternative:L211", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Alternative.lean", "line": 225, "id": "FunctorApplicativeMonad/Alternative:L225", "source": "reused", "status": "ok"}
-{"file": "FunctorApplicativeMonad/Alternative.lean", "line": 230, "id": "FunctorApplicativeMonad/Alternative:L230", "source": "reused", "status": "ok"}
+{"file": "FunctorApplicativeMonad/Alternative.lean", "line": 230, "id": "FunctorApplicativeMonad/Alternative:L230", "source": "reused", "status": "ok:format-fixed"}
 {"file": "FunctorApplicativeMonad/Alternative.lean", "line": 234, "id": "FunctorApplicativeMonad/Alternative:L234", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Alternative.lean", "line": 241, "id": "FunctorApplicativeMonad/Alternative:L241", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Alternative.lean", "line": 248, "id": "FunctorApplicativeMonad/Alternative:L248", "source": "reused", "status": "ok"}
@@ -418,13 +418,13 @@
 {"file": "FunctorApplicativeMonad/Applicative.lean", "line": 177, "id": "FunctorApplicativeMonad/Applicative:L177", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Applicative.lean", "line": 180, "id": "FunctorApplicativeMonad/Applicative:L180", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Applicative.lean", "line": 185, "id": "FunctorApplicativeMonad/Applicative:L185", "source": "reused", "status": "ok"}
-{"file": "FunctorApplicativeMonad/Applicative.lean", "line": 192, "id": "FunctorApplicativeMonad/Applicative:L192", "source": "gemini-revised", "status": "ok"}
-{"file": "FunctorApplicativeMonad/Applicative.lean", "line": 199, "id": "FunctorApplicativeMonad/Applicative:L199", "source": "reused", "status": "ok"}
+{"file": "FunctorApplicativeMonad/Applicative.lean", "line": 192, "id": "FunctorApplicativeMonad/Applicative:L192", "source": "gemini-revised", "status": "ok:format-fixed"}
+{"file": "FunctorApplicativeMonad/Applicative.lean", "line": 199, "id": "FunctorApplicativeMonad/Applicative:L199", "source": "reused", "status": "ok:format-fixed"}
 {"file": "FunctorApplicativeMonad/Applicative.lean", "line": 209, "id": "FunctorApplicativeMonad/Applicative:L209", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Applicative.lean", "line": 216, "id": "FunctorApplicativeMonad/Applicative:L216", "source": "gemini-revised", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Applicative.lean", "line": 223, "id": "FunctorApplicativeMonad/Applicative:L223", "source": "gemini-new", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Applicative.lean", "line": 225, "id": "FunctorApplicativeMonad/Applicative:L225", "source": "reused", "status": "ok"}
-{"file": "FunctorApplicativeMonad/Applicative.lean", "line": 229, "id": "FunctorApplicativeMonad/Applicative:L229", "source": "reused", "status": "ok"}
+{"file": "FunctorApplicativeMonad/Applicative.lean", "line": 229, "id": "FunctorApplicativeMonad/Applicative:L229", "source": "reused", "status": "ok:format-fixed"}
 {"file": "FunctorApplicativeMonad/Applicative.lean", "line": 241, "id": "FunctorApplicativeMonad/Applicative:L241", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Applicative.lean", "line": 244, "id": "FunctorApplicativeMonad/Applicative:L244", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Applicative.lean", "line": 249, "id": "FunctorApplicativeMonad/Applicative:L249", "source": "reused", "status": "ok"}
@@ -439,7 +439,7 @@
 {"file": "FunctorApplicativeMonad/Applicative.lean", "line": 311, "id": "FunctorApplicativeMonad/Applicative:L311", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Applicative.lean", "line": 322, "id": "FunctorApplicativeMonad/Applicative:L322", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Applicative.lean", "line": 324, "id": "FunctorApplicativeMonad/Applicative:L324", "source": "gemini-revised", "status": "ok"}
-{"file": "FunctorApplicativeMonad/Applicative.lean", "line": 336, "id": "FunctorApplicativeMonad/Applicative:L336", "source": "reused", "status": "ok"}
+{"file": "FunctorApplicativeMonad/Applicative.lean", "line": 336, "id": "FunctorApplicativeMonad/Applicative:L336", "source": "reused", "status": "ok:format-fixed"}
 {"file": "FunctorApplicativeMonad/Applicative.lean", "line": 339, "id": "FunctorApplicativeMonad/Applicative:L339", "source": "gemini-revised", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Applicative.lean", "line": 350, "id": "FunctorApplicativeMonad/Applicative:L350", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Applicative.lean", "line": 364, "id": "FunctorApplicativeMonad/Applicative:L364", "source": "reused", "status": "ok"}
@@ -464,7 +464,7 @@
 {"file": "FunctorApplicativeMonad/ApplicativeContract.lean", "line": 95, "id": "FunctorApplicativeMonad/ApplicativeContract:L95", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/ApplicativeContract.lean", "line": 100, "id": "FunctorApplicativeMonad/ApplicativeContract:L100", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/ApplicativeContract.lean", "line": 109, "id": "FunctorApplicativeMonad/ApplicativeContract:L109", "source": "reused", "status": "ok"}
-{"file": "FunctorApplicativeMonad/ApplicativeContract.lean", "line": 111, "id": "FunctorApplicativeMonad/ApplicativeContract:L111", "source": "reused", "status": "ok"}
+{"file": "FunctorApplicativeMonad/ApplicativeContract.lean", "line": 111, "id": "FunctorApplicativeMonad/ApplicativeContract:L111", "source": "reused", "status": "ok:format-fixed"}
 {"file": "FunctorApplicativeMonad/ApplicativeContract.lean", "line": 115, "id": "FunctorApplicativeMonad/ApplicativeContract:L115", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/ApplicativeContract.lean", "line": 125, "id": "FunctorApplicativeMonad/ApplicativeContract:L125", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/ApplicativeContract.lean", "line": 131, "id": "FunctorApplicativeMonad/ApplicativeContract:L131", "source": "gemini-revised", "status": "ok"}
@@ -491,8 +491,8 @@
 {"file": "FunctorApplicativeMonad/Complete.lean", "line": 71, "id": "FunctorApplicativeMonad/Complete:L71", "source": "gemini-revised", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Complete.lean", "line": 76, "id": "FunctorApplicativeMonad/Complete:L76", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Complete.lean", "line": 81, "id": "FunctorApplicativeMonad/Complete:L81", "source": "reused", "status": "ok"}
-{"file": "FunctorApplicativeMonad/Complete.lean", "line": 94, "id": "FunctorApplicativeMonad/Complete:L94", "source": "reused", "status": "ok"}
-{"file": "FunctorApplicativeMonad/Complete.lean", "line": 106, "id": "FunctorApplicativeMonad/Complete:L106", "source": "gemini-revised", "status": "ok"}
+{"file": "FunctorApplicativeMonad/Complete.lean", "line": 94, "id": "FunctorApplicativeMonad/Complete:L94", "source": "reused", "status": "ok:format-fixed"}
+{"file": "FunctorApplicativeMonad/Complete.lean", "line": 106, "id": "FunctorApplicativeMonad/Complete:L106", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "FunctorApplicativeMonad/Complete.lean", "line": 111, "id": "FunctorApplicativeMonad/Complete:L111", "source": "gemini-revised", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Complete.lean", "line": 118, "id": "FunctorApplicativeMonad/Complete:L118", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Complete.lean", "line": 127, "id": "FunctorApplicativeMonad/Complete:L127", "source": "reused", "status": "ok"}
@@ -575,7 +575,7 @@
 {"file": "FunctorApplicativeMonad/Universes.lean", "line": 70, "id": "FunctorApplicativeMonad/Universes:L70", "source": "gemini-revised", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Universes.lean", "line": 77, "id": "FunctorApplicativeMonad/Universes:L77", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Universes.lean", "line": 82, "id": "FunctorApplicativeMonad/Universes:L82", "source": "gemini-revised", "status": "ok"}
-{"file": "FunctorApplicativeMonad/Universes.lean", "line": 91, "id": "FunctorApplicativeMonad/Universes:L91", "source": "gemini-revised", "status": "ok"}
+{"file": "FunctorApplicativeMonad/Universes.lean", "line": 91, "id": "FunctorApplicativeMonad/Universes:L91", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'its argument would be Type, which is a Type 1' で Type 1 なのは『引数の Type』なのに、「この関数型は Type 1 となり」と主語を取り違えていた。『MyList の引数が Type になり、その Type 自体が Type 1 であるため、MyList に実際の型を入れられない』という因果を正しく表す。"}}
 {"file": "FunctorApplicativeMonad/Universes.lean", "line": 108, "id": "FunctorApplicativeMonad/Universes:L108", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Universes.lean", "line": 122, "id": "FunctorApplicativeMonad/Universes:L122", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Universes.lean", "line": 125, "id": "FunctorApplicativeMonad/Universes:L125", "source": "reused", "status": "ok"}
@@ -610,7 +610,7 @@
 {"file": "GettingToKnow.lean", "line": 23, "id": "GettingToKnow:L23", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow.lean", "line": 28, "id": "GettingToKnow:L28", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow.lean", "line": 31, "id": "GettingToKnow:L31", "source": "reused", "status": "ok"}
-{"file": "GettingToKnow.lean", "line": 35, "id": "GettingToKnow:L35", "source": "gemini-revised", "status": "ok"}
+{"file": "GettingToKnow.lean", "line": 35, "id": "GettingToKnow:L35", "source": "gemini-revised", "status": "ok:term-unified"}
 {"file": "GettingToKnow.lean", "line": 40, "id": "GettingToKnow:L40", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 14, "id": "GettingToKnow/Conveniences:L14", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 19, "id": "GettingToKnow/Conveniences:L19", "source": "reused", "status": "ok"}
@@ -627,7 +627,7 @@
 {"file": "GettingToKnow/Conveniences.lean", "line": 119, "id": "GettingToKnow/Conveniences:L119", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 124, "id": "GettingToKnow/Conveniences:L124", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 131, "id": "GettingToKnow/Conveniences:L131", "source": "gemini-revised", "status": "ok"}
-{"file": "GettingToKnow/Conveniences.lean", "line": 143, "id": "GettingToKnow/Conveniences:L143", "source": "reused", "status": "ok"}
+{"file": "GettingToKnow/Conveniences.lean", "line": 143, "id": "GettingToKnow/Conveniences:L143", "source": "reused", "status": "ok:format-fixed"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 149, "id": "GettingToKnow/Conveniences:L149", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 162, "id": "GettingToKnow/Conveniences:L162", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 166, "id": "GettingToKnow/Conveniences:L166", "source": "reused", "status": "ok"}
@@ -641,7 +641,7 @@
 {"file": "GettingToKnow/Conveniences.lean", "line": 238, "id": "GettingToKnow/Conveniences:L238", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 272, "id": "GettingToKnow/Conveniences:L272", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 284, "id": "GettingToKnow/Conveniences:L284", "source": "reused", "status": "ok"}
-{"file": "GettingToKnow/Conveniences.lean", "line": 291, "id": "GettingToKnow/Conveniences:L291", "source": "reused", "status": "ok"}
+{"file": "GettingToKnow/Conveniences.lean", "line": 291, "id": "GettingToKnow/Conveniences:L291", "source": "reused", "status": "ok:format-fixed"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 297, "id": "GettingToKnow/Conveniences:L297", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 305, "id": "GettingToKnow/Conveniences:L305", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 311, "id": "GettingToKnow/Conveniences:L311", "source": "reused", "status": "ok"}
@@ -684,7 +684,7 @@
 {"file": "GettingToKnow/Conveniences.lean", "line": 713, "id": "GettingToKnow/Conveniences:L713", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 722, "id": "GettingToKnow/Conveniences:L722", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 728, "id": "GettingToKnow/Conveniences:L728", "source": "reused", "status": "ok"}
-{"file": "GettingToKnow/Conveniences.lean", "line": 733, "id": "GettingToKnow/Conveniences:L733", "source": "reused", "status": "ok"}
+{"file": "GettingToKnow/Conveniences.lean", "line": 733, "id": "GettingToKnow/Conveniences:L733", "source": "reused", "status": "ok:format-fixed"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 734, "id": "GettingToKnow/Conveniences:L734", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 735, "id": "GettingToKnow/Conveniences:L735", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 737, "id": "GettingToKnow/Conveniences:L737", "source": "gemini-revised", "status": "ok"}
@@ -695,7 +695,7 @@
 {"file": "GettingToKnow/Conveniences.lean", "line": 776, "id": "GettingToKnow/Conveniences:L776", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 785, "id": "GettingToKnow/Conveniences:L785", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 792, "id": "GettingToKnow/Conveniences:L792", "source": "gemini-revised", "status": "ok"}
-{"file": "GettingToKnow/Conveniences.lean", "line": 801, "id": "GettingToKnow/Conveniences:L801", "source": "gemini-revised", "status": "ok"}
+{"file": "GettingToKnow/Conveniences.lean", "line": 801, "id": "GettingToKnow/Conveniences:L801", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 17, "id": "GettingToKnow/DatatypesPatterns:L17", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 22, "id": "GettingToKnow/DatatypesPatterns:L22", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 29, "id": "GettingToKnow/DatatypesPatterns:L29", "source": "reused", "status": "ok:other-file"}
@@ -705,9 +705,9 @@
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 58, "id": "GettingToKnow/DatatypesPatterns:L58", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 65, "id": "GettingToKnow/DatatypesPatterns:L65", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 68, "id": "GettingToKnow/DatatypesPatterns:L68", "source": "reused", "status": "ok:other-file"}
-{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 76, "id": "GettingToKnow/DatatypesPatterns:L76", "source": "gemini-revised", "status": "ok"}
+{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 76, "id": "GettingToKnow/DatatypesPatterns:L76", "source": "gemini-revised", "status": "ok:term-unified"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 84, "id": "GettingToKnow/DatatypesPatterns:L84", "source": "reused", "status": "ok:other-file"}
-{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 88, "id": "GettingToKnow/DatatypesPatterns:L88", "source": "reused", "status": "ok:other-file"}
+{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 88, "id": "GettingToKnow/DatatypesPatterns:L88", "source": "reused", "status": "ok:other-file,format-fixed"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 99, "id": "GettingToKnow/DatatypesPatterns:L99", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 102, "id": "GettingToKnow/DatatypesPatterns:L102", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 116, "id": "GettingToKnow/DatatypesPatterns:L116", "source": "reused", "status": "ok:other-file"}
@@ -718,7 +718,7 @@
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 142, "id": "GettingToKnow/DatatypesPatterns:L142", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 156, "id": "GettingToKnow/DatatypesPatterns:L156", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 171, "id": "GettingToKnow/DatatypesPatterns:L171", "source": "gemini-revised", "status": "ok"}
-{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 177, "id": "GettingToKnow/DatatypesPatterns:L177", "source": "gemini-revised", "status": "ok"}
+{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 177, "id": "GettingToKnow/DatatypesPatterns:L177", "source": "gemini-revised", "status": "ok:term-unified"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 198, "id": "GettingToKnow/DatatypesPatterns:L198", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 210, "id": "GettingToKnow/DatatypesPatterns:L210", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 223, "id": "GettingToKnow/DatatypesPatterns:L223", "source": "reused", "status": "ok:other-file"}
@@ -726,15 +726,15 @@
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 248, "id": "GettingToKnow/DatatypesPatterns:L248", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 251, "id": "GettingToKnow/DatatypesPatterns:L251", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 256, "id": "GettingToKnow/DatatypesPatterns:L256", "source": "reused", "status": "ok:other-file"}
-{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 262, "id": "GettingToKnow/DatatypesPatterns:L262", "source": "gemini-revised", "status": "ok"}
-{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 279, "id": "GettingToKnow/DatatypesPatterns:L279", "source": "gemini-revised", "status": "ok"}
-{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 285, "id": "GettingToKnow/DatatypesPatterns:L285", "source": "reused", "status": "ok:other-file"}
-{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 296, "id": "GettingToKnow/DatatypesPatterns:L296", "source": "reused", "status": "ok:other-file"}
-{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 313, "id": "GettingToKnow/DatatypesPatterns:L313", "source": "gemini-revised", "status": "ok"}
+{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 262, "id": "GettingToKnow/DatatypesPatterns:L262", "source": "gemini-revised", "status": "ok:term-unified"}
+{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 279, "id": "GettingToKnow/DatatypesPatterns:L279", "source": "gemini-revised", "status": "ok:term-unified"}
+{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 285, "id": "GettingToKnow/DatatypesPatterns:L285", "source": "reused", "status": "ok:other-file,term-unified"}
+{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 296, "id": "GettingToKnow/DatatypesPatterns:L296", "source": "reused", "status": "ok:other-file,term-unified"}
+{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 313, "id": "GettingToKnow/DatatypesPatterns:L313", "source": "gemini-revised", "status": "ok:term-unified"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 327, "id": "GettingToKnow/DatatypesPatterns:L327", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 358, "id": "GettingToKnow/DatatypesPatterns:L358", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 378, "id": "GettingToKnow/DatatypesPatterns:L378", "source": "reused", "status": "ok:other-file"}
-{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 392, "id": "GettingToKnow/DatatypesPatterns:L392", "source": "reused", "status": "ok:other-file"}
+{"file": "GettingToKnow/DatatypesPatterns.lean", "line": 392, "id": "GettingToKnow/DatatypesPatterns:L392", "source": "reused", "status": "ok:other-file,term-unified"}
 {"file": "GettingToKnow/DatatypesPatterns.lean", "line": 418, "id": "GettingToKnow/DatatypesPatterns:L418", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/Evaluating.lean", "line": 18, "id": "GettingToKnow/Evaluating:L18", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Evaluating.lean", "line": 24, "id": "GettingToKnow/Evaluating:L24", "source": "gemini-revised", "status": "ok"}
@@ -765,7 +765,7 @@
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 27, "id": "GettingToKnow/FunctionsDefinitions:L27", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 32, "id": "GettingToKnow/FunctionsDefinitions:L32", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 43, "id": "GettingToKnow/FunctionsDefinitions:L43", "source": "reused", "status": "ok:other-file"}
-{"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 49, "id": "GettingToKnow/FunctionsDefinitions:L49", "source": "reused", "status": "ok:other-file"}
+{"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 49, "id": "GettingToKnow/FunctionsDefinitions:L49", "source": "gemini-new", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["reused", "ok:other-file"], "reason": "この項目は 'outputs' だけの断片で、コードブロックで分割された 1 つの文『Now that the names have been defined, they can be used, so [式: #eval String.append hello (String.append \" \" lean)] outputs [出力: \"Hello Lean\"]』の後半にあたる。直前に式のコードブロック、直後に出力のコードブロックが来る。前回の訳「以下を出力し、」は読点で終わっていて文として完結していなかった。式の出力が次のコードブロックであることを述べる、句点で終わる完結した文にする。"}}
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 55, "id": "GettingToKnow/FunctionsDefinitions:L55", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 58, "id": "GettingToKnow/FunctionsDefinitions:L58", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 63, "id": "GettingToKnow/FunctionsDefinitions:L63", "source": "reused", "status": "ok:other-file"}
@@ -790,7 +790,7 @@
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 176, "id": "GettingToKnow/FunctionsDefinitions:L176", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 183, "id": "GettingToKnow/FunctionsDefinitions:L183", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 190, "id": "GettingToKnow/FunctionsDefinitions:L190", "source": "reused", "status": "ok:other-file"}
-{"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 204, "id": "GettingToKnow/FunctionsDefinitions:L204", "source": "gemini-revised", "status": "ok"}
+{"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 204, "id": "GettingToKnow/FunctionsDefinitions:L204", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳は最後の文で否定を落としていた(誤り)。原文の最後の文は、このオーバーロードを可能にする機能が、オーバーロードを探す前に、定義済みの名前をすべてその定義に置き換えることはしない、と述べており、その『置き換えない』ことが上のエラーメッセージの原因である。否定を保ち、『前に』の係り先を明確にすること。"}}
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 210, "id": "GettingToKnow/FunctionsDefinitions:L210", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 216, "id": "GettingToKnow/FunctionsDefinitions:L216", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 219, "id": "GettingToKnow/FunctionsDefinitions:L219", "source": "reused", "status": "ok:other-file"}
@@ -802,7 +802,7 @@
 {"file": "GettingToKnow/Polymorphism.lean", "line": 21, "id": "GettingToKnow/Polymorphism:L21", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 26, "id": "GettingToKnow/Polymorphism:L26", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 32, "id": "GettingToKnow/Polymorphism:L32", "source": "reused", "status": "ok"}
-{"file": "GettingToKnow/Polymorphism.lean", "line": 44, "id": "GettingToKnow/Polymorphism:L44", "source": "gemini-revised", "status": "ok"}
+{"file": "GettingToKnow/Polymorphism.lean", "line": 44, "id": "GettingToKnow/Polymorphism:L44", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'when no more specific name suggests itself' を「引数自体から示唆される具体的な名前がない場合」と訳していた(正しくは、これ以上具体的な名前が思い浮かばないとき、の意味)。"}}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 49, "id": "GettingToKnow/Polymorphism:L49", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 56, "id": "GettingToKnow/Polymorphism:L56", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 62, "id": "GettingToKnow/Polymorphism:L62", "source": "gemini-revised", "status": "ok"}
@@ -849,9 +849,9 @@
 {"file": "GettingToKnow/Polymorphism.lean", "line": 500, "id": "GettingToKnow/Polymorphism:L500", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 505, "id": "GettingToKnow/Polymorphism:L505", "source": "gemini-new", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 516, "id": "GettingToKnow/Polymorphism:L516", "source": "reused", "status": "ok"}
-{"file": "GettingToKnow/Polymorphism.lean", "line": 526, "id": "GettingToKnow/Polymorphism:L526", "source": "reused", "status": "ok"}
-{"file": "GettingToKnow/Polymorphism.lean", "line": 536, "id": "GettingToKnow/Polymorphism:L536", "source": "reused", "status": "ok"}
-{"file": "GettingToKnow/Polymorphism.lean", "line": 547, "id": "GettingToKnow/Polymorphism:L547", "source": "gemini-revised", "status": "ok"}
+{"file": "GettingToKnow/Polymorphism.lean", "line": 526, "id": "GettingToKnow/Polymorphism:L526", "source": "reused", "status": "ok:format-fixed"}
+{"file": "GettingToKnow/Polymorphism.lean", "line": 536, "id": "GettingToKnow/Polymorphism:L536", "source": "reused", "status": "ok:format-fixed"}
+{"file": "GettingToKnow/Polymorphism.lean", "line": 547, "id": "GettingToKnow/Polymorphism:L547", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'all products of more than two types' を「2つ以上の型を持つ」と訳していた(more than two は『3つ以上』。2 つの型の直積は通常の Prod)。"}}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 557, "id": "GettingToKnow/Polymorphism:L557", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 563, "id": "GettingToKnow/Polymorphism:L563", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 571, "id": "GettingToKnow/Polymorphism:L571", "source": "reused", "status": "ok"}
@@ -865,7 +865,7 @@
 {"file": "GettingToKnow/Polymorphism.lean", "line": 648, "id": "GettingToKnow/Polymorphism:L648", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 659, "id": "GettingToKnow/Polymorphism:L659", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 662, "id": "GettingToKnow/Polymorphism:L662", "source": "reused", "status": "ok"}
-{"file": "GettingToKnow/Polymorphism.lean", "line": 669, "id": "GettingToKnow/Polymorphism:L669", "source": "reused", "status": "ok"}
+{"file": "GettingToKnow/Polymorphism.lean", "line": 669, "id": "GettingToKnow/Polymorphism:L669", "source": "reused", "status": "ok:format-fixed"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 674, "id": "GettingToKnow/Polymorphism:L674", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 682, "id": "GettingToKnow/Polymorphism:L682", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 688, "id": "GettingToKnow/Polymorphism:L688", "source": "reused", "status": "ok"}
@@ -879,7 +879,7 @@
 {"file": "GettingToKnow/Polymorphism.lean", "line": 771, "id": "GettingToKnow/Polymorphism:L771", "source": "gemini-new", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 786, "id": "GettingToKnow/Polymorphism:L786", "source": "gemini-new", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 790, "id": "GettingToKnow/Polymorphism:L790", "source": "reused", "status": "ok"}
-{"file": "GettingToKnow/Polymorphism.lean", "line": 798, "id": "GettingToKnow/Polymorphism:L798", "source": "reused", "status": "ok"}
+{"file": "GettingToKnow/Polymorphism.lean", "line": 798, "id": "GettingToKnow/Polymorphism:L798", "source": "reused", "status": "ok:format-fixed"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 805, "id": "GettingToKnow/Polymorphism:L805", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 811, "id": "GettingToKnow/Polymorphism:L811", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 830, "id": "GettingToKnow/Polymorphism:L830", "source": "gemini-new", "status": "ok"}
@@ -900,7 +900,7 @@
 {"file": "GettingToKnow/Strings.lean", "line": 22, "id": "GettingToKnow/Strings:L22", "source": "gemini-new", "status": "ok"}
 {"file": "GettingToKnow/Strings.lean", "line": 28, "id": "GettingToKnow/Strings:L28", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/Strings.lean", "line": 36, "id": "GettingToKnow/Strings:L36", "source": "gemini-new", "status": "ok"}
-{"file": "GettingToKnow/Strings.lean", "line": 44, "id": "GettingToKnow/Strings:L44", "source": "gemini-new", "status": "ok"}
+{"file": "GettingToKnow/Strings.lean", "line": 44, "id": "GettingToKnow/Strings:L44", "source": "gemini-new", "status": "ok:format-fixed"}
 {"file": "GettingToKnow/Strings.lean", "line": 54, "id": "GettingToKnow/Strings:L54", "source": "gemini-new", "status": "ok"}
 {"file": "GettingToKnow/Strings.lean", "line": 59, "id": "GettingToKnow/Strings:L59", "source": "gemini-new", "status": "ok"}
 {"file": "GettingToKnow/Strings.lean", "line": 62, "id": "GettingToKnow/Strings:L62", "source": "gemini-new", "status": "ok"}
@@ -915,7 +915,7 @@
 {"file": "GettingToKnow/Strings.lean", "line": 113, "id": "GettingToKnow/Strings:L113", "source": "gemini-new", "status": "ok"}
 {"file": "GettingToKnow/Strings.lean", "line": 120, "id": "GettingToKnow/Strings:L120", "source": "gemini-new", "status": "ok"}
 {"file": "GettingToKnow/Strings.lean", "line": 132, "id": "GettingToKnow/Strings:L132", "source": "reused", "status": "ok:other-file"}
-{"file": "GettingToKnow/Strings.lean", "line": 137, "id": "GettingToKnow/Strings:L137", "source": "gemini-new", "status": "ok"}
+{"file": "GettingToKnow/Strings.lean", "line": 137, "id": "GettingToKnow/Strings:L137", "source": "gemini-new", "status": "ok:format-fixed"}
 {"file": "GettingToKnow/Strings.lean", "line": 141, "id": "GettingToKnow/Strings:L141", "source": "gemini-new", "status": "ok"}
 {"file": "GettingToKnow/Strings.lean", "line": 151, "id": "GettingToKnow/Strings:L151", "source": "gemini-new", "status": "ok"}
 {"file": "GettingToKnow/Strings.lean", "line": 157, "id": "GettingToKnow/Strings:L157", "source": "gemini-new", "status": "ok"}
@@ -929,22 +929,22 @@
 {"file": "GettingToKnow/Structures.lean", "line": 95, "id": "GettingToKnow/Structures:L95", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 103, "id": "GettingToKnow/Structures:L103", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 110, "id": "GettingToKnow/Structures:L110", "source": "gemini-revised", "status": "ok"}
-{"file": "GettingToKnow/Structures.lean", "line": 131, "id": "GettingToKnow/Structures:L131", "source": "gemini-revised", "status": "ok"}
-{"file": "GettingToKnow/Structures.lean", "line": 139, "id": "GettingToKnow/Structures:L139", "source": "reused", "status": "ok:other-file"}
-{"file": "GettingToKnow/Structures.lean", "line": 146, "id": "GettingToKnow/Structures:L146", "source": "gemini-revised", "status": "ok"}
+{"file": "GettingToKnow/Structures.lean", "line": 131, "id": "GettingToKnow/Structures:L131", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "この項目は、コードブロックで分割された 1 つの段落の前半です。英文は 'It should be the case that' で終わり、その直後に式のコードブロック、続いて 'yields' だけの断片、最後に評価結果のコードブロックが来ます。この項目の訳は、直後の式のコードブロックにつながる終わり方にする。前回の訳は末尾が半角コロン「:」だった(全角「：」を使う)。"}}
+{"file": "GettingToKnow/Structures.lean", "line": 139, "id": "GettingToKnow/Structures:L139", "source": "gemini-new", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["reused", "ok:other-file"], "reason": "この項目は 'yields' だけの断片で、コードブロックで分割された 1 つの文『It should be the case that [式: addPoints { x := 1.5, y := 32 } { x := -8, y := 0.2 } の #eval] yields [出力: Point の値 { x := -6.500000, y := 32.200000 }]』の後半にあたる。直前に式のコードブロック、直後に評価結果(Point 型の値)のコードブロックが来る。前回の訳は「次の文字列を返し、」で、結果は文字列ではなく Point の値なので誤りであり、読点で終わっていて文として完結していなかった。式の評価結果が次のコードブロックであることを述べる、句点で終わる完結した文にする。"}}
+{"file": "GettingToKnow/Structures.lean", "line": 146, "id": "GettingToKnow/Structures:L146", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "GettingToKnow/Structures.lean", "line": 155, "id": "GettingToKnow/Structures:L155", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 162, "id": "GettingToKnow/Structures:L162", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 174, "id": "GettingToKnow/Structures:L174", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 188, "id": "GettingToKnow/Structures:L188", "source": "gemini-revised", "status": "ok"}
-{"file": "GettingToKnow/Structures.lean", "line": 196, "id": "GettingToKnow/Structures:L196", "source": "reused", "status": "ok"}
+{"file": "GettingToKnow/Structures.lean", "line": 196, "id": "GettingToKnow/Structures:L196", "source": "reused", "status": "ok:format-fixed"}
 {"file": "GettingToKnow/Structures.lean", "line": 203, "id": "GettingToKnow/Structures:L203", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 215, "id": "GettingToKnow/Structures:L215", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 227, "id": "GettingToKnow/Structures:L227", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 232, "id": "GettingToKnow/Structures:L232", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 243, "id": "GettingToKnow/Structures:L243", "source": "reused", "status": "ok"}
-{"file": "GettingToKnow/Structures.lean", "line": 248, "id": "GettingToKnow/Structures:L248", "source": "gemini-revised", "status": "ok"}
-{"file": "GettingToKnow/Structures.lean", "line": 258, "id": "GettingToKnow/Structures:L258", "source": "gemini-revised", "status": "ok"}
-{"file": "GettingToKnow/Structures.lean", "line": 266, "id": "GettingToKnow/Structures:L266", "source": "gemini-revised", "status": "ok"}
+{"file": "GettingToKnow/Structures.lean", "line": 248, "id": "GettingToKnow/Structures:L248", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'The source of unchanged fields occurs before the with, and the new fields occur after.' の前半(変更しないフィールドの元になる値は with の前に書く)が欠けていた。また文末が半角コロン「:」だった(全角「：」を使う)。"}}
+{"file": "GettingToKnow/Structures.lean", "line": 258, "id": "GettingToKnow/Structures:L258", "source": "gemini-revised", "status": "ok:format-fixed"}
+{"file": "GettingToKnow/Structures.lean", "line": 266, "id": "GettingToKnow/Structures:L266", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "GettingToKnow/Structures.lean", "line": 298, "id": "GettingToKnow/Structures:L298", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 304, "id": "GettingToKnow/Structures:L304", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 309, "id": "GettingToKnow/Structures:L309", "source": "reused", "status": "ok"}
@@ -953,7 +953,7 @@
 {"file": "GettingToKnow/Structures.lean", "line": 332, "id": "GettingToKnow/Structures:L332", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 343, "id": "GettingToKnow/Structures:L343", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 353, "id": "GettingToKnow/Structures:L353", "source": "reused", "status": "ok"}
-{"file": "GettingToKnow/Structures.lean", "line": 374, "id": "GettingToKnow/Structures:L374", "source": "gemini-revised", "status": "ok"}
+{"file": "GettingToKnow/Structures.lean", "line": 374, "id": "GettingToKnow/Structures:L374", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'the prior definition of addPoints' の 'prior' を「戦術の」と誤訳していた(正しくは『先ほどの』『前の』の意味)。"}}
 {"file": "GettingToKnow/Structures.lean", "line": 382, "id": "GettingToKnow/Structures:L382", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 397, "id": "GettingToKnow/Structures:L397", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 399, "id": "GettingToKnow/Structures:L399", "source": "reused", "status": "ok"}
@@ -984,10 +984,10 @@
 {"file": "GettingToKnow/Summary.lean", "line": 82, "id": "GettingToKnow/Summary:L82", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Summary.lean", "line": 87, "id": "GettingToKnow/Summary:L87", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/Summary.lean", "line": 92, "id": "GettingToKnow/Summary:L92", "source": "gemini-new", "status": "ok"}
-{"file": "GettingToKnow/Summary.lean", "line": 97, "id": "GettingToKnow/Summary:L97", "source": "gemini-new", "status": "ok"}
+{"file": "GettingToKnow/Summary.lean", "line": 97, "id": "GettingToKnow/Summary:L97", "source": "gemini-new", "status": "ok:format-fixed"}
 {"file": "GettingToKnow/Summary.lean", "line": 103, "id": "GettingToKnow/Summary:L103", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Summary.lean", "line": 108, "id": "GettingToKnow/Summary:L108", "source": "reused", "status": "ok"}
-{"file": "GettingToKnow/Summary.lean", "line": 112, "id": "GettingToKnow/Summary:L112", "source": "gemini-revised", "status": "ok"}
+{"file": "GettingToKnow/Summary.lean", "line": 112, "id": "GettingToKnow/Summary:L112", "source": "gemini-revised", "status": "ok:term-unified"}
 {"file": "GettingToKnow/Types.lean", "line": 16, "id": "GettingToKnow/Types:L16", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Types.lean", "line": 21, "id": "GettingToKnow/Types:L21", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Types.lean", "line": 24, "id": "GettingToKnow/Types:L24", "source": "reused", "status": "ok"}
@@ -1012,7 +1012,7 @@
 {"file": "HelloWorld/Cat.lean", "line": 28, "id": "HelloWorld/Cat:L28", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/Cat.lean", "line": 32, "id": "HelloWorld/Cat:L32", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/Cat.lean", "line": 36, "id": "HelloWorld/Cat:L36", "source": "reused", "status": "ok"}
-{"file": "HelloWorld/Cat.lean", "line": 41, "id": "HelloWorld/Cat:L41", "source": "gemini-revised", "status": "ok"}
+{"file": "HelloWorld/Cat.lean", "line": 41, "id": "HelloWorld/Cat:L41", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'delete the generated library code and the reference to it from Main.lean' を「…その参照を Main.lean も削除します」と訳していて助詞が崩れていた(Main.lean から参照を削除する)。"}}
 {"file": "HelloWorld/Cat.lean", "line": 57, "id": "HelloWorld/Cat:L57", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/Cat.lean", "line": 62, "id": "HelloWorld/Cat:L62", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/Cat.lean", "line": 64, "id": "HelloWorld/Cat:L64", "source": "gemini-revised", "status": "ok"}
@@ -1035,7 +1035,7 @@
 {"file": "HelloWorld/Cat.lean", "line": 190, "id": "HelloWorld/Cat:L190", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/Cat.lean", "line": 199, "id": "HelloWorld/Cat:L199", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/Cat.lean", "line": 203, "id": "HelloWorld/Cat:L203", "source": "reused", "status": "ok"}
-{"file": "HelloWorld/Cat.lean", "line": 208, "id": "HelloWorld/Cat:L208", "source": "gemini-revised", "status": "ok"}
+{"file": "HelloWorld/Cat.lean", "line": 208, "id": "HelloWorld/Cat:L208", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "HelloWorld/Cat.lean", "line": 211, "id": "HelloWorld/Cat:L211", "source": "gemini-revised", "status": "ok"}
 {"file": "HelloWorld/Cat.lean", "line": 212, "id": "HelloWorld/Cat:L212", "source": "gemini-revised", "status": "ok"}
 {"file": "HelloWorld/Cat.lean", "line": 213, "id": "HelloWorld/Cat:L213", "source": "gemini-revised", "status": "ok"}
@@ -1075,7 +1075,7 @@
 {"file": "HelloWorld/Conveniences.lean", "line": 194, "id": "HelloWorld/Conveniences:L194", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/Conveniences.lean", "line": 200, "id": "HelloWorld/Conveniences:L200", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/Conveniences.lean", "line": 210, "id": "HelloWorld/Conveniences:L210", "source": "reused", "status": "ok"}
-{"file": "HelloWorld/Conveniences.lean", "line": 213, "id": "HelloWorld/Conveniences:L213", "source": "gemini-revised", "status": "ok"}
+{"file": "HelloWorld/Conveniences.lean", "line": 213, "id": "HelloWorld/Conveniences:L213", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'the diagnostic information that it provides to users' の 'diagnostic information' を「新参情報」と誤訳していた(診断情報の意味)。"}}
 {"file": "HelloWorld/RunningAProgram.lean", "line": 17, "id": "HelloWorld/RunningAProgram:L17", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/RunningAProgram.lean", "line": 23, "id": "HelloWorld/RunningAProgram:L23", "source": "reused", "status": "ok:term-unified"}
 {"file": "HelloWorld/RunningAProgram.lean", "line": 32, "id": "HelloWorld/RunningAProgram:L32", "source": "reused", "status": "ok"}
@@ -1108,34 +1108,34 @@
 {"file": "HelloWorld/RunningAProgram.lean", "line": 209, "id": "HelloWorld/RunningAProgram:L209", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/RunningAProgram.lean", "line": 214, "id": "HelloWorld/RunningAProgram:L214", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/StartingAProject.lean", "line": 14, "id": "HelloWorld/StartingAProject:L14", "source": "reused", "status": "ok"}
-{"file": "HelloWorld/StartingAProject.lean", "line": 19, "id": "HelloWorld/StartingAProject:L19", "source": "gemini-revised", "status": "ok"}
+{"file": "HelloWorld/StartingAProject.lean", "line": 19, "id": "HelloWorld/StartingAProject:L19", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "HelloWorld/StartingAProject.lean", "line": 25, "id": "HelloWorld/StartingAProject:L25", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/StartingAProject.lean", "line": 31, "id": "HelloWorld/StartingAProject:L31", "source": "gemini-revised", "status": "ok"}
-{"file": "HelloWorld/StartingAProject.lean", "line": 34, "id": "HelloWorld/StartingAProject:L34", "source": "gemini-revised", "status": "ok"}
-{"file": "HelloWorld/StartingAProject.lean", "line": 35, "id": "HelloWorld/StartingAProject:L35", "source": "gemini-revised", "status": "ok"}
+{"file": "HelloWorld/StartingAProject.lean", "line": 34, "id": "HelloWorld/StartingAProject:L34", "source": "gemini-revised", "status": "ok:format-fixed"}
+{"file": "HelloWorld/StartingAProject.lean", "line": 35, "id": "HelloWorld/StartingAProject:L35", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "HelloWorld/StartingAProject.lean", "line": 36, "id": "HelloWorld/StartingAProject:L36", "source": "gemini-new", "status": "ok"}
-{"file": "HelloWorld/StartingAProject.lean", "line": 37, "id": "HelloWorld/StartingAProject:L37", "source": "gemini-revised", "status": "ok"}
-{"file": "HelloWorld/StartingAProject.lean", "line": 39, "id": "HelloWorld/StartingAProject:L39", "source": "reused", "status": "ok"}
-{"file": "HelloWorld/StartingAProject.lean", "line": 43, "id": "HelloWorld/StartingAProject:L43", "source": "reused", "status": "ok"}
+{"file": "HelloWorld/StartingAProject.lean", "line": 37, "id": "HelloWorld/StartingAProject:L37", "source": "gemini-revised", "status": "ok:format-fixed"}
+{"file": "HelloWorld/StartingAProject.lean", "line": 39, "id": "HelloWorld/StartingAProject:L39", "source": "reused", "status": "ok:format-fixed"}
+{"file": "HelloWorld/StartingAProject.lean", "line": 43, "id": "HelloWorld/StartingAProject:L43", "source": "reused", "status": "ok:format-fixed"}
 {"file": "HelloWorld/StartingAProject.lean", "line": 48, "id": "HelloWorld/StartingAProject:L48", "source": "reused", "status": "ok"}
-{"file": "HelloWorld/StartingAProject.lean", "line": 55, "id": "HelloWorld/StartingAProject:L55", "source": "gemini-revised", "status": "ok"}
+{"file": "HelloWorld/StartingAProject.lean", "line": 55, "id": "HelloWorld/StartingAProject:L55", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "HelloWorld/StartingAProject.lean", "line": 58, "id": "HelloWorld/StartingAProject:L58", "source": "reused", "status": "ok"}
-{"file": "HelloWorld/StartingAProject.lean", "line": 66, "id": "HelloWorld/StartingAProject:L66", "source": "gemini-revised", "status": "ok"}
-{"file": "HelloWorld/StartingAProject.lean", "line": 68, "id": "HelloWorld/StartingAProject:L68", "source": "gemini-revised", "status": "ok"}
+{"file": "HelloWorld/StartingAProject.lean", "line": 66, "id": "HelloWorld/StartingAProject:L66", "source": "gemini-revised", "status": "ok:format-fixed"}
+{"file": "HelloWorld/StartingAProject.lean", "line": 68, "id": "HelloWorld/StartingAProject:L68", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "HelloWorld/StartingAProject.lean", "line": 75, "id": "HelloWorld/StartingAProject:L75", "source": "reused", "status": "ok"}
-{"file": "HelloWorld/StartingAProject.lean", "line": 80, "id": "HelloWorld/StartingAProject:L80", "source": "gemini-revised", "status": "ok"}
+{"file": "HelloWorld/StartingAProject.lean", "line": 80, "id": "HelloWorld/StartingAProject:L80", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "HelloWorld/StartingAProject.lean", "line": 98, "id": "HelloWorld/StartingAProject:L98", "source": "gemini-revised", "status": "ok"}
 {"file": "HelloWorld/StartingAProject.lean", "line": 99, "id": "HelloWorld/StartingAProject:L99", "source": "gemini-new", "status": "ok"}
 {"file": "HelloWorld/StartingAProject.lean", "line": 100, "id": "HelloWorld/StartingAProject:L100", "source": "gemini-revised", "status": "ok"}
 {"file": "HelloWorld/StartingAProject.lean", "line": 101, "id": "HelloWorld/StartingAProject:L101", "source": "gemini-revised", "status": "ok:term-unified"}
 {"file": "HelloWorld/StartingAProject.lean", "line": 103, "id": "HelloWorld/StartingAProject:L103", "source": "gemini-new", "status": "ok"}
-{"file": "HelloWorld/StartingAProject.lean", "line": 110, "id": "HelloWorld/StartingAProject:L110", "source": "gemini-revised", "status": "ok"}
+{"file": "HelloWorld/StartingAProject.lean", "line": 110, "id": "HelloWorld/StartingAProject:L110", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "HelloWorld/StartingAProject.lean", "line": 114, "id": "HelloWorld/StartingAProject:L114", "source": "reused", "status": "ok"}
-{"file": "HelloWorld/StartingAProject.lean", "line": 119, "id": "HelloWorld/StartingAProject:L119", "source": "reused", "status": "ok"}
-{"file": "HelloWorld/StartingAProject.lean", "line": 124, "id": "HelloWorld/StartingAProject:L124", "source": "gemini-revised", "status": "ok"}
-{"file": "HelloWorld/StartingAProject.lean", "line": 131, "id": "HelloWorld/StartingAProject:L131", "source": "reused", "status": "ok"}
-{"file": "HelloWorld/StartingAProject.lean", "line": 143, "id": "HelloWorld/StartingAProject:L143", "source": "gemini-revised", "status": "ok"}
-{"file": "HelloWorld/StartingAProject.lean", "line": 150, "id": "HelloWorld/StartingAProject:L150", "source": "gemini-revised", "status": "ok"}
+{"file": "HelloWorld/StartingAProject.lean", "line": 119, "id": "HelloWorld/StartingAProject:L119", "source": "reused", "status": "ok:format-fixed"}
+{"file": "HelloWorld/StartingAProject.lean", "line": 124, "id": "HelloWorld/StartingAProject:L124", "source": "gemini-revised", "status": "ok:format-fixed"}
+{"file": "HelloWorld/StartingAProject.lean", "line": 131, "id": "HelloWorld/StartingAProject:L131", "source": "reused", "status": "ok:format-fixed"}
+{"file": "HelloWorld/StartingAProject.lean", "line": 143, "id": "HelloWorld/StartingAProject:L143", "source": "gemini-revised", "status": "ok:format-fixed"}
+{"file": "HelloWorld/StartingAProject.lean", "line": 150, "id": "HelloWorld/StartingAProject:L150", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "HelloWorld/StepByStep.lean", "line": 18, "id": "HelloWorld/StepByStep:L18", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/StepByStep.lean", "line": 24, "id": "HelloWorld/StepByStep:L24", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/StepByStep.lean", "line": 37, "id": "HelloWorld/StepByStep:L37", "source": "reused", "status": "ok"}
@@ -1146,7 +1146,7 @@
 {"file": "HelloWorld/StepByStep.lean", "line": 70, "id": "HelloWorld/StepByStep:L70", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/StepByStep.lean", "line": 79, "id": "HelloWorld/StepByStep:L79", "source": "gemini-revised", "status": "ok"}
 {"file": "HelloWorld/StepByStep.lean", "line": 89, "id": "HelloWorld/StepByStep:L89", "source": "gemini-revised", "status": "ok"}
-{"file": "HelloWorld/StepByStep.lean", "line": 102, "id": "HelloWorld/StepByStep:L102", "source": "gemini-revised", "status": "ok"}
+{"file": "HelloWorld/StepByStep.lean", "line": 102, "id": "HelloWorld/StepByStep:L102", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "HelloWorld/StepByStep.lean", "line": 112, "id": "HelloWorld/StepByStep:L112", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/StepByStep.lean", "line": 118, "id": "HelloWorld/StepByStep:L118", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/StepByStep.lean", "line": 124, "id": "HelloWorld/StepByStep:L124", "source": "reused", "status": "ok"}
@@ -1279,7 +1279,7 @@
 {"file": "MonadTransformers/Conveniences.lean", "line": 75, "id": "MonadTransformers/Conveniences:L75", "source": "reused", "status": "ok"}
 {"file": "MonadTransformers/Conveniences.lean", "line": 80, "id": "MonadTransformers/Conveniences:L80", "source": "reused", "status": "ok"}
 {"file": "MonadTransformers/Conveniences.lean", "line": 87, "id": "MonadTransformers/Conveniences:L87", "source": "reused", "status": "ok"}
-{"file": "MonadTransformers/Conveniences.lean", "line": 89, "id": "MonadTransformers/Conveniences:L89", "source": "reused", "status": "ok"}
+{"file": "MonadTransformers/Conveniences.lean", "line": 89, "id": "MonadTransformers/Conveniences:L89", "source": "reused", "status": "ok:format-fixed"}
 {"file": "MonadTransformers/Conveniences.lean", "line": 100, "id": "MonadTransformers/Conveniences:L100", "source": "reused", "status": "ok"}
 {"file": "MonadTransformers/Conveniences.lean", "line": 111, "id": "MonadTransformers/Conveniences:L111", "source": "reused", "status": "ok"}
 {"file": "MonadTransformers/Conveniences.lean", "line": 115, "id": "MonadTransformers/Conveniences:L115", "source": "reused", "status": "ok"}
@@ -1344,8 +1344,8 @@
 {"file": "MonadTransformers/Do.lean", "line": 547, "id": "MonadTransformers/Do:L547", "source": "gemini-revised", "status": "ok"}
 {"file": "MonadTransformers/Do.lean", "line": 563, "id": "MonadTransformers/Do:L563", "source": "reused", "status": "ok"}
 {"file": "MonadTransformers/Do.lean", "line": 571, "id": "MonadTransformers/Do:L571", "source": "reused", "status": "ok"}
-{"file": "MonadTransformers/Do.lean", "line": 581, "id": "MonadTransformers/Do:L581", "source": "gemini-new", "status": "ok"}
-{"file": "MonadTransformers/Do.lean", "line": 590, "id": "MonadTransformers/Do:L590", "source": "gemini-new", "status": "ok"}
+{"file": "MonadTransformers/Do.lean", "line": 581, "id": "MonadTransformers/Do:L581", "source": "gemini-new", "status": "ok:term-unified"}
+{"file": "MonadTransformers/Do.lean", "line": 590, "id": "MonadTransformers/Do:L590", "source": "gemini-new", "status": "ok:term-unified"}
 {"file": "MonadTransformers/Do.lean", "line": 592, "id": "MonadTransformers/Do:L592", "source": "reused", "status": "ok"}
 {"file": "MonadTransformers/Do.lean", "line": 597, "id": "MonadTransformers/Do:L597", "source": "gemini-revised", "status": "ok"}
 {"file": "MonadTransformers/Do.lean", "line": 601, "id": "MonadTransformers/Do:L601", "source": "reused", "status": "ok"}
@@ -1391,13 +1391,13 @@
 {"file": "MonadTransformers/Order.lean", "line": 162, "id": "MonadTransformers/Order:L162", "source": "gemini-new", "status": "ok"}
 {"file": "MonadTransformers/Order.lean", "line": 163, "id": "MonadTransformers/Order:L163", "source": "gemini-revised", "status": "ok"}
 {"file": "MonadTransformers/Order.lean", "line": 164, "id": "MonadTransformers/Order:L164", "source": "gemini-new", "status": "ok"}
-{"file": "MonadTransformers/Order.lean", "line": 165, "id": "MonadTransformers/Order:L165", "source": "gemini-revised", "status": "ok"}
+{"file": "MonadTransformers/Order.lean", "line": 165, "id": "MonadTransformers/Order:L165", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 13, "id": "MonadTransformers/ReaderIO:L13", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 18, "id": "MonadTransformers/ReaderIO:L18", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 23, "id": "MonadTransformers/ReaderIO:L23", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 33, "id": "MonadTransformers/ReaderIO:L33", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 48, "id": "MonadTransformers/ReaderIO:L48", "source": "reused", "status": "ok:other-file"}
-{"file": "MonadTransformers/ReaderIO.lean", "line": 53, "id": "MonadTransformers/ReaderIO:L53", "source": "reused", "status": "ok:other-file"}
+{"file": "MonadTransformers/ReaderIO.lean", "line": 53, "id": "MonadTransformers/ReaderIO:L53", "source": "gemini-new", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["reused", "ok:other-file"], "reason": "前回の訳の誤り: 'the prefix string accumulates indicators of being in a directory' を「そのディレクトリを接頭辞文字列に蓄積していきます」と訳していて、『ディレクトリの中にいることを示す印が、接頭辞文字列に蓄積されていく』の意味が出ていなかった。"}}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 63, "id": "MonadTransformers/ReaderIO:L63", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 67, "id": "MonadTransformers/ReaderIO:L67", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 76, "id": "MonadTransformers/ReaderIO:L76", "source": "reused", "status": "ok:other-file"}
@@ -1405,23 +1405,23 @@
 {"file": "MonadTransformers/ReaderIO.lean", "line": 101, "id": "MonadTransformers/ReaderIO:L101", "source": "gemini-revised", "status": "ok"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 103, "id": "MonadTransformers/ReaderIO:L103", "source": "gemini-revised", "status": "ok"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 112, "id": "MonadTransformers/ReaderIO:L112", "source": "reused", "status": "ok:other-file"}
-{"file": "MonadTransformers/ReaderIO.lean", "line": 122, "id": "MonadTransformers/ReaderIO:L122", "source": "reused", "status": "ok:other-file"}
+{"file": "MonadTransformers/ReaderIO.lean", "line": 122, "id": "MonadTransformers/ReaderIO:L122", "source": "reused", "status": "ok:other-file,format-fixed"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 127, "id": "MonadTransformers/ReaderIO:L127", "source": "reused", "status": "ok:other-file"}
-{"file": "MonadTransformers/ReaderIO.lean", "line": 143, "id": "MonadTransformers/ReaderIO:L143", "source": "gemini-revised", "status": "ok"}
+{"file": "MonadTransformers/ReaderIO.lean", "line": 143, "id": "MonadTransformers/ReaderIO:L143", "source": "gemini-revised", "status": "ok:term-unified,format-fixed"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 153, "id": "MonadTransformers/ReaderIO:L153", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 162, "id": "MonadTransformers/ReaderIO:L162", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 177, "id": "MonadTransformers/ReaderIO:L177", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 184, "id": "MonadTransformers/ReaderIO:L184", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 196, "id": "MonadTransformers/ReaderIO:L196", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 201, "id": "MonadTransformers/ReaderIO:L201", "source": "gemini-revised", "status": "ok"}
-{"file": "MonadTransformers/ReaderIO.lean", "line": 205, "id": "MonadTransformers/ReaderIO:L205", "source": "reused", "status": "ok:other-file"}
+{"file": "MonadTransformers/ReaderIO.lean", "line": 205, "id": "MonadTransformers/ReaderIO:L205", "source": "reused", "status": "ok:other-file,format-fixed"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 217, "id": "MonadTransformers/ReaderIO:L217", "source": "gemini-revised", "status": "ok"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 221, "id": "MonadTransformers/ReaderIO:L221", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 227, "id": "MonadTransformers/ReaderIO:L227", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 230, "id": "MonadTransformers/ReaderIO:L230", "source": "reused", "status": "ok:other-file"}
-{"file": "MonadTransformers/ReaderIO.lean", "line": 236, "id": "MonadTransformers/ReaderIO:L236", "source": "reused", "status": "ok:other-file"}
+{"file": "MonadTransformers/ReaderIO.lean", "line": 236, "id": "MonadTransformers/ReaderIO:L236", "source": "reused", "status": "ok:other-file,format-fixed"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 244, "id": "MonadTransformers/ReaderIO:L244", "source": "reused", "status": "ok:other-file"}
-{"file": "MonadTransformers/ReaderIO.lean", "line": 252, "id": "MonadTransformers/ReaderIO:L252", "source": "reused", "status": "ok:other-file"}
+{"file": "MonadTransformers/ReaderIO.lean", "line": 252, "id": "MonadTransformers/ReaderIO:L252", "source": "reused", "status": "ok:other-file,format-fixed"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 263, "id": "MonadTransformers/ReaderIO:L263", "source": "gemini-revised", "status": "ok"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 279, "id": "MonadTransformers/ReaderIO:L279", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 293, "id": "MonadTransformers/ReaderIO:L293", "source": "reused", "status": "ok:other-file"}
@@ -1449,14 +1449,14 @@
 {"file": "MonadTransformers/ReaderIO.lean", "line": 362, "id": "MonadTransformers/ReaderIO:L362", "source": "gemini-revised", "status": "ok"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 365, "id": "MonadTransformers/ReaderIO:L365", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 376, "id": "MonadTransformers/ReaderIO:L376", "source": "reused", "status": "ok:other-file"}
-{"file": "MonadTransformers/ReaderIO.lean", "line": 385, "id": "MonadTransformers/ReaderIO:L385", "source": "reused", "status": "ok:other-file"}
+{"file": "MonadTransformers/ReaderIO.lean", "line": 385, "id": "MonadTransformers/ReaderIO:L385", "source": "reused", "status": "ok:other-file,format-fixed"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 393, "id": "MonadTransformers/ReaderIO:L393", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 404, "id": "MonadTransformers/ReaderIO:L404", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 412, "id": "MonadTransformers/ReaderIO:L412", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 418, "id": "MonadTransformers/ReaderIO:L418", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 426, "id": "MonadTransformers/ReaderIO:L426", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 440, "id": "MonadTransformers/ReaderIO:L440", "source": "reused", "status": "ok:other-file"}
-{"file": "MonadTransformers/ReaderIO.lean", "line": 443, "id": "MonadTransformers/ReaderIO:L443", "source": "gemini-revised", "status": "ok"}
+{"file": "MonadTransformers/ReaderIO.lean", "line": 443, "id": "MonadTransformers/ReaderIO:L443", "source": "gemini-revised", "status": "ok:fixwave,term-unified", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-high", "was": ["gemini-revised", "ok"], "reason": "前回の訳は、文末の 'Just as some functions work in any monad, others can work in any monad that provides a certain type of state, or a certain type of exceptions, ...' が主語・修飾が崩れていて意味が通らなかった。また 'they can be confident in their initial understanding' を「そのため理解が容易になります」と訳しており、原文(自分の最初の理解に自信を持てる)とずれていた。段落全体を整った文で訳す。"}}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 451, "id": "MonadTransformers/ReaderIO:L451", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 456, "id": "MonadTransformers/ReaderIO:L456", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 461, "id": "MonadTransformers/ReaderIO:L461", "source": "reused", "status": "ok:other-file"}
@@ -1478,7 +1478,7 @@
 {"file": "MonadTransformers/Summary.lean", "line": 61, "id": "MonadTransformers/Summary:L61", "source": "reused", "status": "ok"}
 {"file": "MonadTransformers/Transformers.lean", "line": 13, "id": "MonadTransformers/Transformers:L13", "source": "reused", "status": "ok"}
 {"file": "MonadTransformers/Transformers.lean", "line": 15, "id": "MonadTransformers/Transformers:L15", "source": "reused", "status": "ok"}
-{"file": "MonadTransformers/Transformers.lean", "line": 18, "id": "MonadTransformers/Transformers:L18", "source": "gemini-revised", "status": "ok"}
+{"file": "MonadTransformers/Transformers.lean", "line": 18, "id": "MonadTransformers/Transformers:L18", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "MonadTransformers/Transformers.lean", "line": 20, "id": "MonadTransformers/Transformers:L20", "source": "gemini-revised", "status": "ok"}
 {"file": "MonadTransformers/Transformers.lean", "line": 21, "id": "MonadTransformers/Transformers:L21", "source": "gemini-revised", "status": "ok"}
 {"file": "MonadTransformers/Transformers.lean", "line": 23, "id": "MonadTransformers/Transformers:L23", "source": "gemini-revised", "status": "ok"}
@@ -1619,13 +1619,13 @@
 {"file": "Monads.lean", "line": 653, "id": "Monads:L653", "source": "reused", "status": "ok"}
 {"file": "Monads.lean", "line": 658, "id": "Monads:L658", "source": "reused", "status": "ok"}
 {"file": "Monads.lean", "line": 659, "id": "Monads:L659", "source": "gemini-revised", "status": "ok"}
-{"file": "Monads.lean", "line": 660, "id": "Monads:L660", "source": "gemini-revised", "status": "ok"}
+{"file": "Monads.lean", "line": 660, "id": "Monads:L660", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳「この型を持つプログラム列における繰り返される側面のケアを行う」は直訳調で意味が取りにくかった。'takes care of some repetitive aspect of sequencing programs' は、プログラムを順に連結するときの繰り返しになる部分を引き受ける、という意味。自然な日本語の名詞句にする(箇条書きの 1 項目)。"}}
 {"file": "Monads.lean", "line": 661, "id": "Monads:L661", "source": "gemini-revised", "status": "ok"}
 {"file": "Monads.lean", "line": 662, "id": "Monads:L662", "source": "gemini-revised", "status": "ok"}
 {"file": "Monads.lean", "line": 664, "id": "Monads:L664", "source": "gemini-revised", "status": "ok"}
 {"file": "Monads/Arithmetic.lean", "line": 13, "id": "Monads/Arithmetic:L13", "source": "reused", "status": "ok"}
 {"file": "Monads/Arithmetic.lean", "line": 18, "id": "Monads/Arithmetic:L18", "source": "reused", "status": "ok"}
-{"file": "Monads/Arithmetic.lean", "line": 21, "id": "Monads/Arithmetic:L21", "source": "gemini-revised", "status": "ok"}
+{"file": "Monads/Arithmetic.lean", "line": 21, "id": "Monads/Arithmetic:L21", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳は「どの作用を使うか使うかについて」と語が重複していた(箇条書きの 1 項目)。"}}
 {"file": "Monads/Arithmetic.lean", "line": 22, "id": "Monads/Arithmetic:L22", "source": "gemini-revised", "status": "ok"}
 {"file": "Monads/Arithmetic.lean", "line": 24, "id": "Monads/Arithmetic:L24", "source": "reused", "status": "ok"}
 {"file": "Monads/Arithmetic.lean", "line": 26, "id": "Monads/Arithmetic:L26", "source": "reused", "status": "ok"}
@@ -1687,7 +1687,7 @@
 {"file": "Monads/Arithmetic.lean", "line": 588, "id": "Monads/Arithmetic:L588", "source": "reused", "status": "ok"}
 {"file": "Monads/Arithmetic.lean", "line": 595, "id": "Monads/Arithmetic:L595", "source": "reused", "status": "ok"}
 {"file": "Monads/Arithmetic.lean", "line": 599, "id": "Monads/Arithmetic:L599", "source": "reused", "status": "ok"}
-{"file": "Monads/Arithmetic.lean", "line": 607, "id": "Monads/Arithmetic:L607", "source": "gemini-revised", "status": "ok"}
+{"file": "Monads/Arithmetic.lean", "line": 607, "id": "Monads/Arithmetic:L607", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳は「第2引数は環境を環境を受け入れる関数の結果を…」と語が重複していて文が壊れていた。"}}
 {"file": "Monads/Arithmetic.lean", "line": 613, "id": "Monads/Arithmetic:L613", "source": "reused", "status": "ok"}
 {"file": "Monads/Arithmetic.lean", "line": 620, "id": "Monads/Arithmetic:L620", "source": "gemini-revised", "status": "ok"}
 {"file": "Monads/Arithmetic.lean", "line": 631, "id": "Monads/Arithmetic:L631", "source": "reused", "status": "ok"}
@@ -1739,10 +1739,10 @@
 {"file": "Monads/Class.lean", "line": 125, "id": "Monads/Class:L125", "source": "reused", "status": "ok"}
 {"file": "Monads/Class.lean", "line": 131, "id": "Monads/Class:L131", "source": "gemini-revised", "status": "ok"}
 {"file": "Monads/Class.lean", "line": 142, "id": "Monads/Class:L142", "source": "reused", "status": "ok"}
-{"file": "Monads/Class.lean", "line": 148, "id": "Monads/Class:L148", "source": "gemini-revised", "status": "ok"}
+{"file": "Monads/Class.lean", "line": 148, "id": "Monads/Class:L148", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'its parameter' を「引数」と訳していた(parameter は「パラメータ」、type argument は「型引数」と訳し分ける)。また 'expect a single type argument — that is, it should be a Type → Type' を「引数がただの型であること」と訳していて誤り(Monad クラスのパラメータが、型引数を 1 つ取る型、つまり Type → Type であることを要求する、の意味)。"}}
 {"file": "Monads/Class.lean", "line": 161, "id": "Monads/Class:L161", "source": "reused", "status": "ok"}
 {"file": "Monads/Class.lean", "line": 173, "id": "Monads/Class:L173", "source": "gemini-revised", "status": "ok"}
-{"file": "Monads/Class.lean", "line": 186, "id": "Monads/Class:L186", "source": "reused", "status": "ok"}
+{"file": "Monads/Class.lean", "line": 186, "id": "Monads/Class:L186", "source": "reused", "status": "ok:format-fixed"}
 {"file": "Monads/Class.lean", "line": 200, "id": "Monads/Class:L200", "source": "reused", "status": "ok"}
 {"file": "Monads/Class.lean", "line": 209, "id": "Monads/Class:L209", "source": "reused", "status": "ok"}
 {"file": "Monads/Class.lean", "line": 219, "id": "Monads/Class:L219", "source": "reused", "status": "ok"}
@@ -1784,7 +1784,7 @@
 {"file": "Monads/Conveniences.lean", "line": 189, "id": "Monads/Conveniences:L189", "source": "reused", "status": "ok"}
 {"file": "Monads/Do.lean", "line": 13, "id": "Monads/Do:L13", "source": "reused", "status": "ok"}
 {"file": "Monads/Do.lean", "line": 18, "id": "Monads/Do:L18", "source": "reused", "status": "ok"}
-{"file": "Monads/Do.lean", "line": 22, "id": "Monads/Do:L22", "source": "gemini-revised", "status": "ok"}
+{"file": "Monads/Do.lean", "line": 22, "id": "Monads/Do:L22", "source": "gemini-revised", "status": "ok:term-unified"}
 {"file": "Monads/Do.lean", "line": 25, "id": "Monads/Do:L25", "source": "reused", "status": "ok"}
 {"file": "Monads/Do.lean", "line": 30, "id": "Monads/Do:L30", "source": "reused", "status": "ok"}
 {"file": "Monads/Do.lean", "line": 35, "id": "Monads/Do:L35", "source": "reused", "status": "ok"}
@@ -1805,7 +1805,7 @@
 {"file": "Monads/Do.lean", "line": 193, "id": "Monads/Do:L193", "source": "gemini-revised", "status": "ok"}
 {"file": "Monads/Do.lean", "line": 194, "id": "Monads/Do:L194", "source": "gemini-revised", "status": "ok"}
 {"file": "Monads/IO.lean", "line": 13, "id": "Monads/IO:L13", "source": "reused", "status": "ok:other-file"}
-{"file": "Monads/IO.lean", "line": 18, "id": "Monads/IO:L18", "source": "reused", "status": "ok:other-file"}
+{"file": "Monads/IO.lean", "line": 18, "id": "Monads/IO:L18", "source": "reused", "status": "ok:other-file,format-fixed"}
 {"file": "Monads/IO.lean", "line": 21, "id": "Monads/IO:L21", "source": "reused", "status": "ok:other-file"}
 {"file": "Monads/IO.lean", "line": 26, "id": "Monads/IO:L26", "source": "reused", "status": "ok:other-file"}
 {"file": "Monads/IO.lean", "line": 31, "id": "Monads/IO:L31", "source": "reused", "status": "ok:other-file"}
@@ -1864,15 +1864,15 @@
 {"file": "ProgramsProofs.lean", "line": 29, "id": "ProgramsProofs:L29", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs.lean", "line": 35, "id": "ProgramsProofs:L35", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs.lean", "line": 39, "id": "ProgramsProofs:L39", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs.lean", "line": 43, "id": "ProgramsProofs:L43", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs.lean", "line": 43, "id": "ProgramsProofs:L43", "source": "reused", "status": "ok:format-fixed"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 13, "id": "ProgramsProofs/ArraysTermination:L13", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 18, "id": "ProgramsProofs/ArraysTermination:L18", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 22, "id": "ProgramsProofs/ArraysTermination:L22", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/ArraysTermination.lean", "line": 23, "id": "ProgramsProofs/ArraysTermination:L23", "source": "gemini-revised", "status": "ok"}
+{"file": "ProgramsProofs/ArraysTermination.lean", "line": 23, "id": "ProgramsProofs/ArraysTermination:L23", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 24, "id": "ProgramsProofs/ArraysTermination:L24", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 26, "id": "ProgramsProofs/ArraysTermination:L26", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 29, "id": "ProgramsProofs/ArraysTermination:L29", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/ArraysTermination.lean", "line": 34, "id": "ProgramsProofs/ArraysTermination:L34", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/ArraysTermination.lean", "line": 34, "id": "ProgramsProofs/ArraysTermination:L34", "source": "reused", "status": "ok:format-fixed"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 39, "id": "ProgramsProofs/ArraysTermination:L39", "source": "gemini-new", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 40, "id": "ProgramsProofs/ArraysTermination:L40", "source": "gemini-new", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 41, "id": "ProgramsProofs/ArraysTermination:L41", "source": "gemini-revised", "status": "ok"}
@@ -1886,7 +1886,7 @@
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 108, "id": "ProgramsProofs/ArraysTermination:L108", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 115, "id": "ProgramsProofs/ArraysTermination:L115", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 121, "id": "ProgramsProofs/ArraysTermination:L121", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/ArraysTermination.lean", "line": 127, "id": "ProgramsProofs/ArraysTermination:L127", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/ArraysTermination.lean", "line": 127, "id": "ProgramsProofs/ArraysTermination:L127", "source": "reused", "status": "ok:format-fixed"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 130, "id": "ProgramsProofs/ArraysTermination:L130", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 136, "id": "ProgramsProofs/ArraysTermination:L136", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 143, "id": "ProgramsProofs/ArraysTermination:L143", "source": "reused", "status": "ok"}
@@ -1897,7 +1897,7 @@
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 180, "id": "ProgramsProofs/ArraysTermination:L180", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 189, "id": "ProgramsProofs/ArraysTermination:L189", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 195, "id": "ProgramsProofs/ArraysTermination:L195", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/ArraysTermination.lean", "line": 204, "id": "ProgramsProofs/ArraysTermination:L204", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/ArraysTermination.lean", "line": 204, "id": "ProgramsProofs/ArraysTermination:L204", "source": "reused", "status": "ok:term-unified,format-fixed"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 209, "id": "ProgramsProofs/ArraysTermination:L209", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 214, "id": "ProgramsProofs/ArraysTermination:L214", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 219, "id": "ProgramsProofs/ArraysTermination:L219", "source": "gemini-revised", "status": "ok"}
@@ -1907,7 +1907,7 @@
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 248, "id": "ProgramsProofs/ArraysTermination:L248", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 253, "id": "ProgramsProofs/ArraysTermination:L253", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 260, "id": "ProgramsProofs/ArraysTermination:L260", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/ArraysTermination.lean", "line": 263, "id": "ProgramsProofs/ArraysTermination:L263", "source": "gemini-revised", "status": "ok"}
+{"file": "ProgramsProofs/ArraysTermination.lean", "line": 263, "id": "ProgramsProofs/ArraysTermination:L263", "source": "gemini-revised", "status": "ok:fixwave,term-unified", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'a Nat.le.refl constructor wrapped by d instances of Nat.le.step' を「step の d についてのインスタンスでラップされた」と訳していて、『d 個の step で包まれた refl』の意味が出ていなかった。また 'some number d such that n + d = m' を「d である数」と訳していて不自然だった。"}}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 274, "id": "ProgramsProofs/ArraysTermination:L274", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 283, "id": "ProgramsProofs/ArraysTermination:L283", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 290, "id": "ProgramsProofs/ArraysTermination:L290", "source": "reused", "status": "ok"}
@@ -1932,7 +1932,7 @@
 {"file": "ProgramsProofs/Fin.lean", "line": 23, "id": "ProgramsProofs/Fin:L23", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/Fin.lean", "line": 33, "id": "ProgramsProofs/Fin:L33", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/Fin.lean", "line": 36, "id": "ProgramsProofs/Fin:L36", "source": "gemini-revised", "status": "ok"}
-{"file": "ProgramsProofs/Fin.lean", "line": 39, "id": "ProgramsProofs/Fin:L39", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/Fin.lean", "line": 39, "id": "ProgramsProofs/Fin:L39", "source": "reused", "status": "ok:format-fixed"}
 {"file": "ProgramsProofs/Fin.lean", "line": 59, "id": "ProgramsProofs/Fin:L59", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/Fin.lean", "line": 64, "id": "ProgramsProofs/Fin:L64", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/Fin.lean", "line": 69, "id": "ProgramsProofs/Fin:L69", "source": "reused", "status": "ok"}
@@ -1941,14 +1941,14 @@
 {"file": "ProgramsProofs/Inequalities.lean", "line": 13, "id": "ProgramsProofs/Inequalities:L13", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 18, "id": "ProgramsProofs/Inequalities:L18", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 22, "id": "ProgramsProofs/Inequalities:L22", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/Inequalities.lean", "line": 28, "id": "ProgramsProofs/Inequalities:L28", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/Inequalities.lean", "line": 33, "id": "ProgramsProofs/Inequalities:L33", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/Inequalities.lean", "line": 28, "id": "ProgramsProofs/Inequalities:L28", "source": "reused", "status": "ok:term-unified"}
+{"file": "ProgramsProofs/Inequalities.lean", "line": 33, "id": "ProgramsProofs/Inequalities:L33", "source": "reused", "status": "ok:term-unified"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 34, "id": "ProgramsProofs/Inequalities:L34", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 35, "id": "ProgramsProofs/Inequalities:L35", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 37, "id": "ProgramsProofs/Inequalities:L37", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 53, "id": "ProgramsProofs/Inequalities:L53", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 63, "id": "ProgramsProofs/Inequalities:L63", "source": "gemini-new", "status": "ok"}
-{"file": "ProgramsProofs/Inequalities.lean", "line": 65, "id": "ProgramsProofs/Inequalities:L65", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/Inequalities.lean", "line": 65, "id": "ProgramsProofs/Inequalities:L65", "source": "reused", "status": "ok:term-unified"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 78, "id": "ProgramsProofs/Inequalities:L78", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 105, "id": "ProgramsProofs/Inequalities:L105", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 119, "id": "ProgramsProofs/Inequalities:L119", "source": "reused", "status": "ok"}
@@ -1956,7 +1956,7 @@
 {"file": "ProgramsProofs/Inequalities.lean", "line": 138, "id": "ProgramsProofs/Inequalities:L138", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 142, "id": "ProgramsProofs/Inequalities:L142", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 147, "id": "ProgramsProofs/Inequalities:L147", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/Inequalities.lean", "line": 162, "id": "ProgramsProofs/Inequalities:L162", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/Inequalities.lean", "line": 162, "id": "ProgramsProofs/Inequalities:L162", "source": "reused", "status": "ok:term-unified"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 189, "id": "ProgramsProofs/Inequalities:L189", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 209, "id": "ProgramsProofs/Inequalities:L209", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 211, "id": "ProgramsProofs/Inequalities:L211", "source": "reused", "status": "ok"}
@@ -1967,7 +1967,7 @@
 {"file": "ProgramsProofs/Inequalities.lean", "line": 280, "id": "ProgramsProofs/Inequalities:L280", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 305, "id": "ProgramsProofs/Inequalities:L305", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 308, "id": "ProgramsProofs/Inequalities:L308", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/Inequalities.lean", "line": 313, "id": "ProgramsProofs/Inequalities:L313", "source": "gemini-revised", "status": "ok"}
+{"file": "ProgramsProofs/Inequalities.lean", "line": 313, "id": "ProgramsProofs/Inequalities:L313", "source": "gemini-revised", "status": "ok:term-unified"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 317, "id": "ProgramsProofs/Inequalities:L317", "source": "gemini-new", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 328, "id": "ProgramsProofs/Inequalities:L328", "source": "gemini-new", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 340, "id": "ProgramsProofs/Inequalities:L340", "source": "gemini-revised", "status": "ok"}
@@ -2010,10 +2010,10 @@
 {"file": "ProgramsProofs/Inequalities.lean", "line": 730, "id": "ProgramsProofs/Inequalities:L730", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 754, "id": "ProgramsProofs/Inequalities:L754", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 768, "id": "ProgramsProofs/Inequalities:L768", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/Inequalities.lean", "line": 773, "id": "ProgramsProofs/Inequalities:L773", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/Inequalities.lean", "line": 773, "id": "ProgramsProofs/Inequalities:L773", "source": "reused", "status": "ok:format-fixed"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 777, "id": "ProgramsProofs/Inequalities:L777", "source": "gemini-new", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 807, "id": "ProgramsProofs/Inequalities:L807", "source": "gemini-new", "status": "ok"}
-{"file": "ProgramsProofs/Inequalities.lean", "line": 811, "id": "ProgramsProofs/Inequalities:L811", "source": "gemini-new", "status": "ok"}
+{"file": "ProgramsProofs/Inequalities.lean", "line": 811, "id": "ProgramsProofs/Inequalities:L811", "source": "gemini-new", "status": "ok:term-unified"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 822, "id": "ProgramsProofs/Inequalities:L822", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 836, "id": "ProgramsProofs/Inequalities:L836", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/Inequalities.lean", "line": 841, "id": "ProgramsProofs/Inequalities:L841", "source": "gemini-revised", "status": "ok"}
@@ -2032,7 +2032,7 @@
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 24, "id": "ProgramsProofs/InsertionSort:L24", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 28, "id": "ProgramsProofs/InsertionSort:L28", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 32, "id": "ProgramsProofs/InsertionSort:L32", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/InsertionSort.lean", "line": 38, "id": "ProgramsProofs/InsertionSort:L38", "source": "gemini-revised", "status": "ok"}
+{"file": "ProgramsProofs/InsertionSort.lean", "line": 38, "id": "ProgramsProofs/InsertionSort:L38", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'compared to a tracing garbage collector' を「ガベージコレクションの追跡に対して」と訳していた('tracing garbage collector' はトレーシング GC という GC の方式名)。"}}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 43, "id": "ProgramsProofs/InsertionSort:L43", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 47, "id": "ProgramsProofs/InsertionSort:L47", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 48, "id": "ProgramsProofs/InsertionSort:L48", "source": "gemini-revised", "status": "ok"}
@@ -2054,14 +2054,14 @@
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 173, "id": "ProgramsProofs/InsertionSort:L173", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 178, "id": "ProgramsProofs/InsertionSort:L178", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 200, "id": "ProgramsProofs/InsertionSort:L200", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/InsertionSort.lean", "line": 217, "id": "ProgramsProofs/InsertionSort:L217", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/InsertionSort.lean", "line": 224, "id": "ProgramsProofs/InsertionSort:L224", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/InsertionSort.lean", "line": 217, "id": "ProgramsProofs/InsertionSort:L217", "source": "reused", "status": "ok:term-unified"}
+{"file": "ProgramsProofs/InsertionSort.lean", "line": 224, "id": "ProgramsProofs/InsertionSort:L224", "source": "reused", "status": "ok:term-unified"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 235, "id": "ProgramsProofs/InsertionSort:L235", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 252, "id": "ProgramsProofs/InsertionSort:L252", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 264, "id": "ProgramsProofs/InsertionSort:L264", "source": "gemini-new", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 304, "id": "ProgramsProofs/InsertionSort:L304", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 331, "id": "ProgramsProofs/InsertionSort:L331", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/InsertionSort.lean", "line": 335, "id": "ProgramsProofs/InsertionSort:L335", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/InsertionSort.lean", "line": 335, "id": "ProgramsProofs/InsertionSort:L335", "source": "reused", "status": "ok:term-unified"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 349, "id": "ProgramsProofs/InsertionSort:L349", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 366, "id": "ProgramsProofs/InsertionSort:L366", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 380, "id": "ProgramsProofs/InsertionSort:L380", "source": "gemini-new", "status": "ok"}
@@ -2126,7 +2126,7 @@
 {"file": "ProgramsProofs/SpecialTypes.lean", "line": 112, "id": "ProgramsProofs/SpecialTypes:L112", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/SpecialTypes.lean", "line": 113, "id": "ProgramsProofs/SpecialTypes:L113", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/SpecialTypes.lean", "line": 117, "id": "ProgramsProofs/SpecialTypes:L117", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/SpecialTypes.lean", "line": 122, "id": "ProgramsProofs/SpecialTypes:L122", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/SpecialTypes.lean", "line": 122, "id": "ProgramsProofs/SpecialTypes:L122", "source": "reused", "status": "ok:format-fixed"}
 {"file": "ProgramsProofs/SpecialTypes.lean", "line": 128, "id": "ProgramsProofs/SpecialTypes:L128", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/Summary.lean", "line": 13, "id": "ProgramsProofs/Summary:L13", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/Summary.lean", "line": 18, "id": "ProgramsProofs/Summary:L18", "source": "reused", "status": "ok"}
@@ -2165,7 +2165,7 @@
 {"file": "ProgramsProofs/TailRecursion.lean", "line": 69, "id": "ProgramsProofs/TailRecursion:L69", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursion.lean", "line": 73, "id": "ProgramsProofs/TailRecursion:L73", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursion.lean", "line": 83, "id": "ProgramsProofs/TailRecursion:L83", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/TailRecursion.lean", "line": 103, "id": "ProgramsProofs/TailRecursion:L103", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/TailRecursion.lean", "line": 103, "id": "ProgramsProofs/TailRecursion:L103", "source": "reused", "status": "ok:term-unified"}
 {"file": "ProgramsProofs/TailRecursion.lean", "line": 108, "id": "ProgramsProofs/TailRecursion:L108", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursion.lean", "line": 112, "id": "ProgramsProofs/TailRecursion:L112", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursion.lean", "line": 118, "id": "ProgramsProofs/TailRecursion:L118", "source": "reused", "status": "ok"}
@@ -2178,8 +2178,8 @@
 {"file": "ProgramsProofs/TailRecursion.lean", "line": 150, "id": "ProgramsProofs/TailRecursion:L150", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursion.lean", "line": 157, "id": "ProgramsProofs/TailRecursion:L157", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursion.lean", "line": 176, "id": "ProgramsProofs/TailRecursion:L176", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/TailRecursion.lean", "line": 186, "id": "ProgramsProofs/TailRecursion:L186", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/TailRecursion.lean", "line": 202, "id": "ProgramsProofs/TailRecursion:L202", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/TailRecursion.lean", "line": 186, "id": "ProgramsProofs/TailRecursion:L186", "source": "reused", "status": "ok:term-unified"}
+{"file": "ProgramsProofs/TailRecursion.lean", "line": 202, "id": "ProgramsProofs/TailRecursion:L202", "source": "reused", "status": "ok:term-unified"}
 {"file": "ProgramsProofs/TailRecursion.lean", "line": 206, "id": "ProgramsProofs/TailRecursion:L206", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursion.lean", "line": 210, "id": "ProgramsProofs/TailRecursion:L210", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursion.lean", "line": 215, "id": "ProgramsProofs/TailRecursion:L215", "source": "reused", "status": "ok"}
@@ -2195,14 +2195,14 @@
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 32, "id": "ProgramsProofs/TailRecursionProofs:L32", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 38, "id": "ProgramsProofs/TailRecursionProofs:L38", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 45, "id": "ProgramsProofs/TailRecursionProofs:L45", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 57, "id": "ProgramsProofs/TailRecursionProofs:L57", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 82, "id": "ProgramsProofs/TailRecursionProofs:L82", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 57, "id": "ProgramsProofs/TailRecursionProofs:L57", "source": "reused", "status": "ok:term-unified"}
+{"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 82, "id": "ProgramsProofs/TailRecursionProofs:L82", "source": "reused", "status": "ok:term-unified"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 91, "id": "ProgramsProofs/TailRecursionProofs:L91", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 108, "id": "ProgramsProofs/TailRecursionProofs:L108", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 117, "id": "ProgramsProofs/TailRecursionProofs:L117", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 126, "id": "ProgramsProofs/TailRecursionProofs:L126", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 144, "id": "ProgramsProofs/TailRecursionProofs:L144", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 157, "id": "ProgramsProofs/TailRecursionProofs:L157", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 157, "id": "ProgramsProofs/TailRecursionProofs:L157", "source": "reused", "status": "ok:term-unified"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 173, "id": "ProgramsProofs/TailRecursionProofs:L173", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 191, "id": "ProgramsProofs/TailRecursionProofs:L191", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 195, "id": "ProgramsProofs/TailRecursionProofs:L195", "source": "reused", "status": "ok"}
@@ -2246,7 +2246,7 @@
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 567, "id": "ProgramsProofs/TailRecursionProofs:L567", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 569, "id": "ProgramsProofs/TailRecursionProofs:L569", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 574, "id": "ProgramsProofs/TailRecursionProofs:L574", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 579, "id": "ProgramsProofs/TailRecursionProofs:L579", "source": "gemini-revised", "status": "ok"}
+{"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 579, "id": "ProgramsProofs/TailRecursionProofs:L579", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 593, "id": "ProgramsProofs/TailRecursionProofs:L593", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 602, "id": "ProgramsProofs/TailRecursionProofs:L602", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 608, "id": "ProgramsProofs/TailRecursionProofs:L608", "source": "gemini-revised", "status": "ok"}
@@ -2275,7 +2275,7 @@
 {"file": "PropsProofsIndexing.lean", "line": 110, "id": "PropsProofsIndexing:L110", "source": "gemini-revised", "status": "ok"}
 {"file": "PropsProofsIndexing.lean", "line": 125, "id": "PropsProofsIndexing:L125", "source": "reused", "status": "ok"}
 {"file": "PropsProofsIndexing.lean", "line": 129, "id": "PropsProofsIndexing:L129", "source": "gemini-revised", "status": "ok"}
-{"file": "PropsProofsIndexing.lean", "line": 136, "id": "PropsProofsIndexing:L136", "source": "reused", "status": "ok"}
+{"file": "PropsProofsIndexing.lean", "line": 136, "id": "PropsProofsIndexing:L136", "source": "reused", "status": "ok:format-fixed"}
 {"file": "PropsProofsIndexing.lean", "line": 145, "id": "PropsProofsIndexing:L145", "source": "reused", "status": "ok"}
 {"file": "PropsProofsIndexing.lean", "line": 150, "id": "PropsProofsIndexing:L150", "source": "reused", "status": "ok"}
 {"file": "PropsProofsIndexing.lean", "line": 156, "id": "PropsProofsIndexing:L156", "source": "reused", "status": "ok"}
@@ -2295,7 +2295,7 @@
 {"file": "PropsProofsIndexing.lean", "line": 219, "id": "PropsProofsIndexing:L219", "source": "gemini-revised", "status": "ok"}
 {"file": "PropsProofsIndexing.lean", "line": 232, "id": "PropsProofsIndexing:L232", "source": "gemini-new", "status": "ok"}
 {"file": "PropsProofsIndexing.lean", "line": 233, "id": "PropsProofsIndexing:L233", "source": "gemini-revised", "status": "ok"}
-{"file": "PropsProofsIndexing.lean", "line": 234, "id": "PropsProofsIndexing:L234", "source": "gemini-new", "status": "ok"}
+{"file": "PropsProofsIndexing.lean", "line": 234, "id": "PropsProofsIndexing:L234", "source": "gemini-new", "status": "ok:term-unified"}
 {"file": "PropsProofsIndexing.lean", "line": 236, "id": "PropsProofsIndexing:L236", "source": "gemini-new", "status": "ok"}
 {"file": "PropsProofsIndexing.lean", "line": 241, "id": "PropsProofsIndexing:L241", "source": "gemini-new", "status": "ok"}
 {"file": "PropsProofsIndexing.lean", "line": 243, "id": "PropsProofsIndexing:L243", "source": "gemini-revised", "status": "ok"}
@@ -2309,9 +2309,9 @@
 {"file": "PropsProofsIndexing.lean", "line": 268, "id": "PropsProofsIndexing:L268", "source": "gemini-revised", "status": "ok"}
 {"file": "PropsProofsIndexing.lean", "line": 280, "id": "PropsProofsIndexing:L280", "source": "reused", "status": "ok"}
 {"file": "PropsProofsIndexing.lean", "line": 285, "id": "PropsProofsIndexing:L285", "source": "gemini-revised", "status": "ok"}
-{"file": "PropsProofsIndexing.lean", "line": 305, "id": "PropsProofsIndexing:L305", "source": "reused", "status": "ok"}
-{"file": "PropsProofsIndexing.lean", "line": 311, "id": "PropsProofsIndexing:L311", "source": "reused", "status": "ok"}
-{"file": "PropsProofsIndexing.lean", "line": 314, "id": "PropsProofsIndexing:L314", "source": "gemini-revised", "status": "ok"}
+{"file": "PropsProofsIndexing.lean", "line": 305, "id": "PropsProofsIndexing:L305", "source": "reused", "status": "ok:term-unified"}
+{"file": "PropsProofsIndexing.lean", "line": 311, "id": "PropsProofsIndexing:L311", "source": "reused", "status": "ok:term-unified"}
+{"file": "PropsProofsIndexing.lean", "line": 314, "id": "PropsProofsIndexing:L314", "source": "gemini-revised", "status": "ok:term-unified"}
 {"file": "PropsProofsIndexing.lean", "line": 326, "id": "PropsProofsIndexing:L326", "source": "reused", "status": "ok"}
 {"file": "PropsProofsIndexing.lean", "line": 331, "id": "PropsProofsIndexing:L331", "source": "reused", "status": "ok"}
 {"file": "PropsProofsIndexing.lean", "line": 357, "id": "PropsProofsIndexing:L357", "source": "reused", "status": "ok"}
@@ -2322,7 +2322,7 @@
 {"file": "PropsProofsIndexing.lean", "line": 401, "id": "PropsProofsIndexing:L401", "source": "gemini-new", "status": "ok"}
 {"file": "PropsProofsIndexing.lean", "line": 407, "id": "PropsProofsIndexing:L407", "source": "gemini-new", "status": "ok"}
 {"file": "PropsProofsIndexing.lean", "line": 416, "id": "PropsProofsIndexing:L416", "source": "gemini-new", "status": "ok"}
-{"file": "PropsProofsIndexing.lean", "line": 418, "id": "PropsProofsIndexing:L418", "source": "reused", "status": "ok"}
+{"file": "PropsProofsIndexing.lean", "line": 418, "id": "PropsProofsIndexing:L418", "source": "reused", "status": "ok:format-fixed"}
 {"file": "PropsProofsIndexing.lean", "line": 432, "id": "PropsProofsIndexing:L432", "source": "reused", "status": "ok"}
 {"file": "PropsProofsIndexing.lean", "line": 438, "id": "PropsProofsIndexing:L438", "source": "reused", "status": "ok"}
 {"file": "PropsProofsIndexing.lean", "line": 442, "id": "PropsProofsIndexing:L442", "source": "reused", "status": "ok"}
@@ -2338,22 +2338,22 @@
 {"file": "TacticsInductionProofs.lean", "line": 35, "id": "TacticsInductionProofs:L35", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 40, "id": "TacticsInductionProofs:L40", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 44, "id": "TacticsInductionProofs:L44", "source": "reused", "status": "ok"}
-{"file": "TacticsInductionProofs.lean", "line": 45, "id": "TacticsInductionProofs:L45", "source": "gemini-revised", "status": "ok"}
-{"file": "TacticsInductionProofs.lean", "line": 46, "id": "TacticsInductionProofs:L46", "source": "gemini-revised", "status": "ok"}
-{"file": "TacticsInductionProofs.lean", "line": 48, "id": "TacticsInductionProofs:L48", "source": "reused", "status": "ok"}
+{"file": "TacticsInductionProofs.lean", "line": 45, "id": "TacticsInductionProofs:L45", "source": "gemini-revised", "status": "ok:term-unified"}
+{"file": "TacticsInductionProofs.lean", "line": 46, "id": "TacticsInductionProofs:L46", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳は 'some arbitrarily chosen number n' の number を「整数」と訳していたが、帰納法の対象は自然数(Nat)なので誤り(箇条書きの 1 項目)。"}}
+{"file": "TacticsInductionProofs.lean", "line": 48, "id": "TacticsInductionProofs:L48", "source": "reused", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 52, "id": "TacticsInductionProofs:L52", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 57, "id": "TacticsInductionProofs:L57", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 63, "id": "TacticsInductionProofs:L63", "source": "gemini-revised", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 69, "id": "TacticsInductionProofs:L69", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 80, "id": "TacticsInductionProofs:L80", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 83, "id": "TacticsInductionProofs:L83", "source": "reused", "status": "ok"}
-{"file": "TacticsInductionProofs.lean", "line": 93, "id": "TacticsInductionProofs:L93", "source": "reused", "status": "ok"}
+{"file": "TacticsInductionProofs.lean", "line": 93, "id": "TacticsInductionProofs:L93", "source": "reused", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 97, "id": "TacticsInductionProofs:L97", "source": "reused", "status": "ok"}
-{"file": "TacticsInductionProofs.lean", "line": 107, "id": "TacticsInductionProofs:L107", "source": "reused", "status": "ok"}
+{"file": "TacticsInductionProofs.lean", "line": 107, "id": "TacticsInductionProofs:L107", "source": "reused", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 114, "id": "TacticsInductionProofs:L114", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 122, "id": "TacticsInductionProofs:L122", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 124, "id": "TacticsInductionProofs:L124", "source": "gemini-revised", "status": "ok"}
-{"file": "TacticsInductionProofs.lean", "line": 136, "id": "TacticsInductionProofs:L136", "source": "reused", "status": "ok"}
+{"file": "TacticsInductionProofs.lean", "line": 136, "id": "TacticsInductionProofs:L136", "source": "reused", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 143, "id": "TacticsInductionProofs:L143", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 153, "id": "TacticsInductionProofs:L153", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 162, "id": "TacticsInductionProofs:L162", "source": "reused", "status": "ok"}
@@ -2370,21 +2370,21 @@
 {"file": "TacticsInductionProofs.lean", "line": 267, "id": "TacticsInductionProofs:L267", "source": "gemini-revised", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 280, "id": "TacticsInductionProofs:L280", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 285, "id": "TacticsInductionProofs:L285", "source": "gemini-revised", "status": "ok"}
-{"file": "TacticsInductionProofs.lean", "line": 290, "id": "TacticsInductionProofs:L290", "source": "reused", "status": "ok"}
+{"file": "TacticsInductionProofs.lean", "line": 290, "id": "TacticsInductionProofs:L290", "source": "reused", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 295, "id": "TacticsInductionProofs:L295", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 303, "id": "TacticsInductionProofs:L303", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 309, "id": "TacticsInductionProofs:L309", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 311, "id": "TacticsInductionProofs:L311", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 316, "id": "TacticsInductionProofs:L316", "source": "reused", "status": "ok"}
-{"file": "TacticsInductionProofs.lean", "line": 321, "id": "TacticsInductionProofs:L321", "source": "reused", "status": "ok"}
+{"file": "TacticsInductionProofs.lean", "line": 321, "id": "TacticsInductionProofs:L321", "source": "reused", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 326, "id": "TacticsInductionProofs:L326", "source": "reused", "status": "ok"}
-{"file": "TacticsInductionProofs.lean", "line": 328, "id": "TacticsInductionProofs:L328", "source": "gemini-revised", "status": "ok"}
+{"file": "TacticsInductionProofs.lean", "line": 328, "id": "TacticsInductionProofs:L328", "source": "gemini-revised", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 329, "id": "TacticsInductionProofs:L329", "source": "gemini-revised", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 331, "id": "TacticsInductionProofs:L331", "source": "reused", "status": "ok"}
-{"file": "TacticsInductionProofs.lean", "line": 339, "id": "TacticsInductionProofs:L339", "source": "reused", "status": "ok"}
-{"file": "TacticsInductionProofs.lean", "line": 349, "id": "TacticsInductionProofs:L349", "source": "reused", "status": "ok"}
+{"file": "TacticsInductionProofs.lean", "line": 339, "id": "TacticsInductionProofs:L339", "source": "reused", "status": "ok:format-fixed"}
+{"file": "TacticsInductionProofs.lean", "line": 349, "id": "TacticsInductionProofs:L349", "source": "reused", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 356, "id": "TacticsInductionProofs:L356", "source": "reused", "status": "ok"}
-{"file": "TacticsInductionProofs.lean", "line": 370, "id": "TacticsInductionProofs:L370", "source": "reused", "status": "ok"}
+{"file": "TacticsInductionProofs.lean", "line": 370, "id": "TacticsInductionProofs:L370", "source": "reused", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 379, "id": "TacticsInductionProofs:L379", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 400, "id": "TacticsInductionProofs:L400", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 422, "id": "TacticsInductionProofs:L422", "source": "gemini-revised", "status": "ok"}
@@ -2409,8 +2409,8 @@
 {"file": "TypeClasses/Coercions.lean", "line": 21, "id": "TypeClasses/Coercions:L21", "source": "gemini-revised", "status": "ok"}
 {"file": "TypeClasses/Coercions.lean", "line": 26, "id": "TypeClasses/Coercions:L26", "source": "gemini-revised", "status": "ok"}
 {"file": "TypeClasses/Coercions.lean", "line": 30, "id": "TypeClasses/Coercions:L30", "source": "gemini-new", "status": "ok"}
-{"file": "TypeClasses/Coercions.lean", "line": 35, "id": "TypeClasses/Coercions:L35", "source": "gemini-new", "status": "ok"}
-{"file": "TypeClasses/Coercions.lean", "line": 49, "id": "TypeClasses/Coercions:L49", "source": "gemini-new", "status": "ok"}
+{"file": "TypeClasses/Coercions.lean", "line": 35, "id": "TypeClasses/Coercions:L35", "source": "gemini-new", "status": "ok:format-fixed"}
+{"file": "TypeClasses/Coercions.lean", "line": 49, "id": "TypeClasses/Coercions:L49", "source": "gemini-new", "status": "ok:format-fixed"}
 {"file": "TypeClasses/Coercions.lean", "line": 52, "id": "TypeClasses/Coercions:L52", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 57, "id": "TypeClasses/Coercions:L57", "source": "gemini-revised", "status": "ok"}
 {"file": "TypeClasses/Coercions.lean", "line": 65, "id": "TypeClasses/Coercions:L65", "source": "gemini-revised", "status": "ok"}
@@ -2431,18 +2431,18 @@
 {"file": "TypeClasses/Coercions.lean", "line": 202, "id": "TypeClasses/Coercions:L202", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 208, "id": "TypeClasses/Coercions:L208", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 212, "id": "TypeClasses/Coercions:L212", "source": "reused", "status": "ok:other-file"}
-{"file": "TypeClasses/Coercions.lean", "line": 217, "id": "TypeClasses/Coercions:L217", "source": "gemini-revised", "status": "ok"}
+{"file": "TypeClasses/Coercions.lean", "line": 217, "id": "TypeClasses/Coercions:L217", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "TypeClasses/Coercions.lean", "line": 226, "id": "TypeClasses/Coercions:L226", "source": "reused", "status": "ok:other-file"}
-{"file": "TypeClasses/Coercions.lean", "line": 228, "id": "TypeClasses/Coercions:L228", "source": "reused", "status": "ok:other-file"}
+{"file": "TypeClasses/Coercions.lean", "line": 228, "id": "TypeClasses/Coercions:L228", "source": "gemini-new", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["reused", "ok:other-file"], "reason": "前回の訳の誤り: 'depends on which particular value is being coerced' を「特定の値の強制がどのように行われるかということに依存する」と訳していた(正しくは『どの値を強制するか』に依存する、の意味)。"}}
 {"file": "TypeClasses/Coercions.lean", "line": 237, "id": "TypeClasses/Coercions:L237", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 245, "id": "TypeClasses/Coercions:L245", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 250, "id": "TypeClasses/Coercions:L250", "source": "gemini-revised", "status": "ok"}
 {"file": "TypeClasses/Coercions.lean", "line": 275, "id": "TypeClasses/Coercions:L275", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 286, "id": "TypeClasses/Coercions:L286", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 290, "id": "TypeClasses/Coercions:L290", "source": "reused", "status": "ok:other-file"}
-{"file": "TypeClasses/Coercions.lean", "line": 294, "id": "TypeClasses/Coercions:L294", "source": "reused", "status": "ok:other-file"}
+{"file": "TypeClasses/Coercions.lean", "line": 294, "id": "TypeClasses/Coercions:L294", "source": "gemini-new", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["reused", "ok:other-file"], "reason": "前回の訳「その台の展開で行われます」は 'extracts the carrier' の訳として不自然だった(台集合を取り出す、の意味)。"}}
 {"file": "TypeClasses/Coercions.lean", "line": 300, "id": "TypeClasses/Coercions:L300", "source": "reused", "status": "ok:other-file"}
-{"file": "TypeClasses/Coercions.lean", "line": 310, "id": "TypeClasses/Coercions:L310", "source": "reused", "status": "ok:other-file"}
+{"file": "TypeClasses/Coercions.lean", "line": 310, "id": "TypeClasses/Coercions:L310", "source": "reused", "status": "ok:other-file,format-fixed"}
 {"file": "TypeClasses/Coercions.lean", "line": 319, "id": "TypeClasses/Coercions:L319", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 321, "id": "TypeClasses/Coercions:L321", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 326, "id": "TypeClasses/Coercions:L326", "source": "reused", "status": "ok:other-file"}
@@ -2471,8 +2471,8 @@
 {"file": "TypeClasses/Coercions.lean", "line": 512, "id": "TypeClasses/Coercions:L512", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 517, "id": "TypeClasses/Coercions:L517", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 533, "id": "TypeClasses/Coercions:L533", "source": "reused", "status": "ok:other-file"}
-{"file": "TypeClasses/Coercions.lean", "line": 538, "id": "TypeClasses/Coercions:L538", "source": "reused", "status": "ok:other-file"}
-{"file": "TypeClasses/Coercions.lean", "line": 543, "id": "TypeClasses/Coercions:L543", "source": "reused", "status": "ok:other-file"}
+{"file": "TypeClasses/Coercions.lean", "line": 538, "id": "TypeClasses/Coercions:L538", "source": "gemini-new", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["reused", "ok:other-file"], "reason": "前回の訳の誤り: 'a bureaucratic mess of manual conversion functions' を「官僚的な濫用」と訳していた(mess は混乱・ごちゃごちゃ。bureaucratic は用語集どおり「煩雑な」)。"}}
+{"file": "TypeClasses/Coercions.lean", "line": 543, "id": "TypeClasses/Coercions:L543", "source": "reused", "status": "ok:other-file,format-fixed"}
 {"file": "TypeClasses/Coercions.lean", "line": 545, "id": "TypeClasses/Coercions:L545", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 549, "id": "TypeClasses/Coercions:L549", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 556, "id": "TypeClasses/Coercions:L556", "source": "reused", "status": "ok:other-file"}
@@ -2486,12 +2486,12 @@
 {"file": "TypeClasses/Conveniences.lean", "line": 54, "id": "TypeClasses/Conveniences:L54", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/Conveniences.lean", "line": 70, "id": "TypeClasses/Conveniences:L70", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/Conveniences.lean", "line": 77, "id": "TypeClasses/Conveniences:L77", "source": "reused", "status": "ok"}
-{"file": "TypeClasses/Conveniences.lean", "line": 82, "id": "TypeClasses/Conveniences:L82", "source": "reused", "status": "ok"}
+{"file": "TypeClasses/Conveniences.lean", "line": 82, "id": "TypeClasses/Conveniences:L82", "source": "reused", "status": "ok:format-fixed"}
 {"file": "TypeClasses/Conveniences.lean", "line": 90, "id": "TypeClasses/Conveniences:L90", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/Conveniences.lean", "line": 103, "id": "TypeClasses/Conveniences:L103", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/Conveniences.lean", "line": 109, "id": "TypeClasses/Conveniences:L109", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/Indexing.lean", "line": 15, "id": "TypeClasses/Indexing:L15", "source": "reused", "status": "ok"}
-{"file": "TypeClasses/Indexing.lean", "line": 18, "id": "TypeClasses/Indexing:L18", "source": "reused", "status": "ok"}
+{"file": "TypeClasses/Indexing.lean", "line": 18, "id": "TypeClasses/Indexing:L18", "source": "reused", "status": "ok:format-fixed"}
 {"file": "TypeClasses/Indexing.lean", "line": 21, "id": "TypeClasses/Indexing:L21", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/Indexing.lean", "line": 26, "id": "TypeClasses/Indexing:L26", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/Indexing.lean", "line": 31, "id": "TypeClasses/Indexing:L31", "source": "gemini-revised", "status": "ok"}
@@ -2533,12 +2533,12 @@
 {"file": "TypeClasses/OutParams.lean", "line": 20, "id": "TypeClasses/OutParams:L20", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/OutParams.lean", "line": 33, "id": "TypeClasses/OutParams:L33", "source": "gemini-revised", "status": "ok"}
 {"file": "TypeClasses/OutParams.lean", "line": 35, "id": "TypeClasses/OutParams:L35", "source": "reused", "status": "ok"}
-{"file": "TypeClasses/OutParams.lean", "line": 40, "id": "TypeClasses/OutParams:L40", "source": "reused", "status": "ok"}
+{"file": "TypeClasses/OutParams.lean", "line": 40, "id": "TypeClasses/OutParams:L40", "source": "reused", "status": "ok:format-fixed"}
 {"file": "TypeClasses/OutParams.lean", "line": 51, "id": "TypeClasses/OutParams:L51", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/OutParams.lean", "line": 66, "id": "TypeClasses/OutParams:L66", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/OutParams.lean", "line": 80, "id": "TypeClasses/OutParams:L80", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/OutParams.lean", "line": 93, "id": "TypeClasses/OutParams:L93", "source": "gemini-revised", "status": "ok"}
-{"file": "TypeClasses/OutParams.lean", "line": 96, "id": "TypeClasses/OutParams:L96", "source": "reused", "status": "ok"}
+{"file": "TypeClasses/OutParams.lean", "line": 96, "id": "TypeClasses/OutParams:L96", "source": "reused", "status": "ok:format-fixed"}
 {"file": "TypeClasses/OutParams.lean", "line": 102, "id": "TypeClasses/OutParams:L102", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/OutParams.lean", "line": 109, "id": "TypeClasses/OutParams:L109", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/OutParams.lean", "line": 112, "id": "TypeClasses/OutParams:L112", "source": "reused", "status": "ok"}
@@ -2577,7 +2577,7 @@
 {"file": "TypeClasses/Polymorphism.lean", "line": 90, "id": "TypeClasses/Polymorphism:L90", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/Polymorphism.lean", "line": 104, "id": "TypeClasses/Polymorphism:L104", "source": "gemini-new", "status": "ok"}
 {"file": "TypeClasses/Polymorphism.lean", "line": 108, "id": "TypeClasses/Polymorphism:L108", "source": "reused", "status": "ok"}
-{"file": "TypeClasses/Polymorphism.lean", "line": 117, "id": "TypeClasses/Polymorphism:L117", "source": "reused", "status": "ok"}
+{"file": "TypeClasses/Polymorphism.lean", "line": 117, "id": "TypeClasses/Polymorphism:L117", "source": "reused", "status": "ok:format-fixed"}
 {"file": "TypeClasses/Polymorphism.lean", "line": 125, "id": "TypeClasses/Polymorphism:L125", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/Polymorphism.lean", "line": 133, "id": "TypeClasses/Polymorphism:L133", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/Polymorphism.lean", "line": 136, "id": "TypeClasses/Polymorphism:L136", "source": "reused", "status": "ok"}
@@ -2592,7 +2592,7 @@
 {"file": "TypeClasses/Polymorphism.lean", "line": 170, "id": "TypeClasses/Polymorphism:L170", "source": "gemini-revised", "status": "ok"}
 {"file": "TypeClasses/Polymorphism.lean", "line": 177, "id": "TypeClasses/Polymorphism:L177", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/Polymorphism.lean", "line": 182, "id": "TypeClasses/Polymorphism:L182", "source": "reused", "status": "ok"}
-{"file": "TypeClasses/Polymorphism.lean", "line": 188, "id": "TypeClasses/Polymorphism:L188", "source": "gemini-revised", "status": "ok"}
+{"file": "TypeClasses/Polymorphism.lean", "line": 188, "id": "TypeClasses/Polymorphism:L188", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "TypeClasses/Polymorphism.lean", "line": 190, "id": "TypeClasses/Polymorphism:L190", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/Polymorphism.lean", "line": 195, "id": "TypeClasses/Polymorphism:L195", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/Pos.lean", "line": 15, "id": "TypeClasses/Pos:L15", "source": "reused", "status": "ok"}
@@ -2617,10 +2617,10 @@
 {"file": "TypeClasses/Pos.lean", "line": 157, "id": "TypeClasses/Pos:L157", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/Pos.lean", "line": 159, "id": "TypeClasses/Pos:L159", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/Pos.lean", "line": 164, "id": "TypeClasses/Pos:L164", "source": "gemini-revised", "status": "ok"}
-{"file": "TypeClasses/Pos.lean", "line": 169, "id": "TypeClasses/Pos:L169", "source": "reused", "status": "ok"}
+{"file": "TypeClasses/Pos.lean", "line": 169, "id": "TypeClasses/Pos:L169", "source": "reused", "status": "ok:format-fixed"}
 {"file": "TypeClasses/Pos.lean", "line": 172, "id": "TypeClasses/Pos:L172", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/Pos.lean", "line": 182, "id": "TypeClasses/Pos:L182", "source": "reused", "status": "ok"}
-{"file": "TypeClasses/Pos.lean", "line": 187, "id": "TypeClasses/Pos:L187", "source": "reused", "status": "ok"}
+{"file": "TypeClasses/Pos.lean", "line": 187, "id": "TypeClasses/Pos:L187", "source": "reused", "status": "ok:format-fixed"}
 {"file": "TypeClasses/Pos.lean", "line": 191, "id": "TypeClasses/Pos:L191", "source": "gemini-revised", "status": "ok"}
 {"file": "TypeClasses/Pos.lean", "line": 201, "id": "TypeClasses/Pos:L201", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/Pos.lean", "line": 207, "id": "TypeClasses/Pos:L207", "source": "reused", "status": "ok"}
@@ -2662,7 +2662,7 @@
 {"file": "TypeClasses/StandardClasses.lean", "line": 40, "id": "TypeClasses/StandardClasses:L40", "source": "gemini-new", "status": "ok"}
 {"file": "TypeClasses/StandardClasses.lean", "line": 41, "id": "TypeClasses/StandardClasses:L41", "source": "gemini-revised", "status": "ok"}
 {"file": "TypeClasses/StandardClasses.lean", "line": 74, "id": "TypeClasses/StandardClasses:L74", "source": "reused", "status": "ok"}
-{"file": "TypeClasses/StandardClasses.lean", "line": 79, "id": "TypeClasses/StandardClasses:L79", "source": "gemini-revised", "status": "ok"}
+{"file": "TypeClasses/StandardClasses.lean", "line": 79, "id": "TypeClasses/StandardClasses:L79", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'the size of words on the current platform' の word を「文字」と誤訳していた(機械語の『ワード』のこと)。"}}
 {"file": "TypeClasses/StandardClasses.lean", "line": 86, "id": "TypeClasses/StandardClasses:L86", "source": "gemini-new", "status": "ok"}
 {"file": "TypeClasses/StandardClasses.lean", "line": 87, "id": "TypeClasses/StandardClasses:L87", "source": "gemini-new", "status": "ok"}
 {"file": "TypeClasses/StandardClasses.lean", "line": 88, "id": "TypeClasses/StandardClasses:L88", "source": "gemini-revised", "status": "ok"}
@@ -2695,7 +2695,7 @@
 {"file": "TypeClasses/StandardClasses.lean", "line": 303, "id": "TypeClasses/StandardClasses:L303", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/StandardClasses.lean", "line": 311, "id": "TypeClasses/StandardClasses:L311", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/StandardClasses.lean", "line": 343, "id": "TypeClasses/StandardClasses:L343", "source": "reused", "status": "ok"}
-{"file": "TypeClasses/StandardClasses.lean", "line": 348, "id": "TypeClasses/StandardClasses:L348", "source": "gemini-revised", "status": "ok"}
+{"file": "TypeClasses/StandardClasses.lean", "line": 348, "id": "TypeClasses/StandardClasses:L348", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "TypeClasses/StandardClasses.lean", "line": 352, "id": "TypeClasses/StandardClasses:L352", "source": "gemini-revised", "status": "ok"}
 {"file": "TypeClasses/StandardClasses.lean", "line": 358, "id": "TypeClasses/StandardClasses:L358", "source": "reused", "status": "ok"}
 {"file": "TypeClasses/StandardClasses.lean", "line": 365, "id": "TypeClasses/StandardClasses:L365", "source": "gemini-revised", "status": "ok"}

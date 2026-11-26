@@ -36,7 +36,7 @@ def addPosNat : Pos → Nat → Pos
 tag := "heterogeneous-operators"
 %%%
 
-{ref "overloaded-addition"}[オーバーロードされた足し算] の節で述べたように、Leanは異なる型上の加算をオーバーロードするために {anchorName chapterIntro}`HAdd` という型クラスを提供しています。{anchorName chapterIntro}`HAdd` クラスは3つの型パラメータを取ります：2つの引数の型と戻り値の型です。{anchorTerm haddInsts}`HAdd Nat Pos Pos` と {anchorTerm haddInsts}`HAdd Pos Nat Pos` のインスタンスでは、通常の加算記法を型が入り混じったものに使うことができます：
+{ref "overloaded-addition"}[オーバーロードされた足し算]の節で述べたように、Leanは異なる型上の加算をオーバーロードするために {anchorName chapterIntro}`HAdd` という型クラスを提供しています。{anchorName chapterIntro}`HAdd` クラスは3つの型パラメータを取ります：2つの引数の型と戻り値の型です。{anchorTerm haddInsts}`HAdd Nat Pos Pos` と {anchorTerm haddInsts}`HAdd Pos Nat Pos` のインスタンスでは、通常の加算記法を型が入り混じったものに使うことができます：
 
 ```anchor haddInsts
 instance : HAdd Nat Pos Pos where
@@ -89,7 +89,7 @@ Hint: Adding type annotations and supplying implicit arguments to functions can 
 このメッセージは、これが型にメタ変数があることが原因で、Lean はこれを解決することができないことを示しています。
 :::
 
-{ref "polymorphism"}[多相性についての最初の説明] で議論したように、メタ変数は推論できなかったプログラムの未知の部分を表します。{kw}`#eval` の後に式を書くと、Leanは自動で型を決定しようとします。今回のケースではこれができませんでした。{anchorName HPlusInstances}`HPlus` の3番目の型パラメータが未知であったため、Leanは型クラスのインスタンス検索を行うことができません。しかしインスタンス検索はLeanがこの式の型を決定できる唯一の方法です。つまり、{anchorTerm HPlusInstances}`HPlus Pos Nat Pos` インスタンスは式が {moduleName}`Pos` 型を持つ場合にのみ適用できますが、インスタンス自身以外に式がこの型であることを示す情報はプログラム中に存在しません。
+{ref "polymorphism"}[多相性についての最初の説明]で議論したように、メタ変数は推論できなかったプログラムの未知の部分を表します。{kw}`#eval` の後に式を書くと、Leanは自動で型を決定しようとします。今回のケースではこれができませんでした。{anchorName HPlusInstances}`HPlus` の3番目の型パラメータが未知であったため、Leanは型クラスのインスタンス検索を行うことができません。しかしインスタンス検索はLeanがこの式の型を決定できる唯一の方法です。つまり、{anchorTerm HPlusInstances}`HPlus Pos Nat Pos` インスタンスは式が {moduleName}`Pos` 型を持つ場合にのみ適用できますが、インスタンス自身以外に式がこの型であることを示す情報はプログラム中に存在しません。
 
 この問題の解決策の1つは、式全体に型注釈を追加することで、3つの型がすべて利用できるようにすることです：
 ```anchor hPlusLotsaTypes

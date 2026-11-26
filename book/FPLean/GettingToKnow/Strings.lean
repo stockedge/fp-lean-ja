@@ -39,7 +39,7 @@ Lean では、文字列は Unicode テキストを含みます。具体的には
 "Hello!"
 ```
 
-この関数は、構造体のアクセサで使われる {ref "behind-the-scenes"}[ドット記法] でも呼び出せます：
+この関数は、構造体のアクセサで使われる {ref "behind-the-scenes"}[ドット記法]でも呼び出せます：
 ```anchor push
 #eval "Hello".push '!'
 ```
@@ -118,7 +118,7 @@ grayling
 tag := "string-messages-you-may-meet"
 %%%
 
-オーバーロードされた文字列一致関数は、本書の後半で説明する機能、すなわち {ref "type-classes"}[型クラス] と {ref "dependent-types"}[依存型] を用いて実装されています。Lean のこれらの機能を学ぶ前に、読み方を覚えておくと特に役立つエラーメッセージが2つあります。
+オーバーロードされた文字列一致関数は、本書の後半で説明する機能、すなわち {ref "type-classes"}[型クラス]と {ref "dependent-types"}[依存型]を用いて実装されています。Lean のこれらの機能を学ぶ前に、読み方を覚えておくと特に役立つエラーメッセージが2つあります。
 
 :::paragraph
 パターンなしで関数を呼び出すと、エラーになります：

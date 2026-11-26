@@ -100,7 +100,7 @@ Hint: Type class instance resolution failures can be inspected with the `set_opt
 
 角括弧で囲まれた必須なインスタンスの指定は_暗黙のインスタンス_（instance implicit）と呼ばれます。裏側では、すべての型クラスはオーバーロードされた演算ごとのフィールドを持つ構造体として定義されています。インスタンスはその構造体の値であり、各フィールドには具体的な実装が含まれています。呼び出し先では、Leanが各暗黙引数のインスタンスに渡す値を見つける責任を負います。通常の暗黙引数と暗黙のインスタンス引数の最も重要な違いは、Leanが引数の値を見つけるために使用する戦略です。通常の暗黙引数の場合、Leanは_ユニフィケーション_（unification）と呼ばれるテクニックを使って、プログラムが型チェッカをパスできるような一意の引数の値を見つけます。このプロセスは関数の定義と呼び出しにかかわる特定の型にのみ依存します。暗黙のインスタンスの場合、Leanはこの代わりにインスタンスの値についての組み込みテーブルを参照します。
 
-{anchorName OfNatPos}`Pos` に対する {anchorTerm OfNatPos}`OfNat` のインスタンスが自然数 {anchorName OfNatPos}`n` を自動的な暗黙の引数として取っていたように、インスタンスもインスタンス自身の暗黙の引数を取ることができます。{ref "polymorphism"}[「多相性」節] では、多相なポイント型を紹介しました：
+{anchorName OfNatPos}`Pos` に対する {anchorTerm OfNatPos}`OfNat` のインスタンスが自然数 {anchorName OfNatPos}`n` を自動的な暗黙の引数として取っていたように、インスタンスもインスタンス自身の暗黙の引数を取ることができます。{ref "polymorphism"}[「多相性」節]では、多相なポイント型を紹介しました：
 
 ```anchor PPoint
 structure PPoint (α : Type) where
@@ -150,7 +150,7 @@ tag := none
 %%%
 
 
-{ref "even-numbers-ex"}[前節の練習問題] に出てきた偶数データ型用の {anchorName ofNatType}`OfNat` のインスタンスを再帰的なインスタンス探索を使って書いてください。
+{ref "even-numbers-ex"}[前節の練習問題]に出てきた偶数データ型用の {anchorName ofNatType}`OfNat` のインスタンスを再帰的なインスタンス探索を使って書いてください。
 
 ## 再帰的なインスタンス探索の深さ
 %%%

@@ -117,7 +117,7 @@ abbrev Row : Schema → Type
   | col1 :: col2 :: cols => col1.contains.asType × Row (col2::cols)
 ```
 
-{ref "prod"}[直積型についての最初の節] で説明したように、Leanの直積型とタプルは右結合です。つまり、入れ子になったペアは通常のフラットなタプルと等価です。
+{ref "prod"}[直積型についての最初の節]で説明したように、Leanの直積型とタプルは右結合です。つまり、入れ子になったペアは通常のフラットなタプルと等価です。
 
 テーブルはスキーマを共有する行のリストです：
 
@@ -166,7 +166,7 @@ def waterfallDiary : Table waterfall := [
 tag := "recursion-universes-revisited"
 %%%
 
-行をタプルを使って便利に構造化することには次のような代償が伴います：すなわち {anchorName Row}`Row` が2つの基本ケースを別々に扱うということは、型に {anchorName Row}`Row` を使用しコード（つまりスキーマ）に対して再帰的に定義される関数も同じように区別する必要があるということです。このことが問題になるケースの一例として、スキーマに対する再帰を使用して行が等しいかどうかをチェックする関数を定義する同値チェックが挙げられます。以下の例はLeanの型チェッカを通過しません：
+行をタプルを使って便利に構造化することには次のような代償が伴います：すなわち {anchorName Row}`Row` が2つの基底ケースを別々に扱うということは、型に {anchorName Row}`Row` を使用しコード（つまりスキーマ）に対して再帰的に定義される関数も同じように区別する必要があるということです。このことが問題になるケースの一例として、スキーマに対する再帰を使用して行が等しいかどうかをチェックする関数を定義する同値チェックが挙げられます。以下の例はLeanの型チェッカを通過しません：
 ```anchor RowBEqRecursion
 def Row.bEq (r1 r2 : Row s) : Bool :=
   match s with
@@ -220,7 +220,7 @@ inductive HasCol : Schema → String → DBType → Type where
 ```
 この族の3つの引数はスキーマ、カラム名、そしてその型です。3つとも添字ですが、引数を列名と型の後にスキーマが来るように並べ替えると、名前と型をパラメータにすることができます。コンストラクタ {anchorName HasCol}`here` はスキーマがカラム {anchorTerm HasCol}`⟨name, t⟩` から始まっている場合に使用できます；つまりこれはスキーマの最初のカラムへのポインタであり、最初のカラムが期待する名前と型を持つ場合にのみ使用できます。コンストラクタ {anchorName HasCol}`there` はある小さいスキーマへのポインタを、このスキーマに1つカラムを追加したスキーマへのポインタに変換します。
 
-{anchorTerm peak}`"elevation"` は {anchorName peak}`peak` の3番目のカラムであるため、最初の2カラムを {anchorName HasCol}`there` で通過することでこのカラムが先頭のカラムとなることで発見できます。言い換えると {anchorTerm peakElevationInt}`HasCol peak "elevation" .int` という型を満たすには、{anchorTerm peakElevationInt}`.there (.there .here)` という式を使用します。{anchorName HasCol}`HasCol` は装飾された一種の {anchorName Naturals}`Nat` と考えることができるでしょう。{anchorName Naturals}`zero` は {anchorName HasCol}`here` 、{anchorName Naturals}`succ` は {anchorName HasCol}`there` にそれぞれ対応します。型情報が追加されたことで、off-by-oneエラーは発生しなくなります。
+{anchorTerm peak}`"elevation"` は {anchorName peak}`peak` の3番目のカラムです。そのため、{anchorName HasCol}`there` を使って最初の2つのカラムを飛ばすと、先頭のカラムとして見つかります。つまり、型 {anchorTerm peakElevationInt}`HasCol peak "elevation" .int` を満たすには、式 {anchorTerm peakElevationInt}`.there (.there .here)` を使います。{anchorName HasCol}`HasCol` は、装飾された {anchorName Naturals}`Nat` の一種と考えることもできます。{anchorName Naturals}`zero` は {anchorName HasCol}`here` に、{anchorName Naturals}`succ` は {anchorName HasCol}`there` に対応します。追加の型情報があるため、off-by-one エラーが起きることはありません。
 
 あるスキーマの特定のカラムへのポインタによってそのカラムの値を行から抽出することができます：
 
@@ -273,7 +273,7 @@ example : Subschema travelDiary peak :=
     (.cons (.there .here)
       (.cons (.there (.there (.there .here))) .nil))
 ```
-しかし、このようなコードは読みにくく、保守も難しいです。これを改善する一つの方法は、{anchorName Subschema}`Subschema` と {anchorName HasCol}`HasCol` のコンストラクタを自動的に書くように Lean に指示することです。これは {ref "props-proofs-indexing"}[命題と証明に関する幕間] で紹介したタクティク機能を使って行うことができます。その幕間では {kw}`by decide` と {kw}`by simp` を使って様々な命題の根拠を提供しました。
+しかし、このようなコードは読みにくく、保守も難しいです。これを改善する一つの方法は、{anchorName Subschema}`Subschema` と {anchorName HasCol}`HasCol` のコンストラクタを自動的に書くように Lean に指示することです。これは {ref "props-proofs-indexing"}[命題と証明に関する休憩]で紹介したタクティク機能を使って行うことができます。その休憩では {kw}`by decide` と {kw}`by simp` を使って様々な命題の根拠を提供しました。
 
 今回の文脈では、2つのタクティクが有効です：
  * {kw}`constructor` タクティクは、データ型のコンストラクタを使って問題を解決するよう Lean に指示します。

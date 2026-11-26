@@ -35,10 +35,10 @@ tag := "recursion-vs-induction"
 前章の関数 {anchorName plusR_succ_left (module := Examples.DependentTypes.Pitfalls)}`plusR_succ_left` と {anchorName plusR_zero_left_thm (module:=Examples.DependentTypes.Pitfalls)}`plusR_zero_left` は2つの観点から見ることができます。一方からは、他の再帰関数がリストや文字列などのデータ構造を構築するのと同じように、命題の根拠を構築する再帰関数となります。他方からは、これは_数学的帰納法_（mathematical induction）による証明でもあります。
 
 数学的帰納法はある文が以下の2つのステップによって_すべての_自然数について証明されるという証明技法です：
- 1. その文が $`0` について成り立つことを示す。これは_基本ケース_（base case）と呼ばれます。
- 2. その文がとある任意に選ばれた整数 $`n` について成り立つという仮定の下で $`n + 1` について成り立つことを示す。これは_帰納法のステップ_（induction step）と呼ばれます。その文が $`n` について成り立つという仮定は_帰納法の仮定_（induction hypothesis）と呼ばれます。
+ 1. その文が $`0` について成り立つことを示す。これは_基底ケース_（base case）と呼ばれます。
+ 2. 任意に選んだ数 $`n` について文が成り立つという前提のもとで、$`n + 1` でも成り立つことが示されます。これは_帰納ステップ_（induction step）と呼ばれます。$`n` について文が成り立つという前提は、_帰納法の仮定_（induction hypothesis）と呼ばれます。
 
-ある文を_すべての_自然数についてチェックすることは不可能であるため、帰納法は原理的にはどのような自然数にも拡張できる証明を書く手段を提供します。例えば、3という値について具体的な証明が必要な場合、まず基本ケースを使い、次に帰納法のステップを3回使うことで、0・1・2、そして最後に3について証明することができます。こうして、すべての自然数についての証明ができます。
+ある文を_すべての_自然数についてチェックすることは不可能であるため、帰納法は原理的にはどのような自然数にも拡張できる証明を書く手段を提供します。例えば、3という値について具体的な証明が必要な場合、まず基底ケースを使い、次に帰納法のステップを3回使うことで、0・1・2、そして最後に3について証明することができます。こうして、すべての自然数についての証明ができます。
 
 # 帰納法のタクティク
 %%%
@@ -67,7 +67,7 @@ a✝ : n✝ = Nat.plusR 0 n✝
 
 タクティク言語ではゴールは複数になることがあります。それぞれのゴールは型といくつかの仮定から構成されます。これらはアンダースコアをプレースホルダとして使った場合と似ています。すなわち、ゴールの型は証明されるものを、仮定はスコープ内で使用できるものをそれぞれ表します。ゴール {lit}`case zero` の場合、仮定は無く、型は {anchorTerm others}`Nat.zero = Nat.plusR 0 Nat.zero` となり、これは定理の {anchorName plusR_ind_zero_left_1}`k` を {anchorTerm others}`0` に置き換えた文です。ゴール {lit}`case succ` では、{lit}`n✝` と {lit}`n_ih✝` という2つの仮定があります。裏では、{anchorTerm plusR_ind_zero_left_1}`induction` タクティクによって全体の型を絞り込む依存パターンマッチが作成され、{lit}`n✝` はそのパターンにおける {anchorName others}`Nat.succ` の引数を表しています。仮定 {lit}`n_ih✝` は生成された関数を {lit}`n✝` に対して再帰的に呼び出した結果を表します。その型は定理の全体的な型に対して、ただ {anchorName plusR_ind_zero_left_1}`k` の代わりに {lit}`n✝` にしただけのものです。ゴール {lit}`case succ` の一部として満たされる型は、定理全体の型に対して、{anchorName plusR_ind_zero_left_1}`k` の代わりに {lit}`Nat.succ n✝` にしたものです。
 
-{anchorTerm plusR_ind_zero_left_1}`induction` タクティクを使用した結果得られた2つのゴールは数学的帰納法の説明における基本ケースと帰納法のステップに相当します。基本ケースは {lit}`case zero` です。{lit}`case succ` では、{lit}`n_ih✝` が帰納法の仮定に、{lit}`case succ` の全体が帰納法のステップにそれぞれ相当します。
+{anchorTerm plusR_ind_zero_left_1}`induction` タクティクを使用した結果得られた2つのゴールは数学的帰納法の説明における基底ケースと帰納法のステップに相当します。基底ケースは {lit}`case zero` です。{lit}`case succ` では、{lit}`n_ih✝` が帰納法の仮定に、{lit}`case succ` の全体が帰納法のステップにそれぞれ相当します。
 
 この証明の記述にあたっての次のステップは2つのゴールに対して順番に焦点を当てることです。{kw}`do` ブロックにおいて {anchorTerm others}`pure ()` を使うことで「何もしない」ことを示すことができるように、タクティク言語には {kw}`skip` という文があり、これも何もしません、これはLeanの構文がタクティクを要求しているものの、まだどれを使うべきか明確でない場合に使うことができます。{kw}`with` を {kw}`induction` 文の最後に追加すると、パターンマッチに似た構文になります：
 ```anchor plusR_ind_zero_left_2a
@@ -76,7 +76,7 @@ theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
   | zero => skip
   | succ n ih => skip
 ```
-2つの {kw}`skip` 文にはそれぞれメッセージが関連付けられます。1つ目は基本ケースについて示しています：
+2つの {kw}`skip` 文にはそれぞれメッセージが関連付けられます。1つ目は基底ケースについて示しています：
 ```anchorError plusR_ind_zero_left_2a
 unsolved goals
 case zero
@@ -103,7 +103,7 @@ theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
 Too many variable names provided at alternative `succ`: 5 provided, but 2 expected
 ```
 
-基本ケースに焦点を当てると、再帰関数の中での場合と同じように、{kw}`rfl` タクティクが {kw}`induction` タクティクの中でもうまく機能します：
+基底ケースに焦点を当てると、再帰関数の中での場合と同じように、{kw}`rfl` タクティクが {kw}`induction` タクティクの中でもうまく機能します：
 ```anchor plusR_ind_zero_left_4
 theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
   induction k with
@@ -228,7 +228,7 @@ theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
 
 {kw}`<;>` 演算子は2つのタクティクを引数に取り、新しいタクティクを生成します。{lit}`T1 `{kw}`<;>`{lit}` T2` は {lit}`T1` を現在のゴールに適用し、続いて {lit}`T2` を {lit}`T1` が作成した_すべての_ゴールに適用します。言い換えると、{kw}`<;>` は多くの種類のゴールを解決することができる一般的なタクティクを、一度に複数のゴールに使用することを可能にします。そのような一般的なタクティクの1つが {tactic}`simp` です。
 
-{tactic}`simp` はこの証明の基本ケースの完成と帰納法のステップを進めることの両方を行うことができるため、{kw}`induction` と {kw}`<;>` と一緒に使うことで証明を短縮することができます：
+{tactic}`simp` はこの証明の基底ケースの完成と帰納法のステップを進めることの両方を行うことができるため、{kw}`induction` と {kw}`<;>` と一緒に使うことで証明を短縮することができます：
 ```anchor plusR_zero_left_golf_6a
 theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
   induction k <;> simp [Nat.plusR]
@@ -256,10 +256,10 @@ theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
 tag := "induction-other-types"
 %%%
 
-数学的帰納法は {anchorName others}`Nat.zero` の基本ケースと {anchorName others}`Nat.succ` の帰納法のステップを提供することで自然数についての文を証明します。帰納法の原理はほかのデータ型でも有効です。再帰引数を持たないコンストラクタが基本ケースを形成し、再帰引数を持つコンストラクタが帰納法のステップを形成します。帰納法によって証明を実行できるこの能力がまさにこれらのデータ型を_帰納的_データ型と呼ぶ所以です。
+数学的帰納法は {anchorName others}`Nat.zero` の基底ケースと {anchorName others}`Nat.succ` の帰納法のステップを提供することで自然数についての文を証明します。帰納法の原理はほかのデータ型でも有効です。再帰引数を持たないコンストラクタが基底ケースを形成し、再帰引数を持つコンストラクタが帰納法のステップを形成します。帰納法によって証明を実行できるこの能力がまさにこれらのデータ型を_帰納的_データ型と呼ぶ所以です。
 
 その一例が二分木に対する帰納法です。二分木に対する帰納法は、ある文が以下の2つのステップによって_すべての_二分木について証明されるという証明技法です：
- 1. その文が {anchorName TreeCtors}`BinTree.leaf` について成り立つことを示す。これは基本ケースと呼ばれます。
+ 1. その文が {anchorName TreeCtors}`BinTree.leaf` について成り立つことを示す。これは基底ケースと呼ばれます。
  2. その文がとある任意に選ばれた木 {anchorName TreeCtors}`l` と {anchorName TreeCtors}`r` について成り立つという仮定の下で {anchorTerm TreeCtors}`BinTree.branch l x r` について成り立つことを示す。ここで {anchorName TreeCtors}`x` は任意に選ばれた新しいデータの点です。これは_帰納法のステップ_と呼ばれます。その文が {anchorName TreeCtors}`l` と {anchorName TreeCtors}`r` について成り立つという仮定は_帰納法の仮定_と呼ばれます。
 
 {anchorName BinTree_count}`BinTree.count` は木にある枝の数を数えます：
@@ -270,7 +270,7 @@ def BinTree.count : BinTree α → Nat
   | .branch l _ r =>
     1 + l.count + r.count
 ```
-{ref "leading-dot-notation"}[木のコピー] は木の枝の数を変えません。これは木に対する帰納法を使って証明できます。最初のステップは定義を述べて {kw}`induction` を呼び出すことです：
+{ref "leading-dot-notation"}[木のコピー]は木の枝の数を変えません。これは木に対する帰納法を使って証明できます。最初のステップは定義を述べて {kw}`induction` を呼び出すことです：
 ```anchor mirror_count_0a
 theorem BinTree.mirror_count (t : BinTree α) :
     t.mirror.count = t.count := by
@@ -278,7 +278,7 @@ theorem BinTree.mirror_count (t : BinTree α) :
   | leaf => skip
   | branch l x r ihl ihr => skip
 ```
-基本ケースは葉のコピーの数の計上は、もとの葉の数の計上と同じということを述べています：
+基底ケースは葉のコピーの数の計上は、もとの葉の数の計上と同じということを述べています：
 ```anchorError mirror_count_0a
 unsolved goals
 case leaf
@@ -299,7 +299,7 @@ ihr : r.mirror.count = r.count
 ```
 
 
-基本ケースは真です。というのも {anchorName mirror_count_1}`leaf` をコピーすると {anchorName mirror_count_1}`leaf` になり、式の左右は定義上同値になるからです。これは {tactic}`simp` を使って {anchorName mirror_count_1}`BinTree.mirror` を展開する命令で表現できます：
+基底ケースは真です。というのも {anchorName mirror_count_1}`leaf` をコピーすると {anchorName mirror_count_1}`leaf` になり、式の左右は定義上同値になるからです。これは {tactic}`simp` を使って {anchorName mirror_count_1}`BinTree.mirror` を展開する命令で表現できます：
 ```anchor mirror_count_1
 theorem BinTree.mirror_count (t : BinTree α) :
     t.mirror.count = t.count := by

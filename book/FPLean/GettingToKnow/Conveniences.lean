@@ -125,7 +125,7 @@ def unzip : List (α × β) → List α × List β
     (x :: (unzip xys).fst, y :: (unzip xys).snd)
 ```
 
-残念ながら、このコードには問題があります: これは必要以上に遅いのです。ペアのリストの各要素が2回の再帰呼び出しを行うため、この関数には指数関数的な時間がかかります。しかし、どちらの再帰呼び出しも結果は同じであるため、再帰呼び出しを2回行う必要はありません。
+残念ながら、このコードには問題があります：これは必要以上に遅いのです。ペアのリストの各要素が2回の再帰呼び出しを行うため、この関数には指数関数的な時間がかかります。しかし、どちらの再帰呼び出しも結果は同じであるため、再帰呼び出しを2回行う必要はありません。
 :::
 
 :::paragraph
@@ -247,7 +247,7 @@ Invalid match expression: This pattern contains metavariables:
   []
 ```
 
-これは {kw}`match` が受け取った検査対象の値の型を知る必要がありますが、その型が利用できなかったためです。「metavariable（メタ変数）」とはプログラムの未知の部分のことで、エラーメッセージでは {lit}`?m.XYZ` と書かれます。これについては {ref "polymorphism"}[「多相性」節] で解説しています。このプログラムでは、引数の型注釈が必要です。
+これは {kw}`match` が受け取った検査対象の値の型を知る必要がありますが、その型が利用できなかったためです。「metavariable（メタ変数）」とはプログラムの未知の部分のことで、エラーメッセージでは {lit}`?m.XYZ` と書かれます。これについては {ref "polymorphism"}[「多相性」節]で解説しています。このプログラムでは、引数の型注釈が必要です。
 :::
 
 :::paragraph
@@ -646,7 +646,7 @@ def Inline.string? (inline : Inline) : Option String :=
 tag := "positional-structure-arguments"
 %%%
 
-{ref "structures"}[「構造体」の節] では構造体の構築の仕方について2つの方法を紹介しました：
+{ref "structures"}[「構造体」の節]では構造体の構築の仕方について2つの方法を紹介しました：
  1. {anchorTerm pointCtor}`Point.mk 1 2` のようにコンストラクタを直接呼ぶ。
  2. {anchorTerm pointBraces}`{ x := 1, y := 2 }` のように括弧記法を使う。
 
@@ -703,5 +703,5 @@ failed to synthesize instance of type class
 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 ```
 
-これは、関数を文字列に変換する標準的な方法がないからです。コンパイラは、さまざまな型の式を評価した結果を表示する方法を記述したテーブルを保持しています。それと同様に、さまざまな型の値を文字列に変換する方法を記述したテーブルも保持しています。{lit}`failed to synthesize instance` というメッセージは Lean コンパイラがこのテーブルの中から指定された型の要素を見つけられなかったことを意味します。この仕組みや、テーブルに新しい要素を追加する方法については、{ref "type-classes"}[型クラス] の章でより詳しく説明します。
+これは、関数を文字列に変換する標準的な方法がないからです。コンパイラは、さまざまな型の式を評価した結果を表示する方法を記述したテーブルを保持しています。それと同様に、さまざまな型の値を文字列に変換する方法を記述したテーブルも保持しています。{lit}`failed to synthesize instance` というメッセージは Lean コンパイラがこのテーブルの中から指定された型の要素を見つけられなかったことを意味します。この仕組みや、テーブルに新しい要素を追加する方法については、{ref "type-classes"}[型クラス]の章でより詳しく説明します。
 :::

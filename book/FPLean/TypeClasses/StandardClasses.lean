@@ -73,7 +73,7 @@ tag := "arithmetic-classes"
 tag := "bitwise-classes"
 %%%
 
-Lean には型クラスを使用してオーバーロードされる標準のビット演算子がたくさんあります。例えば固定幅の型に対するインスタンスとして、{anchorTerm UInt8}`UInt8` や {anchorTerm UInt16}`UInt16` 、{anchorTerm UInt32}`UInt32` 、{anchorTerm UInt64}`UInt64` 、{anchorTerm USize}`USize` などがあります。最後のものは実行環境の1文字に対応するサイズで、通常は32ビットか64ビットです。以下のビット演算子がオーバーロードされています：
+Lean には、型クラスを使ってオーバーロードされた標準的なビット演算子がいくつも含まれています。{anchorTerm UInt8}`UInt8`、{anchorTerm UInt16}`UInt16`、{anchorTerm UInt32}`UInt32`、{anchorTerm UInt64}`UInt64`、{anchorTerm USize}`USize` などの固定幅型のインスタンスがあります。後者は現在のプラットフォームでのワードのサイズで、通常は 32 ビットまたは 64 ビットです。次のビット演算子がオーバーロードされています。
 
 :::table +header
 *
@@ -301,7 +301,7 @@ instance [Hashable α] : Hashable (BinTree α) where
 tag := "deriving-standard-classes"
 %%%
 
-{moduleName}`BEq` や {moduleName}`Hashable` のようなクラスのインスタンスを手作業で実装するのは非常に面倒です。Lean には_インスタンス導出_（instance deriving）と呼ばれる機能があります。この機能により、コンパイラが自動的に多くの型クラスに対して行儀のよい（well-behaved）インスタンスを構築することができます。実は、{ref "polymorphism"}[多相性に関する最初の節] の {anchorName Firewood (module:=Examples.Intro)}`Firewood` の定義にある {anchorTerm Firewood (module := Examples.Intro)}`deriving Repr` というフレーズはインスタンス導出の一例です。
+{moduleName}`BEq` や {moduleName}`Hashable` のようなクラスのインスタンスを手作業で実装するのは非常に面倒です。Lean には_インスタンス導出_（instance deriving）と呼ばれる機能があります。この機能により、コンパイラが自動的に多くの型クラスに対して行儀のよい（well-behaved）インスタンスを構築することができます。実は、{ref "polymorphism"}[多相性に関する最初の節]の {anchorName Firewood (module:=Examples.Intro)}`Firewood` の定義にある {anchorTerm Firewood (module := Examples.Intro)}`deriving Repr` というフレーズはインスタンス導出の一例です。
 
 インスタンスは2つの方法で導出することができます。1つ目は構造体や帰納型を定義する時です。この場合、型宣言の最後に {kw}`deriving` を追加し、その後にインスタンスを導出させるクラスの名前を追加します。すでに定義されている型の場合は、単独の {kw}`deriving` コマンドを使用することができます。{kw}`deriving instance`{lit}` C1, C2, ... `{kw}`for`{lit}` T` と書くことで、{lit}`T` 型に対して {lit}`C1, C2, ...` のインスタンスを後から導出させることができます。
 

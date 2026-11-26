@@ -79,7 +79,7 @@ tag := "asking-a-question"
 ```
 
 :::paragraph
-次の行 {anchor line5}`let name := input.dropEndWhile Char.isWhitespace` は {kw}`let` 文です。このプログラムの他の {kw}`let` 文とは異なり、{anchorTerm line4}`←` ではなく {anchorTerm block5}`:=` を使用しています。これは、式が評価されるものの、その結果の値は {moduleTerm}`IO` アクションである必要はなく、実行もされないことを意味します。今回の場合、{moduleName}`String.dropEndWhile` は文字列と {ref "string-matching"}[パターン] を受け取り、パターンに一致する部分文字列を末尾から全て削除した {tech}[文字列スライス] を返します。例えば、
+次の行 {anchor line5}`let name := input.dropEndWhile Char.isWhitespace` は {kw}`let` 文です。このプログラムの他の {kw}`let` 文とは異なり、{anchorTerm line4}`←` ではなく {anchorTerm block5}`:=` を使用しています。これは、式が評価されるものの、その結果の値は {moduleTerm}`IO` アクションである必要はなく、実行もされないことを意味します。今回の場合、{moduleName}`String.dropEndWhile` は文字列と {ref "string-matching"}[パターン]を受け取り、パターンに一致する部分文字列を末尾から全て削除した {tech}[文字列スライス]を返します。例えば、
 
 ```anchorTerm dropBang (module := Examples.HelloWorld)
 #eval "Hello!!!".dropEndWhile (· == '!')

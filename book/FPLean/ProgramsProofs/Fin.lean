@@ -30,7 +30,7 @@ Lean は {anchorName Fin}`Fin` の値を数値として便利に使うために 
 
 与えた数値がその範囲より大きい場合に {anchorName sundries}`OfNat` インスタンスは失敗ではなく範囲の値によるその値の剰余の {anchorName Fin}`Fin` を返します。つまり {anchorTerm finOverflow}`#eval (45 : Fin 10)` はコンパイルエラーにならずに {anchorInfo finOverflow}`5` となります。
 
-戻り値の型において、見つかったインデックスとして返される {anchorName Fin}`Fin` はそれが見つかったデータ構造との関連をより明確にします。{ref "proving-termination"}[前節] での {anchorName ArrayFind}`Array.find` はその有効性に関する情報が失われているため、そのインデックスを使って配列検索がすぐには実行できません。より具体的な型によって、プログラムを著しく複雑にすることなく使用できる値が返されます：
+戻り値の型において、見つかったインデックスとして返される {anchorName Fin}`Fin` はそれが見つかったデータ構造との関連をより明確にします。{ref "proving-termination"}[前節]での {anchorName ArrayFind}`Array.find` はその有効性に関する情報が失われているため、そのインデックスを使って配列検索がすぐには実行できません。より具体的な型によって、プログラムを著しく複雑にすることなく使用できる値が返されます：
 
 ```anchor ArrayFindHelper
 def findHelper (arr : Array α) (p : α → Bool) (i : Nat) :

@@ -19,7 +19,7 @@ file := "Arrays-and-Termination"
 効率的なコードを書くためには、適切なデータ構造を選択することが重要です。連結リストには利点があります：アプリケーションによっては、リストの末尾を共有できることが非常に重要な場合もあります。しかし、可変長のシーケンシャルなデータコレクションを使用する場合、メモリのオーバーヘッドが少なく、局所性にも優れた配列の方が大体の場合において適しています。
 
 しかし、配列はリストに対して2つの欠点を持っています：
- 1. 配列はパターンマッチではなくインデックスによってアクセスされます。これにあたっては安全性を維持するために {ref "props-proofs-indexing"}[証明の義務] が課せられます。
+ 1. 配列はパターンマッチではなくインデックスによってアクセスされます。これにあたっては安全性を維持するために {ref "props-proofs-indexing"}[証明の義務]が課せられます。
  2. 配列全体を左から右に処理するループは末尾再帰関数ですが、呼び出すたびに減少する引数を持ちません。
 
 配列を効果的に使うには、配列のインデックスが範囲内にあることをLeanに証明する方法と、配列のインデックスが配列のサイズに到達した際にプログラムが終了することの証明の方法を知る必要があります。これらはどちらも命題の等式ではなく、不等式の命題を使って表現されます。
@@ -29,7 +29,7 @@ file := "Arrays-and-Termination"
 tag := "inequality"
 %%%
 
-型によって順序の概念が異なるため、不等式は {anchorName ordSugarClasses (module := Examples.Classes)}`LE` と {anchorName ordSugarClasses (module := Examples.Classes)}`LT` と呼ばれる2つの型クラスによって管理されています。{ref "equality-and-ordering"}[標準型クラス] の節での表は、これらのクラスが以下の構文とどのように関係しているかを説明します：
+型によって順序の概念が異なるため、不等式は {anchorName ordSugarClasses (module := Examples.Classes)}`LE` と {anchorName ordSugarClasses (module := Examples.Classes)}`LT` と呼ばれる2つの型クラスによって管理されています。{ref "equality-and-ordering"}[標準型クラス]の節での表は、これらのクラスが以下の構文とどのように関係しているかを説明します：
 
 :::table +header
 *
@@ -112,7 +112,7 @@ inductive True : Prop where
 inductive IsThree : Nat → Prop where
   | isThree : IsThree 3
 ```
-ここで使用されるメカニズムは {ref "column-pointers"}[{moduleName (module := Examples.DependentTypes.DB)}`HasCol` のような添字族] と同様ですが、結果として得られる型は利用可能なデータではなく証明可能な命題です。
+ここで使用されるメカニズムは {ref "column-pointers"}[{moduleName (module := Examples.DependentTypes.DB)}`HasCol` のような添字族]と同様ですが、結果として得られる型は利用可能なデータではなく証明可能な命題です。
 :::
 
 この述語を使って、3が本当に3であることを証明できます：
@@ -186,7 +186,7 @@ theorem three_plus_two_five : IsThree n → IsFive (n + 2) := by
   | isThree => constructor
 ```
 
-標準的な偽についての命題 {anchorName various}`False` はコンストラクタを持ちません。これによって偽を証明するために直接根拠を提供することは不可能になっています。{anchorName various}`False` の根拠を提供する唯一の方法は、仮定自体が不可能である場合です。これは {kw}`nomatch` を使って、到達不可能であることが型システムによってわかっているコードをマークすることができることと同様です。{ref "connectives"}[証明に関する最初の幕間] で説明したように、否定 {anchorTerm various}`Not A` は {anchorTerm various}`A → False` の略です。{anchorTerm various}`Not A` は {anchorTerm various}`¬A` と書くこともできます。
+標準的な偽についての命題 {anchorName various}`False` はコンストラクタを持ちません。これによって偽を証明するために直接根拠を提供することは不可能になっています。{anchorName various}`False` の根拠を提供する唯一の方法は、仮定自体が不可能である場合です。これは {kw}`nomatch` を使って、到達不可能であることが型システムによってわかっているコードをマークすることができることと同様です。{ref "connectives"}[証明に関する最初の休憩]で説明したように、否定 {anchorTerm various}`Not A` は {anchorTerm various}`A → False` の略です。{anchorTerm various}`Not A` は {anchorTerm various}`¬A` と書くこともできます。
 
 4は3ではありません：
 ```anchor fourNotThree0
@@ -240,7 +240,7 @@ inductive Nat.le (n : Nat) : Nat → Prop
 ```
 パラメータ {anchorName NatLe}`n` は小さい方の数であり、添字は {anchorName NatLe}`n` 以上となるはずの数です。両方の数値が等しい場合は {anchorName NatLe}`refl` コンストラクタを使用し、添字が {anchorName NatLe}`n` より大きい場合は {anchorName NatLe}`step` コンストラクタを使用します。
 
-根拠の観点からすると、$`n \leq k` の証明は $`n + d = m` となるような $`d` である数を見つけることから構成されます。Lean では、この証明は {anchorName leNames}`Nat.le.step` の $`d` についてのインスタンスでラップされた {anchorName leNames}`Nat.le.refl` コンストラクタから構成されます。各 {anchorName NatLe}`step` コンストラクタはその添字引数に1を加えるため、$`d` 回の {anchorName NatLe}`step` コンストラクタは大きい数に $`d` を加算します。例えば、4が7以下である根拠は {anchorName NatLe}`refl` を囲む3つの {anchorName NatLe}`step` で構成されます：
+根拠の観点からは、$`n \leq k` の証明とは、ある数 $`d` を見つけて $`n + d = m` が成り立つようにすることです。Lean では、この証明は {anchorName leNames}`Nat.le.refl` コンストラクタを $`d` 個の {anchorName leNames}`Nat.le.step` で包んだものになります。{anchorName NatLe}`step` コンストラクタはそれぞれインデックス引数に1を加えます。そのため、$`d` 個の {anchorName NatLe}`step` コンストラクタを重ねると、大きい方の数に $`d` が足されます。たとえば、4が7以下であるという根拠は、3つの {anchorName NatLe}`step` で {anchorName NatLe}`refl` を包んだものになります：
 
 ```anchor four_le_seven
 theorem four_le_seven : 4 ≤ 7 :=

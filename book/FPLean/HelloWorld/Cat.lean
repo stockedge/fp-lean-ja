@@ -31,7 +31,7 @@ Unix の標準ユーティリティである {lit}`cat` はいくつかのコマ
 tag := "example-cat-start"
 %%%
 
-{lit}`feline` 実装の最初のステップは、パッケージを作成し、コードをどのように整理するかを決めることです。今回の場合、プログラムは非常に簡単なので、すべてのコードは {lit}`Main.lean` に書きます。最初のステップは {lit}`lake new feline` を実行することです。Lakefile を編集してライブラリを削除し、生成されたライブラリコードとその参照を {lit}`Main.lean` も削除します。これが完了すると、{lit}`lakefile.toml` は次のようになります：
+{lit}`feline` を実装する最初のステップは、パッケージを作成し、コードの構成を決めることです。今回はプログラムが非常にシンプルなため、すべてのコードを {lit}`Main.lean` に配置します。まず、{lit}`lake new feline` を実行します。Lakefile を編集してライブラリを削除します。そして、生成されたライブラリコードを削除し、{lit}`Main.lean` からその参照を削除します。この作業が終わると、{lit}`lakefile.toml` の内容は次のようになります。
 
 ```plainFile "feline/1/lakefile.toml"
 name = "feline"
@@ -155,7 +155,7 @@ def process (exitCode : UInt32) (args : List String) : IO UInt32 := do
 tag := "example-cat-main"
 %%%
 
-最後のステップは　{anchorName main}`main` アクションを記述することです。以前の例とは異なり、{lit}`feline` の {anchorName main}`main` は関数です。Lean における {anchorName main}`main` には、次の3つの種類があります：
+最後のステップは {anchorName main}`main` アクションを記述することです。以前の例とは異なり、{lit}`feline` の {anchorName main}`main` は関数です。Lean における {anchorName main}`main` には、次の3つの種類があります：
  * {anchorTerm Names}`main : IO Unit` は、コマンドライン引数を読み取ることができず、常に終了コード {anchorTerm Names}`0` で成功を示すプログラムに対応します。
  * {anchorTerm Names}`main : IO UInt32` は、C 言語の {c}`int main(void)` に対応し、引数をとらず終了コードを返します。
  * 引数を取り、成功または失敗を知らせるプログラムでは、{anchorTerm Names}`main : List String → IO UInt32` は C言語の {c}`int main(int argc, char **argv)` に相当します。

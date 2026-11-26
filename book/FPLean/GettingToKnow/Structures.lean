@@ -119,20 +119,20 @@ def origin : Point := { x := 0.0, y := 0.0 }
 ```
 
 :::paragraph
-ドット記法は、構造体を引数に取る関数を定義するために使用できます。例えば、各座標の値を加算することによって、点の加算を行うことを考えます。次のようになるべきです:
+これを使って、構造体を引数に取る関数を定義できます。たとえば、点の加算は、元の座標の値を足し合わせて行います。次のようになるはずです：
 
 ```anchorTerm addPointsEx
 #eval addPoints { x := 1.5, y := 32 } { x := -8, y := 0.2 }
 ```
 
-は次の文字列を返し、
+次の結果を出力します。
 
 ```anchorInfo addPointsEx
 { x := -6.500000, y := 32.200000 }
 ```
 :::
 
-この関数は、{anchorName addPoints}`p1` と {anchorName addPoints}`p2` と呼ばれる2つの {anchorName Point}`Point` 型の項を引数に取ります。そして返される点は、{anchorName addPoints}`p1` と {anchorName addPoints}`p2` の両方の {anchorName addPoints}`x`、{anchorName addPoints}`y` 成分に依存しています:
+この関数は、{anchorName addPoints}`p1` と {anchorName addPoints}`p2` と呼ばれる2つの {anchorName Point}`Point` 型の項を引数に取ります。そして返される点は、{anchorName addPoints}`p1` と {anchorName addPoints}`p2` の両方の {anchorName addPoints}`x`、{anchorName addPoints}`y` 成分に依存しています：
 
 ```anchor addPoints
 def addPoints (p1 : Point) (p2 : Point) : Point :=
@@ -178,7 +178,7 @@ def origin3D : Point3D := { x := 0.0, y := 0.0, z := 0.0 }
 #check { x := 0.0, y := 0.0 }
 ```
 
-は次のようなエラーになります:
+は次のようなエラーになります：
 
 ```anchorError originNoType
 invalid {...} notation, expected type is not known
@@ -223,21 +223,21 @@ def zeroX (p : Point) : Point :=
 
 しかし、この実装の仕方には欠点があります。まず、構造体に新しいフィールドを追加するとき、フィールドを更新しているすべての個所を修正しなければならず、保守が困難になります。第2に、構造体に同じ型のフィールドが複数含まれている場合、コピー&ペーストのコーディングによってフィールドの内容を重複させてしまったり、入れ替えてしまったりする現実的なリスクがあります。最後に、定型文を書かなければならないのでプログラムが長くなってしまいます。
 
-Lean には、構造体の一部のフィールドだけを置換し、他はそのままにするための便利な構文があります。構造体を初期化する際に {kw}`with` キーワードを付けることです。{kw}`with` の後に現れるフィールドだけが更新されます。例として、 {anchorName zeroX}`zeroX` を更新対象の {anchorName Point}`x` の値だけで書くことができます:
+Lean には、構造体の一部のフィールドを置き換え、残りをそのままにする便利な構文があります。これには、構造体の初期化で {kw}`with` キーワードを使います。変更しないフィールドの元になる値は {kw}`with` の前に書き、新しいフィールドはその後に書きます。たとえば、{anchorName zeroX}`zeroX` は新しい {anchorName Point}`x` の値だけで書けます：
 
 ```anchor zeroX
 def zeroX (p : Point) : Point :=
   { p with x := 0 }
 ```
 
-この構造体を更新する構文は、既存の値は変更しておらず、既存の値とフィールドの一部を共有する新しい値を生成しているということに注意してください。{anchorName fourAndThree}`fourAndThree` という点を考えます:
+この構造体を更新する構文は、既存の値は変更しておらず、既存の値とフィールドの一部を共有する新しい値を生成しているということに注意してください。{anchorName fourAndThree}`fourAndThree` という点を考えます：
 
 ```anchor fourAndThree
 def fourAndThree : Point :=
   { x := 4.3, y := 3.4 }
 ```
 
-それを評価し、{anchorName zeroX}`zeroX` を使って更新された値を評価し、再びそれを評価してみると、元の値が得られます:
+それを評価し、{anchorName zeroX}`zeroX` を使って更新された値を評価し、再びそれを評価してみると、元の値が得られます：
 
 ```anchorTerm fourAndThreeEval
 #eval fourAndThree
@@ -333,7 +333,7 @@ Point.y : Point → Float
 ```
 
 
-実際、構造体を作る中括弧による構文が舞台裏で構造体のコンストラクタを呼ぶように、 戦術の {anchorName addPoints}`addPoints` の定義における {anchorName addPoints}`x` は変換されてアクセサ {anchorName addPoints}`x` を呼び出します。つまり、{anchorTerm originx}`#eval origin.x` と {anchorTerm originx1}`#eval Point.x origin` の結果は等しく、次が得られます。
+実際、波括弧を使った構造体の構築構文は、裏で構造体のコンストラクタの呼び出しに変換されます。{anchorName addPoints}`x` という構文も、先ほどの {anchorName addPoints}`addPoints` の定義では同様に {anchorName addPoints}`x` アクセサの呼び出しに変換されます。つまり、{anchorTerm originx}`#eval origin.x` と {anchorTerm originx1}`#eval Point.x origin` はどちらも以下を返します。
 
 ```anchorInfo originx1
 0.000000

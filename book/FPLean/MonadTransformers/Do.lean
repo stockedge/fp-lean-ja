@@ -519,14 +519,14 @@ def parallelLoop := do
 (rowan, c)
 ```
 
-多くのデータ構造は、{anchorName ForInIOAllLessThan}`ForIn` 型クラスの拡張バージョンを実装しています。このバージョンでは、要素がコレクションから取り出されたという証拠がループ本体に追加されます。これらを使うには、要素の名前の前に証拠の名前を指定します。この関数は、配列のすべての要素をインデックスとともに出力します。また、証拠 {anchorName printArray}`h` により、コンパイラは配列の参照がすべて安全であると判断できます：
+多くのデータ構造は、{anchorName ForInIOAllLessThan}`ForIn` 型クラスの拡張バージョンを実装しています。このバージョンでは、要素がコレクションから取り出されたという根拠がループ本体に追加されます。これらを使うには、要素の名前の前に根拠の名前を指定します。この関数は、配列のすべての要素をインデックスとともに出力します。また、根拠 {anchorName printArray}`h` により、コンパイラは配列の参照がすべて安全であると判断できます：
 
 ```anchor printArray
 def printArray [ToString α] (xs : Array α) : IO Unit := do
   for h : i in 0...xs.size do
     IO.println s!"{i}:\t{xs[i]}"
 ```
-この例では、{anchorName printArray}`h` は {anchorTerm printArrayEv}`i ∈ 0...xs.size` という証拠です。そして、{anchorTerm printArrayEv}`xs[i]` が安全かどうかを調べるタクティクは、これを {anchorTerm printArrayEv}`i < xs.size` という証拠に変換できます。
+この例では、{anchorName printArray}`h` は {anchorTerm printArrayEv}`i ∈ 0...xs.size` という根拠です。そして、{anchorTerm printArrayEv}`xs[i]` が安全かどうかを調べるタクティクは、これを {anchorTerm printArrayEv}`i < xs.size` という根拠に変換できます。
 
 # 可変変数
 %%%

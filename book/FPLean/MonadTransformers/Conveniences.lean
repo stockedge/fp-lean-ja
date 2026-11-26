@@ -72,7 +72,7 @@ def spam : IO Unit := do
 ```
 {kw}`repeat` ループは {kw}`for` ループと同じように {kw}`break` と {kw}`continue` をサポートしています。
 
-{ref "streams"}[{lit}`feline` の実装] における {anchorName dump (module := FelineLib)}`dump` 関数は再帰関数を使って永遠に実行していました：
+{ref "streams"}[{lit}`feline` の実装]における {anchorName dump (module := FelineLib)}`dump` 関数は再帰関数を使って永遠に実行していました：
 ```anchor dump (module := FelineLib)
 partial def dump (stream : IO.FS.Stream) : IO Unit := do
   let buf ← stream.read bufsize

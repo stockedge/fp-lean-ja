@@ -16,7 +16,7 @@ file := "A-Monad-Construction-Kit"
 %%%
 
 {anchorName m}`ReaderT` だけが便利なモナド変換子ではありません。本節では、さらに多くの変換子について説明します。各モナド変換子は以下のように構成されています：
- 1. モナドを引数に取る定義もしくはデータ型 {anchorName general}`T` 。これは {anchorTerm general}`(Type u → Type v) → Type u → Type v` のような型を持ちますが、モナドの前に別で引数を受け取ることもできます。
+ 1. モナドを引数に取る定義もしくはデータ型 {anchorName general}`T`。これは {anchorTerm general}`(Type u → Type v) → Type u → Type v` のような型を持ちますが、モナドの前に別で引数を受け取ることもできます。
  2. {anchorTerm general}`Monad m` のインスタンスに依存した {anchorTerm general}`T m` の {anchorName general}`Monad` インスタンス。これにより変換されたモナドをモナドとして使うことができます。
  3. 任意のモナド {anchorName general}`m` に対して {anchorTerm general}`m α` 型のアクションを {anchorTerm general}`T m α` 型のアクションに変換する {anchorName general}`MonadLift` インスタンス。これにより、変換後のモナドでベースとなったモナドのアクションを使用できるようになります。
 

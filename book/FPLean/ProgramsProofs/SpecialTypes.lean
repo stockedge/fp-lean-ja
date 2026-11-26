@@ -95,6 +95,6 @@ file := "Special-Types"
 tag := "runtime-special-types-exercise"
 %%%
 
-{ref "positive-numbers"}[{anchorName Pos (module := Examples.Classes)}`Pos` の定義] はLeanが {anchorName all}`Nat` を効率的な型にコンパイルすることを利用していません。実行時において、これは本質的に連結リストとなってしまいます。別の方法として、{ref "subtypes"}[部分型に関する最初の節] で説明したように、Leanの高速な {anchorName all}`Nat` 型を内部で使用できるようにする部分型を定義することができます。実行時にはこの証明は消去されます。結果の構造体はたった一つのデータフィールドを持つため、これは {anchorName Pos (module := Examples.Classes)}`Pos` の新しい表現が {anchorName all}`Nat` の表現と同じであることを意味します。
+{ref "positive-numbers"}[{anchorName Pos (module := Examples.Classes)}`Pos` の定義]はLeanが {anchorName all}`Nat` を効率的な型にコンパイルすることを利用していません。実行時において、これは本質的に連結リストとなってしまいます。別の方法として、{ref "subtypes"}[部分型に関する最初の節]で説明したように、Leanの高速な {anchorName all}`Nat` 型を内部で使用できるようにする部分型を定義することができます。実行時にはこの証明は消去されます。結果の構造体はたった一つのデータフィールドを持つため、これは {anchorName Pos (module := Examples.Classes)}`Pos` の新しい表現が {anchorName all}`Nat` の表現と同じであることを意味します。
 
 定理 {anchorTerm all}`∀ {n k : Nat}, n ≠ 0 → k ≠ 0 → n + k ≠ 0` を証明したのちに、この {anchorName Pos (module := Examples.Classes)}`Pos` の新しい表現への {anchorName all}`ToString` と {anchorName all}`Add` のインスタンスを定義してください。その次に、必要な定理を証明しながら {anchorName all}`Mul` のインスタンスを定義してください。

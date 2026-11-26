@@ -56,11 +56,11 @@ inductive Nat where
   | succ (n : Nat) : Nat
 ```
 
-ここで、{anchorName NatNames}`zero` は0を表し、{anchorName NatNames}`succ` は他の数値の後続値を表します。{anchorName NatNames}`succ` の宣言で言及されている {anchorName Nat}`Nat` は、まさにこれから定義しようとしている {anchorName Nat}`Nat` 型です。後続値(Successor)は「1つ大きい」を意味するため、5の後続値は6、32,185の後続値は32,186です。この定義を使用すると、{anchorEvalStep four 1}`4` は {anchorEvalStep four 0}`Nat.succ (Nat.succ (Nat.succ (Nat.succ Nat.zero)))` として表されます。この定義は、名前が異なるだけで {anchorName even}`Bool` の定義に似ています。唯一の本当の違いは、{anchorName NatNames}`succ` の後に {anchorTerm Nat}`(n : Nat)` が続くことです。これは、コンストラクタ {anchorName NatNames}`succ` が {anchorName Nat}`n` という名前の {anchorName Nat}`Nat` 型の引数を取ることを指定します。名前 {anchorName NatNames}`zero` と {anchorName NatNames}`succ` は、その型と同名の名前空間内にあるため、それぞれ {anchorName NatNames}`Nat.zero` と {anchorName NatNames}`Nat.succ` として参照する必要があります。
+ここで、{anchorName NatNames}`zero` は0を表し、{anchorName NatNames}`succ` は他の数値の後者を表します。{anchorName NatNames}`succ` の宣言で言及されている {anchorName Nat}`Nat` は、まさにこれから定義しようとしている {anchorName Nat}`Nat` 型です。後者(Successor)は「1つ大きい」を意味するため、5の後者は6、32,185の後者は32,186です。この定義を使用すると、{anchorEvalStep four 1}`4` は {anchorEvalStep four 0}`Nat.succ (Nat.succ (Nat.succ (Nat.succ Nat.zero)))` として表されます。この定義は、名前が異なるだけで {anchorName even}`Bool` の定義に似ています。唯一の本当の違いは、{anchorName NatNames}`succ` の後に {anchorTerm Nat}`(n : Nat)` が続くことです。これは、コンストラクタ {anchorName NatNames}`succ` が {anchorName Nat}`n` という名前の {anchorName Nat}`Nat` 型の引数を取ることを指定します。名前 {anchorName NatNames}`zero` と {anchorName NatNames}`succ` は、その型と同名の名前空間内にあるため、それぞれ {anchorName NatNames}`Nat.zero` と {anchorName NatNames}`Nat.succ` として参照する必要があります。
 
 {anchorName Nat}`n` などの引数名は、Lean のエラーメッセージや数学で証明を行うときに提供されるフィードバックに出現することがあります。Lean には、引数を名前で指定するためのオプションの構文もあります。ただし、引数名が API に占める部分はあまり大きくないため、一般に引数名の選択は構造体のフィールド名の選択ほど重要ではありません。
 
-C# または Java では、{CSharp}`Nat` は次のように定義できます:
+C# または Java では、{CSharp}`Nat` は次のように定義できます：
 ```CSharp
 abstract class Nat {}
 class Zero : Nat {}
@@ -140,7 +140,7 @@ false
 
 
 :::paragraph
-ある自然数 $`n` の後続の数が $`n` より1大きい(つまり、$`n + 1` )のと同じように、ある数の前の数はその数より 1 小さな数です。{anchorName pred}`pred` をある {anchorName pred}`Nat` の前の数を見つける関数としたとき、次の例の結果は期待通りでしょう。
+ある自然数 $`n` の後者が $`n` より1大きい(つまり、$`n + 1` )のと同じように、ある数の前の数はその数より 1 小さな数です。{anchorName pred}`pred` をある {anchorName pred}`Nat` の前の数を見つける関数としたとき、次の例の結果は期待通りでしょう。
 
 ```anchor  predFive
 #eval pred 5
@@ -216,7 +216,7 @@ tag := "recursive-functions"
 定義しようとしている名前を参照する定義は、_再帰的定義_(recursive definitions)と呼ばれます。帰納的データ型は再帰的に書くことができます。実際、{anchorName Nat}`succ` は別の{anchorName Nat}`Nat` を要求するため、{anchorName Nat}`Nat` はそのようなデータ型の例です。再帰データ型は、いくらでも大きなデータを表すことができます。制限は使用可能なメモリなどの技術的要因だけです。データ型の定義時に自然数ごとに1つのコンストラクターを書き下すのが不可能であるのと同じく、可能なすべてのパターンマッチのケースを書き出すことも不可能です。
 
 :::paragraph
-再帰データ型は、再帰関数によって適切に補完されます。{anchorName even}`Nat` に対する単純な再帰関数の例として、引数が偶数かどうかをチェックする次のような関数を考えましょう。このとき、{anchorName even}`Nat.zero` は偶数です。このように、コードの非再帰分岐を_基底ケース_(base cases)と呼びます。奇数の後続は偶数であり、偶数の後続は奇数です。これは、{anchorName even}`Nat.succ` で作られた数は、その引数が偶数でない場合にのみ偶数であることを意味します。
+再帰データ型は、再帰関数によって適切に補完されます。{anchorName even}`Nat` に対する単純な再帰関数の例として、引数が偶数かどうかをチェックする次のような関数を考えましょう。このとき、{anchorName even}`Nat.zero` は偶数です。このように、コードの非再帰分岐を_基底ケース_(base cases)と呼びます。奇数の後者は偶数であり、偶数の後者は奇数です。これは、{anchorName even}`Nat.succ` で作られた数は、その引数が偶数でない場合にのみ偶数であることを意味します。
 
 ```anchor even
 def even (n : Nat) : Bool :=
@@ -228,10 +228,10 @@ def even (n : Nat) : Bool :=
 :::
 
 
-この思考パターンは、{anchorName even}`Nat` 上の再帰関数を記述する場合に典型的なものです。まず、{anchorName even}`Nat.zero` に対して何をすべきかを特定します。次に、任意の {anchorName even}`Nat` の結果をその後続に対する結果に変換する方法を決定し、この変換を再帰呼び出しの結果に適用します。このパターンは_構造的再帰_(structural recursion)と呼ばれます。
+この思考パターンは、{anchorName even}`Nat` 上の再帰関数を記述する場合に典型的なものです。まず、{anchorName even}`Nat.zero` に対して何をすべきかを特定します。次に、任意の {anchorName even}`Nat` の結果をその後者に対する結果に変換する方法を決定し、この変換を再帰呼び出しの結果に適用します。このパターンは_構造的再帰_(structural recursion)と呼ばれます。
 
 :::paragraph
-多くの言語とは異なり、Lean はデフォルトで、すべての再帰関数が最終的に基本ケースに到達することを保証します。プログラミングの観点から見ると、これにより偶発的な無限ループが排除されます。ただし、この機能は定理証明で特に重要です。定理証明では、無限ループが大きな問題を引き起こすからです。たとえば、Lean は同じ数に対して再帰的に自身を呼び出そうとするバージョンの {anchorName even}`even` は受け入れません。
+多くの言語とは異なり、Lean はデフォルトで、すべての再帰関数が最終的に基底ケースに到達することを保証します。プログラミングの観点から見ると、これにより偶発的な無限ループが排除されます。ただし、この機能は定理証明で特に重要です。定理証明では、無限ループが大きな問題を引き起こすからです。たとえば、Lean は同じ数に対して再帰的に自身を呼び出そうとするバージョンの {anchorName even}`even` は受け入れません。
 
 ```anchor evenLoops
 def evenLoops (n : Nat) : Bool :=
@@ -239,7 +239,7 @@ def evenLoops (n : Nat) : Bool :=
   | Nat.zero => true
   | Nat.succ k => not (evenLoops n)
 ```
-エラーメッセージには、再帰関数が常に基本ケースに到達するかどうかを(実際到達しないが故に) Lean が判断できなかったと書かれています。
+エラーメッセージには、再帰関数が常に基底ケースに到達するかどうかを(実際到達しないが故に) Lean が判断できなかったと書かれています。
 
 ```anchorError evenLoops
 fail to show termination for
@@ -256,7 +256,7 @@ well-founded recursion cannot be used, `evenLoops` does not take any (non-fixed)
 :::
 
 :::paragraph
-加算には2つの引数が必要ですが、パターンマッチする必要があるのはそのうちの1つだけです。数 $`n` に0を足した和は、$`n` そのものです。$`k` の後続数を $`n` に加えた和は、$`k` を $`n` に加えた結果の後続数です。
+加算には2つの引数が必要ですが、パターンマッチする必要があるのはそのうちの1つだけです。数 $`n` に0を足した和は、$`n` そのものです。$`k` の後者を $`n` に加えた和は、$`k` を $`n` に加えた結果の後者です。
 
 ```anchor plus
 def plus (n : Nat) (k : Nat) : Nat :=
@@ -328,7 +328,7 @@ def div (n : Nat) (k : Nat) : Nat :=
 :::
 
 :::paragraph
-2番目の引数が {anchorTerm div}`0` でない限り、このプログラムは常に基本ケースに向かって進むため、終了します。しかし、「ゼロに対する返り値を記述し、より小さい {anchorName div}`Nat` での結果をその後続の結果に変換するパターン」に従っていないため、構造的再帰ではありません。特に、関数の再帰呼び出しは、入力コンストラクタの引数ではなく、別の関数呼び出し(今回であれば引き算)の結果に適用されます。したがって、Lean は次のメッセージを表示してこの関数を拒否します。
+2番目の引数が {anchorTerm div}`0` でない限り、このプログラムは常に基底ケースに向かって進むため、終了します。しかし、「ゼロに対する返り値を記述し、より小さい {anchorName div}`Nat` での結果をその後者の結果に変換するパターン」に従っていないため、構造的再帰ではありません。特に、関数の再帰呼び出しは、入力コンストラクタの引数ではなく、別の関数呼び出し(今回であれば引き算)の結果に適用されます。したがって、Lean は次のメッセージを表示してこの関数を拒否します。
 
 ```anchorError div
 fail to show termination for

@@ -49,7 +49,7 @@ $ doug
 tag := "reader-io-implementation"
 %%%
 
-内部的には、{lit}`doug` はディレクトリ構造を再帰的に走査しながら設定値を下方に渡しています。この設定は2つのフィールドを含みます：{anchorName Config}`useASCII` はUnicodeの罫線素片とASCIIの縦棒とダッシュ文字のどちらを構造の表示に用いるかを決定し、{anchorName Config}`currentPrefix` は出力の各行の先頭につける文字列を保持します。カレントディレクトリが深くなるにつれて、そのディレクトリを接頭辞文字列に蓄積していきます。この設定値は以下の構造体です：
+内部では、{lit}`doug` はディレクトリ構造を再帰的にたどりながら、設定値を下位へ渡します。この設定には2つのフィールドがあります。{anchorName Config}`useASCII` では、構造を示すために Unicode の罫線文字を使うか、ASCII の縦線とダッシュ文字を使うかを決めます。また、{anchorName Config}`currentPrefix` には、出力の各行に前置する文字列が入ります。現在のディレクトリが深くなるにつれて、ディレクトリ内にいることを示すインジケータが前置文字列に蓄積されていきます。この設定は構造体です：
 
 ```anchor Config
 structure Config where
@@ -109,7 +109,7 @@ def toEntry (path : System.FilePath) : IO (Option Entry) := do
   | some name =>
     pure (some (if (← path.isDir) then .dir name else .file name))
 ```
-{anchorName names}`System.FilePath.components` はパスを、パスの区切り文字で分割した要素のリストに変換します。リストに最後の要素が無い（訳注：リストが空である）場合は、そのパスはルートディレクトリとなります。リストの最後の要素が特別なナビゲーションファイル（{lit}`.` や {lit}`..` ）である場合、このファイルは除外するべきです。それ以外の場合、ディレクトリとファイルは対応するコンストラクタでラップされます。
+{anchorName names}`System.FilePath.components` はパスを、パスの区切り文字で分割した要素のリストに変換します。リストに最後の要素が無い（リストが空である）場合は、そのパスはルートディレクトリとなります。リストの最後の要素が特別なナビゲーションファイル（{lit}`.` や {lit}`..` ）である場合、このファイルは除外するべきです。それ以外の場合、ディレクトリとファイルは対応するコンストラクタでラップされます。
 
 Leanのロジックにはディレクトリツリーが有限であることを知るすべはありません。実際に、システムによっては循環的なディレクトリ構造を構築することができます。したがって、{anchorName OldDirTree}`dirTree` は {kw}`partial` として宣言されています：
 
@@ -125,7 +125,7 @@ partial def dirTree (cfg : Config) (path : System.FilePath) : IO Unit := do
     doList (contents.qsort dirLT).toList fun d =>
       dirTree newConfig d.path
 ```
-{anchorName OldDirTree}`toEntry` の呼び出しは {ref "nested-actions"}[入れ子になったアクション] です。{kw}`match` のように矢印が他の意味を持ちえない位置では括弧を省略することができます。ファイル名がツリーの要素に対応していない場合（例えば {lit}`..` の場合）、{anchorName OldDirTree}`dirTree` は何もしません。ファイル名が通常のファイルを指している場合、{anchorName OldDirTree}`dirTree` は補助関数を呼び出して現在の設定値をもとにファイルを表示します。ファイル名がディレクトリを指している場合、補助関数を呼び出してディレクトリ名を表示し、その中身についてはディレクトリに入ったことを考慮して接頭辞を拡張した新しい設定のもとで再帰的に表示を行います。出力を決定的にするため、ディレクトリの内容は {anchorName compareEntries'}`dirLT` に従って比較され、ソートされます。
+{anchorName OldDirTree}`toEntry` の呼び出しは {ref "nested-actions"}[ネストされたアクション]です。{kw}`match` のように矢印が他の意味を持ちえない位置では括弧を省略することができます。ファイル名がツリーの要素に対応していない場合（例えば {lit}`..` の場合）、{anchorName OldDirTree}`dirTree` は何もしません。ファイル名が通常のファイルを指している場合、{anchorName OldDirTree}`dirTree` は補助関数を呼び出して現在の設定値をもとにファイルを表示します。ファイル名がディレクトリを指している場合、補助関数を呼び出してディレクトリ名を表示し、その中身についてはディレクトリに入ったことを考慮して接頭辞を拡張した新しい設定のもとで再帰的に表示を行います。出力を決定的にするため、ディレクトリの内容は {anchorName compareEntries'}`dirLT` に従って比較され、ソートされます。
 ```anchor compareEntries'
 def dirLT (e1 : IO.FS.DirEntry) (e2 : IO.FS.DirEntry) : Bool :=
   e1.fileName < e2.fileName
@@ -180,7 +180,7 @@ tag := "reader-io-custom-monad"
 
 この実装で {lit}`doug` は動作してくれますが、手動で設定値を渡すのは冗長でエラーになりやすいです。例えば、間違った設定値が渡され、ディレクトリを掘りながら設定値が伝播してしまうことを型システムは捕捉してくれません。リーダモナドの作用によって、手動で上書きしない限り同じ設定値がすべての再帰呼び出しに渡されることが保証されます。これによってコードの冗長性が緩和されます。
 
-{anchorName ConfigIO}`Config` についてのリーダでもある {anchorName ConfigIO}`IO` モナドを作成するには、まず {ref "custom-environments"}[評価器の例] のレシピに従って型とその {anchorName ConfigIO}`Monad` インスタンスを定義します：
+{anchorName ConfigIO}`Config` についてのリーダでもある {anchorName ConfigIO}`IO` モナドを作成するには、まず {ref "custom-environments"}[評価器の例]のレシピに従って型とその {anchorName ConfigIO}`Monad` インスタンスを定義します：
 
 ```anchor ConfigIO
 def ConfigIO (α : Type) : Type :=
@@ -208,7 +208,7 @@ def ConfigIO.run (action : ConfigIO α) (cfg : Config) : IO α :=
 def currentConfig : ConfigIO Config :=
   fun cfg => pure cfg
 ```
-これは {ref "custom-environments"}[評価器の例] での {anchorName Reader (module := Examples.Monads.Class)}`read` とよく似ていますが、ここでは値を返すにあたって直接ではなく {anchorName ConfigIO}`IO` の {anchorName ConfigIO}`pure` を使用しています。ディレクトリに入ると再帰呼び出しのスコープで現在の設定が変更されるため、設定を上書きする方法が必要になります：
+これは {ref "custom-environments"}[評価器の例]での {anchorName Reader (module := Examples.Monads.Class)}`read` とよく似ていますが、ここでは値を返すにあたって直接ではなく {anchorName ConfigIO}`IO` の {anchorName ConfigIO}`pure` を使用しています。ディレクトリに入ると再帰呼び出しのスコープで現在の設定が変更されるため、設定を上書きする方法が必要になります：
 
 ```anchor locally
 def locally (change : Config → Config) (action : ConfigIO α) : ConfigIO α :=
@@ -222,7 +222,7 @@ def runIO (action : IO α) : ConfigIO α :=
   fun _ => action
 ```
 
-これらのコンポーネントを使うことで、{anchorName MedShowFileDir}`showFileName` と {anchorName MedShowFileDir}`showDirName` は {anchorName ConfigIO}`ConfigIO` モナドを通じて暗黙の設定引数を受け取るように更新することができます。設定を取得するには {ref "nested-actions"}[ネストされたアクション] を使用し、{anchorName MedShowFileDir}`IO.println` の呼び出しを実際に実行するには {anchorName runIO}`runIO` を使用します。
+これらのコンポーネントを使うことで、{anchorName MedShowFileDir}`showFileName` と {anchorName MedShowFileDir}`showDirName` は {anchorName ConfigIO}`ConfigIO` モナドを通じて暗黙の設定引数を受け取るように更新することができます。設定を取得するには {ref "nested-actions"}[ネストされたアクション]を使用し、{anchorName MedShowFileDir}`IO.println` の呼び出しを実際に実行するには {anchorName runIO}`runIO` を使用します。
 
 ```anchor MedShowFileDir
 def showFileName (file : String) : ConfigIO Unit := do
@@ -343,7 +343,7 @@ instance [Monad m] : Monad (ReaderT ρ m) where
 class MonadLift (m : Type u → Type v) (n : Type u → Type w) where
   monadLift : {α : Type u} → m α → n α
 ```
-{anchorName MyMonadLift}`monadLift` メソッドはモナド {anchorName MyMonadLift}`m` をモナド {anchorName MyMonadLift}`n` へ変換します。このプロセスは埋め込まれたモナドのアクションをその外側のモナドのアクションに変換することから「持ち上げ（lifting）」と呼ばれます。今回の場合、{anchorName ConfigIO}`IO` から　{anchorTerm ReaderTConfigIO}`ReaderT Config IO` への「持ち上げ」に用いられますが、このインスタンスは_どんな_内部のモナド {anchorName MonadLiftReaderT}`m` に対して機能します：
+{anchorName MyMonadLift}`monadLift` メソッドはモナド {anchorName MyMonadLift}`m` をモナド {anchorName MyMonadLift}`n` へ変換します。このプロセスは埋め込まれたモナドのアクションをその外側のモナドのアクションに変換することから「持ち上げ（lifting）」と呼ばれます。今回の場合、{anchorName ConfigIO}`IO` から {anchorTerm ReaderTConfigIO}`ReaderT Config IO` への「持ち上げ」に用いられますが、このインスタンスは_どんな_内部のモナド {anchorName MonadLiftReaderT}`m` に対して機能します：
 
 ```anchor MonadLiftReaderT
 instance : MonadLift m (ReaderT ρ m) where
@@ -395,7 +395,7 @@ partial def dirTree (path : System.FilePath) : ConfigIO Unit := do
 {anchorName locally}`locally` を {anchorName readerTDirTree}`withReader` に置き換えた以外は、以前のものと同じです。
 
 
-カスタムの {anchorName ConfigIO}`ConfigIO` 型を {anchorName MonadMyReaderT}`ReaderT` 型に置き換えても、この節のコード量はそこまで大幅には減りませんでした。しかし、標準ライブラリのコンポーネントを使用してコードを書き直すことには長期的な利点があります。まず {anchorName MyReaderT}`ReaderT` について知っている読者は {anchorName ConfigIO}`ConfigIO` の {anchorName ConfigIO}`Monad` インスタンスをモナドそのものの意味から逆算してじっくり時間をかけて理解する必要がありません。そのため理解が容易になります。次に、モナドにさらなる作用（各ディレクトリ内のファイルをカウントして最後にカウントを表示する状態の作用など）を追加する場合、ライブラリで提供されているモナド変換子と {anchorName MonadLiftReaderT}`MonadLift` インスタンスがうまく連携して動くため、コードの変更量がはるかに少なくなります。最後に、標準ライブラリにある型クラスたちを使うことで、モナド変換子の適用順などの細かいことを気にすることなく、様々なモナドで動作するように多相なコードを書くことができます。一部の関数がどのモナドでも動作するように、関数がある種の状態や例外などの任意のモナドに対して、それらの具体的なモナドが状態や例外を提供する_方法_を具体的に記述することなく動作することができます。
+この節では、自前の {anchorName ConfigIO}`ConfigIO` 型を {anchorName MonadMyReaderT}`ReaderT` に置き換えても、コードの行数はそれほど減りませんでした。しかし、標準ライブラリの構成要素を使ってコードを書き直すと、長期的な利点が得られます。まず、{anchorName MyReaderT}`ReaderT` を知っている読者は、{anchorName ConfigIO}`Monad` の {anchorName ConfigIO}`ConfigIO` 用インスタンスを理解してモナド自体の意味をさかのぼるのに、時間をかける必要がありません。代わりに、自分の最初の理解に自信を持てます。次に、モナドにさらなる作用（たとえば各ディレクトリのファイル数を数えて最後に件数を表示する状態作用など）を追加する場合も、コードの変更がはるかに少なくて済みます。ライブラリが提供するモナド変換子と {anchorName MonadLiftReaderT}`MonadLift` インスタンスがうまく連携するからです。最後に、標準ライブラリに含まれる型クラスの集まりを使うと、さまざまなモナドで動作する多相コードを書けます。モナド変換子を適用した順序のような詳細を気にする必要もありません。任意のモナドで動作する関数があるのと同様に、特定の型の状態や特定の型の例外を提供する任意のモナドで動作する関数もあります。特定の具体的なモナドが状態や例外を提供する_方法_を、個別に記述する必要はありません。
 
 # 演習問題
 %%%
