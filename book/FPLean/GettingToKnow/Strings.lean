@@ -14,19 +14,16 @@ set_option verso.exampleProject "../examples"
 
 set_option verso.exampleModule "Examples.Strings"
 
-#doc (Manual) "Characters, Strings, and Slices" =>
+#doc (Manual) "文字・文字列・スライス" =>
 %%%
 tag := "chars-strings-slices"
 file := "Characters___-Strings___-and-Slices"
 %%%
 
-In Lean, strings contain Unicode text.
-Specifically, they are sequences of characters, and characters are Unicode code points.
-Strings are written in double quotes, and individual characters are written in single quotes.
-The type of strings is {anchorName names}`String` and the type of characters is {anchorName names}`Char`.
+Lean では、文字列は Unicode テキストを含みます。具体的には、文字列は文字の並びであり、文字は Unicode コードポイントです。文字列はダブルクォートで囲み、個々の文字はシングルクォートで囲んで記述します。文字列の型は {anchorName names}`String` で、文字の型は {anchorName names}`Char` です。
 
 :::paragraph
-Strings can be appended with the {anchorTerm helloWorld}`++` operator:
+文字列は {anchorTerm helloWorld}`++` 演算子で連結できます：
 ```anchor helloWorld
 #eval "Hello, " ++ "world"
 ```
@@ -34,7 +31,7 @@ Strings can be appended with the {anchorTerm helloWorld}`++` operator:
 "Hello, world"
 ```
 
-A character can be added to the end of a string using {anchorName pushExplicit}`String.push`:
+{anchorName pushExplicit}`String.push` を使うと、文字列の末尾に文字を追加できます：
 ```anchor pushExplicit
 #eval String.push "Hello" '!'
 ```
@@ -42,7 +39,7 @@ A character can be added to the end of a string using {anchorName pushExplicit}`
 "Hello!"
 ```
 
-This function can also be called using the {ref "behind-the-scenes"}[dot notation] that is used with structure accessors:
+この関数は、構造体のアクセサで使われる {ref "behind-the-scenes"}[ドット記法] でも呼び出せます：
 ```anchor push
 #eval "Hello".push '!'
 ```
@@ -52,75 +49,61 @@ This function can also be called using the {ref "behind-the-scenes"}[dot notatio
 :::
 
 
-# Slices
+# スライス
 %%%
 tag := "string-slices"
 %%%
 
-Strings are represented by their UTF-8 encoding as an array of bytes paired with a cached character count.
-This means that removing even a single character from a string can result in copying the remaining characters to a new string.
+文字列は、UTF-8エンコーディングのバイト配列と、キャッシュされた文字数の組で表現されます。そのため、文字列から1文字削除するだけでも、残りの文字が新しい文字列にコピーされることがあります。
 
-To allow string-processing code to be written from small, composable pieces, many string operations return {deftech}_string slices_, which are regions of some other string.
-String slices have the type {anchorName names}`String.Slice`.
-A slice contains a reference to a string along with the start and end positions of the slice, and multiple slices can share the same string.
-Operations such as dropping prefixes of strings return slices rather than allocating new strings, and large parts of the string API are also implemented for slices.
+小さく組み合わせ可能な部品で文字列処理のコードを書けるように、多くの文字列操作は {deftech}_文字列スライス_（string slices）を返します。文字列スライスは、別の文字列の一部の領域です。文字列スライスの型は {anchorName names}`String.Slice` です。スライスには、文字列への参照とスライスの開始位置・終了位置が含まれます。複数のスライスで同じ文字列を共有できます。文字列の前置を取り除くような操作では、新しい文字列を割り当てずにスライスを返します。文字列 API の大部分も、スライス向けに実装されています。
 
-Operations that return slices include {anchorName names}`String.trimAscii`, which returns a slice that drops leading and trailing space, tab, newline, and carriage return characters from a string; {anchorName names}`String.drop` and {anchorName names}`String.dropEnd`, which drop the specified number of characters from the start or end of a string; and {anchorName names}`String.dropWhile` and {anchorName names}`String.dropEndWhile`, which respectively remove all the characters that match a pattern from the beginning or end of a string.
-The patterns used to search in strings are distinct from those used for {ref "pattern-matching"}[pattern matching]; in the string API, they are function arguments that specify characters or specific substrings to match.
-The string slice API includes all the slice-producing string functions as well, which makes it possible to write string manipulations as a series of incremental steps without risking intermediate string copying.
+スライスを返す操作には次のようなものがあります。{anchorName names}`String.trimAscii` は、文字列の先頭と末尾からスペース・タブ・改行・復帰文字を取り除いたスライスを返します。{anchorName names}`String.drop` と {anchorName names}`String.dropEnd` は、文字列の先頭または末尾から指定された文字数を取り除きます。{anchorName names}`String.dropWhile` と {anchorName names}`String.dropEndWhile` は、パターンに一致するすべての文字を、それぞれ文字列の先頭または末尾から取り除きます。文字列の検索に使うパターンは、{ref "pattern-matching"}[パターンマッチ]で使うものとは相異なります。文字列 API では、パターンは一致させる文字や特定の部分文字列を指定する関数の引数です。文字列スライス API にも、スライスを生成する文字列関数がすべて含まれています。そのため、途中で文字列がコピーされる恐れなく、文字列操作を段階的な一連の手順として記述できます。
 
 :::paragraph
-This code removes characters from the beginning and end of a string without allocating an intermediate string:
+このコードは、中間の文字列を割り当てずに、文字列の先頭と末尾から文字を削除します：
 ```anchor copy
 #eval (("small tortoiseshell".drop 6).dropEnd 5).copy
 ```
 ```anchorInfo copy
 "tortoise"
 ```
-The function {anchorName names}`String.Slice.copy` returns a copy of the region of the underlying string that the slice indicates.
-The initial call to {anchorName names}`String.drop` returns a slice, and the call to {anchorName names}`String.Slice.dropEnd` returns an adjusted slice.
-The final call to {anchorName copy}`copy` creates a string once more.
+関数 {anchorName names}`String.Slice.copy` は、スライスが指す元の文字列の領域のコピーを返します。最初に {anchorName names}`String.drop` を呼び出すとスライスが返り、{anchorName names}`String.Slice.dropEnd` を呼び出すと調整されたスライスが返ります。最後に {anchorName copy}`copy` を呼び出すと、再び文字列が生成されます。
 :::
 
-Unlike strings, slices do not cache a character count.
-Because the UTF-8 encoding of characters may occupy multiple bytes, there's no efficient way to check the length of a string slice.
-However, checking whether it is empty can be accomplished with {anchorName names}`String.Slice.isEmpty`.
+文字列とは異なり、スライスは文字数をキャッシュしません。文字の UTF-8エンコーディングは複数バイトを占めることがあるため、文字列スライスの長さを効率的に調べる方法はありません。ただし、空かどうかは {anchorName names}`String.Slice.isEmpty` で確認できます。
 
-# Matching
+# マッチング
 %%%
 tag := "string-matching"
 %%%
 
 
-Functions that match parts of strings, such as {anchorName names}`String.dropWhile` and {anchorName names}`String.dropEndWhile`, are overloaded.
-They can be called with a variety of different _patterns_, each of which matches substrings in its own way.
+{anchorName names}`String.dropWhile` や {anchorName names}`String.dropEndWhile` のように文字列の一部と一致させる関数は、オーバーロードされています。さまざまな異なる_パターン_（pattern）を渡して呼び出すことができ、それぞれ独自の方法で部分文字列と一致させます。
 
 :::paragraph
-The pattern can be a character, in which case runs of the character are removed:
+パターンには文字を指定でき、その場合はその文字が連続する箇所が削除されます：
 ```anchor dropEndWhileChar
 #eval "red admiral".dropEndWhile 'l'
 ```
 ```anchorInfo dropEndWhileChar
 red admira
 ```
-The output is not in quotes because it is a string slice, and string slices are displayed without surrounding quotes.
-The pattern may also be a string, in which case runs of the complete string are removed:
+出力が引用符で囲まれていないのは、これが文字列スライスだからです。文字列スライスは前後に引用符を付けずに表示されます。パターンには文字列も指定でき、その場合は文字列全体が連続する箇所が削除されます：
 ```anchor dropWhileString
 #eval "the the butterfly".dropWhile "the "
 ```
 ```anchorInfo dropWhileString
 butterfly
 ```
-Incomplete matches are not removed:
+不完全な一致は削除されません：
 ```anchor dropWhileString2
 #eval ("a gray grayling".drop 2).dropWhile "gray "
 ```
 ```anchorInfo dropWhileString2
 grayling
 ```
-The pattern may also be a function that returns {anchorName names}`true` or {anchorName names}`false`.
-Characters are removed until the function returns {anchorName names}`false`.
-The slice is converted to a string in order to illustrate that the trailing space remains:
+パターンには、{anchorName names}`true` または {anchorName names}`false` を返す関数も指定できます。関数が {anchorName names}`false` を返すまで文字が削除されます。末尾のスペースが残っていることを示すため、スライスは文字列に変換されています：
 ```anchor dropEndWhileFun
 #eval ("red admiral".dropEndWhile Char.isAlpha).copy
 ```
@@ -135,11 +118,10 @@ The slice is converted to a string in order to illustrate that the trailing spac
 tag := "string-messages-you-may-meet"
 %%%
 
-The overloaded string-matching functions are implemented using features that are explained later in the book, namely {ref "type-classes"}[type classes] and {ref "dependent-types"}[dependent types].
-There are two error messages in particular that are useful to learn to read before learning about those features of Lean.
+オーバーロードされた文字列一致関数は、本書の後半で説明する機能、すなわち {ref "type-classes"}[型クラス] と {ref "dependent-types"}[依存型] を用いて実装されています。Lean のこれらの機能を学ぶ前に、読み方を覚えておくと特に役立つエラーメッセージが2つあります。
 
 :::paragraph
-Calling the functions without a pattern results in an error:
+パターンなしで関数を呼び出すと、エラーになります：
 ```anchor dropEndWhileNoArg
 #eval "red admiral".dropEndWhile
 ```
@@ -149,13 +131,12 @@ don't know how to synthesize implicit argument `ρ`
 context:
 ⊢ Type
 ```
-This error is stating that Lean can't determine which pattern type to use, because no pattern was provided.
-It can be fixed by providing a pattern.
+このエラーは、パターンが指定されていないため、使用するパターンの型を Lean が判別できないことを示しています。パターンを指定すれば修正できます。
 :::
 
 
 :::paragraph
-When the functions are called with an argument that isn't a valid pattern, there is a compile-time error:
+有効なパターンではない引数を渡して関数を呼び出すと、コンパイル時エラーが発生します：
 ```anchor dropEndWhileListArg
 #eval "12345abcde".dropEndWhile [12]
 ```
@@ -165,6 +146,5 @@ failed to synthesize instance of type class
 
 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 ```
-This error message means that {anchorName names}`String.dropEndWhile` is not overloaded for the pattern {anchorTerm dropEndWhileListArg}`[12]`.
-It can be fixed by providing a meaningful pattern, such as a function, character, or string.
+このエラーメッセージは、{anchorName names}`String.dropEndWhile` がパターン {anchorTerm dropEndWhileListArg}`[12]` に対してオーバーロードされていないことを意味します。関数・文字・文字列などの意味のあるパターンを指定すれば修正できます。
 :::

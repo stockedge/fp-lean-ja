@@ -69,10 +69,7 @@ ys : Vect α k
 tag := "definitional-equality"
 %%%
 
-In the definition of {anchorName appendL3}`plusL`, there is a pattern case {anchorTerm plusL}`0, k => k`.
-This applies in the length used in the first placeholder, so another way to write the underscore's type {anchorTerm moreNames}`Vect α (Nat.plusL 0 k)` is {anchorTerm moreNames}`Vect α k`.
-Similarly, {anchorName plusL}`plusL` contains a pattern case {anchorTerm plusL}`n + 1, k => plusL n k + 1`.
-This means that the type of the second underscore can be equivalently written {lit}`Vect α (plusL n✝ k + 1)`.
+{anchorName appendL3}`plusL` の定義には {anchorTerm plusL}`0, k => k` のパターンのケースがあります。これは最初のプレースホルダで使用されている長さに適用されるため、アンダースコアの型 {anchorTerm moreNames}`Vect α (Nat.plusL 0 k)` は {anchorTerm moreNames}`Vect α k` と別の書き方ができます。同様に、{anchorName plusL}`plusL` は {anchorTerm plusL}`n + 1, k => plusL n k + 1` というパターンのケースを含んでいます。つまり、2つ目のアンダースコアの型は {lit}`Vect α (plusL n✝ k + 1)` と書くことと等価です。
 
 裏で何が行われているかを明らかにするために、まず最初に {anchorName plusL}`Nat` の引数を明示的に記述します。これによってプログラム中で今や名前が明示的に書かれることになるため、ダガーのないエラーメッセージが得られます：
 ```anchor appendL3
@@ -232,7 +229,7 @@ has type
 but is expected to have type
   Vect α (Nat.plusR 0 k)
 ```
-This error is pointing out that {anchorTerm plusRinfo}`Nat.plusR 0 k` and {anchorName plusRinfo}`k` are _not_ definitionally equal.
+このエラーは {anchorTerm plusRinfo}`Nat.plusR 0 k` と {anchorName plusRinfo}`k` が定義上等しく_ない_ことを指摘しています。
 
 :::paragraph
 これは {anchorName plusR}`plusR` が次のような定義を持っているためです：
@@ -242,8 +239,7 @@ def Nat.plusR : Nat → Nat → Nat
   | n, 0 => n
   | n, k + 1 => plusR n k + 1
 ```
-Its pattern matching occurs on the _second_ argument, not the first argument, which means that the presence of the variable {anchorName plusRinfo}`k` in that position prevents it from reducing.
-{anchorName plusRinfo}`Nat.add` in Lean's standard library is equivalent to {anchorName plusRinfo}`plusR`, not {anchorName plusRinfo}`plusL`, so attempting to use it in this definition results in precisely the same difficulties:
+このパターンマッチは第1引数ではなく_第2_引数に対して行われるため、その位置に変数 {anchorName plusRinfo}`k` が存在すると簡約をすることができません。Lean の標準ライブラリにある {anchorName plusRinfo}`Nat.add` は {anchorName plusRinfo}`plusL` ではなく {anchorName plusRinfo}`plusR` と等価であるため、この定義でそれを使おうとすると全く同じ問題が起こります：
 ```anchor appendR4
 def appendR : (n k : Nat) → Vect α n → Vect α k → Vect α (n + k)
   | 0, k, .nil, ys => (_ : Vect α k)
@@ -271,12 +267,7 @@ tag := "propositional-equality"
 定義上の同値がこのように限定されている理由は、アルゴリズムによるチェックを可能にするためです。命題の同値はより機能が豊かですが、証明と称されるものが実際に証明であることを検証できたとしても、コンピュータは一般的に2つの式が命題的に等しいかどうかをチェックすることができません。定義上の同値と命題の同値の断絶は人間と機械の間の分業を表現しています：退屈極まりない等式は定義上の同値の一部として自動的にチェックされ、人間の頭脳は命題の同値で利用される興味深い問題に向けることができます。同様に、定義上の同値は型チェッカによって自動的に呼び出されますが、命題の同値は明確に呼びかけなければなりません。
 
 
-In {ref "props-proofs-indexing"}[Propositions, Proofs, and Indexing], some equality statements are proved using {tactic}`decide`.
-All of these equality statements are ones in which the propositional equality is in fact already a definitional equality.
-Typically, statements of propositional equality are proved by first getting them into a form where they are either definitional or close enough to existing proved equalities, and then using tools like {tactic}`decide` or {tactic}`simp` to take care of the simplified cases.
-The {tactic}`simp` tactic is quite powerful: behind the scenes, it uses a number of fast, automated tools to construct a proof.
-A simpler tactic called {kw}`rfl` specifically uses definitional equality to prove propositional equality.
-The name {kw}`rfl` is short for _reflexivity_, which is the property of equality that states that everything equals itself.
+{ref "props-proofs-indexing"}[「命題・証明・リストの添え字アクセス」] にて、いくつかの同値についての文が {tactic}`decide` を使って証明されました。これらの等式はすべて、命題の同値がすでに定義上の同値になっているものです。一般的に、命題の同値についての文を証明するには、まずそれらを定義上の同値か既存の証明済みの等式に近い形にします。その後、{tactic}`decide` や {tactic}`simp` のようなツールを使って単純化されたケースを処理します。{tactic}`simp` タクティクは非常に強力です：裏では、高速で自動化された多くのツールを使って証明を構築します。これよりはシンプルな {kw}`rfl` と呼ばれるタクティクは命題の同値を証明するために定義上の同値を使用します。{kw}`rfl` という名前は_反射律_（reflexivity）の略であり、すべてのものはそれ自身に等しいという同値についての性質です。
 
 {anchorName appendR}`appendR` の詰まりを解消するには、{anchorTerm plusR_zero_left1}`k = Nat.plusR 0 k` という証明が必要ですが、これは {anchorName plusR}`plusR` が第2引数の変数に着目しているため定義上の同値ではないのでした。これを計算させるためには {anchorName plusR_zero_left1}`k` を具体的なコンストラクタにしなければなりません。これはパターンマッチの仕事です。
 
@@ -306,9 +297,7 @@ def plusR_zero_left : (k : Nat) → k = Nat.plusR 0 k
 ```
 :::
 
-The second placeholder is a bit trickier.
-The expression {anchorTerm plusRStep}`Nat.plusR 0 k + 1` is definitionally equal to {anchorTerm plusRStep}`Nat.plusR 0 (k + 1)`.
-This means that the goal could also be written {anchorTerm plusR_zero_left4}`k + 1 = Nat.plusR 0 k + 1`:
+2番目のプレースホルダは少し厄介です。式 {anchorTerm plusRStep}`Nat.plusR 0 k + 1` は {anchorTerm plusRStep}`Nat.plusR 0 (k + 1)` と定義上同値です。これは、ゴールが {anchorTerm plusR_zero_left4}`k + 1 = Nat.plusR 0 k + 1` とも書けることを意味します：
 ```anchor plusR_zero_left4
 def plusR_zero_left : (k : Nat) → k = Nat.plusR 0 k
   | 0 => by rfl
@@ -333,7 +322,7 @@ def plusR_zero_left : (k : Nat) → k = Nat.plusR 0 k
 :::
 
 :::paragraph
-Because this is really a proof of a proposition, it should be declared as a {kw}`theorem`:
+これは実際には命題の証明なので、{kw}`theorem` として宣言すべきです：
 
 ```anchor plusR_zero_left_thm
 theorem plusR_zero_left : (k : Nat) → k = Nat.plusR 0 k
@@ -343,9 +332,7 @@ theorem plusR_zero_left : (k : Nat) → k = Nat.plusR 0 k
 ```
 :::
 
-Propositional equalities can be deployed in a program using the rightward triangle operator {anchorTerm appendRsubst}`▸`.
-Given an equality proof as its first argument and some other expression as its second, this operator replaces instances of one side of the equality with the other side of the equality in the second argument's type.
-In other words, the following definition contains no type errors:
+命題の同値は右向きの三角形の演算子 {anchorTerm appendRsubst}`▸` を使ってプログラムに導入することができます。同値の証明を第1引数に、他の式を第2引数に与えることで、この演算子は第2引数の型において等式の一方の辺のインスタンスをもう一方の辺に置き換えます。つまり、以下の定義には型エラーがありません：
 ```anchor appendRsubst
 def appendR : (n k : Nat) → Vect α n → Vect α k → Vect α (n.plusR k)
   | 0, k, .nil, ys => plusR_zero_left k ▸ (_ : Vect α k)
@@ -380,9 +367,7 @@ ys : Vect α k
 ```
 ここで、証明すべき文は {anchorTerm plusR_succ_left}`Nat.plusR (n + 1) k = Nat.plusR n k + 1` です。これは {anchorTerm appendRsubst}`▸` を使うことで {anchorTerm appendRsubst}`+ 1` を先頭に抜き出し、これによって {anchorName Vect}`cons` のインデックスと一致させることができます。
 
-The proof is a recursive function that pattern matches on the second argument to {anchorName appendR}`plusR`, namely {anchorName appendR5}`k`.
-This is because {anchorName appendR5}`plusR` itself pattern matches on its second argument, so the proof can “unstick” it through pattern matching, exposing the computational behavior.
-The skeleton of the proof is very similar to that of {anchorName appendR}`plusR_zero_left`:
+この証明は {anchorName appendR}`plusR` への第2引数、つまり {anchorName appendR5}`k` へのパターンマッチを行う再帰関数です。これは {anchorName appendR5}`plusR` 自身が第2引数でパターンマッチを行うためであり、証明はパターンマッチによってそれを「解消」し、計算の挙動を明らかにすることができます。この証明の骨格は {anchorName appendR}`plusR_zero_left` のものと非常によく似ています：
 ```anchor plusR_succ_left_0
 theorem plusR_succ_left (n : Nat) :
     (k : Nat) → Nat.plusR (n + 1) k = Nat.plusR n k + 1
@@ -428,9 +413,7 @@ def appendR : Vect α n → Vect α k → Vect α (n.plusR k)
 tag := "dependent-types-pros-and-cons"
 %%%
 
-Indexed families have an important property: pattern matching on them affects definitional equality.
-For example, in the {anchorName Vect}`nil` case in a {kw}`match` expression on a {anchorTerm Vect}`Vect`, the length simply _becomes_ {anchorTerm moreNames}`0`.
-Definitional equality can be very convenient, because it is always active and does not need to be invoked explicitly.
+添字族には重要な特性があります：これらへのパターンマッチは定義上の同値に影響を与えます。例えば、{anchorTerm Vect}`Vect` に対する {kw}`match` 式で {anchorName Vect}`nil` のケースにおいて、長さは単純に {anchorTerm moreNames}`0` に_なります_。定義上の同値はとても便利です。というのもこれはいつでも有効であり、明示的に呼び出す必要がないからです。
 
 しかし、依存型とパターンマッチによる定義上の同値の使用にはソフトウェア工学的に重大な欠点があります。まず第一に、関数は型の中で使用する用として特別に書かなければならず、型の中で便利に使用される関数では最も効率的なアルゴリズムを使用していない可能性があります。一度型の中で関数が使用されて公開されると、その実装はインタフェースの一部となり、将来のリファクタリングが困難になります。第二に、定義上の同値は時間がかかることがあります。2つの式が定義上同値であるかどうかをチェックするよう求められた時で問題の関数が複雑で抽象化のレイヤーが多い場合、Leanは大量のコードを実行する必要がある可能性が発生します。第三に、定義上の同値が失敗した時に得られるエラーメッセージは関数の内部的な用語で表現されるため、いつでも理解しやすいとは限りません。エラーメッセージに含まれる式の出所を理解するのは必ずしも容易ではありません。最後に、添字族と依存型関数のあつまりに自明でない不変量をエンコードすることはしばしば脆弱になります。関数の簡約についての挙動の公開によって便利な定義上の同値を提供しないことが判明した際に、システムの初期の定義を変更しなければならないことがよくあります。別の方法として、等式の証明の要求をプログラムにちりばめることもできますが、これは非常に扱いにくくなる可能性があります。
 
@@ -445,5 +428,5 @@ Definitional equality can be very convenient, because it is always active and do
 tag := "dependent-type-pitfalls-exercises"
 %%%
 
- * Using a recursive function in the style of {anchorName plusR_succ_left}`plusR_succ_left`, prove that for all {anchorName moreNames}`Nat`s {anchorName exercises}`n` and {anchorName exercises}`k`, {anchorTerm exercises}`n.plusR k = n + k`.
- * Write a function on {anchorName moreNames}`Vect` for which {anchorName plusR}`plusR` is more natural than {anchorName plusL}`plusL`, where {anchorName plusL}`plusL` would require proofs to be used in the definition.
+ * {anchorName plusR_succ_left}`plusR_succ_left` のスタイルの再帰関数を使って、すべての {anchorName moreNames}`Nat` {anchorName exercises}`n` と {anchorName exercises}`k` に対して {anchorTerm exercises}`n.plusR k = n + k` であることを証明してください。
+ * {anchorName moreNames}`Vect` 上の関数で {anchorName plusL}`plusL` よりも {anchorName plusR}`plusR` の方が自然であるものを書いてください。つまり {anchorName plusL}`plusL` ではその定義を用いた証明が必要となるようなものです。

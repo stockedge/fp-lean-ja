@@ -90,11 +90,9 @@ def main (args : List String) : IO UInt32 := do
     IO.eprintln usage
     pure 1
 ```
-{anchorName OldMain}`IO.eprintln` is a version of {anchorName OldShowFile}`IO.println` that outputs to standard error.
+{anchorName OldMain}`IO.eprintln` は、標準エラーに出力する {anchorName OldShowFile}`IO.println` のバージョンです。
 
-Not all paths should be shown in the directory tree.
-In particular, files named {lit}`.` or {lit}`..` should be skipped, as they are actually features used for navigation rather than files _per se_.
-Of those files that should be shown, there are two kinds: ordinary files and directories:
+すべてのパスがディレクトリツリーに表示されるべきではありません。特に、{lit}`.` や {lit}`..` という名前のファイルはスキップされるべきです。これらはファイル_そのもの_というより実際にはナビゲーションのための機能であるからです。表示されるべきファイルには、通常のファイルとディレクトリの2種類があります：
 
 ```anchor Entry
 inductive Entry where
@@ -127,11 +125,7 @@ partial def dirTree (cfg : Config) (path : System.FilePath) : IO Unit := do
     doList (contents.qsort dirLT).toList fun d =>
       dirTree newConfig d.path
 ```
-The call to {anchorName OldDirTree}`toEntry` is a {ref "nested-actions"}[nested action]—the parentheses are optional in positions where the arrow couldn't have any other meaning, such as {kw}`match`.
-When the filename doesn't correspond to an entry in the tree (e.g. because it is {lit}`..`), {anchorName OldDirTree}`dirTree` does nothing.
-When the filename points to an ordinary file, {anchorName OldDirTree}`dirTree` calls a helper to show it with the current configuration.
-When the filename points to a directory, it is shown with a helper, and then its contents are recursively shown in a new configuration in which the prefix has been extended to account for being in a new directory.
-The contents of the directory are sorted in order to make the output deterministic, compared according to {anchorName compareEntries'}`dirLT`.
+{anchorName OldDirTree}`toEntry` の呼び出しは {ref "nested-actions"}[入れ子になったアクション] です。{kw}`match` のように矢印が他の意味を持ちえない位置では括弧を省略することができます。ファイル名がツリーの要素に対応していない場合（例えば {lit}`..` の場合）、{anchorName OldDirTree}`dirTree` は何もしません。ファイル名が通常のファイルを指している場合、{anchorName OldDirTree}`dirTree` は補助関数を呼び出して現在の設定値をもとにファイルを表示します。ファイル名がディレクトリを指している場合、補助関数を呼び出してディレクトリ名を表示し、その中身についてはディレクトリに入ったことを考慮して接頭辞を拡張した新しい設定のもとで再帰的に表示を行います。出力を決定的にするため、ディレクトリの内容は {anchorName compareEntries'}`dirLT` に従って比較され、ソートされます。
 ```anchor compareEntries'
 def dirLT (e1 : IO.FS.DirEntry) (e2 : IO.FS.DirEntry) : Bool :=
   e1.fileName < e2.fileName
@@ -184,9 +178,7 @@ def doList [Applicative f] : List α → (α → f Unit) → f Unit
 tag := "reader-io-custom-monad"
 %%%
 
-While this implementation of {lit}`doug` works, manually passing the configuration around is verbose and error-prone.
-The type system will not catch it if the wrong configuration is passed downwards, for instance.
-A reader effect ensures that the same configuration is passed to all recursive calls, unless it is manually overridden, and it helps make the code less verbose.
+この実装で {lit}`doug` は動作してくれますが、手動で設定値を渡すのは冗長でエラーになりやすいです。例えば、間違った設定値が渡され、ディレクトリを掘りながら設定値が伝播してしまうことを型システムは捕捉してくれません。リーダモナドの作用によって、手動で上書きしない限り同じ設定値がすべての再帰呼び出しに渡されることが保証されます。これによってコードの冗長性が緩和されます。
 
 {anchorName ConfigIO}`Config` についてのリーダでもある {anchorName ConfigIO}`IO` モナドを作成するには、まず {ref "custom-environments"}[評価器の例] のレシピに従って型とその {anchorName ConfigIO}`Monad` インスタンスを定義します：
 
@@ -200,9 +192,7 @@ instance : Monad ConfigIO where
     let v ← result cfg
     next v cfg
 ```
-The difference between this {anchorName ConfigIO}`Monad` instance and the one for {anchorName Reader (module := Examples.Monads.Class)}`Reader` is that this one uses {kw}`do`-notation in the {anchorName ConfigIO}`IO` monad as the body of the function that {anchorName ConfigIO}`bind` returns, rather than applying {anchorName ConfigIO}`next` directly to the value returned from {anchorName ConfigIO}`result`.
-Any {anchorName ConfigIO}`IO` effects performed by {anchorName ConfigIO}`result` must occur before {anchorName ConfigIO}`next` is invoked, which is ensured by the {anchorName ConfigIO}`IO` monad's {anchorName ConfigIO}`bind` operator.
-{anchorName ConfigIO}`ConfigIO` is not universe polymorphic because the underlying {anchorName ConfigIO}`IO` type is also not universe polymorphic.
+この {anchorName ConfigIO}`Monad` インスタンスと {anchorName Reader (module := Examples.Monads.Class)}`Reader` のインスタンスの違いは、上記のインスタンスでは {anchorName ConfigIO}`result` から返された値に直接 {anchorName ConfigIO}`next` を適用するのではなく、{anchorName ConfigIO}`bind` が返す関数のボディとして {anchorName ConfigIO}`IO` モナドの {kw}`do` 記法を使用する点です。{anchorName ConfigIO}`result` によって発生する任意の {anchorName ConfigIO}`IO` の作用は {anchorName ConfigIO}`next` が呼び出される前に発生しなければなりませんが、これは {anchorName ConfigIO}`IO` モナドの {anchorName ConfigIO}`bind` 演算子によって保証されています。{anchorName ConfigIO}`ConfigIO` は宇宙多相ではありませんが、これはベースにした {anchorName ConfigIO}`IO` 型も宇宙多相ではないからです。
 
 {anchorName ConfigIO}`ConfigIO` アクションを実行するには設定値を与えてこのアクションを {anchorName ConfigIO}`IO` アクションに変換します：
 
@@ -242,8 +232,7 @@ def showDirName (dir : String) : ConfigIO Unit := do
   runIO (IO.println ((← currentConfig).dirName dir))
 ```
 
-In the new version of {anchorName MedDirTree}`dirTree`, the calls to {anchorName MedDirTree}`toEntry` and {anchorName MedDirTree}`readDir` are wrapped in {anchorName runIO}`runIO`.
-Additionally, instead of building a new configuration and then requiring the programmer to keep track of which one to pass to recursive calls, it uses {anchorName MedDirTree}`locally` to naturally delimit the modified configuration to only a small region of the program, in which it is the _only_ valid configuration:
+新しい {anchorName MedDirTree}`dirTree` では {anchorName MedDirTree}`toEntry` と {anchorName MedDirTree}`readDir` の呼び出しが {anchorName runIO}`runIO` でラップされています。さらに、新しい設定を構成してプログラマが再帰呼び出しに渡す設定を追跡する代わりに、{anchorName MedDirTree}`locally` を使用して変更された設定をそれが有効な設定_でしかない_ようにプログラムの小さな領域のみに自然に限定します：
 
 ```anchor MedDirTree
 partial def dirTree (path : System.FilePath) : ConfigIO Unit := do
@@ -274,20 +263,20 @@ def main (args : List String) : IO UInt32 := do
 
 このカスタムのモナドは設定値を手動で渡す場合に比べて多くの利点があります：
 
- 1. It is easier to ensure that configurations are passed down unchanged, except when changes are desired
- 2. The concern of passing the configuration onwards is more clearly separated from the concern of printing directory contents
- 3. As the program grows, there will be more and more intermediate layers that do nothing with configurations except propagate them, and these layers don't need to be rewritten as the configuration logic changes
+ 1. 変更が必要な場合を除き、設定が変更されずに受け渡されることを保証するのが容易
+ 2. 設定値を引き継ぐことと、ディレクトリの内容を表示することの関心事がより明確に分離される
+ 3. プログラムが巨大化するにつれて、設定値を伝播する以外は何もしない中間層がどんどん増えていく。また、設定値のロジックの変更があってもこれらのレイヤに対して修正を行う必要がない
 
 しかし、一方で明確なマイナス面もあります：
 
- 1. As the program evolves and the monad requires more features, each of the basic operators such as {anchorName locally}`locally` and {anchorName currentConfig}`currentConfig` will need to be updated
- 2. Wrapping ordinary {anchorName ConfigIO}`IO` actions in {anchorName runIO}`runIO` is noisy and distracts from the flow of the program
- 3. Writing monads instances by hand is repetitive, and the technique for adding a reader effect to another monad is a design pattern that requires documentation and communication overhead
+ 1. プログラムを改良し、モナドがより多くの機能を必要とするようになると、{anchorName locally}`locally` や {anchorName currentConfig}`currentConfig` などの基本的な演算子それぞれを更新する必要がある
+ 2. 通常の {anchorName ConfigIO}`IO` アクションを {anchorName runIO}`runIO` でラップするのは視認性が悪く、プログラムの流れを乱してしまう
+ 3. 手動でモナドのインスタンスを書くのは同じことの繰り返しである。リーダの作用を別のモナドに追加するテクニックは余分な文書化とコミュニケーションを要するデザインパターンである
 
 _モナド変換子_（monad transformer）と呼ばれるテクニックを使えば、これらすべての欠点を解決することができます。モナド変換子はモナドを引数に取り、新しいモナドを返します。モナド変換子の構成は以下の通りです：
- 1. A definition of the transformer itself, which is typically a function from types to types
- 2. A {anchorName ConfigIO}`Monad` instance that assumes the inner type is already a monad
- 3. An operator to “lift” an action from the inner monad to the transformed monad, akin to {anchorName runIO}`runIO`
+ 1. このモナド変換子自体の定義、これは通常型から型への関数
+ 2. 内側の型がすでにモナドであると仮定する {anchorName ConfigIO}`Monad` インスタンス
+ 3. 内側のモナドから変換後のモナドにアクションを「持ち上げる」演算子、これは {anchorName runIO}`runIO` に似ている
 
 # リーダを任意のモナドに付与する
 %%%
@@ -302,10 +291,9 @@ def ReaderT (ρ : Type u) (m : Type u → Type v) (α : Type u) :
   ρ → m α
 ```
 これの引数は以下です：
- * {anchorName MyReaderT}`ρ` is the environment that is accessible to the reader
- * {anchorName MyReaderT}`m` is the monad that is being transformed, such as {anchorName ConfigIO}`IO`
- * {anchorName MyReaderT}`α` is the type of values being returned by the monadic computation
-Both {anchorName MyReaderT}`α` and {anchorName MyReaderT}`ρ` are in the same universe because the operator that retrieves the environment in the monad will have type {anchorTerm MyReaderTread}`m ρ`.
+ * {anchorName MyReaderT}`ρ` はリーダから参照される環境
+ * {anchorName MyReaderT}`m` は変換対象のモナドで、例えば {anchorName ConfigIO}`IO` などが入る
+ * {anchorName MyReaderT}`α` はモナドの計算で返される値の型です。{anchorName MyReaderT}`α` と {anchorName MyReaderT}`ρ` のどちらも同じ宇宙に属します。というのも、このモナドで環境を引っ張ってくる演算子は {anchorTerm MyReaderTread}`m ρ` 型を持つからです。
 
 :::paragraph
 {anchorName MyReaderT}`ReaderT` を使うことで、{anchorName ConfigIO}`ConfigIO` は以下のようになります：
@@ -335,7 +323,7 @@ instance [Monad m] : MonadReader ρ (ReaderT ρ m) where
 
 export MonadReader (read)
 ```
-The type {anchorName MonadReader}`ρ` is an output parameter because any given monad typically only provides a single type of environment through a reader, so automatically selecting it when the monad is known makes programs more convenient to write.
+型 {anchorName MonadReader}`ρ` は出力パラメータです。なぜなら、与えられた任意のモナドは通常リーダを通して単一の型の環境しか提供しないためです。そのため、モナドがわかっている際に自動的にその型を選択することでプログラムがより書きやすくなります。
 :::
 
 {anchorName MyReaderT}`ReaderT` の {anchorName ConfigIO}`Monad` インスタンスは {anchorName ConfigIO}`ConfigIO` の {anchorName ConfigIO}`Monad` インスタンスと本質的に同じではありますが、{anchorName ConfigIO}`IO` が任意のモナド {anchorName MonadMyReaderT}`m` に置き換えられています：
@@ -407,13 +395,7 @@ partial def dirTree (path : System.FilePath) : ConfigIO Unit := do
 {anchorName locally}`locally` を {anchorName readerTDirTree}`withReader` に置き換えた以外は、以前のものと同じです。
 
 
-Replacing the custom {anchorName ConfigIO}`ConfigIO` type with {anchorName MonadMyReaderT}`ReaderT` did not save a large number of lines of code in this section.
-However, rewriting the code using components from the standard library does have long-term benefits.
-First, readers who know about {anchorName MyReaderT}`ReaderT` don't need to take time to understand the {anchorName ConfigIO}`Monad` instance for {anchorName ConfigIO}`ConfigIO`, working backwards to the meaning of monad itself.
-Instead, they can be confident in their initial understanding.
-Next, adding further effects to the monad (such as a state effect to count the files in each directory and display a count at the end) requires far fewer changes to the code, because the monad transformers and {anchorName MonadLiftReaderT}`MonadLift` instances provided in the library work well together.
-Finally, using a set of type classes included in the standard library, polymorphic code can be written in such a way that it can work with a variety of monads without having to care about details like the order in which the monad transformers were applied.
-Just as some functions work in any monad, others can work in any monad that provides a certain type of state, or a certain type of exceptions, without having to specifically describe the _way_ in which a particular concrete monad provides the state or exceptions.
+カスタムの {anchorName ConfigIO}`ConfigIO` 型を {anchorName MonadMyReaderT}`ReaderT` 型に置き換えても、この節のコード量はそこまで大幅には減りませんでした。しかし、標準ライブラリのコンポーネントを使用してコードを書き直すことには長期的な利点があります。まず {anchorName MyReaderT}`ReaderT` について知っている読者は {anchorName ConfigIO}`ConfigIO` の {anchorName ConfigIO}`Monad` インスタンスをモナドそのものの意味から逆算してじっくり時間をかけて理解する必要がありません。そのため理解が容易になります。次に、モナドにさらなる作用（各ディレクトリ内のファイルをカウントして最後にカウントを表示する状態の作用など）を追加する場合、ライブラリで提供されているモナド変換子と {anchorName MonadLiftReaderT}`MonadLift` インスタンスがうまく連携して動くため、コードの変更量がはるかに少なくなります。最後に、標準ライブラリにある型クラスたちを使うことで、モナド変換子の適用順などの細かいことを気にすることなく、様々なモナドで動作するように多相なコードを書くことができます。一部の関数がどのモナドでも動作するように、関数がある種の状態や例外などの任意のモナドに対して、それらの具体的なモナドが状態や例外を提供する_方法_を具体的に記述することなく動作することができます。
 
 # 演習問題
 %%%

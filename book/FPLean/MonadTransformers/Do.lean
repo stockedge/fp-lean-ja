@@ -11,7 +11,7 @@ set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.MonadTransformers.Do"
 
 
-#doc (Manual) "More do Features" =>
+#doc (Manual) "さらなる do の機能" =>
 %%%
 tag := "more-do-features"
 file := "More-do-Features"
@@ -226,7 +226,7 @@ def main (argv : List String) : IO UInt32 := do
 def greet (name : String) : String :=
   "Hello, " ++ Id.run do return name
 ```
-the expression {anchorTerm greetDavid}`greet "David"` evaluates to {anchorTerm greetDavid}`"Hello, David"`, not just {anchorTerm greetDavid}`"David"`.
+式 {anchorTerm greetDavid}`greet "David"` を評価すると {anchorTerm greetDavid}`"David"` ではなく {anchorTerm greetDavid}`"Hello, David"` になります。
 
 # 繰り返し処理
 %%%
@@ -235,23 +235,19 @@ tag := "loops"
 
 可変状態を扱うような全てのプログラムが状態を引数として受け取るプログラムとして書けるように、すべての繰り返しは再帰関数として書くことができます。その観点で言えば、{anchorName findHuh}`List.find?` はまさに再帰関数として見ることができます。結論から言うと、その場合の定義はリストの構造を反映したものになっています：もし先頭がチェックを通過すればその要素が返されます；さもなくば後続のリストを見に行きます。もしリストに要素が1つも無ければ、結果は {anchorName findHuhSimple}`none` になります。一方で見方を変えれば、{anchorName findHuh}`List.find?` は繰り返し処理の関数として見ることができます。この関数はとどのつまり、チェックを満たすものが見つかるまで順番に要素を調べ、見つかった時点で終了するものだからです。ループが戻らずに終了した場合、結果は {anchorName findHuhSimple}`none` になります。
 
-## Looping with ForM
+## ForM による繰り返し
 %%%
 tag := "looping-with-forM"
 %%%
 
-Lean includes a type class that describes looping over a container type.
-This class is called {anchorName ForM}`ForM`:
+Lean にはコンテナ型に対する繰り返しを記述する型クラスがあります。このクラスは {anchorName ForM}`ForM` と呼ばれます：
 
 ```anchor ForM
 class ForM (m : Type u → Type v) (γ : Type w₁)
     (α : outParam (Type w₂)) where
   forM (coll : γ) (f : α → m PUnit) : m PUnit
 ```
-This class is quite general.
-The parameter {anchorName ForM}`m` allows some desired effects and is typically a monad, {anchorName ForM}`γ` is the collection to be looped over, and {anchorName ForM}`α` is the type of elements from the collection.
-Usually, {anchorName ForM}`m` is allowed to be any monad, but it is possible to have a data structure that e.g. only supports looping in {anchorName printArray}`IO`.
-The method {anchorName ForM}`forM` takes a collection and an action to be run for its effects on each element from the collection, and is then responsible for running the actions.
+この定義はとても汎用的です。パラメータ {anchorName ForM}`m` は想定している作用を許容し、典型的にはモナドであり、{anchorName ForM}`γ` は繰り返しを行うコレクション、そして {anchorName ForM}`α` はコレクションの要素の型です。通常、{anchorName ForM}`m` はどんなモナドでも構いませんが、例えば {anchorName printArray}`IO` での繰り返し処理のみをサポートするようなデータ構造とすることも可能です。メソッド {anchorName ForM}`forM` はコレクションと各要素に作用を及ぼすアクションを受け取り、アクションの実行を担います。
 
 このクラスの {anchorName ListForM}`List` に対するインスタンスは {anchorName ListForM}`m` としてどんなモナドでも取ることができます。{anchorName ForM}`γ` には {anchorTerm ListForM}`List α` を、クラスの {anchorName ForM}`α` にはリストに渡しているものと同じ {anchorName ListForM}`α` を設定します：
 
@@ -265,8 +261,7 @@ def List.forM [Monad m] : List α → (α → m PUnit) → m PUnit
 instance [Monad m] : ForM m (List α) α where
   forM := List.forM
 ```
-The {ref "reader-io-implementation"}[function {anchorName doList (module := DirTree)}`doList` from {lit}`doug`] is {anchorName ForM}`forM` for lists.
-{anchorName ForM}`forM` can be used to make {anchorName countLettersForM}`countLetters` much shorter:
+{ref "reader-io-implementation"}[{lit}`doug` で使った関数 {anchorName doList (module := DirTree)}`doList`] はリスト用の {anchorName ForM}`forM` です。{anchorName ForM}`forM` を使うことで {anchorName countLettersForM}`countLetters` はさらに短くなります：
 
 ```anchor countLettersForM
 def countLetters (str : String) : StateT LetterCounts (Except Err) Unit :=
@@ -299,7 +294,7 @@ instance [Monad m] : ForM m (Many α) α where
 structure AllLessThan where
   num : Nat
 ```
-Its {anchorName ForM}`ForM` operator applies the provided action to each smaller {anchorName ListCount}`Nat`:
+これの {anchorName ForM}`ForM` 演算子は指定されたアクションをそれぞれの小さい {anchorName ListCount}`Nat` に適用します：
 
 ```anchor AllLessThanForM
 def AllLessThan.forM [Monad m]
@@ -315,7 +310,7 @@ def AllLessThan.forM [Monad m]
 instance [Monad m] : ForM m AllLessThan Nat where
   forM := AllLessThan.forM
 ```
-Running {anchorName AllLessThanForMRun}`IO.println` on each number less than five can be accomplished with {anchorName ForM}`ForM`:
+{anchorName AllLessThanForMRun}`IO.println` を5未満の各数値に適用することは {anchorName ForM}`ForM` で以下のように実装できます：
 ```anchor AllLessThanForMRun
 #eval forM { num := 5 : AllLessThan } IO.println
 ```
@@ -343,8 +338,7 @@ partial def LinesOf.forM
 instance : ForM IO LinesOf String where
   forM := LinesOf.forM
 ```
-The definition of {anchorName LinesOf (module := ForMIO)}`LinesOf.forM` is marked {kw}`partial` because there is no guarantee that the stream is finite.
-In this case, {anchorName names}`IO.FS.Stream.getLine` works only in the {anchorName countToThree}`IO` monad, so no other monad can be used for looping.
+この {anchorName LinesOf (module := ForMIO)}`LinesOf.forM` の定義はストリームが有限である保証がないことから {kw}`partial` とマークされています。この場合、{anchorName names}`IO.FS.Stream.getLine` は {anchorName countToThree}`IO` モナドのみで動作するため他のモナドをループに使用することができません。
 
 次のサンプルプログラムではこの繰り返し構造を使って、文字を含まない行をフィルタリングします：
 ```anchor main (module := ForMIO)
@@ -391,10 +385,7 @@ Ok
 tag := "break"
 %%%
 
-Terminating a loop early is difficult to do with {anchorName ForM}`ForM`.
-Writing a function that iterates over the {anchorName AllLessThan}`Nat`s in an {anchorName AllLessThan}`AllLessThan` only until {anchorTerm OptionTcountToThree}`3` is reached requires a means of stopping the loop partway through.
-One way to achieve this is to use {anchorName ForM}`ForM` with the {anchorName OptionTExec}`OptionT` monad transformer.
-The first step is to define {anchorName OptionTExec}`OptionT.exec`, which discards information about both the return value and whether or not the transformed computation succeeded:
+{anchorName ForM}`ForM` を使う場合、繰り返し処理の途中で早期に終了することは難しいです。{anchorName AllLessThan}`AllLessThan` 内の {anchorName AllLessThan}`Nat` を {anchorTerm OptionTcountToThree}`3` に達するまで繰り返し処理する関数を書くには、繰り返しを途中で止める手段が必要になります。これを実現する1つの方法は、{anchorName OptionTExec}`OptionT` モナド変換子と一緒に {anchorName ForM}`ForM` を使うことです。そのためにまず {anchorName OptionTExec}`OptionT.exec` を定義して、戻り値と変換された計算が成功したかどうかの両方の情報を破棄します：
 
 ```anchor OptionTExec
 def OptionT.exec [Applicative m] (action : OptionT m α) : m Unit :=
@@ -440,19 +431,14 @@ def countToThree (n : Nat) : IO Unit := do
 ```
 
 :::paragraph
-The {kw}`for`{lit}` ...`{kw}`in`{lit}` ...`{kw}`do`{lit}` ...` syntax desugars to the use of a type class called {anchorName ForInIOAllLessThan}`ForIn`, which is a somewhat more complicated version of {anchorName ForM}`ForM` that keeps track of state and early termination.
-The standard library provides an adapter that converts a {anchorName ForM}`ForM` instance into a {anchorName ForInIOAllLessThan}`ForIn` instance, called {anchorName ForInIOAllLessThan}`ForM.forIn`.
-This adapter uses {anchorName countLettersForM}`StateT` and {anchorName runCatch}`ExceptT` internally, so it requires that the {anchorName ForM}`ForM` instance can be used with monads built from monad transformers, rather than just one specific monad.
-To enable {kw}`for` loops based on a {anchorName ForM}`ForM` instance, add something like the following, with appropriate replacements for {anchorName AllLessThan}`AllLessThan` and {anchorName AllLessThan}`Nat`:
+構文 {kw}`for`{lit}` ...`{kw}`in`{lit}` ...`{kw}`do`{lit}` ...` は {anchorName ForInIOAllLessThan}`ForIn` という型クラスを使用したものに脱糖されます。このクラスは状態と早期リターンを担保した {anchorName ForM}`ForM` をより複雑にしたものです。標準ライブラリには、{anchorName ForInIOAllLessThan}`ForM.forIn` という {anchorName ForM}`ForM` インスタンスを {anchorName ForInIOAllLessThan}`ForIn` インスタンスに変換するアダプタが用意されています。このアダプタは内部で {anchorName countLettersForM}`StateT` と {anchorName runCatch}`ExceptT` を使います。そのため、{anchorName ForM}`ForM` インスタンスは特定の1つのモナドだけでなく、モナド変換子から構築されたモナドでも使える必要があります。{anchorName ForM}`ForM` インスタンスに基づく {kw}`for` ループを使えるようにするには、以下のように {anchorName AllLessThan}`AllLessThan` と {anchorName AllLessThan}`Nat` を適切に置き換えて追加します：
 ```anchor ForInIOAllLessThan
 instance [Monad m] : ForIn m AllLessThan Nat where
   forIn := ForM.forIn
 ```
 :::
 
-Early return is supported in {kw}`for` loops.
-The translation of {kw}`do` blocks with early return into a use of an exception monad transformer applies equally well underneath {anchorName ForM}`ForM` as the earlier use of {anchorName OptionTExec}`OptionT` to halt iteration does.
-This version of {anchorName findHuh}`List.find?` makes use of both:
+早期リターンは {kw}`for` ループでサポートされています。早期リターンを伴う {kw}`do` ブロックを例外のモナド変換子を使うものに変換する流れは、{anchorName ForM}`ForM` の中でも以前の {anchorName OptionTExec}`OptionT` による繰り返しの停止と同じように適用できます。このバージョンの {anchorName findHuh}`List.find?` はどちらも用います：
 
 ```anchor findHuh
 def List.find? (p : α → Bool) (xs : List α) : Option α := do
@@ -471,39 +457,24 @@ def List.find? (p : α → Bool) (xs : List α) : Option α := do
   failure
 ```
 
-A {deftech}_range_ represents a series of consecutive elements of some type, from a lower bound to an upper bound.
-The bounds may be _open_, in which case the bound is not included in the range, or _closed_, in which case the bound is included in the range.
-Ranges may also be unbounded, continuing either infinitely or until they reach the least or greatest value in the type.
+{deftech}_範囲_（range）は、ある型の下限から上限までの連続した要素の列を表します。境界は_開_（open）の場合と_閉_（closed）の場合があります。開のときは境界が範囲に含まれず、閉のときは範囲に含まれます。また、範囲は境界を持たない場合もあります。その場合、範囲は無限に続くか、型の最小または最大の値に達するまで続きます。
 
 :::paragraph
-Ranges are represented by a collection of types with a naming convention that describes their bounds.
-Each type's name begins with {lit}`R`, and the next two letters determine the lower and upper bounds, respectively:
+範囲は、端を表す命名規則を持つ型のコレクションで表現されます。各型の名前は {lit}`R` で始まり、続く2文字がそれぞれ下限と上限を決めます：
 
-* {lit}`o` represents an open bound, where the bound value is not included.
-* {lit}`c` represents a closed bound, where the bound value is included.
-* {lit}`i` represents an infinite bound that does not restrict its range.
+* {lit}`o` は、境界の値を含まない開いた端を表します。
+* {lit}`c` は、境界の値を含む閉じた端を表します。
+* {lit}`i` は、範囲を制限しない無限の端を表します。
 
-For example, the type {anchorTerm names}`Std.Rco Nat` represents left-closed right-open sequences of {anchorName names}`Nat`s that include their lower bound but omit their upper bound, and {anchorTerm names}`Std.Roi Nat` represents infinite sequences of {anchorName names}`Nat`s that begin just above their lower bound.
-Infinite bounds do not always result in infinite ranges; for example, even though a {anchorTerm names}`Std.Rio Nat` has no lower bound, the sequence is finite because {anchorName names}`Nat` itself has an inherent lower bound of {anchorTerm names}`0`.
+たとえば、型 {anchorTerm names}`Std.Rco Nat` は下限を含み上限を含まない、左閉右開の {anchorName names}`Nat` の列を表します。また、{anchorTerm names}`Std.Roi Nat` は下限のすぐ上から始まる {anchorName names}`Nat` の無限列を表します。無限の端を指定しても、常に無限の範囲になるわけではありません。たとえば、{anchorTerm names}`Std.Rio Nat` には下限がありませんが、{anchorName names}`Nat` 自体に固有の下限 {anchorTerm names}`0` があるため、その列は有限になります。
 :::
 
-Lean has special syntax to construct ranges, in which each bound can be specified.
-A range is specified by placing three dots between its bounds, which may themselves be specified as either specific values or asterisks for unbounded ranges.
-For example, the range from {anchorTerm ranges}`3` to {anchorTerm ranges}`10` is written {anchorTerm ranges}`3...10` and has type {anchorTerm ranges}`Std.Rco Nat`.
-By default, ranges are left-closed right-open.
-This means that {anchorTerm ranges}`3...10` includes {anchorTerm ranges}`3` but does not include {anchorTerm ranges}`10`.
-These defaults can be overridden: {lit}`<` can be used to specify an open upper or lower bound, and {lit}`=` can be used to specify a closed upper bound.
-{anchorTerm ranges}`3<...=10` does not include {anchorTerm ranges}`3`, but it does include {anchorTerm ranges}`10`, while {anchorTerm ranges}`3...=10` includes both and {anchorTerm ranges}`3<...10` includes neither.
-{anchorTerm ranges}`3<...=10` has type {anchorTerm ranges}`Std.Roc Nat`, and {anchorTerm ranges}`3<...10` has type {anchorTerm ranges}`Std.Roo Nat`.
-The range {anchorTerm ranges}`*...5` contains the numbers {anchorTerm ranges}`0`, {anchorTerm ranges}`1`, {anchorTerm ranges}`2`, {anchorTerm ranges}`3`, and {anchorTerm ranges}`4`, while {anchorTerm ranges}`3...*` contains all natural numbers that are greater than or equal to {anchorTerm ranges}`3`.
+Lean には範囲を構築するための特別な構文があり、各端を指定できます。範囲は、両端の間に3つのドットを置いて指定します。各端には具体的な値を指定するか、制限のない範囲を表すアスタリスクを指定できます。たとえば、{anchorTerm ranges}`3` から {anchorTerm ranges}`10` までの範囲は {anchorTerm ranges}`3...10` と書き、その型は {anchorTerm ranges}`Std.Rco Nat` です。デフォルトでは、範囲は左閉右開です。つまり、{anchorTerm ranges}`3...10` は {anchorTerm ranges}`3` を含みますが、{anchorTerm ranges}`10` は含みません。このデフォルトは上書きできます。{lit}`<` を使うと開いた上限または下限を指定でき、{lit}`=` を使うと閉じた上限を指定できます。{anchorTerm ranges}`3<...=10` は {anchorTerm ranges}`3` を含まず、{anchorTerm ranges}`10` を含みます。一方で、{anchorTerm ranges}`3...=10` は両方を含み、{anchorTerm ranges}`3<...10` はどちらも含みません。{anchorTerm ranges}`3<...=10` の型は {anchorTerm ranges}`Std.Roc Nat` で、{anchorTerm ranges}`3<...10` の型は {anchorTerm ranges}`Std.Roo Nat` です。範囲 {anchorTerm ranges}`*...5` には、数値 {anchorTerm ranges}`0`、{anchorTerm ranges}`1`、{anchorTerm ranges}`2`、{anchorTerm ranges}`3`、{anchorTerm ranges}`4` が含まれます。また、{anchorTerm ranges}`3...*` には {anchorTerm ranges}`3` 以上のすべての自然数が含まれます。
 
-Ranges are always in ascending order.
-If the lower bound of a range is greater than its upper bound, then it includes no values, rather than proceeding in reverse order.
-For example, {anchorTerm ranges}`10...3` is empty.
+範囲は常に昇順です。範囲の下限が上限より大きい場合、逆順に進むのではなく、値を1つも含みません。たとえば、{anchorTerm ranges}`10...3` は空です。
 
 :::paragraph
-Ranges can be used with {kw}`for` loops to draw values from the range when instances for the appropriate type classes exist.
-This program prints the even numbers from four to eight:
+適切な型クラスのインスタンスが存在する場合、範囲は {kw}`for` ループと一緒に使うことで範囲から値を引き出すことができます。次のプログラムは4から8までの偶数を出力します：
 ```anchor fourToEight
 def fourToEight : IO Unit := do
   for i in 2...5 do
@@ -515,7 +486,7 @@ def fourToEight : IO Unit := do
 6
 8
 ```
-This displays the letters from {anchorTerm showLetters}`'l'` to {anchorTerm showLetters}`'p'`:
+これにより、{anchorTerm showLetters}`'l'` から {anchorTerm showLetters}`'p'` までの文字が表示されます：
 ```anchor showLetters
 #eval do
   for letter in 'l'...='p' do
@@ -548,25 +519,21 @@ def parallelLoop := do
 (rowan, c)
 ```
 
-Many data structures implement an enhanced version of the {anchorName ForInIOAllLessThan}`ForIn` type class that adds evidence that the element was drawn from the collection to the loop body.
-These can be used by providing a name for the evidence prior to the name of the element.
-This function prints all the elements of an array together with their indices, and the compiler is able to determine that the array lookups are all safe due to the evidence {anchorName printArray}`h`:
+多くのデータ構造は、{anchorName ForInIOAllLessThan}`ForIn` 型クラスの拡張バージョンを実装しています。このバージョンでは、要素がコレクションから取り出されたという証拠がループ本体に追加されます。これらを使うには、要素の名前の前に証拠の名前を指定します。この関数は、配列のすべての要素をインデックスとともに出力します。また、証拠 {anchorName printArray}`h` により、コンパイラは配列の参照がすべて安全であると判断できます：
 
 ```anchor printArray
 def printArray [ToString α] (xs : Array α) : IO Unit := do
   for h : i in 0...xs.size do
     IO.println s!"{i}:\t{xs[i]}"
 ```
-In this example, {anchorName printArray}`h` is evidence that {anchorTerm printArrayEv}`i ∈ 0...xs.size`, and the tactic that checks whether {anchorTerm printArrayEv}`xs[i]` is safe is able to transform this into evidence that {anchorTerm printArrayEv}`i < xs.size`.
+この例では、{anchorName printArray}`h` は {anchorTerm printArrayEv}`i ∈ 0...xs.size` という証拠です。そして、{anchorTerm printArrayEv}`xs[i]` が安全かどうかを調べるタクティクは、これを {anchorTerm printArrayEv}`i < xs.size` という証拠に変換できます。
 
 # 可変変数
 %%%
 tag := "let-mut"
 %%%
 
-In addition to early {kw}`return`, {kw}`else`-less {kw}`if`, and {kw}`for` loops, Lean supports local mutable variables within a {kw}`do` block.
-Behind the scenes, these mutable variables desugar to code that's equivalent to {anchorName twoStateT}`StateT`, rather than being implemented by true mutable variables.
-Once again, functional programming is used to simulate imperative programming.
+早期の {kw}`return` 、{kw}`else` の無い {kw}`if` 、{kw}`for` ループに加えて、Lean は {kw}`do` ブロック内で使える局所可変変数をサポートしています。裏側では、これらの可変変数は、本当の意味での可変変数としての実装にではなく、{anchorName twoStateT}`StateT` と等価なコードに脱糖されます。繰り返しになりますが、関数プログラミングは命令型言語をシミュレートすることができます。
 
 局所可変変数はただの {kw}`let` の代わりに {kw}`let mut` で導入します。以下の定義 {anchorName two}`two` は恒等モナド {anchorName sameBlock}`Id` を使って作用を持ち込まない {kw}`do` 記法を利用しており、{anchorTerm two_spec}`2` になります：
 
@@ -757,5 +724,5 @@ Leanの {kw}`do` 記法がもたらす命令的な機能によって、多くの
 tag := "monad-transformer-do-exercises"
 %%%
 
- * Rewrite {lit}`doug` to use {kw}`for` instead of the {anchorName doList (module:=DirTree)}`doList` function.
- * Are there other opportunities to use the features introduced in this section to improve the code? If so, use them!
+ * {lit}`doug` を {anchorName doList (module:=DirTree)}`doList` 関数の代わりに {kw}`for` を使って書き直してください。
+ * 本節で紹介した機能を使ってコードを改善できそうな箇所はありそうでしょうか？あったらやってみましょう！

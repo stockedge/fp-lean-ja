@@ -18,12 +18,7 @@ file := "The-Universe-Design-Pattern"
 
 Leanにおいて、{anchorTerm sundries}`Type` や {anchorTerm sundries}`Type 3` 、{anchorTerm sundries}`Prop` などの他の型を分類する型を宇宙（universe）と呼んでいます。しかし、_ユニバース_という用語は、Leanの型のサブセットを表すためのデータ型とデータ型のコンストラクタを実際の型に変換するための関数を使用するデザインパターンに対しても用いられます。このデータ型の値は、その型に対しての_コード_（code）と呼ばれます。
 
-Just like Lean's built-in universes, the universes implemented with this pattern are types that describe some collection of available types, even though the mechanism by which it is done is different.
-In Lean, there are types such as {anchorTerm sundries}`Type`, {anchorTerm sundries}`Type 3`, and {anchorTerm sundries}`Prop` that directly describe other types.
-This arrangement is referred to as {deftech}_universes à la Russell_.
-The user-defined universes described in this section represent all of their types as _data_, and include an explicit function to interpret these codes into actual honest-to-goodness types.
-This arrangement is referred to as {deftech}_universes à la Tarski_.
-While languages such as Lean that are based on dependent type theory almost always use Russell-style universes, Tarski-style universes are a useful pattern for defining APIs in these languages.
+Lean 組み込みの宇宙と同じように、このパターンで実装されたユニバースは利用可能な型のコレクションを記述する型ですが、これを実現するメカニズムは異なります。Lean において、{anchorTerm sundries}`Type` や {anchorTerm sundries}`Type 3`、{anchorTerm sundries}`Prop` などの型があり、これらは他の型を直接記述します。このやり方は {deftech}_Russell風宇宙_（universes à la Russell）と呼ばれます。本節で説明するユーザ定義のユニバースは対象の型すべてを_データ_として表し、これらのコードを正真正銘実際の型へと解釈する明示的な関数を含みます。このやり方は {deftech}_Tarski風ユニバース_（universes à la Tarski）と呼ばれます。Lean のような依存型理論に基づく言語ではほとんどの場合Russell流の宇宙が使用されます。一方、これらの言語においてAPIを定義する場合にはTarski流のユニバースは有用なパターンです。
 
 カスタムのユニバースを定義することで、APIで使用できる範囲に閉じた型のコレクションを切り出すことが可能になります。型のコレクションが閉じていることから、コードに対して再帰させることでユニバース内の_すべての_型に対してプログラムを動作させることができます。カスタムユニバースの一例として、以下ではコード {anchorName NatOrBool}`nat` は {anchorName NatOrBool}`Nat` を、{anchorName NatOrBool}`bool` は {anchorName NatOrBool}`Bool` をそれぞれ表しています：
 
@@ -73,8 +68,7 @@ instance {t : NestedPairs} : BEq t.asType where
   beq x y := t.beq x y
 ```
 
-Even though every type in the {anchorName beqNoCases}`NestedPairs` universe already has a {anchorName beqNoCases}`BEq` instance, type class search does not automatically check every possible case of a datatype in an instance declaration, because there might be infinitely many such cases, as with {anchorName beqNoCases}`NestedPairs`.
-Attempting to appeal directly to the {anchorName beqNoCases}`BEq` instances rather than explaining to Lean how to find them by recursion on the codes results in an error:
+たとえ {anchorName beqNoCases}`NestedPairs` ユニバースのすべての型がすでに {anchorName beqNoCases}`BEq` インスタンスを持っていたとしても、型クラス検索はインスタンス宣言のデータ型すべての可能なケースを自動的にチェックしません。これは {anchorName beqNoCases}`NestedPairs` のような場合において、この可能なケースが無限に存在してしまう可能性があるからです。コードに対する再帰によってそれらを見つける方法を Lean に提示するのではなく、{anchorName beqNoCases}`BEq` インスタンスに直接表現しようとするとエラーになります：
 ```anchor beqNoCases
 instance {t : NestedPairs} : BEq t.asType where
   beq x y := x == y
@@ -95,9 +89,9 @@ tag := "type-classes-vs-universe-pattern"
 型クラスは必要なインタフェースの実装を持っている限りAPIとともにオープンエンドな型のコレクションを使用することができます。大体の場合、この方が望ましいです。APIのすべてのユースケースを事前に予測することは困難であり、型クラスはオリジナルの作者が予想したよりも多くの型でライブラリコードを使用できるようにする便利な方法です。
 
 一方、Tarski風ユニバースは、APIがあらかじめ決められた型のコレクションでしか使えないように制限します。これはいくつかの状況で役に立ちます：
- * When a function should act very differently depending on which type it is passed—it is impossible to pattern match on types themselves, but pattern matching on codes for types is allowed
- * When an external system inherently limits the types of data that may be provided, and extra flexibility is not desired
- * When additional properties of a type are required over and above the implementation of some operations
+ * どの型が渡されるかによって関数の動作が大きく異なる場合。この場合、型そのものに対するパターンマッチは不可能ですが、型に対応したコードに対するパターンマッチは可能です
+ * 外部システムが本質的に提供可能なデータの種類を制限しており、余分な柔軟性が望まれない場合
+ * ある操作の実装以上に型へのプロパティ追加が必要な場合
 
 型クラスはJavaやC#のインタフェースと同じような状況の多くで役に立ちます。一方で、Tarski風ユニバースはsealed classは使えそうだが、通常の帰納的データ型が使えないようなケースで役に立ちます。
 
@@ -128,8 +122,7 @@ abbrev Finite.asType : Finite → Type
 このユニバースでは関数型が矢印（{anchorName Finite}`arr`ow）で書かれることから、コンストラクタ {anchorName Finite}`arr` が関数型を表しています。
 
 :::paragraph
-Comparing two values from this universe for equality is almost the same as in the {anchorName NestedPairs}`NestedPairs` universe.
-The only important difference is the addition of the case for {anchorName Finite}`arr`, which uses a helper called {anchorName FiniteAll}`Finite.enumerate` to generate every value from the type coded for by {anchorName FiniteBeq}`dom`, checking that the two functions return equal results for every possible input:
+このユニバースの2つの値の同値性を確かめるのは {anchorName NestedPairs}`NestedPairs` ユニバースの場合とほとんど同じです。唯一の重要な違いは {anchorName Finite}`arr` のケースが追加されていることです。このケースでは {anchorName FiniteAll}`Finite.enumerate` という補助関数を使用して {anchorName FiniteBeq}`dom` でコード化された型からすべての値を生成し、これによって2つの関数がすべての可能な入力に対して等しい結果を返すことをチェックします：
 
 ```anchor FiniteBeq
 def Finite.beq (t : Finite) (x y : t.asType) : Bool :=
@@ -173,11 +166,7 @@ true
     | .pair t1 t2 => t1.enumerate.product t2.enumerate
     | .arr dom cod => dom.functions cod.enumerate
 ```
-In the case for {anchorName Finite}`Unit`, there is only a single value.
-In the case for {anchorName Finite}`Bool`, there are two values to return ({anchorName sundries}`true` and {anchorName sundries}`false`).
-In the case for pairs, the result should be the Cartesian product of the values for the type coded for by {anchorName FiniteAll}`t1` and the values for the type coded for by {anchorName FiniteAll}`t2`.
-In other words, every value from {anchorName FiniteAll}`dom` should be paired with every value from {anchorName FiniteAll}`cod`.
-The helper function {anchorName ListProduct}`List.product` can certainly be written with an ordinary recursive function, but here it is defined using {kw}`for` in the identity monad:
+{anchorName Finite}`Unit` の場合、返される値は1つだけです。{anchorName Finite}`Bool` の場合、返される値は2つ（{anchorName sundries}`true` と {anchorName sundries}`false` ）です。ペアの場合、戻り値は {anchorName FiniteAll}`t1` でコード化された型の値と {anchorName FiniteAll}`t2` でコード化された型の値のデカルト積になります。言い換えると、{anchorName FiniteAll}`dom` のすべての値は {anchorName FiniteAll}`cod` のすべての値をペアになります。補助関数 {anchorName ListProduct}`List.product` は普通の再帰関数で書くこともできますが、ここでは恒等モナドの {kw}`for` を使って定義しています：
 
 ```anchor ListProduct
 def List.product (xs : List α) (ys : List β) : List (α × β) := Id.run do
@@ -189,9 +178,7 @@ def List.product (xs : List α) (ys : List β) : List (α × β) := Id.run do
 ```
 最後に、関数に対する {anchorName FiniteAll}`Finite.enumerate` のケースは、対象のすべての戻り値のリストを引数として受け取る {anchorName FiniteFunctionSigStart}`Finite.functions` という補助関数に委譲されます。
 
-Generally speaking, generating all of the functions from some finite type to a collection of result values can be thought of as generating the functions' tables.
-Each function assigns an output to each input, which means that a given function has $`k` rows in its table when there are $`k` possible arguments.
-Because each row of the table could select any of $`n` possible outputs, there are $`n ^ k` potential functions to generate.
+一般的に、ある有限の型から結果の値へのコレクションの関数をすべて生成することは、関数の表を生成することとして考えることができます。各関数は各入力に出力を割り当てるため、ある与えられた関数の引数が $`k` 個の値がありうる場合、 $`k` 行を表に持つことになります。表の各行は $`n` 個の出力のいずれかを選択できるため、生成されうる関数は $`n ^ k` 個になります。
 
 繰り返しになりますが、有限の型から値へのリストへの関数の生成は、有限の型を記述するコードに対して再帰的に行われます：
 ```anchor FiniteFunctionSigStart
@@ -207,7 +194,7 @@ def Finite.functions
   results.map fun r =>
     fun () => r
 ```
-There are $`n^2` functions from {anchorName sundries}`Bool` when there are $`n` result values, because each individual function of type {anchorTerm sundries}`Bool → α` uses the {anchorName sundries}`Bool` to select between two particular {anchorName sundries}`α`s:
+戻り値が $`n` 個ある場合、{anchorName sundries}`Bool` からの関数は $`n^2` 個存在します。これは {anchorTerm sundries}`Bool → α` 型の各関数が {anchorName sundries}`Bool` を使って特定の2つの {anchorName sundries}`α` を選択するからです：
 ```anchor FiniteFunctionBool
 | .bool =>
   (results.product results).map fun (r1, r2) =>
@@ -225,10 +212,10 @@ There are $`n^2` functions from {anchorName sundries}`Bool` when there are $`n` 
 ```
 
 高階関数の生成はちょっと頭を使います。各高階関数は関数を引数に取ります。この引数の関数はその入出力の挙動に基づいて他の関数と区別することができます。一般的に、高階関数は引数の関数をあらゆる引数に適用することができ、その適用結果に基づいてあらゆる挙動を実行することができます。このことから高階関数の構成手段が示唆されます：
- * Begin with a list of all possible arguments to the function that is itself an argument.
- * For each possible argument, construct all possible behaviors that can result from the observation of applying the argument function to the possible argument. This can be done using {anchorName FiniteFunctionSigStart}`Finite.functions` and recursion over the rest of the possible arguments, because the result of the recursion represents the functions based on the observations of the rest of the possible arguments. {anchorName FiniteFunctionSigStart}`Finite.functions` constructs all the ways of achieving these based on the observation for the current argument.
- * For potential behavior in response to these observations, construct a higher-order function that applies the argument function to the current possible argument. The result of this is then passed to the observation behavior.
- * The base case of the recursion is a higher-order function that observes nothing for each result value—it ignores the argument function and simply returns the result value.
+ * 関数の引数として考えられるすべての引数のリストから始めます。
+ * 各ありうる引数について、それらに引数の関数を適用することの観察から生じる可能な挙動すべてを構築します。これは {anchorName FiniteFunctionSigStart}`Finite.functions` と残りの可能な引数に対する再帰を使用して行うことができます。というのも再帰の結果は残りの可能な引数の関数に基づく関数を表すからです。{anchorName FiniteFunctionSigStart}`Finite.functions` は、現在の引数に対する観察に基づいて、これらを実現するすべての方法を構築します。
+ * これらの観察に応答する潜在的な挙動に対して、引数の関数を現在の可能な引数に適用する高階関数を構築します。そしてその結果を観察の挙動に渡します。
+ * 再帰の基底ケースは、各結果の値について何も観測しない高階関数です。引数の関数を無視し、単に結果の値を返します。
 
 この再帰関数を直接定義しようとすると、Leanは関数全体が終了することを証明できません。しかし、_右畳み込み_（right fold）と呼ばれるより単純な再帰の形式を使用することで、関数が終了することを終了チェッカに明確に伝えることができます。右畳み込みは3つの引数を受け取ります：すなわち、リストの先頭と末尾の再帰結果を結合するステップ関数、リストが空の時に返すデフォルト値、そして処理対象のリストです。この処理は本質的にはリストを解析し、リストの各 {lit}`::` をステップ関数の呼び出しに置き換え、 {lit}`[]` をデフォルト値に置き換えます：
 
@@ -261,7 +248,7 @@ def List.foldr (f : α → β → β) (default : β) : List α → β
             fun f => more (f arg) f)
         base
 ```
-The complete definition of {anchorName FiniteFunctions}`Finite.functions` is:
+{anchorName FiniteFunctions}`Finite.functions` の完全な定義は以下の通りです：
 ```anchor FiniteFunctions
 def Finite.functions
     (t : Finite)
@@ -315,19 +302,7 @@ mutual
 end
 ```
 
-This algorithm for comparing functions is not particularly practical.
-The number of cases to check grows exponentially; even a simple type like {anchorTerm lots}`((Bool × Bool) → Bool) → Bool` describes {anchorInfoText nestedFunLength}`65536` distinct functions.
-Why are there so many?
-Based on the reasoning above, and using $`\left| T \right|` to represent the number of values described by the type $`T`, we should expect that
-$$`\left| \left( \left( \mathtt{Bool} \times \mathtt{Bool} \right) \rightarrow \mathtt{Bool} \right) \rightarrow \mathtt{Bool} \right|`
-is
-$$`\left|\mathrm{Bool}\right|^{\left| \left( \mathtt{Bool} \times \mathtt{Bool} \right) \rightarrow \mathtt{Bool} \right| },`
-which is
-$$`2^{2^{\left| \mathtt{Bool} \times \mathtt{Bool} \right| }},`
-which is
-$$`2^{2^4}`
-or 65536.
-Nested exponentials grow quickly, and there are many higher-order functions.
+比較関数についてのこのアルゴリズムは特別実用的というようなものではありません。というのもチェックのためのケースは指数関数的に増大するからです；{anchorTerm lots}`((Bool × Bool) → Bool) → Bool` のような単純な型でさえ {anchorInfoText nestedFunLength}`65536` 個の異なる関数を記述します。なぜこんなにたくさんになるのでしょうか？上記で行った推論および型 $`T` で記述される値の数の表現として $`\left| T \right|` を用いると、$$`\left| \left( \left( \mathtt{Bool} \times \mathtt{Bool} \right) \rightarrow \mathtt{Bool} \right) \rightarrow \mathtt{Bool} \right|` は $$`\left|\mathrm{Bool}\right|^{\left| \left( \mathtt{Bool} \times \mathtt{Bool} \right) \rightarrow \mathtt{Bool} \right| },` であり、$$`2^{2^{\left| \mathtt{Bool} \times \mathtt{Bool} \right| }},` であり、$$`2^{2^4}` すなわち65536になるはずです。入れ子になった指数は急速に大きくなり、高階関数はたくさんあります。
 
 
 # 演習問題
@@ -335,6 +310,6 @@ Nested exponentials grow quickly, and there are many higher-order functions.
 tag := "universe-exercises"
 %%%
 
- * Write a function that converts any value from a type coded for by {anchorName Finite}`Finite` into a string. Functions should be represented as their tables.
- * Add the empty type {anchorName sundries}`Empty` to {anchorName Finite}`Finite` and {anchorName FiniteBeq}`Finite.beq`.
- * Add {anchorName sundries}`Option` to {anchorName Finite}`Finite` and {anchorName FiniteBeq}`Finite.beq`.
+ * {anchorName Finite}`Finite` でコード化された型の任意の値を文字列に変換する関数を書いてください。関数はそれらの表として表現されなければなりません。
+ * 空の型 {anchorName sundries}`Empty` を {anchorName Finite}`Finite` と {anchorName FiniteBeq}`Finite.beq` に追加してください。
+ * {anchorName sundries}`Option` を {anchorName Finite}`Finite` と {anchorName FiniteBeq}`Finite.beq` に追加してください。

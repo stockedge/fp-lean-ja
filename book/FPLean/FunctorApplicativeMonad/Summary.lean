@@ -38,8 +38,8 @@ tag := none
 %%%
 
 アプリカティブ関手は関手に以下の2つの演算子を追加したものです：
- * {anchorName Applicative}`pure`, which is the same operator as that for {anchorName Monad}`Monad`
- * {anchorName Seq}`seq`, which allows a function to be applied in the context of the functor.
+ * {anchorName Applicative}`pure` 、これは {anchorName Monad}`Monad` の演算子と同じものです
+ * {anchorName Seq}`seq` は関手のコンテキストのもとで関数をできるようにします
 
 モナドが制御フローを持つ任意のプログラムを表現できるのに対し、アプリカティブ関手は関数の引数を左から右にしか実行できません。アプリカティブ関手はモナドほど強力ではないためインタフェースに反して書かれたプログラムをそこまで制御できませんが、その代わりにメソッドの実装の自由度が増します。いくつかの便利な型では {anchorName Applicative}`Applicative` を実装できる一方で {anchorName Monad}`Monad` を実装することができません。
 

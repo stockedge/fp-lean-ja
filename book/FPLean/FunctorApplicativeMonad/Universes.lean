@@ -26,13 +26,7 @@ Prop : Type
 
 技術的な理由から、これら2つより上の宇宙が必要です。というのも {anchorTerm SomeTypes}`Type` はそれ自身を {anchorTerm SomeTypes}`Type` とすることができないからです。仮に出来てしまうと、論理的なパラドックスが構築できてしまい、Leanの定理証明器としての有用性を損なうことになります。
 
-The formal argument for this is known as _Girard's Paradox_.
-It is related to a better-known paradox known as _Russell's Paradox_, which was used to show that early versions of set theory were inconsistent.
-In these set theories, a set can be defined by a property.
-For example, one might have the set of all red things, the set of all fruit, the set of all natural numbers, or even the set of all sets.
-Given a set, one can ask whether a given element is contained in it.
-For instance, a bluebird is not contained in the set of all red things, but the set of all red things is contained in the set of all sets.
-Indeed, the set of all sets even contains itself.
+これに対する形式的な議論は_ジラールのパラドックス_（Girard's Paradox）として知られています。これは初期の集合論の矛盾を示すために用いられた_ラッセルのパラドックス_（Russell's Paradox）としてよく知られているパラドックスと関連があります。初期の集合論では集合はある性質によって定義することができます。例えば、全ての赤いものの集合、全ての果物の集合、全ての自然数の集合や、さらに全ての集合の集合なんてものまでが定義されます。ある集合が与えられると、ある要素がその集合に含まれているかどうかを問うことができます。例えば、「青い鳥」は「全ての赤いものの集合」には含まれませんが、「全ての赤いものの集合」は「全ての集合の集合」に含まれます。実は「全ての集合の集合」はそれ自身をも含んでいます。
 
 では「全ての『自分自身を含まない集合』の集合」は何を含むでしょうか？「全ての赤いものの集合」はそれ自身は赤くないため、先ほどの集合に含まれます。「全ての集合の集合」はそれ自身を含むので、先ほどの集合に含まれません。しかし、「全ての『自分自身を含まない集合』の集合」はそれ自身を含むでしょうか？もし自分自身を含んでいるのなら、「全ての『自分自身を含まない集合』の集合」には含まれないことになります。しかし、もし自分自身を含んでいないのなら、「全ての『自分自身を含まない集合』の集合」に含まれなければなりません。
 
@@ -45,36 +39,25 @@ Indeed, the set of all sets even contains itself.
 ```anchorInfo TypeType
 Type : Type 1
 ```
-Similarly, {anchorTerm Type1Type}`Type 1` is a {anchorTerm Type1Type}`Type 2`,
-{anchorTerm Type2Type}`Type 2` is a {anchorTerm Type2Type}`Type 3`,
-{anchorTerm Type3Type}`Type 3` is a {anchorTerm Type3Type}`Type 4`, and so forth.
+同じように、 {anchorTerm Type1Type}`Type 1` は {anchorTerm Type1Type}`Type 2` 型を、 {anchorTerm Type2Type}`Type 2` は {anchorTerm Type2Type}`Type 3` 型を、 {anchorTerm Type3Type}`Type 3` は {anchorTerm Type3Type}`Type 4` 型をそれぞれ持ち、これが続いていきます。
 
-Function types occupy the smallest universe that can contain both the argument type and the return type.
-This means that {anchorTerm NatNatType}`Nat → Nat` is a {anchorTerm NatNatType}`Type`, {anchorTerm Fun00Type}`Type → Type` is a {anchorTerm Fun00Type}`Type 1`, and {anchorTerm Fun12Type}`Type 1 → Type 2` is a {anchorTerm Fun12Type}`Type 3`.
+関数型は、引数の型と戻り値の型の両方を含むことができる最小の宇宙になります。つまり、{anchorTerm NatNatType}`Nat → Nat` は {anchorTerm NatNatType}`Type` 型に、{anchorTerm Fun00Type}`Type → Type` は {anchorTerm Fun00Type}`Type 1` 型に、{anchorTerm Fun12Type}`Type 1 → Type 2` は {anchorTerm Fun12Type}`Type 3` 型になります。
 
-There is one exception to this rule.
-If the return type of a function is a {anchorTerm PropType}`Prop`, then the whole function type is in {anchorTerm PropType}`Prop`, even if the argument is in a larger universe such as {anchorTerm SomeTypes}`Type` or even {anchorTerm SomeTypes}`Type 1`.
-In particular, this means that predicates over values that have ordinary types are in {anchorTerm PropType}`Prop`.
-For example, the type {anchorTerm FunPropType}`(n : Nat) → n = n + 0` represents a function from a {anchorTerm SomeTypes}`Nat` to evidence that it is equal to itself plus zero.
-Even though {anchorTerm SomeTypes}`Nat` is in {anchorTerm SomeTypes}`Type`, this function type is in {anchorTerm FunPropType}`Prop` due to this rule.
-Similarly, even though {anchorTerm SomeTypes}`Type` is in {anchorTerm SomeTypes}`Type 1`, the function type {anchorTerm FunTypePropType}`Type → 2 + 2 = 4` is still in {anchorTerm FunTypePropType}`Prop`.
+このルールには1つ例外があります。関数の戻り値の型が {anchorTerm PropType}`Prop` である場合、引数が {anchorTerm SomeTypes}`Type` や {anchorTerm SomeTypes}`Type 1` のような大きな宇宙であってもこれらの関数の型はすべて {anchorTerm PropType}`Prop` に含まれます。特に、通常の型の値に対する述語も {anchorTerm PropType}`Prop` に含まれることになります。例えば、{anchorTerm FunPropType}`(n : Nat) → n = n + 0` は {anchorTerm SomeTypes}`Nat` からその値自体と0を足したものが等しいという根拠への関数を表します。{anchorTerm SomeTypes}`Nat` は {anchorTerm SomeTypes}`Type` に含まれていますが、このルールによりこの関数の型は {anchorTerm FunPropType}`Prop` に含まれます。同様に、{anchorTerm SomeTypes}`Type` は {anchorTerm SomeTypes}`Type 1` に含まれているにも関わらず、関数型 {anchorTerm FunTypePropType}`Type → 2 + 2 = 4` もまた {anchorTerm FunTypePropType}`Prop` に含まれます。
 
 # ユーザ定義型
 %%%
 tag := "inductive-type-universes"
 %%%
 
-Structures and inductive datatypes can be declared to inhabit particular universes.
-Lean then checks whether each datatype avoids paradoxes by being in a universe that's large enough to prevent it from containing its own type.
-For instance, in the following declaration, {anchorName MyList1}`MyList` is declared to reside in {anchorTerm SomeTypes}`Type`, and so is its type argument {anchorName MyList1}`α`:
+構造体と帰納的データ型は属する宇宙を指定して宣言することができます。そして、それぞれのデータ型がそれ自身の型を含まないほど十分な大きさの宇宙に存在することでパラドックスを回避しているかどうかを Lean はチェックします。例えば、以下の宣言では {anchorName MyList1}`MyList` は {anchorTerm SomeTypes}`Type` に属すると宣言されており、その型引数 {anchorName MyList1}`α` も同様です：
 
 ```anchor MyList1
 inductive MyList (α : Type) : Type where
   | nil : MyList α
   | cons : α → MyList α → MyList α
 ```
-{anchorTerm MyList1Type}`MyList` itself is a {anchorTerm MyList1Type}`Type → Type`.
-This means that it cannot be used to contain actual types, because then its argument would be {anchorTerm SomeTypes}`Type`, which is a {anchorTerm SomeTypes}`Type 1`:
+{anchorTerm MyList1Type}`MyList` 自体は {anchorTerm MyList1Type}`Type → Type` 型です。これは引数が {anchorTerm SomeTypes}`Type` であることからこの関数型は {anchorTerm SomeTypes}`Type 1` となり、型自体を格納するために使用することができないことを意味します：
 ```anchor myListNat1Err
 def myListOfNat : MyList Type :=
   .cons Nat .nil
@@ -134,18 +117,14 @@ def myListOfNumbers : MyList Nat :=
 def myListOfNat : MyList Type :=
   .cons Nat .nil
 ```
-It can even contain itself:
+さらにそれ自体も格納できます：
 
 ```anchor myListOfList3
 def myListOfList : MyList (Type → Type) :=
   .cons MyList .nil
 ```
 
-It would seem that this would make it possible to write a logical paradox.
-After all, the whole point of the universe system is to rule out self-referential types.
-Behind the scenes, however, each occurrence of {anchorName MyList3}`MyList` is provided with a universe level argument.
-In essence, the universe-polymorphic definition of {anchorName MyList3}`MyList` created a _copy_ of the datatype at each level, and the level argument selects which copy is to be used.
-These level arguments are written with a dot and curly braces, so {anchorTerm MyListDotZero}`MyList.{0} : Type → Type`, {anchorTerm MyListDotOne}`MyList.{1} : Type 1 → Type 1`, and {anchorTerm MyListDotTwo}`MyList.{2} : Type 2 → Type 2`.
+これは論理的なパラドックスの記述を可能にしているように思えます。というのも宇宙システムの要点は自己言及的な型の除外だったからです。しかしこの裏では、{anchorName MyList3}`MyList` のそれぞれの出現に宇宙レベルの引数が与えられています。要するに、{anchorName MyList3}`MyList` の宇宙多相な定義は各レベルでデータ型の_コピー_を作成し、レベルの引数はどのコピーを使用するかを選択しているのです。これらのレベルの引数はドットと波括弧で記述します。したがって、{anchorTerm MyListDotZero}`MyList.{0} : Type → Type` と、{anchorTerm MyListDotOne}`MyList.{1} : Type 1 → Type 1` 、{anchorTerm MyListDotTwo}`MyList.{2} : Type 2 → Type 2` となります。
 
 レベルの明示的に書くと、先ほどの例は以下のようになります：
 
@@ -203,10 +182,10 @@ def stringOrType : Sum String Type := .inr Nat
 ```
 
 Leanにおいて、宇宙レベルが期待される位置では以下すべての指定が認められています：
- * A concrete level, like {lit}`0` or {lit}`1`
- * A variable that stands for a level, such as {anchorTerm SumMax}`u` or {anchorTerm SumMax}`v`
- * The maximum of two levels, written as {anchorTerm SumMax}`max` applied to the levels
- * A level increase, written with {anchorTerm someTrueProps}`+ 1`
+ * {lit}`0` や {lit}`1` のような具体的なレベル
+ * {anchorTerm SumMax}`u` や {anchorTerm SumMax}`v` などのレベルを表す変数
+ * 2つのレベルに {anchorTerm SumMax}`max` を適用することで記述される大きい方のレベル
+ * {anchorTerm someTrueProps}`+ 1` で書くレベルの増加
 
 ## 宇宙多相的な定義の記述
 %%%

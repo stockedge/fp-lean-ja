@@ -27,12 +27,10 @@ tag := "merge-sort"
 停止証明が自明でない関数の一例として、{moduleName}`List` のマージソートがあります。マージソートは2つのフェーズから構成されます。まずリストが半分に分割されます。半分になったそれぞれがマージソートでソートされ、その結果を結合してより大きなソート済みリストにする関数を使ってマージされます。基本ケースは空リストと要素が1つのリストで、どちらもすでにソート済みであると見なされます。
 
 2つのソート済みのリストをマージするには2つの基本ケースを考慮する必要があります：
- 1. If one of the input lists is empty, then the result is the other list.
- 2. If both lists are non-empty, then their heads should be compared. The result of the function is the smaller of the two heads, followed by the result of merging the remaining entries of both lists.
+ 1. どちらかのリストが空であれば、結果はもう片方のリストになります。
+ 2. どちらのリストも空でない場合、それらの先頭を比較します。この関数の結果は2つのリストのどちらか小さい方の先頭に両方のリストの残りの要素をマージした結果が続きます。
 
-This is not structurally recursive on either list.
-The recursion terminates because an entry is removed from one of the two lists in each recursive call, but it could be either list.
-Behind the scenes, Lean uses this fact to prove that it terminates:
+これはどちらのリストに対しても構造的に再帰的ではありません。再帰呼び出しのたびに2つのリストのどちらかから1つの要素が削除されるため再帰は終了します。内部では、Lean はこの事実を使って再帰が停止することを証明します：
 
 ```anchor merge
 def merge [Ord α] (xs : List α) (ys : List α) : List α :=
@@ -56,7 +54,7 @@ def splitList (lst : List α) : (List α × List α) :=
     let (a, b) := splitList xs
     (x :: b, a)
 ```
-This splitting function is structurally recursive.
+この分割関数は構造的再帰です。
 
 マージソートでは基本ケースに到達したかどうかをチェックします。もしそうであれば入力リストを返します。そうでない場合は、入力を分割し、それぞれの半分をソートした結果をマージします：
 ```anchor mergeSortNoTerm
@@ -69,8 +67,7 @@ def mergeSort [Ord α] (xs : List α) : List α :=
     let halves := splitList xs
     merge (mergeSort halves.fst) (mergeSort halves.snd)
 ```
-Lean's pattern match compiler is able to tell that the assumption {anchorName mergeSortNoTerm}`h` introduced by the {kw}`if` that tests whether {anchorTerm mergeSortNoTerm}`xs.length < 2` rules out lists longer than one entry, so there is no “missing cases” error.
-However, even though this program always terminates, it is not structurally recursive, and Lean is unable to automatically discover a decreasing measure:
+Lean のパターンマッチのコンパイラは {anchorTerm mergeSortNoTerm}`xs.length < 2` かどうかをテストする {kw}`if` によって導入された仮定 {anchorName mergeSortNoTerm}`h` が、1つ以上の要素を除外していることを見分けることができます。そのため「場合分けの考慮もれ」エラーは発生しません。しかし、このプログラムは常に終了するにも関わらず、構造的には再帰的ではありません。また、Lean は減少する尺度を自動的に見つけられません：
 ```anchorError mergeSortNoTerm
 fail to show termination for
   mergeSort
@@ -96,9 +93,7 @@ The basic measures relate at each recursive call as follows:
 
 Please use `termination_by` to specify a decreasing measure.
 ```
-The reason it terminates is that {anchorName mergeSortNoTerm}`splitList` always returns lists that are shorter than its input, at least when applied to lists that contain at least two elements.
-Thus, the length of {anchorTerm mergeSortNoTerm}`halves.fst` and {anchorTerm mergeSortNoTerm}`halves.snd` are less than the length of {anchorName mergeSortNoTerm}`xs`.
-This can be expressed using a {kw}`termination_by` clause:
+これが停止する理由は、少なくとも2つ以上の要素を含むリストに適用された場合、{anchorName mergeSortNoTerm}`splitList` が常に入力よりも短いリストを返すからです。したがって、{anchorTerm mergeSortNoTerm}`halves.fst` と {anchorTerm mergeSortNoTerm}`halves.snd` の長さは {anchorName mergeSortNoTerm}`xs` の長さ未満となります。これは {kw}`termination_by` 節を使って表現することができます：
 ```anchor mergeSortGottaProveIt
 def mergeSort [Ord α] (xs : List α) : List α :=
   if h : xs.length < 2 then
@@ -128,14 +123,9 @@ halves : List α × List α := splitList xs
 tag := "splitting-shortens"
 %%%
 
-It will also be necessary to prove that {lit}`(splitList xs).snd.length < xs.length`.
-Because {anchorName splitList}`splitList` alternates between adding entries to the two lists, it is easiest to prove both statements at once, so the structure of the proof can follow the algorithm used to implement {anchorName splitList}`splitList`.
-In other words, it is easiest to prove that {anchorTerm splitList_shorter_bad_ty}`∀(lst : List α), (splitList lst).fst.length < lst.length ∧ (splitList lst).snd.length < lst.length`.
+{lit}`(splitList xs).snd.length < xs.length` もまた証明する必要があります。{anchorName splitList}`splitList` は2つのリストに交互に要素を追加するため、一度に両方の文を証明することが最も簡単であり、そのため証明の構造は {anchorName splitList}`splitList` 実装に用いられたアルゴリズムに従います。つまり {anchorTerm splitList_shorter_bad_ty}`∀(lst : List α), (splitList lst).fst.length < lst.length ∧ (splitList lst).snd.length < lst.length` を証明することが最も簡単です。
 
-Unfortunately, the statement is false.
-In particular, {anchorTerm splitListEmpty}`splitList []` is {anchorTerm splitListEmpty}`([], [])`. Both output lists have length {anchorTerm ArrayMap (module:=Examples.ProgramsProofs.Arrays)}`0`, which is not less than {anchorTerm ArrayMap (module:=Examples.ProgramsProofs.Arrays)}`0`, the length of the input list.
-Similarly, {anchorTerm splitListOne}`splitList ["basalt"]` evaluates to {anchorTerm splitListOne}`(["basalt"], [])`, and {anchorTerm splitListOne}`["basalt"]` is not shorter than {anchorTerm splitListOne}`["basalt"]`.
-However, {anchorTerm splitListTwo}`splitList ["basalt", "granite"]` evaluates to {anchorTerm splitListTwo}`(["basalt"], ["granite"])`, and both of these output lists are shorter than the input list.
+しかし残念なことに、この文は偽です。特に、{anchorTerm splitListEmpty}`splitList []` は {anchorTerm splitListEmpty}`([], [])` となります。出力のリストはどちらも長さが {anchorTerm ArrayMap (module:=Examples.ProgramsProofs.Arrays)}`0` で、入力のリストの長さである {anchorTerm ArrayMap (module:=Examples.ProgramsProofs.Arrays)}`0` 未満ではありません。同様に、{anchorTerm splitListOne}`splitList ["basalt"]` は {anchorTerm splitListOne}`(["basalt"], [])` に評価され、{anchorTerm splitListOne}`["basalt"]` の長さは {anchorTerm splitListOne}`["basalt"]` 未満ではありません。しかし、{anchorTerm splitListTwo}`splitList ["basalt", "granite"]` は {anchorTerm splitListTwo}`(["basalt"], ["granite"])` に評価され、出力のリストは入力リストよりも短くなります。
 
 したがって出力されるリストの長さは必ず入力リストの長さ以下である一方で、入力リストが2つ以上要素を持つときだけ出力リストの長さが入力リストより短くなることがわかります。前者を証明し、後者に拡張することが簡単です。まず次の定理から始めます：
 ```anchor splitList_shorter_le0
@@ -261,7 +251,7 @@ right✝ : (splitList xs).snd.length ≤ xs.length
 ⊢ (splitList xs).fst.length ≤ xs.length + 1
 ```
 
-The {anchorTerm splitList_shorter_le5}`left` goal is identical to the {lit}`left✝` assumption, so the {kw}`assumption` tactic dispatches it:
+ゴール {anchorTerm splitList_shorter_le5}`left` は前提 {lit}`left✝` と同一であるため、{kw}`assumption` タクティクがそれを解決します：
 ```anchor splitList_shorter_le5
 theorem splitList_shorter_le (lst : List α) :
     (splitList lst).fst.length ≤ lst.length ∧
@@ -286,19 +276,16 @@ right✝ : (splitList xs).snd.length ≤ xs.length
 ```
 
 
-The {anchorTerm splitList_shorter_le}`right` goal resembles the {lit}`right✝` assumption, except the goal adds a {anchorTerm le_succ_of_le}`+ 1` only to the length of the input list.
-It's time to prove that the inequality holds.
+{anchorTerm splitList_shorter_le}`right` のゴールは {lit}`right✝` の前提に似ていますが、{anchorTerm le_succ_of_le}`+ 1` が入力リストの長さにのみ追加されています。不等式が成り立つことを証明する時がきました。
 
 ## 大きい辺に1を足す
 %%%
 tag := "le-succ-of-le"
 %%%
 
-The inequality needed to prove {anchorName splitList_shorter_le}`splitList_shorter_le` is {anchorTerm le_succ_of_le_statement}`∀(n m : Nat), n ≤ m → n ≤ m + 1`.
-The incoming assumption that {anchorTerm le_succ_of_le_statement}`n ≤ m` essentially tracks the difference between {anchorName le_succ_of_le_statement}`n` and {anchorName le_succ_of_le_statement}`m` in the number of {anchorName le_succ_of_le_apply}`Nat.le.step` constructors.
-Thus, the proof should add an extra {anchorName le_succ_of_le_apply}`Nat.le.step` in the base case.
+{anchorName splitList_shorter_le}`splitList_shorter_le` の証明に必要な不等式は {anchorTerm le_succ_of_le_statement}`∀(n m : Nat), n ≤ m → n ≤ m + 1` です。{anchorTerm le_succ_of_le_statement}`n ≤ m` という仮定が導入されることで {anchorName le_succ_of_le_apply}`Nat.le.step` コンストラクタの数によって {anchorName le_succ_of_le_statement}`n` と {anchorName le_succ_of_le_statement}`m` の差を本質的に追跡することができます。したがって、この証明は基本ケースに {anchorName le_succ_of_le_apply}`Nat.le.step` を足す必要があります。
 
-Starting out, the statement reads:
+最初は、文は次のようになっています：
 ```anchor le_succ_of_le0
 theorem Nat.le_succ_of_le : n ≤ m → n ≤ m + 1 := by
   skip
@@ -309,7 +296,7 @@ n m : Nat
 ⊢ n ≤ m → n ≤ m + 1
 ```
 
-The first step is to introduce a name for the assumption that {anchorTerm le_succ_of_le1}`n ≤ m`:
+最初のステップは、{anchorTerm le_succ_of_le1}`n ≤ m` という前提に名前を導入することです：
 ```anchor le_succ_of_le1
 theorem Nat.le_succ_of_le : n ≤ m → n ≤ m + 1 := by
   intro h
@@ -321,7 +308,7 @@ h : n ≤ m
 ⊢ n ≤ m + 1
 ```
 
-The proof is by induction on this assumption:
+この証明はこの前提に対する帰納法です：
 ```anchor le_succ_of_le2a
 theorem Nat.le_succ_of_le : n ≤ m → n ≤ m + 1 := by
   intro h
@@ -329,14 +316,14 @@ theorem Nat.le_succ_of_le : n ≤ m → n ≤ m + 1 := by
   | refl => skip
   | step _ ih => skip
 ```
-In the case for {anchorName le_succ_of_le2a}`refl`, where {lit}`n = m`, the goal is to prove that {lit}`n ≤ n + 1`:
+{anchorName le_succ_of_le2a}`refl` で {lit}`n = m` の場合、ゴールは {lit}`n ≤ n + 1` を証明することです：
 ```anchorError le_succ_of_le2a
 unsolved goals
 case refl
 n m : Nat
 ⊢ n ≤ n + 1
 ```
-In the case for {anchorName le_succ_of_le2b}`step`, the goal is to prove that {anchorTerm le_succ_of_le2b}`n ≤ m + 1` under the assumption that {anchorTerm le_succ_of_le2b}`n ≤ m`:
+{anchorName le_succ_of_le2b}`step` の場合、ゴールは {anchorTerm le_succ_of_le2b}`n ≤ m + 1` を証明することで、前提は {anchorTerm le_succ_of_le2b}`n ≤ m` です：
 ```anchorError le_succ_of_le2b
 unsolved goals
 case step
@@ -346,7 +333,7 @@ ih : n ≤ m✝ + 1
 ⊢ n ≤ m✝.succ + 1
 ```
 
-For the {anchorName le_succ_of_le3}`refl` case, the {anchorName le_succ_of_le3}`step` constructor can be applied:
+{anchorName le_succ_of_le3}`refl` のケースでは、{anchorName le_succ_of_le3}`step` コンストラクタを適用できます：
 ```anchor le_succ_of_le3
 theorem Nat.le_succ_of_le : n ≤ m → n ≤ m + 1 := by
   intro h
@@ -360,7 +347,7 @@ case refl
 n m : Nat
 ⊢ n.le n
 ```
-After {anchorName Nat.le_ctors}`step`, {anchorName Nat.le_ctors}`refl` can be used, which leaves only the goal for {anchorName le_succ_of_le4}`step`:
+{anchorName Nat.le_ctors}`step` の後では {anchorName Nat.le_ctors}`refl` を使えるため、{anchorName le_succ_of_le4}`step` のゴールだけが残ります：
 ```anchor le_succ_of_le4
 theorem Nat.le_succ_of_le : n ≤ m → n ≤ m + 1 := by
   intro h
@@ -377,7 +364,7 @@ ih : n ≤ m✝ + 1
 ⊢ n ≤ m✝.succ + 1
 ```
 
-For the step, applying the {anchorName Nat.le_ctors}`step` constructor transforms the goal into the induction hypothesis:
+ステップでは、{anchorName Nat.le_ctors}`step` コンストラクタを適用するとゴールが帰納法の仮定に変わります：
 ```anchor le_succ_of_le5
 theorem Nat.le_succ_of_le : n ≤ m → n ≤ m + 1 := by
   intro h
@@ -394,7 +381,7 @@ ih : n ≤ m✝ + 1
 ⊢ n.le (m✝ + 1)
 ```
 
-The final proof is as follows:
+最終的な証明は以下の通りです：
 
 ```anchor le_succ_of_le
 theorem Nat.le_succ_of_le : n ≤ m → n ≤ m + 1 := by
@@ -404,8 +391,7 @@ theorem Nat.le_succ_of_le : n ≤ m → n ≤ m + 1 := by
   | step => constructor; assumption
 ```
 
-To reveal what's going on behind the scenes, the {kw}`apply` and {kw}`exact` tactics can be used to indicate exactly which constructor is being applied.
-The {kw}`apply` tactic solves the current goal by applying a function or constructor whose return type matches, creating new goals for each argument that was not provided, while {kw}`exact` fails if any new goals would be needed:
+裏で何が起こっているかを明らかにするために、{kw}`apply` と {kw}`exact` タクティクを使用してどちらのコンストラクタが適用されているかを正確に示すことができます。{kw}`apply` タクティクは戻り値の型が現在のゴールに一致するような関数やコンストラクタを適用することで現在のゴールを解きます。もし関数などに引数を与えなかった場合は新たなゴールが作られますが、{kw}`exact` では失敗してしまいます。：
 
 ```anchor le_succ_of_le_apply
 theorem Nat.le_succ_of_le : n ≤ m → n ≤ m + 1 := by
@@ -423,7 +409,7 @@ theorem Nat.le_succ_of_le (h : n ≤ m) : n ≤ m + 1:= by
 ```
 この短いタクティクのスクリプトでは、{kw}`induction` によって導入された両方のゴールに {anchorTerm le_succ_of_le_golf}`repeat (first | constructor | assumption)` を使って対処しています。タクティク {lit}`first | T1 | T2 | ... | Tn` は {lit}`T1` から {lit}`Tn` まで順番に試してみて、最初に成功したタクティクを使うことを意味します。つまり、{anchorTerm le_succ_of_le_golf}`repeat (first | constructor | assumption)` はできる限りコンストラクタを適用し、その後仮定を使ってゴールを解こうとします。
 
-The proof can be shortened even further by using {tactic}`grind`, which includes a solver for linear arithmetic:
+線形算術のソルバを含む {tactic}`grind` を使うと、証明をさらに短くできます：
 
 ```anchor le_succ_of_le_grind
 theorem Nat.le_succ_of_le (h : n ≤ m) : n ≤ m + 1:= by
@@ -445,8 +431,7 @@ theorem Nat.le_succ_of_le : n ≤ m → n ≤ m + 1
 tag := "finishing-splitList-shorter-proof"
 %%%
 
-Now that both helper theorems have been proved, the rest of {anchorName splitList_shorter_le5}`splitList_shorter_le` will be completed quickly.
-The current proof state has one goal remaining:
+これで補助定理が両方とも証明されたため、{anchorName splitList_shorter_le5}`splitList_shorter_le` の残りの部分はすぐに完了します。現在の証明状態には、1つのゴールが残っています：
 ```anchorError splitList_shorter_le5
 unsolved goals
 case cons.intro.right
@@ -458,7 +443,7 @@ right✝ : (splitList xs).snd.length ≤ xs.length
 ⊢ (splitList xs).fst.length ≤ xs.length + 1
 ```
 
-Using {anchorName splitList_shorter_le}`Nat.le_succ_of_le` together with the {lit}`right✝` assumption completes the proof:
+{anchorName splitList_shorter_le}`Nat.le_succ_of_le` を {lit}`right✝` の前提と合わせて使うと、証明が完了します：
 
 ```anchor splitList_shorter_le
 theorem splitList_shorter_le (lst : List α) :
@@ -509,7 +494,7 @@ x✝ : (x :: y :: xs).length ≥ 2
 ⊢ (splitList (x :: y :: xs)).fst.length < (x :: y :: xs).length ∧
   (splitList (x :: y :: xs)).snd.length < (x :: y :: xs).length
 ```
-Simplifying using {anchorName splitList}`splitList` removes {anchorName splitList_shorter_2}`x` and {anchorName splitList_shorter_2}`y`, resulting in the computed lengths of lists each gaining a {anchorTerm le_succ_of_le}`+ 1`:
+{anchorName splitList}`splitList` を使って単純化すると、{anchorName splitList_shorter_2}`x` と {anchorName splitList_shorter_2}`y` が取り除かれ、それぞれ {anchorTerm le_succ_of_le}`+ 1` が増えたリストの長さが計算されます：
 ```anchor splitList_shorter_2
 theorem splitList_shorter (lst : List α) (_ : lst.length ≥ 2) :
     (splitList lst).fst.length < lst.length ∧
@@ -527,7 +512,7 @@ xs : List α
 x✝ : (x :: y :: xs).length ≥ 2
 ⊢ (splitList xs).fst.length < xs.length + 1 ∧ (splitList xs).snd.length < xs.length + 1
 ```
-Replacing {anchorTerm splitList_shorter_2b}`simp` with {anchorTerm splitList_shorter_2b}`simp +arith` removes these {anchorTerm le_succ_of_le}`+ 1`s, because {anchorTerm splitList_shorter_2b}`simp +arith` makes use of the fact that {anchorTerm Nat.lt_imp}`n + 1 < m + 1` implies {anchorTerm Nat.lt_imp}`n < m`:
+{anchorTerm splitList_shorter_2b}`simp` を {anchorTerm splitList_shorter_2b}`simp +arith` に置き換えると、これらの {anchorTerm le_succ_of_le}`+ 1` は削除されます。なぜなら、{anchorTerm splitList_shorter_2b}`simp +arith` は {anchorTerm Nat.lt_imp}`n + 1 < m + 1` が {anchorTerm Nat.lt_imp}`n < m` を意味することを利用するからです：
 ```anchor splitList_shorter_2b
 theorem splitList_shorter (lst : List α) (_ : lst.length ≥ 2) :
     (splitList lst).fst.length < lst.length ∧
@@ -569,14 +554,14 @@ theorem splitList_shorter_snd (lst : List α) (h : lst.length ≥ 2) :
   splitList_shorter lst h |>.right
 ```
 
-## A Simpler Proof
+## より簡単な証明
 %%%
 tag := "splitList-shorter-le-simpler-proof"
 %%%
 
 
 :::paragraph
-Instead of using ordinary induction, {anchorName splitList_shorter_le_funInd1}`splitList_shorter_le` can be proved using functional induction, resulting in one case for each branch of {anchorName splitList}`splitList`:
+通常の帰納法ではなく、関数帰納法を使って {anchorName splitList_shorter_le_funInd1}`splitList_shorter_le` を証明できます。その結果、{anchorName splitList}`splitList` の分岐ごとに1つのケースが得られます：
 ```anchor splitList_shorter_le_funInd1
 theorem splitList_shorter_le (lst : List α) :
     (splitList lst).fst.length ≤ lst.length ∧
@@ -585,16 +570,14 @@ theorem splitList_shorter_le (lst : List α) :
   | case1 => skip
   | case2 x xs a b splitEq ih => skip
 ```
-The first case matches the base case of {anchorName splitList}`splitList`.
-_Both_ applications of {anchorName splitList}`splitList` have been replaced by the result of this first branch:
+最初のケースは、{anchorName splitList}`splitList` の基底ケースに対応します。{anchorName splitList}`splitList` のアプリケーションは、_両方_ともこの最初の分岐の結果に置き換えられています：
 ```anchorError splitList_shorter_le_funInd1
 unsolved goals
 case case1
 α : Type u_1
 ⊢ ([], []).fst.length ≤ [].length ∧ ([], []).snd.length ≤ [].length
 ```
-The second case matches the recursive branch of {anchorName splitList}`splitList`.
-In addition to the induction hypothesis, the value of the {anchorTerm splitList}`let` in {anchorName splitList}`splitList` is tracked in an assumption:
+2番目のケースは、{anchorName splitList}`splitList` の再帰的な分岐に一致します。帰納法の仮定に加えて、{anchorTerm splitList}`let` の値（{anchorName splitList}`splitList` 内）も前提として追跡されます：
 ```anchorError splitList_shorter_le_funInd1
 unsolved goals
 case case2
@@ -607,8 +590,7 @@ ih : (splitList xs).fst.length ≤ xs.length ∧ (splitList xs).snd.length ≤ x
 ```
 :::
 
-While the second case looks a bit complicated, everything needed to complete the proof is present.
-Indeed, {tactic}`grind` can prove both goals immediately:
+2つ目のケースは少し複雑に見えますが、証明を完了するのに必要なものはすべて揃っています。実際、{tactic}`grind` を使うと両方のゴールをすぐに証明できます：
 ```anchor splitList_shorter_le_funInd2
 theorem splitList_shorter_le (lst : List α) :
     (splitList lst).fst.length ≤ lst.length ∧
@@ -697,9 +679,7 @@ termination_by xs.length
 declaration uses `sorry`
 ```
 
-There is one promising assumption available: {lit}`h : ¬List.length xs < 2`, which comes from the {kw}`if`.
-Clearly, if it is not the case that {anchorTerm mergeSort}`xs.length < 2`, then {anchorTerm mergeSort}`xs.length ≥ 2`.
-The {anchorTerm mergeSort}`grind` tactic solves this goal, and the program is now complete:
+ここで有力な仮定が1つあります：{kw}`if` によって得られる {lit}`h : ¬List.length xs < 2` です。明らかに、{anchorTerm mergeSort}`xs.length < 2` でなければ {anchorTerm mergeSort}`xs.length ≥ 2` となります。{anchorTerm mergeSort}`grind` タクティクを使うとこのゴールが解決され、これでプログラムが完成します：
 
 ```anchor mergeSort
 def mergeSort [Ord α] (xs : List α) : List α :=
@@ -742,7 +722,7 @@ tag := "division-as-iterated-subtraction"
 
 掛け算が足し算の繰り返しであり、累乗が掛け算の繰り返しであるように、割り算は引き算の繰り返しとして理解することができます。{ref "recursive-functions"}[本書における再帰関数の最初の説明] では、除数が0でないときに停止する割り算を紹介していますが、Leanはこれを受け入れません。割り算が終了することを証明するためには、不等式に関する事実を使用する必要があります。
 
-Lean cannot prove that this definition of division terminates:
+Lean は、この除算の定義が停止することを証明できません：
 ```anchor divTermination (module := Examples.ProgramsProofs.Div)
 def div (n k : Nat) : Nat :=
   if n < k then
@@ -772,11 +752,10 @@ h✝ : ¬n < k
 ⊢ n - k < n
 ```
 
-That's a good thing, because it doesn't!
-When {anchorName divTermination (module:=Examples.ProgramsProofs.Div)}`k` is {anchorTerm divTermination (module:=Examples.ProgramsProofs.Div)}`0`, value of {anchorName divTermination (module:=Examples.ProgramsProofs.Div)}`n` does not decrease, so the program is an infinite loop.
+それはよいことです。実際に停止しないからです！{anchorName divTermination (module:=Examples.ProgramsProofs.Div)}`k` が {anchorTerm divTermination (module:=Examples.ProgramsProofs.Div)}`0` のとき、{anchorName divTermination (module:=Examples.ProgramsProofs.Div)}`n` の値は減少しません。そのため、プログラムは無限ループになります。
 
 :::paragraph
-Rewriting the function to take evidence that {anchorName divRecursiveWithProof (module:=Examples.ProgramsProofs.Div)}`k` is not {anchorTerm divRecursiveNeedsProof (module:=Examples.ProgramsProofs.Div)}`0` allows Lean to automatically prove termination:
+{anchorName divRecursiveWithProof (module:=Examples.ProgramsProofs.Div)}`k` が {anchorTerm divRecursiveNeedsProof (module:=Examples.ProgramsProofs.Div)}`0` でないという証拠を受け取るように関数を書き換えると、Lean は停止性を自動で証明できます：
 
 ```anchor divRecursiveNeedsProof (module := Examples.ProgramsProofs.Div)
 def div (n k : Nat) (ok : k ≠ 0) : Nat :=
@@ -805,11 +784,11 @@ termination_by n
 tag := "inequalities-exercises"
 %%%
 
-Prove the following theorems without using {tactic}`grind`:
+{tactic}`grind` を使わずに以下の定理を証明してください：
 
- * For all natural numbers $`n`, $`0 < n + 1`.
- * For all natural numbers $`n`, $`0 \leq n`.
- * For all natural numbers $`n` and $`k`, $`(n + 1) - (k + 1) = n - k`
- * For all natural numbers $`n` and $`k`, if $`k < n` then $`n \neq 0`
- * For all natural numbers $`n`, $`n - n = 0`
- * For all natural numbers $`n` and $`k`, if $`n + 1 < k` then $`n < k`
+ * すべての自然数 $`n` について、$`0 < n + 1`。
+ * すべての自然数 $`n` について、$`0 \leq n`。
+ * すべての自然数 $`n` と $`k` について、$`(n + 1) - (k + 1) = n - k`
+ * すべての自然数 $`n` と $`k` について、$`k < n` ならば $`n \neq 0`
+ * すべての自然数 $`n` について、$`n - n = 0`
+ * すべての自然数 $`n` と $`k` について、$`n + 1 < k` ならば $`n < k` です。

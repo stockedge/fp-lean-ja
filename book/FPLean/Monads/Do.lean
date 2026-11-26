@@ -18,8 +18,7 @@ file := "do--Notation-for-Monads"
 
 モナドに基づくAPIは非常に強力ですが、匿名関数を伴った {lit}`>>=` の明示的な使用は多少煩雑さがあります。{anchorName names}`HAdd.hAdd` を呼び出す代わりに中置演算子を使うように、Leanはモナドを使うプログラムの読み書きを簡単にすることができる_{kw}`do` 記法_と呼ばれる構文を提供しています。これは {anchorName names}`IO` でプログラムを書くときに使われる {kw}`do` 記法とまったく同じもので、実際 {anchorName names}`IO` もモナドです。
 
-In {ref "hello-world"}[Hello, World!], the {kw}`do` syntax is used to combine {anchorName names}`IO` actions, but the meaning of these programs is explained directly.
-Understanding how to program with monads means that {kw}`do` can now be explained in terms of how it translates into uses of the underlying monad operators.
+{ref "hello-world"}[ハローワールド！] では、{kw}`do` 記法は {anchorName names}`IO` アクションの組み合わせのために用いられていましたが、これらのプログラムの意味は直接説明されていました。モナドを使ったプログラミングを理解することは、{kw}`do` がどのようなモナド演算子の使い方に変換されるかという観点から説明できるようになることを意味します。
 
 {kw}`do` の翻訳規則の1つ目は、{kw}`do` の中の文がただ1つの式 {anchorName doSugar1a}`E` である場合です。この場合、{kw}`do` は削除されます。
 ```anchor doSugar1a
@@ -185,5 +184,5 @@ def number (t : BinTree α) : BinTree (Nat × α) :=
 tag := "monad-do-notation-exercises"
 %%%
 
- * Rewrite {anchorName evaluateM (module:=Examples.Monads.Class)}`evaluateM`, its helpers, and the different specific use cases using {kw}`do`-notation instead of explicit calls to {lit}`>>=`.
- * Rewrite {anchorName firstThirdFifthSeventhDo}`firstThirdFifthSeventh` using nested actions.
+ * {anchorName evaluateM (module:=Examples.Monads.Class)}`evaluateM` とそのヘルパー、そしていくつかの異なるユースケース例を、{lit}`>>=` を明示的に呼び出す代わりに {kw}`do` 記法を使用して書き直してください。
+ * 入れ子になったアクションを使って {anchorName firstThirdFifthSeventhDo}`firstThirdFifthSeventh` を書き直してください。

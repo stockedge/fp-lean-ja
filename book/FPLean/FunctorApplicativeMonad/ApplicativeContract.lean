@@ -19,10 +19,10 @@ file := "The-Applicative-Contract"
 {anchorName ApplicativeLaws}`Functor` や {anchorName ApplicativeLaws}`Monad` 、{anchorName SizedCreature}`BEq` と {anchorName MonstrousAssistantMore}`Hashable` を実装した型と同じように、{anchorName ApplicativeLaws}`Applicative` にはすべてのインスタンスで順守すべきルールがあります。
 
 アプリカティブ関手は以下の4つのルールに従わなければなりません：
-1. It should respect identity, so {anchorTerm ApplicativeLaws}`pure id <*> v = v`
-2. It should respect function composition, so {anchorTerm ApplicativeLaws}`pure (· ∘ ·) <*> u <*> v <*> w = u <*> (v <*> w)`
-3. Sequencing pure operations should be a no-op, so {anchorTerm ApplicativeLaws}`pure f <*> pure x`{lit}` = `{anchorTerm ApplicativeLaws}`pure (f x)`
-4. The ordering of pure operations doesn't matter, so {anchorTerm ApplicativeLaws}`u <*> pure x = pure (fun f => f x) <*> u`
+1. 恒等性に配慮すべき、つまり {anchorTerm ApplicativeLaws}`pure id <*> v = v`
+2. 合成に配慮すべき、つまり {anchorTerm ApplicativeLaws}`pure (· ∘ ·) <*> u <*> v <*> w = u <*> (v <*> w)`
+3. pure 演算の列は何もしないはずなので、{anchorTerm ApplicativeLaws}`pure f <*> pure x`{lit}` = `{anchorTerm ApplicativeLaws}`pure (f x)` となります。
+4. pure演算の順序は重要ではありません。つまり {anchorTerm ApplicativeLaws}`u <*> pure x = pure (fun f => f x) <*> u`
 
 これらを {anchorTerm ApplicativeOption}`Applicative Option` のインスタンスでチェックするには、まず {anchorName ApplicativeLaws}`pure` を {anchorName ApplicativeOption}`some` に展開します。
 
@@ -112,8 +112,7 @@ def seq [Monad m] (f : m (α → β)) (x : Unit → m α) : m β :=
 
 この定義が恒等性に配慮していることを確認するには {anchorTerm mSeqRespIdInit}`seq (pure id) (fun () => v) = v` をチェックします。左辺は {anchorTerm mSeqRespIdInit}`pure id >>= fun g => (fun () => v) () >>= fun y => pure (g y)` と等価です。真ん中の単位関数はすぐに取り除くことができ、{anchorTerm mSeqRespIdInit}`pure id >>= fun g => v >>= fun y => pure (g y)` となります。{anchorName mSeqRespIdInit}`pure` が {anchorTerm mSeqRespIdInit}`>>=` の左単位であることを利用すると、これは {anchorTerm mSeqRespIdInit}`v >>= fun y => pure (id y)` と同じであり、{anchorTerm mSeqRespIdInit}`v >>= fun y => pure y` となります。{anchorTerm mSeqRespIdInit}`fun x => f x` は {anchorName mSeqRespIdInit}`f` と同じであるため、これは {anchorTerm mSeqRespIdInit}`v >>= pure` と等しく、{anchorName mSeqRespIdInit}`pure` が {anchorTerm mSeqRespIdInit}`>>=` の右単位であることを利用して {anchorName mSeqRespIdInit}`v` を得ることができます。
 
-This kind of informal reasoning can be made easier to read with a bit of reformatting.
-In the following chart, read “{lit}`EXPR1 ={ REASON }= EXPR2`” as “{lit}`EXPR1` is the same as {lit}`EXPR2` because {lit}`REASON`”:
+このような非形式な推論は、少し書式を変えれば読みやすくなります。例えば、次の表に従うと「{lit}`EXPR1 ={ REASON }= EXPR2`」を「{lit}`REASON` のため {lit}`EXPR1` は {lit}`EXPR2` と同じである」と読めます：
 
 ```anchorEqSteps mSeqRespId
 pure id >>= fun g => v >>= fun y => pure (g y)
@@ -142,9 +141,7 @@ v
 
 
 
-To check that it respects function composition, check that {anchorTerm ApplicativeLaws}`pure (· ∘ ·) <*> u <*> v <*> w = u <*> (v <*> w)`.
-The first step is to replace {lit}`<*>` with this definition of {anchorName MonadSeqDesugar}`seq`.
-After that, a (somewhat long) series of steps that use the identity and associativity rules from the {anchorName ApplicativeLaws}`Monad` contract is enough to get from one to the other:
+関数の合成に配慮することを確認するには、{anchorTerm ApplicativeLaws}`pure (· ∘ ·) <*> u <*> v <*> w = u <*> (v <*> w)` をチェックします。最初のステップは {lit}`<*>` をこの {anchorName MonadSeqDesugar}`seq` の定義に置き換えることです。その後は {anchorName ApplicativeLaws}`Monad` の約定による恒等性と結合性のルールによる一連のステップを踏むだけです（いくぶん長いですが）：
 ```anchorEqSteps mSeqRespComp
 seq (seq (seq (pure (· ∘ ·)) (fun _ => u))
       (fun _ => v))
@@ -263,7 +260,7 @@ seq u (fun () => seq v (fun () => w))
 ```
 
 
-To check that sequencing pure operations is a no-op:
+pure演算の列が何もしないことのチェックは次のようになります：
 ```anchorEqSteps mSeqPureNoOp
 seq (pure f) (fun () => pure x)
 ={
@@ -286,7 +283,7 @@ pure (f x)
 ```
 
 
-And finally, to check that the ordering of pure operations doesn't matter:
+そして最後に、pure演算の順序が重要でないことを確認します：
 ```anchorEqSteps mSeqPureNoOrder
 seq u (fun () => pure x)
 ={

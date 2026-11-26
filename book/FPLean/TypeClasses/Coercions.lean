@@ -19,23 +19,16 @@ file := "Coercions"
 %%%
 
 
-In mathematics, it is common to use the same symbol to stand for different aspects of some object in different contexts.
-For example, if a ring is referred to in a context where a set is expected, then it is understood that the ring's underlying set is what's intended.
-In programming languages, it is common to have rules to automatically translate values of one type into values of another type.
-Java allows a {java}`byte` to be automatically promoted to an {java}`int`, and Kotlin allows a non-nullable type to be used in a context that expects a nullable version of the type.
+数学では、同じ記号を異なる文脈の何かしらの対象の異なる側面について表すということがよくあります。例えば、集合が期待されている場面で環に言及する場合、環の台集合を意図していると理解されます。プログラミング言語では、ある型の値を別の型の値に自動的に変換する規則が一般的に備わっています。Java では {java}`byte` 型を自動的に {java}`int` 型に昇格できます。Kotlin では null 許容型を期待するコンテキストで null 非許容型を使用できます。
 
-In Lean, both purposes are served by a mechanism called {deftech}_coercions_.
-When Lean encounters an expression of one type in a context that expects a different type, it will attempt to coerce the expression before reporting a type error.
-Unlike Java, C, and Kotlin, the coercions are extensible by defining instances of type classes.
+Lean では、この2つの目的は {deftech}_型強制_（coercions）という機構で提供されています。ある型についての式について、コンテキスト中では異なる型が期待されている場合、Lean は型エラーを報告する前にその式の型を強制することを試みます。JavaやC、Kotlinと異なり、型強制は型クラスのインスタンスの定義によって拡張可能です。
 
-# Strings and Paths
+# 文字列とパス
 %%%
 tag := "string-path-coercion"
 %%%
 
-In the {ref "handling-input"}[source code to {lit}`feline`], a {moduleName}`String` is converted to a {moduleName}`FilePath` using the anonymous constructor syntax.
-In fact, this was not necessary: Lean defines a coercion from {moduleName}`String` to {moduleName}`FilePath`, so a string can be used in a position where a path is expected.
-Even though the function {anchorTerm readFile}`IO.FS.readFile` has type {anchorTerm readFile}`System.FilePath → IO String`, the following code is accepted by Lean:
+{ref "handling-input"}[{lit}`feline` のソースコード] では、無名コンストラクタ構文を使って {moduleName}`String` が {moduleName}`FilePath` に変換されています。実は、これは不要でした。Lean では {moduleName}`String` から {moduleName}`FilePath` への型強制が定義されているため、パスが期待される箇所に文字列を使えます。関数 {anchorTerm readFile}`IO.FS.readFile` の型は {anchorTerm readFile}`System.FilePath → IO String` ですが、次のコードは Lean に受理されます：
 
 ```anchor fileDumper
 def fileDumper : IO Unit := do
@@ -47,24 +40,21 @@ def fileDumper : IO Unit := do
   stdout.putStrLn s!"'The file {f}' contains:"
   stdout.putStrLn (← IO.FS.readFile f)
 ```
-{moduleName}`String.trimAscii` removes leading and trailing whitespace from a string, returning a {tech}[string slice] that is converted back to a string using {moduleName}`String.Slice.copy`.
-On the last line of {anchorName fileDumper}`fileDumper`, the coercion from {moduleName}`String` to {moduleName}`FilePath` automatically converts {anchorName fileDumper}`f`, so it is not necessary to write {lit}`IO.FS.readFile ⟨f⟩`.
+{moduleName}`String.trimAscii` は文字列の先頭と末尾の空白を取り除き、{tech}[文字列スライス] を返します。このスライスは {moduleName}`String.Slice.copy` を使って文字列に戻されます。{anchorName fileDumper}`fileDumper` の最後の行では、{moduleName}`String` から {moduleName}`FilePath` への型強制によって {anchorName fileDumper}`f` が自動的に変換されます。そのため、{lit}`IO.FS.readFile ⟨f⟩` と書く必要はありません。
 
 # 正の整数
 %%%
 tag := "positive-number-coercion"
 %%%
 
-Every positive number corresponds to a natural number.
-The function {anchorName posToNat}`Pos.toNat` that was defined earlier converts a {moduleName}`Pos` to the corresponding {moduleName}`Nat`:
+すべての正の整数には自然数が対応します。以前定義した関数 {anchorName posToNat}`Pos.toNat` は {moduleName}`Pos` を対応する {moduleName}`Nat` に変換します：
 
 ```anchor posToNat
 def Pos.toNat : Pos → Nat
   | Pos.one => 1
   | Pos.succ n => n.toNat + 1
 ```
-The function {anchorName drop}`List.drop`, with type {anchorTerm drop}`{α : Type} → Nat → List α → List α`, removes a prefix of a list.
-Applying {anchorName drop}`List.drop` to a {moduleName}`Pos`, however, leads to a type error:
+型 {anchorTerm drop}`{α : Type} → Nat → List α → List α` の関数 {anchorName drop}`List.drop` はリストの先頭から指定数の要素を削除します。しかし、{anchorName drop}`List.drop` に {moduleName}`Pos` を適用すると、型エラーが発生します：
 ```anchorTerm dropPos
 [1, 2, 3, 4].drop (2 : Pos)
 ```
@@ -140,8 +130,7 @@ instance : Coe Unit A where
 
 def coercedToB : B := ()
 ```
-Remember: the double parentheses {anchorTerm CoercionCycle}`()` is short for the constructor {anchorName chapterIntro}`Unit.unit`.
-After deriving a {anchorTerm ReprBTm}`Repr B` instance with {anchorTerm ReprB}`deriving instance Repr for B`,
+注意：括弧だけの式 {anchorTerm CoercionCycle}`()` は {anchorName chapterIntro}`Unit.unit` のコンストラクタの短縮形です。{anchorTerm ReprB}`deriving instance Repr for B` で {anchorTerm ReprBTm}`Repr B` のインスタンスを導出すると、
 ```anchor coercedToBEval
 #eval coercedToB
 ```
@@ -205,9 +194,7 @@ def perhapsPerhapsPerhapsNat : Option (Option (Option Nat)) :=
 tag := "CoeDep"
 %%%
 
-An instance of {anchorTerm chapterIntro}`Coe α β` makes sense when the type {anchorName chapterIntro}`β` has a value that can represent each value from the type {anchorName chapterIntro}`α`.
-Coercing from {moduleName}`Nat` to {moduleName}`Int` makes sense, because the type {moduleName}`Int` contains all the natural numbers, but a coercion from {moduleName}`Int` to {moduleName}`Nat` is a poor idea because {moduleName}`Nat` does not contain the negative numbers.
-Similarly, a coercion from non-empty lists to ordinary lists makes sense because the {moduleName}`List` type can represent every non-empty list:
+{anchorTerm chapterIntro}`Coe α β` のインスタンスは、{anchorName chapterIntro}`β` 型が {anchorName chapterIntro}`α` 型の各値を表現できる値を持っているときに意味を成します。{moduleName}`Nat` から　{moduleName}`Int` への強制は、{moduleName}`Int` 型がすべての自然数を保持しているため意味を為します。しかし、{moduleName}`Nat` には負の数が含まれないため、{moduleName}`Int` から {moduleName}`Nat` への強制はよい考えではありません。同様に、{moduleName}`List` 型はすべての空でないリストを表すことができるので、空でないリストから普通のリストへの強制は意味があります：
 
 ```anchor CoeNEList
 instance : Coe (NonEmptyList α) (List α) where
@@ -234,12 +221,7 @@ instance : CoeDep (List α) (x :: xs) (NonEmptyList α) where
 tag := "CoeSort"
 %%%
 
-In mathematics, it is common to have a concept that consists of a set equipped with additional structure.
-For example, a monoid is some set $`S`, an element $`s` of $`S`, and an associative binary operator on $`S`, such that $`s` is neutral on the left and right of the operator.
-$`S` is referred to as the “carrier set” of the monoid.
-The natural numbers with zero and addition form a monoid, because addition is associative and adding zero to any number is the identity.
-Similarly, the natural numbers with one and multiplication also form a monoid.
-Monoids are also widely used in functional programming: lists, the empty list, and the append operator form a monoid, as do strings, the empty string, and string append:
+数学では、集合に付加的な構造を持たせた概念を持つことが一般的です。例えば、モノイドとは、ある集合 $`S` と $`S` の要素 $`s` 、$`S` 上の結合的な二項演算子で $`s` が演算子の左右に対して中立であるようなものです。$`S` はモノイドの「台集合」と呼ばれます。足し算は結合的であり、任意の数への0の加算は恒等であるため、0と足し算を備えた自然数はモノイドを形成します。同様に、1と掛け算を備えた自然数もモノイドを形成します。モノイドは関数型プログラミングでも広く用いられています：リスト、空リスト、append演算子はモノイドを形成し、文字列、空文字列、文字列のappendもモノイドを形成します：
 
 ```anchor Monoid
 structure Monoid where
@@ -431,7 +413,7 @@ def dropDecimals (numString : String) : String :=
     (noTrailingZeros.dropEndWhile (· == '.')).copy
   else numString
 ```
-With this definition, {anchorTerm dropDecimalExample}`dropDecimals (5 : Float).toString` yields {anchorTerm dropDecimalExample}`5`, and {anchorTerm dropDecimalExample2}`dropDecimals (5.2 : Float).toString` yields {anchorTerm dropDecimalExample2}`5.2`.
+この定義によって、{anchorTerm dropDecimalExample}`dropDecimals (5 : Float).toString` は {anchorTerm dropDecimalExample}`5` を出力し、{anchorTerm dropDecimalExample2}`dropDecimals (5.2 : Float).toString` は {anchorTerm dropDecimalExample2}`5.2` を出力します。
 
 次のステップは、区切り文字を挟んだ文字列のリストを追加する補助関数を定義することです：
 
@@ -441,13 +423,9 @@ def String.separate (sep : String) (strings : List String) : String :=
   | [] => ""
   | x :: xs => String.join (x :: xs.map (sep ++ ·))
 ```
-This function is useful to account for comma-separated elements in JSON arrays and objects.
-{anchorTerm sep2ex}`", ".separate ["1", "2"]` yields {anchorInfo sep2ex}`"1, 2"`, {anchorTerm sep1ex}`", ".separate ["1"]` yields {anchorInfo sep1ex}`"1"`, and {anchorTerm sep0ex}`", ".separate []` yields {anchorInfo sep0ex}`""`.
-In the Lean standard library, this function is called {anchorName chapterIntro}`String.intercalate`.
+この関数はJSON配列とオブジェクト中のコンマ区切り要素に対して有用です。{anchorTerm sep2ex}`", ".separate ["1", "2"]` は {anchorInfo sep2ex}`"1, 2"` を、{anchorTerm sep1ex}`", ".separate ["1"]` は {anchorInfo sep1ex}`"1"` を、 {anchorTerm sep0ex}`", ".separate []` は {anchorInfo sep0ex}`""` をそれぞれ出力します。Lean の標準ライブラリでは、この関数は {anchorName chapterIntro}`String.intercalate` と呼ばれます。
 
-Finally, a string escaping procedure is needed for JSON strings, so that the Lean string containing {anchorTerm chapterIntro}`"Hello!"` can be output as {anchorTerm escapeQuotes}`"\"Hello!\""`.
-Fortunately, the Lean compiler contains an internal function for escaping JSON strings already, called {anchorName escapeQuotes}`Lean.Json.escape`.
-To access this function, add {lit}`import Lean` to the beginning of your file.
+最後に、JSON文字列のための文字列エスケープ手順が必要です。これにより、{anchorTerm chapterIntro}`"Hello!"` を含む Lean の文字列を {anchorTerm escapeQuotes}`"\"Hello!\""` として出力できます。幸いなことに、Lean のコンパイラには、{anchorName escapeQuotes}`Lean.Json.escape` というJSON文字列をエスケープする内部関数がすでに用意されています。この関数を使用する際には、ファイルの先頭に {lit}`import Lean` を追加してください。
 
 {anchorName JSONasString}`JSON` の値から文字列を出力する関数が {kw}`partial` と宣言されているのは、Leanがその関数の終了を確認できないためです。これは、{anchorName JSONasString}`asString` への再帰呼び出しが、{anchorName chapterIntro}`List.map` によって適用される関数の中で発生するためです。この再帰呼び出しの仕方が複雑であるために、Leanは再帰的呼び出しがちゃんと小さい値に対して実行されていることを確認できません。JSON文字列を生成するだけでよく、その処理について数学的に推論する必要がないアプリケーションでは、関数が {kw}`partial` であってもめったに問題になることはありません。
 

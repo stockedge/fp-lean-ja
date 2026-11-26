@@ -27,9 +27,7 @@ tag := "array-indexing"
 
 例えば、Leanの配列は連結リストよりもはるかに効率的です。Leanでは、{anchorTerm arrVsList}`Array α` 型は {anchorName arrVsList}`α` 型の値を保持する可変長配列であり、Javaの {java}`ArrayList` 、C++の {cpp}`std::vector` 、Rustの {rust}`Vec` などにとても近いものです。コンストラクタ {anchorName arrVsList}`cons` を使用するたびにポインタのインダイレクトが発生する {anchorTerm arrVsList}`List` とは異なり、配列は連続したメモリ領域を占有します。これはプロセッサのキャッシュとかなり相性が良いです。また、配列の値を検索する時間は一定ですが、連結リストの値を検索する時間はアクセスしたい添え字に比例します。
 
-In pure functional languages like Lean, it is not possible to mutate a given position in a data structure.
-Instead, a copy is made that has the desired modifications.
-However, copying is not always necessary: the Lean compiler and runtime contain an optimization that can allow modifications to be implemented as mutations behind the scenes when there is only a single unique reference to an array.
+Lean のような純粋関数型言語では、データ構造内のどのフィールドに対しても変更を行うことはできません。その代わりに、その変更が行われたコピーが作成されます。しかし、コピーが常に必要なわけではありません。Lean のコンパイラとランタイムによる最適化が行われ、配列への参照が一意である場合、配列への変更がメモリ上のデータの更新として実装されます。
 
 配列はリストと同じように記述しますが、先頭に {lit}`#` を付ける必要があります：
 
@@ -37,12 +35,7 @@ However, copying is not always necessary: the Lean compiler and runtime contain 
 def northernTrees : Array String :=
   #["sloe", "birch", "elm", "oak"]
 ```
-The number of values in an array can be found using {anchorName arrVsList}`Array.size`.
-For instance, {anchorTerm northernTreesSize}`northernTrees.size` evaluates to {anchorTerm northernTreesSize}`4`.
-For indices that are smaller than an array's size, indexing notation can be used to find the corresponding value, just as with lists.
-That is, {anchorTerm northernTreesTwo}`northernTrees[2]` evaluates to {anchorTerm northernTreesTwo}`"elm"`.
-Similarly, the compiler requires a proof that an index is in bounds, and attempting to look up a value outside the bounds of the array results in a compile-time error, just as with lists.
-For instance, {anchorTerm northernTreesEight}`northernTrees[8]` results in:
+配列内の要素の数は {anchorName arrVsList}`Array.size` を使って求めることができます。例えば、{anchorTerm northernTreesSize}`northernTrees.size` の実行結果は {anchorTerm northernTreesSize}`4` となります。配列のサイズより小さい添え字に対しては、リストと同じようにインデックス記法を使用して対応する値を見つけることができます。よって、{anchorTerm northernTreesTwo}`northernTrees[2]` の実行結果は {anchorTerm northernTreesTwo}`"elm"` になります。また、コンパイラは添え字がリストの添え字の範囲内にあることを証明する必要があり、配列の添え字の範囲外の値を検索しようとすると、リストと同様にコンパイル時にエラーになります。例えば、{anchorTerm northernTreesEight}`northernTrees[8]` の結果は以下のようになります：
 ```anchorError northernTreesEight
 failed to prove index is valid, possible solutions:
   - Use `have`-expressions to prove the index is valid
@@ -64,7 +57,7 @@ structure NonEmptyList (α : Type) : Type where
   head : α
   tail : List α
 ```
-For example, the non-empty list {moduleName}`idahoSpiders` (which contains some spider species native to the US state of Idaho) consists of {anchorTerm firstSpider}`"Banded Garden Spider"` followed by four other spiders, for a total of five spiders:
+例えば、空でないリスト {moduleName}`idahoSpiders` （アメリカのアイダホ州に生息するクモの種を格納したもの）は {anchorTerm firstSpider}`"Banded Garden Spider"` と、それに続く他の4つのクモを合わせて合計5つのクモで構成されます：
 
 ```anchor idahoSpiders
 def idahoSpiders : NonEmptyList String := {
@@ -79,9 +72,9 @@ def idahoSpiders : NonEmptyList String := {
 ```
 
 再帰関数でこのリストの特定のインデックスの値を調べるには3つの可能性を考慮する必要があります：
- 1. The index is {anchorTerm NEListGetHuh}`0`, in which case the head of the list should be returned.
- 2. The index is {anchorTerm NEListGetHuh}`n + 1` and the tail is empty, in which case the index is out of bounds.
- 3. The index is {anchorTerm NEListGetHuh}`n + 1` and the tail is non-empty, in which case the function can be called recursively on the tail and {anchorTerm NEListGetHuh}`n`.
+ 1. 添え字が {anchorTerm NEListGetHuh}`0` の場合はリストの先頭を返却
+ 2. 添え字が {anchorTerm NEListGetHuh}`n + 1` で続くリストが空の場合は添え字が範囲外
+ 3. 添え字が {anchorTerm NEListGetHuh}`n + 1` で続くリストが空でない場合は、続くリストと {anchorTerm NEListGetHuh}`n` に対して関数が再帰的に呼ばれる
 
 例えば、{moduleName}`Option` を返すルックアップ関数は次のように書くことができます：
 
@@ -91,9 +84,7 @@ def NonEmptyList.get? : NonEmptyList α → Nat → Option α
   | {head := _, tail := []}, _ + 1 => none
   | {head := _, tail := h :: t}, n + 1 => get? {head := h, tail := t} n
 ```
-Each case in the pattern match corresponds to one of the possibilities above.
-The recursive call to {anchorName NEListGetHuh}`get?` does not require a {moduleName}`NonEmptyList` namespace qualifier because the body of the definition is implicitly in the definition's namespace.
-Another way to write this function uses a list lookup {anchorTerm NEListGetHuhList}`xs.tail[n]?` when the index is greater than zero:
+パターンマッチのそれぞれのケースは上記の可能性に対応しています。{anchorName NEListGetHuh}`get?` の再帰呼び出しでは、定義の本体が暗黙のうちに定義の名前空間にあるため、{moduleName}`NonEmptyList` という名前空間修飾子は必要ありません。この関数の別の書き方として、添え字が0より大きい場合にはリストのルックアップ {anchorTerm NEListGetHuhList}`xs.tail[n]?` を使う方法があります：
 
 ```anchor NEListGetHuhList
 def NonEmptyList.get? : NonEmptyList α → Nat → Option α
@@ -136,12 +127,11 @@ def NonEmptyList.get (xs : NonEmptyList α)
 tag := "overloading-indexing"
 %%%
 
-Indexing notation for a collection type can be overloaded by defining an instance of the {anchorName GetElem}`GetElem` type class.
-For the sake of flexibility, {anchorName GetElem}`GetElem` has four parameters:
- * The type of the collection
- * The type of the index
- * The type of elements that are extracted from the collection
- * A function that determines what counts as evidence that the index is in bounds
+{anchorName GetElem}`GetElem` 型クラスのインスタンスを定義することで、コレクション型のインデックス記法をオーバーロードすることができます。柔軟性を持たせるため、{anchorName GetElem}`GetElem` には4つのパラメータがあります：
+ * コレクションの型
+ * インデックスの型
+ * コレクションを展開した時に得られる要素の型
+ * インデックスが範囲内であることの根拠のポイントを決定づける関数
 
 要素の型と根拠の関数はどちらも出力パラメータになっています。{anchorName GetElem}`GetElem` には {anchorName GetElem}`getElem` というメソッドが1つだけあり、コレクションの値、インデックスの値、インデックスが範囲内にあることを示す根拠を引数として受け取り、要素を返します：
 
@@ -155,10 +145,10 @@ class GetElem
 ```
 
 {anchorTerm GetElemNEList}`NonEmptyList α` の場合、3つのパラメータは以下になります：
- * The collection is {anchorTerm GetElemNEList}`NonEmptyList α`
- * Indices have type {anchorName GetElemNEList}`Nat`
- * The type of elements is {anchorName GetElemNEList}`α`
- * An index is in bounds if it is less than or equal to the length of the tail
+ * コレクションは {anchorTerm GetElemNEList}`NonEmptyList α` 自体
+ * 添え字の型は {anchorName GetElemNEList}`Nat`
+ * 要素の型は {anchorName GetElemNEList}`α`
+ * もし添え字が末尾のリストの長さ以下であるなら、添え字は範囲内
 
 実は、{anchorTerm GetElemNEList}`GetElem` のインスタンスは {anchorTerm GetElemNEList}`NonEmptyList.get` から直接与えられます：
 
@@ -166,8 +156,7 @@ class GetElem
 instance : GetElem (NonEmptyList α) Nat α NonEmptyList.inBounds where
   getElem := NonEmptyList.get
 ```
-With this instance, {anchorTerm GetElemNEList}`NonEmptyList` becomes just as convenient to use as {moduleName}`List`.
-Evaluating {anchorTerm firstSpider}`idahoSpiders.head` yields {anchorTerm firstSpider}`"Banded Garden Spider"`, while {anchorTerm tenthSpider}`idahoSpiders[9]` leads to the compile-time error:
+このインスタンスによって、{anchorTerm GetElemNEList}`NonEmptyList` は {moduleName}`List` と同じような便利さで使うことができます。{anchorTerm firstSpider}`idahoSpiders.head` を評価すると {anchorTerm firstSpider}`"Banded Garden Spider"` が得られる一方で、{anchorTerm tenthSpider}`idahoSpiders[9]` を評価するとコンパイル時エラーとなります：
 ```anchorError tenthSpider
 failed to prove index is valid, possible solutions:
   - Use `have`-expressions to prove the index is valid
@@ -177,9 +166,7 @@ failed to prove index is valid, possible solutions:
 ⊢ idahoSpiders.inBounds 9
 ```
 
-Because both the collection type and the index type are input parameters to the {anchorTerm ListPosElem}`GetElem` type class, new types can be used to index into existing collections.
-The positive number type {anchorTerm ListPosElem}`Pos` is a perfectly reasonable index into a {anchorTerm ListPosElem}`List`, with the caveat that it cannot point at the first entry.
-The following instance of {anchorTerm ListPosElem}`GetElem` allows {anchorTerm ListPosElem}`Pos` to be used just as conveniently as {moduleName}`Nat` to find a list entry:
+コレクション型とインデックス型の両方が {anchorTerm ListPosElem}`GetElem` 型クラスの入力パラメータであるため、新しい型を既存のコレクションの添え字として使うことができます。正の整数 {anchorTerm ListPosElem}`Pos` は {anchorTerm ListPosElem}`List` の添え字として完全に妥当なものですが、最初の要素を指すことができないという注意点があります。以下の {anchorTerm ListPosElem}`GetElem` インスタンスを使うと、リストの要素を検索するのに {anchorTerm ListPosElem}`Pos` を {moduleName}`Nat` と同じくらい便利に使えます：
 
 ```anchor ListPosElem
 instance : GetElem (List α) Pos α

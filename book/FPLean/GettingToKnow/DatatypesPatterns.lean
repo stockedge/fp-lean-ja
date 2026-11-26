@@ -56,13 +56,7 @@ inductive Nat where
   | succ (n : Nat) : Nat
 ```
 
-Here, {anchorName NatNames}`zero` represents 0, while {anchorName NatNames}`succ` represents the successor of some other number.
-The {anchorName Nat}`Nat` mentioned in {anchorName NatNames}`succ`'s declaration is the very type {anchorName Nat}`Nat` that is in the process of being defined.
-_Successor_ means “one greater than”, so the successor of five is six and the successor of 32,185 is 32,186.
-Using this definition, {anchorEvalStep four 1}`4` is represented as {anchorEvalStep four 0}`Nat.succ (Nat.succ (Nat.succ (Nat.succ Nat.zero)))`.
-This definition is almost like the definition of {anchorName even}`Bool` with slightly different names.
-The only real difference is that {anchorName NatNames}`succ` is followed by {anchorTerm Nat}`(n : Nat)`, which specifies that the constructor {anchorName NatNames}`succ` takes an argument of type {anchorName Nat}`Nat` which happens to be named {anchorName Nat}`n`.
-The names {anchorName NatNames}`zero` and {anchorName NatNames}`succ` are in a namespace named after their type, so they must be referred to as {anchorName NatNames}`Nat.zero` and {anchorName NatNames}`Nat.succ`, respectively.
+ここで、{anchorName NatNames}`zero` は0を表し、{anchorName NatNames}`succ` は他の数値の後続値を表します。{anchorName NatNames}`succ` の宣言で言及されている {anchorName Nat}`Nat` は、まさにこれから定義しようとしている {anchorName Nat}`Nat` 型です。後続値(Successor)は「1つ大きい」を意味するため、5の後続値は6、32,185の後続値は32,186です。この定義を使用すると、{anchorEvalStep four 1}`4` は {anchorEvalStep four 0}`Nat.succ (Nat.succ (Nat.succ (Nat.succ Nat.zero)))` として表されます。この定義は、名前が異なるだけで {anchorName even}`Bool` の定義に似ています。唯一の本当の違いは、{anchorName NatNames}`succ` の後に {anchorTerm Nat}`(n : Nat)` が続くことです。これは、コンストラクタ {anchorName NatNames}`succ` が {anchorName Nat}`n` という名前の {anchorName Nat}`Nat` 型の引数を取ることを指定します。名前 {anchorName NatNames}`zero` と {anchorName NatNames}`succ` は、その型と同名の名前空間内にあるため、それぞれ {anchorName NatNames}`Nat.zero` と {anchorName NatNames}`Nat.succ` として参照する必要があります。
 
 {anchorName Nat}`n` などの引数名は、Lean のエラーメッセージや数学で証明を行うときに提供されるフィードバックに出現することがあります。Lean には、引数を名前で指定するためのオプションの構文もあります。ただし、引数名が API に占める部分はあまり大きくないため、一般に引数名の選択は構造体のフィールド名の選択ほど重要ではありません。
 
@@ -101,7 +95,7 @@ tag := "pattern-matching"
 
 多くの言語では、この種のデータは、最初に instance-of 演算子を使用してどのサブクラスを受け取ったかを確認し、次に与えられたサブクラスで使用可能なフィールドの値を読み取るというように使用されます。instance-of によるチェックは実行するコードを決定し、フィールド自体がデータを提供しながら、このコードで必要なデータが利用可能であることを確認します。Lean では、これらの目的は両方とも_パターンマッチング_によって同時に達成されます。
 
-An example of a function that uses pattern matching is {anchorName isZero}`isZero`, which is a function that returns {anchorName isZero}`true` when its argument is {anchorName isZero}`Nat.zero`, or false otherwise.
+パターンマッチングを使用する関数の例として次の {anchorName isZero}`isZero` を見ましょう。これは、引数が {anchorName isZero}`Nat.zero` の場合に {anchorName isZero}`true` を返し、それ以外の場合は false を返す関数です。
 
 ```anchor isZero
 def isZero (n : Nat) : Bool :=
@@ -113,7 +107,7 @@ def isZero (n : Nat) : Bool :=
 {kw}`match` 式には、デストラクトのために関数の引数 {anchorName isZero}`n` が与えられます。{anchorName isZero}`n` がコンストラクタ {anchorName isZero}`Nat.zero` からくる場合、マッチパターンの最初の分岐が選択され、結果は{anchorName isZero}`true` になります。{anchorName isZero}`n` がコンストラクタ {anchorName isZero}`Nat.succ` からくる場合、2番目の分岐が選択され、結果は {anchorName isZero}`false` になります。
 
 :::paragraph
-Step-by-step, evaluation of {anchorEvalStep isZeroZeroSteps 0}`isZero Nat.zero` proceeds as follows:
+{anchorEvalStep isZeroZeroSteps 0}`isZero Nat.zero` の評価は、段階的には次のように進められます。
 
 ```anchorEvalSteps  isZeroZeroSteps
 isZero Nat.zero
@@ -127,7 +121,7 @@ true
 :::
 
 :::paragraph
-Evaluation of {anchorEvalStep isZeroFiveSteps 0}`isZero 5` proceeds similarly:
+{anchorEvalStep isZeroFiveSteps 0}`isZero 5` の評価も同様に行われます。
 
 ```anchorEvalSteps  isZeroFiveSteps
 isZero 5
@@ -142,14 +136,11 @@ false
 ```
 :::
 
-The {anchorName isZero}`k` in the second branch of the pattern in {anchorName isZero}`isZero` is not decorative.
-It makes the {anchorName isZero}`Nat` that is the argument to {anchorName isZero}`Nat.succ` visible, with the provided name.
-That smaller number can then be used to compute the final result of the expression.
+{anchorName isZero}`isZero` のパターンの2番目の分岐の {anchorName isZero}`k` は飾りではありません。これにより、{anchorName isZero}`Nat.succ` の引数である {anchorName isZero}`Nat` が与えられた名前で表示されます。そのより小さい数値を使用して、式の最終結果を計算できます。
 
 
 :::paragraph
-Just as the successor of some number $`n` is one greater than $`n` (that is, $`n + 1`), the predecessor of a number is one less than it.
-If {anchorName pred}`pred` is a function that finds the predecessor of a {anchorName pred}`Nat`, then it should be the case that the following examples find the expected result:
+ある自然数 $`n` の後続の数が $`n` より1大きい(つまり、$`n + 1` )のと同じように、ある数の前の数はその数より 1 小さな数です。{anchorName pred}`pred` をある {anchorName pred}`Nat` の前の数を見つける関数としたとき、次の例の結果は期待通りでしょう。
 
 ```anchor  predFive
 #eval pred 5
@@ -169,8 +160,7 @@ If {anchorName pred}`pred` is a function that finds the predecessor of a {anchor
 :::
 
 :::paragraph
-Because {anchorName Nat}`Nat` cannot represent negative numbers, {anchorName NatNames}`Nat.zero` is a bit of a conundrum.
-Usually, when working with {anchorName Nat}`Nat`, operators that would ordinarily produce a negative number are redefined to produce {anchorName NatNames}`zero` itself:
+{anchorName Nat}`Nat` は負の数を表すことができないため、{anchorName NatNames}`Nat.zero` は少し難問です。通常、{anchorName Nat}`Nat` を使用する場合、普通なら負の数を生成する演算子は {anchorName NatNames}`zero` を生成するように再定義されます。
 
 ```anchor predZero
 #eval pred 0
@@ -207,8 +197,7 @@ match Nat.succ 4 with
 :::
 
 :::paragraph
-Pattern matching can be used with structures as well as with sum types.
-For instance, a function that extracts the third dimension from a {anchorName depth}`Point3D` can be written as follows:
+パターンマッチングは、直和型だけでなく構造体でも使用できます。たとえば、{anchorName depth}`Point3D` から (z) 座標を取り出す関数は次のように記述できます。
 
 ```anchor depth
 def depth (p : Point3D) : Float :=
@@ -216,7 +205,7 @@ def depth (p : Point3D) : Float :=
   | { x:= h, y := w, z := d } => d
 ```
 
-In this case, it would have been much simpler to just use the {anchorName fragments}`Point3D.z` accessor, but structure patterns are occasionally the simplest way to write a function.
+この場合、単に {anchorName fragments}`Point3D.z` アクセサを使用する方がはるかにシンプルですが、構造体パターンが関数を記述する最もシンプルな方法になる場合もあります。
 :::
 
 # 再帰関数
@@ -227,12 +216,7 @@ tag := "recursive-functions"
 定義しようとしている名前を参照する定義は、_再帰的定義_(recursive definitions)と呼ばれます。帰納的データ型は再帰的に書くことができます。実際、{anchorName Nat}`succ` は別の{anchorName Nat}`Nat` を要求するため、{anchorName Nat}`Nat` はそのようなデータ型の例です。再帰データ型は、いくらでも大きなデータを表すことができます。制限は使用可能なメモリなどの技術的要因だけです。データ型の定義時に自然数ごとに1つのコンストラクターを書き下すのが不可能であるのと同じく、可能なすべてのパターンマッチのケースを書き出すことも不可能です。
 
 :::paragraph
-Recursive datatypes are nicely complemented by recursive functions.
-A simple recursive function over {anchorName even}`Nat` checks whether its argument is even.
-In this case, {anchorName even}`Nat.zero` is even.
-Non-recursive branches of the code like this one are called _base cases_.
-The successor of an odd number is even, and the successor of an even number is odd.
-This means that a number built with {anchorName even}`Nat.succ` is even if and only if its argument is not even.
+再帰データ型は、再帰関数によって適切に補完されます。{anchorName even}`Nat` に対する単純な再帰関数の例として、引数が偶数かどうかをチェックする次のような関数を考えましょう。このとき、{anchorName even}`Nat.zero` は偶数です。このように、コードの非再帰分岐を_基底ケース_(base cases)と呼びます。奇数の後続は偶数であり、偶数の後続は奇数です。これは、{anchorName even}`Nat.succ` で作られた数は、その引数が偶数でない場合にのみ偶数であることを意味します。
 
 ```anchor even
 def even (n : Nat) : Bool :=
@@ -244,10 +228,7 @@ def even (n : Nat) : Bool :=
 :::
 
 
-This pattern of thought is typical for writing recursive functions on {anchorName even}`Nat`.
-First, identify what to do for {anchorName even}`Nat.zero`.
-Then, determine how to transform a result for an arbitrary {anchorName even}`Nat` into a result for its successor, and apply this transformation to the result of the recursive call.
-This pattern is called _structural recursion_.
+この思考パターンは、{anchorName even}`Nat` 上の再帰関数を記述する場合に典型的なものです。まず、{anchorName even}`Nat.zero` に対して何をすべきかを特定します。次に、任意の {anchorName even}`Nat` の結果をその後続に対する結果に変換する方法を決定し、この変換を再帰呼び出しの結果に適用します。このパターンは_構造的再帰_(structural recursion)と呼ばれます。
 
 :::paragraph
 多くの言語とは異なり、Lean はデフォルトで、すべての再帰関数が最終的に基本ケースに到達することを保証します。プログラミングの観点から見ると、これにより偶発的な無限ループが排除されます。ただし、この機能は定理証明で特に重要です。定理証明では、無限ループが大きな問題を引き起こすからです。たとえば、Lean は同じ数に対して再帰的に自身を呼び出そうとするバージョンの {anchorName even}`even` は受け入れません。
@@ -275,9 +256,7 @@ well-founded recursion cannot be used, `evenLoops` does not take any (non-fixed)
 :::
 
 :::paragraph
-Even though addition takes two arguments, only one of them needs to be inspected.
-To add zero to a number $`n`, just return $`n`.
-To add the successor of $`k` to $`n`, take the successor of the result of adding $`k` to $`n`.
+加算には2つの引数が必要ですが、パターンマッチする必要があるのはそのうちの1つだけです。数 $`n` に0を足した和は、$`n` そのものです。$`k` の後続数を $`n` に加えた和は、$`k` を $`n` に加えた結果の後続数です。
 
 ```anchor plus
 def plus (n : Nat) (k : Nat) : Nat :=
@@ -289,8 +268,7 @@ def plus (n : Nat) (k : Nat) : Nat :=
 :::
 
 :::paragraph
-In the definition of {anchorName plus}`plus`, the name {anchorName plus}`k'` is chosen to indicate that it is connected to, but not identical with, the argument {anchorName plus}`k`.
-For instance, walking through the evaluation of {anchorEvalStep plusThreeTwo 0}`plus 3 2` yields the following steps:
+{anchorName plus}`plus` の定義では、引数 {anchorName plus}`k` と関連があるが同一ではないことを示すために {anchorName plus}`k'` という名前を選びました。たとえば、{anchorEvalStep plusThreeTwo 0}`plus 3 2` の評価を実行すると、次の手順で行われます。
 
 ```anchorEvalSteps  plusThreeTwo
 plus 3 2
@@ -320,8 +298,7 @@ Nat.succ (Nat.succ 3)
 :::
 
 :::paragraph
-One way to think about addition is that $`n + k` applies {anchorName times}`Nat.succ` $`k` times to $`n`.
-Similarly, multiplication $`n × k` adds $`n` to itself $`k` times and subtraction $`n - k` takes $`n`'s predecessor $`k` times.
+加算 $`n + k` は、{anchorName times}`Nat.succ` を $`n` に $`k` 回適用したものだと見なせます。同様に、乗算 $`n × k` は $`n` をそれ自身に $`k` 回加算したものだと見なせますし、減算 $`n - k` は $`n` の前者を $`k` 回取ったものだと見なせます。
 
 ```anchor times
 def times (n : Nat) (k : Nat) : Nat :=

@@ -54,7 +54,7 @@ tag := none
 
 型 {anchorTerm names}`Fin n` は {anchorName names}`n` 未満の自然数を表します。{anchorName names}`Fin` は「有限（finite）」の略です。部分型と同様に、{anchorTerm names}`Fin n` はある {anchorName names}`Nat` とその {anchorName names}`Nat` が {anchorName names}`n` 未満であるという証明を含む構造体です。{anchorTerm names}`Fin 0` 型の値は存在しません。
 
-If {anchorName names}`arr` is an {anchorTerm names}`Array α`, then {anchorTerm names}`Fin arr.size` always contains a number that is a suitable index into {anchorName names}`arr`.
+もし {anchorName names}`arr` が {anchorTerm names}`Array α` であれば、{anchorTerm names}`Fin arr.size` は常に {anchorName names}`arr` への適切なインデックスとなる数値を含みます。
 
 Leanは {anchorName names}`Fin` 用の便利な数値型クラスのインスタンスを提供しています。{anchorName names}`Fin` 用の {anchorName names}`OfNat` インスタンスは、提供された数値が {anchorName names}`Fin` が受け付ける数値よりも大きい場合にコンパイル時に失敗するのではなく、剰余演算を実行します。
 

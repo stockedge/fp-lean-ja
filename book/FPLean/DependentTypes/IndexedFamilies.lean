@@ -26,7 +26,7 @@ inductive Vect (α : Type u) : Nat → Type u where
    | cons : α → Vect α n → Vect α (n + 1)
 ```
 
-The type of a vector of three {anchorName vect3}`String`s includes the fact that it contains three {anchorName vect3}`String`s:
+3つの {anchorName vect3}`String` からなるベクタの型には、3つの {anchorName vect3}`String` を含むという事実が含まれます：
 
 ```anchor vect3
 example : Vect String 3 :=
@@ -50,12 +50,9 @@ has type
 but is expected to have type
   Vect String 3
 ```
-The mismatch between {anchorTerm Vect}`0` and {anchorTerm nilNotLengthThree}`3` in this example plays exactly the same role as any other type mismatch, even though {anchorTerm Vect}`0` and {anchorTerm nilNotLengthThree}`3` are not themselves types.
-The metavariable in the message can be ignored because its presence indicates that {anchorName otherEx}`Vect.nil` can have any element type.
+この例においての {anchorTerm Vect}`0` と {anchorTerm nilNotLengthThree}`3` の食い違いは {anchorTerm Vect}`0` と {anchorTerm nilNotLengthThree}`3` 自体が型でないにもかかわらず、一般的な型のミスマッチとまったく同じ役割を果たします。メッセージ内のメタ変数は無視できます。これは、{anchorName otherEx}`Vect.nil` が任意の要素型を持てることを示しているためです。
 
-Indexed families are called _families_ of types because different index values can make different constructors available for use.
-In some sense, an indexed family is not a type; rather, it is a collection of related types, and the choice of index values also chooses a type from the collection.
-Choosing the index {anchorTerm otherEx}`5` for {anchorName Vect}`Vect` means that only the constructor {anchorName Vect}`cons` is available, and choosing the index {anchorTerm Vect}`0` means that only {anchorName Vect}`nil` is available.
+添字族は異なる添字の値によって使用できるコンストラクタを変えることができることから、型の_族_と呼ばれます。ある意味では、添字族は型ではありません；むしろ、関連した型のあつまりであり、添字の選択によってそのあつまりから型を選びます。 {anchorName Vect}`Vect` において添字 {anchorTerm otherEx}`5` を選ぶことによってコンストラクタは {anchorName Vect}`cons` のみ、また添字 {anchorTerm Vect}`0` を選ぶことによって {anchorName Vect}`nil` のみがそれぞれ利用可能となります。
 
 添字が不明である場合（例えば変数である等）、それが明らかになるまではどのコンストラクタも利用できません。長さとして {anchorName nilNotLengthN}`n` を用いると {anchorName otherEx}`Vect.nil` と {anchorName consNotLengthN}`Vect.cons` のどちらも使用できません。というのも {anchorName nilNotLengthN}`n` が {anchorTerm Vect}`0` と {anchorTerm Vect}`n + 1` のどちらにマッチする {anchorName Vect}`Nat` を表すのかを知るすべがないからです：
 ```anchor nilNotLengthN
@@ -232,7 +229,7 @@ def Vect.zip : Vect α n → Vect β n → Vect (α × β) n
   | .cons x xs, .cons y ys => .cons (x, y) (zip xs ys)
 ```
 
-This definition only has patterns for the cases where either both arguments are {anchorName otherEx}`Vect.nil` or both arguments are {anchorName consNotLengthN}`Vect.cons`, and Lean accepts the definition without a “missing cases” error like the one that results from a similar definition for {anchorName otherEx}`List`:
+この定義は両方の引数が {anchorName otherEx}`Vect.nil` であるか、{anchorName consNotLengthN}`Vect.cons` である場合のパターンを持っているだけです。Lean は {anchorName otherEx}`List` に対する以下の同様の定義の結果のような「missing cases」エラーを出さずに定義を受け入れます：
 ```anchor zipMissing
 def List.zip : List α → List β → List (α × β)
   | [], [] => []
@@ -245,10 +242,7 @@ Missing cases:
 ```
 :::
 
-This is because the constructor used in the first pattern, {anchorName Vect}`nil` or {anchorName Vect}`cons`, _refines_ the type checker's knowledge about the length {anchorName VectZip}`n`.
-When the first pattern is {anchorName Vect}`nil`, the type checker can additionally determine that the length was {anchorTerm VectZipLen}`0`, so the only possible choice for the second pattern is {anchorName Vect}`nil`.
-Similarly, when the first pattern is {anchorName Vect}`cons`, the type checker can determine that the length was {anchorTerm VectZipLen}`k+1` for some {anchorName VectZipLen}`Nat` {anchorName VectZipLen}`k`, so the only possible choice for the second pattern is {anchorName Vect}`cons`.
-Indeed, adding a case that uses {anchorName Vect}`nil` and {anchorName Vect}`cons` together is a type error, because the lengths don't match:
+これは最初のパターンで使用されているコンストラクタ {anchorName Vect}`nil` または {anchorName Vect}`cons` が長さ {anchorName VectZip}`n` に関する型チェッカが持つ情報を_洗練_させるからです。最初のパターンが {anchorName Vect}`nil` の場合、型チェッカは追加で長さが {anchorTerm VectZipLen}`0` であることを判断でき、その結果2つ目のパターンは {anchorName Vect}`nil` 以外ありえなくなります。同様に、最初のパターンが {anchorName Vect}`cons` の場合、型チェッカは {anchorName VectZipLen}`Nat` のある {anchorName VectZipLen}`k` に対して {anchorTerm VectZipLen}`k+1` の長さだったと判断することができ、2つ目のパターンは {anchorName Vect}`cons` 以外ありえなくなります。実際、{anchorName Vect}`nil` と {anchorName Vect}`cons` を一緒に使うケースを追加すると、長さが一致しないために型エラーになります：
 ```anchor zipExtraCons
 def Vect.zip : Vect α n → Vect β n → Vect (α × β) n
   | .nil, .nil => .nil
@@ -287,11 +281,10 @@ tag := "indexed-families-exercises"
 
  * 要素がペアである {anchorName Vect}`Vect` を {anchorName Vect}`Vect` のペアに分割する関数 {anchorName exerciseDefs}`Vect.unzip` を定義してください。これは {anchorTerm exerciseDefs}`Vect (α × β) n → Vect α n × Vect β n` 型になるべきです。
 
- * Define a function {anchorName exerciseDefs}`Vect.push` that adds an entry to the _end_ of a {anchorName Vect}`Vect`. Its type should be {anchorTerm exerciseDefs}`Vect α n → α → Vect α (n + 1)` and {anchorTerm snocSnowy}`#eval Vect.push (.cons "snowy" .nil) "peaks"` should yield {anchorInfo snocSnowy}`Vect.cons "snowy" (Vect.cons "peaks" (Vect.nil))`.
+ * {anchorName Vect}`Vect` の_末尾_に要素を追加する {anchorName exerciseDefs}`Vect.push` を定義してください。これは {anchorTerm exerciseDefs}`Vect α n → α → Vect α (n + 1)` 型になるべきで、{anchorTerm snocSnowy}`#eval Vect.push (.cons "snowy" .nil) "peaks"` は {anchorInfo snocSnowy}`Vect.cons "snowy" (Vect.cons "peaks" (Vect.nil))` を返すべきです。
 
  * {anchorName Vect}`Vect` の順序を逆にする関数 {anchorName exerciseDefs}`Vect.reverse` を書いてください。
 
- * Define a function {anchorName exerciseDefs}`Vect.drop` with the following type: {anchorTerm exerciseDefs}`(n : Nat) → Vect α (k + n) → Vect α k`.
-   Verify that it works by checking that {anchorTerm ejerBavnehoej}`#eval danishPeaks.drop 2` yields {anchorInfo ejerBavnehoej}`Vect.cons "Ejer Bavnehøj" (Vect.nil)`.
+ * 次の型を持つ関数 {anchorName exerciseDefs}`Vect.drop` を定義してください：{anchorTerm exerciseDefs}`(n : Nat) → Vect α (k + n) → Vect α k` 。この関数が正しく動作することを検証するには {anchorTerm ejerBavnehoej}`#eval danishPeaks.drop 2` が {anchorInfo ejerBavnehoej}`Vect.cons "Ejer Bavnehøj" (Vect.nil)` を返すことを確認することで行えます。
 
  * 型 {anchorTerm take}`(n : Nat) → Vect α (k + n) → Vect α n` で {anchorName Vect}`Vect` の先頭から {anchorName take}`n` 個の要素を返すの関数 {anchorName take}`Vect.take` を定義してください。例をあげて動作することを確認もしてください。

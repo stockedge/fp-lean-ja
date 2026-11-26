@@ -29,9 +29,9 @@ tag := none
 {moduleName}`IO` アクションは世界全体を引数として受け取り、副作用が発生した新しい世界を返す関数として理解することもできます。その裏では、{moduleName}`IO` ライブラリは世界が決して複製されたり、新しく作られたり、破壊されたりしないことを保証しています。全宇宙は大きすぎてメモリに収まらないため、この副作用のモデルを実際に実装することはできませんが、現実の世界をプログラム中で受け渡されるトークンとして表現することができます。
 
 {moduleName}`IO` アクション {anchorName MainTypes}`main` はプログラムが開始された時に実行されます。{anchorName MainTypes}`main` は以下3つのうちどれかの型を持ちます：
- * {anchorTerm MainTypes}`main : IO Unit` is used for simple programs that cannot read their command-line arguments and always return exit code {anchorTerm MainTypes}`0`,
- * {anchorTerm MainTypes}`main : IO UInt32` is used for programs without arguments that may signal success or failure, and
- * {anchorTerm MainTypes}`main : List String → IO UInt32` is used for programs that take command-line arguments and signal success or failure.
+ * {anchorTerm MainTypes}`main : IO Unit` はコマンドライン引数を読むことができず、常に終了コード {anchorTerm MainTypes}`0` を返す単純なプログラムに使われます。
+ * {anchorTerm MainTypes}`main : IO UInt32` は成功または失敗を知らせる引数のないプログラムに使われます。
+ * {anchorTerm MainTypes}`main : List String → IO UInt32` はコマンドライン引数を取り、成功または失敗を知らせるプログラムに使われます。
 
 
 # {lit}`do` 記法
@@ -40,9 +40,9 @@ tag := none
 %%%
 
 Leanの標準ライブラリは、ファイルからの読み込みや書き込み、標準入出力とのやり取りなどの作用を表す基本的な {moduleName}`IO` アクションを数多く提供しています。これらの基本的な {moduleName}`IO` アクションは、副作用を持つプログラムを書くための組み込みドメイン固有言語である {kw}`do` 記法を使ってより大きな {moduleName}`IO` アクションにまとめることができます。{kw}`do` 記法は以下のような一連の_文_を含んでいます：
- * expressions that represent {moduleName}`IO` actions,
- * ordinary local definitions with {kw}`let` and {lit}`:=`, where the defined name refers to the value of the provided expression, or
- * local definitions with {kw}`let` and {lit}`←`, where the defined name refers to the result of executing the value of the provided expression.
+ * {moduleName}`IO` アクションを表す式
+ * {kw}`let` と {lit}`:=` を使った通常のローカル定義、定義された名前は渡された式の値を指します。
+ * {kw}`let` と {lit}`←` を使ったローカル定義、定義された名前は渡された式の値を実行した結果を指します。
 
 {kw}`do` で記述された {moduleName}`IO` アクションは一度に1文ずつ実行されます。
 

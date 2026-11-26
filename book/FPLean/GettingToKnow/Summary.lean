@@ -34,11 +34,8 @@ tag := none
 Leanにおいて関数は第一級です。つまり、関数をほかの関数に引数として渡したり、変数に保存したり、ほかの値と同じように使用することができます。Leanのすべての関数は必ず1つの引数を取ります。2つ以上の引数を取る関数を実装する場合には、Leanはカリー化と呼ばれるテクニックを使います。これは複数引数のうち最初の引数を受け取ってそれ以降の引数を受け取るような関数を返すようにするものです。引数を取らない関数を実装する場合には、Leanでは {moduleName}`Unit` 型という引数として最低限の情報を持つ型を使用します。
 
 関数の実装方法は主に以下の3つがあります：
-1. Anonymous functions are written using {kw}`fun`.
-   For instance, a function that swaps the fields of a {anchorName fragments}`Point` can be written {anchorTerm swapLambda}`fun (point : Point) => { x := point.y, y := point.x : Point }`
-2. Very simple anonymous functions are written by placing one or more centered dots {anchorTerm subOneDots}`·` inside of parentheses.
-   Each centered dot becomes an argument to the function, and the parentheses delimit its body.
-   For instance, a function that subtracts one from its argument can be written as {anchorTerm subOneDots}`(· - 1)` instead of as {anchorTerm subOneDots}`fun x => x - 1`.
+1. {kw}`fun` を用いた無名関数。例として、{anchorName fragments}`Point` のフィールドの交換を行う関数は {anchorTerm swapLambda}`fun (point : Point) => { x := point.y, y := point.x : Point }` と書くことができます。
+2. 括弧の中で一つ以上の中黒点 {anchorTerm subOneDots}`·` を置いた非常にシンプルな無名関数。各中黒点は関数の引数になり、括弧は関数の本体の範囲を仕切ります。例として、引数から1を引く関数 {anchorTerm subOneDots}`fun x => x - 1` の代わりに {anchorTerm subOneDots}`(· - 1)` とも書けます。
 3. {kw}`def` か {kw}`let` に引数のリストかパターンマッチ記法を続けるようにして定義した関数。
 
 # 型
@@ -46,21 +43,13 @@ Leanにおいて関数は第一級です。つまり、関数をほかの関数�
 tag := none
 %%%
 
-Lean checks that every expression has a type.
-Types, such as {anchorName fragments}`Int`, {anchorName fragments}`Point`, {anchorTerm fragments}`{α : Type} → Nat → α → List α`, and {anchorTerm fragments}`Option (String ⊕ (Nat × String))`, describe the values that may eventually be found for an expression.
-Like other languages, types in Lean can express lightweight specifications for programs that are checked by the Lean compiler, obviating the need for certain classes of unit test.
-Unlike most languages, Lean's types can also express arbitrary mathematics, unifying the worlds of programming and theorem proving.
-While using Lean for proving theorems is mostly out of scope for this book, _[Theorem Proving in Lean 4](https://leanprover.github.io/theorem_proving_in_lean4/)_ contains more information on this topic.
+Lean はすべての式が型を持っていることをチェックします。型とは何かしらの式について最終的に見つかるかもしれない値を記述したものです。例えば {anchorName fragments}`Int`、{anchorName fragments}`Point`、{anchorTerm fragments}`{α : Type} → Nat → α → List α`、{anchorTerm fragments}`Option (String ⊕ (Nat × String))` のようなものになります。ほかの言語と同様に、Lean の型は Lean のコンパイラでチェックされるプログラムの軽量な仕様を表現できます。そのため、一部の単体テストが不要になります。ほとんどの言語とは異なり、Lean の型は任意の数学も表現でき、プログラミングと定理証明の世界を統合しています。Lean を定理証明に使うことは本書の範囲外ですが、_[Theorem Proving in Lean 4](https://leanprover.github.io/theorem_proving_in_lean4/)_にてこのトピックに関する詳細な情報があります。
 
 式の中には複数の型を指定できるものもあります。例えば、{lit}`3` は {anchorName fragments}`Int` にも {anchorName fragments}`Nat` にもなります。Leanでは、これは同じものに対して2つの異なる型あるというよりも、一つは {anchorName fragments}`Nat` 型でもう一つは {anchorName fragments}`Int` 型である2つの別々の式がたまたま同じように書かれたと理解すべきです。
 
 Leanは自動的に型を決定できることもありますが、多くの場合、型はユーザによって提供されなければなりません。これはLeanの型システムが非常に表現力豊かだからです。仮にLeanが型を見つけることが出来たとしても、それが期待した型ではない可能性があります。{lit}`3` は {anchorName fragments}`Int` として使用されることを意図しているかもしれませんが、一切制約がない場合、Leanは {anchorName fragments}`Nat` という型を与えます。一般的に、ほとんどの型は明示的に記述し、非常に明白な型はLeanに埋めてもらうようにするとよいでしょう。これはLeanのエラーメッセージを改善し、プログラマの意図をより明確にするのに役立ちます。
 
-Some functions or datatypes take types as arguments.
-They are called _polymorphic_.
-Polymorphism allows programs such as one that calculates the length of a list without caring what type the entries in the list have.
-Because types are first class in Lean, polymorphism does not require any special syntax, so types are passed just like other arguments.
-Naming an argument in a function type allows later types to mention that name, and when the function is applied to an argument, the type of the resulting term is found by replacing the argument's name with the actual value it was applied to.
+関数やデータ型の中には、型を引数に取るものがあります。これは_多相性_（polymorphic）と呼ばれます。多相性によって、リストの要素がどの型を持っているかを気にせずにリストの長さを計算するようなプログラムが可能になります。型は Lean において第一級であるため、多相性は特別な構文を必要とせず、型はほかの引数と同じように渡されます。関数の型で引数に名前を付けると、後の型がその名前に言及できるようになります。その関数を引数に適用したとき、得られる項の型は引数の名前を実際に適用された値に置き換えることで求められます。
 
 # 構造体と帰納的型
 %%%
@@ -69,21 +58,14 @@ tag := none
 
 Leanでは {kw}`structure` や {kw}`inductive` の機能を使って、全く新しいデータ型を導入することができます。これらの新しいデータ型はたとえ定義が同じであったとしても他のデータ型と同じであるとはみなされません。データ型はその値を構築する方法を説明する_コンストラクタ_（constructor）を持ち、各コンストラクタはいくつかの引数を取ります。Leanのコンストラクタはオブジェクト指向言語のコンストラクタとは異なります：Leanのコンストラクタは、割り当てられたオブジェクトを初期化するアクティブなコードではなく、データを保持する不活性なものです。
 
-Typically, {kw}`structure` is used to introduce a product type (that is, a type with just one constructor that takes any number of arguments), while {kw}`inductive` is used to introduce a sum type (that is, a type with many distinct constructors).
-Datatypes defined with {kw}`structure` are provided with one accessor function for each field.
-Both structures and inductive datatypes may be consumed with pattern matching, which exposes the values stored inside of constructors using a subset of the syntax used to call said constructors.
-Pattern matching means that knowing how to create a value implies knowing how to consume it.
+一般的に、{kw}`structure` は直積型（つまり、任意の数の引数を取るコンストラクタを1つだけ持つ型）を導入するために使用され、{kw}`inductive` は直和型（つまり、多数の異なるコンストラクタを持つ型）を導入するために使用されます。{kw}`structure` で定義されたデータ型はフィールドごとにアクセサ関数が提供されます。構造体と帰納的データ型のどちらもパターンマッチにかけることができます。パターンマッチはコンストラクタを呼び出すために使用される構文のサブセットを使用して、コンストラクタの内部に格納されている値を展開します。パターンマッチは、値の作成方法を知るにはその値を消費する方法を知る必要があることを意味します。
 
-# Strings and Slices
+# 文字列とスライス
 %%%
 tag := none
 %%%
 
-Strings are sequences of characters, which are themselves Unicode code points.
-Their run-time representation consists of an array of bytes in the UTF-8 encoding and a cached character count field.
-Because Lean is a pure functional language, operations such as trimming whitespace from strings would normally need to copy them.
-This is avoided by having many functions on strings return {tech}[string slices], which pair a reference to a string with starting and ending positions.
-Slices can be manipulated by updating these starting and ending positions, avoiding copying.
+文字列は文字の並びであり、文字そのものは Unicode コードポイントです。実行時の表現は、UTF-8エンコーディングのバイト配列と、キャッシュされた文字数のフィールドで構成されます。Lean は純粋関数型言語であるため、文字列から空白を取り除くような操作では、通常は文字列をコピーする必要があります。コピーを避けるため、文字列を扱う関数の多くは {tech}[文字列スライス] を返します。文字列スライスは、文字列への参照と、開始位置および終了位置のペアです。スライスは開始位置と終了位置を更新することで操作でき、コピーを避けられます。
 
 # 再帰
 %%%
@@ -92,6 +74,4 @@ tag := none
 
 定義されている名前がその定義自体で使われている場合、定義は再帰的です。Leanはプログラミング言語であると同時に対話型定理証明器であるため、再帰的定義には一定の制限があります。Leanの論理的な側面では、循環的な定義は論理的な矛盾につながる可能性があります。
 
-In order to ensure that recursive definitions do not undermine the logical side of Lean, Lean must be able to prove that all recursive functions terminate, no matter what arguments they are called with.
-In practice, this means either that recursive calls are all performed on a structurally-smaller piece of the input, which ensures that there is always progress towards a base case, or that users must provide some other evidence that the function always terminates.
-Similarly, recursive inductive types are not allowed to have a constructor that takes a function _from_ the type as an argument, because this would make it possible to encode non-terminating functions.
+再帰的定義が Lean の論理的側面を損なわないようにするため、Lean はすべての再帰関数が終了することを証明できなければなりません。どのような引数で呼び出されたとしても同様です。実用としては、次のどちらかを意味します。1つは、再帰的な呼び出しがすべて入力の構造的に小さい部分で実行され、常に基底のケースに向かって進むことが保証される場合です。もう1つは、ユーザが関数が常に終了するという他の証拠を提供する必要がある場合です。同様に、再帰的帰納型はその型を引数として_受け取る_関数を取るコンストラクタを持つことはできません。なぜならこれは終了しない関数の実装を可能にするからです。

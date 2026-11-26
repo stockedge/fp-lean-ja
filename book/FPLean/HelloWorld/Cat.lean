@@ -31,11 +31,7 @@ Unix の標準ユーティリティである {lit}`cat` はいくつかのコマ
 tag := "example-cat-start"
 %%%
 
-The first step in implementing {lit}`feline` is to create a package and decide how to organize the code.
-In this case, because the program is so simple, all the code will be placed in {lit}`Main.lean`.
-The first step is to run {lit}`lake new feline`.
-Edit the Lakefile to remove the library, and delete the generated library code and the reference to it from {lit}`Main.lean`.
-Once this has been done, {lit}`lakefile.toml` should contain:
+{lit}`feline` 実装の最初のステップは、パッケージを作成し、コードをどのように整理するかを決めることです。今回の場合、プログラムは非常に簡単なので、すべてのコードは {lit}`Main.lean` に書きます。最初のステップは {lit}`lake new feline` を実行することです。Lakefile を編集してライブラリを削除し、生成されたライブラリコードとその参照を {lit}`Main.lean` も削除します。これが完了すると、{lit}`lakefile.toml` は次のようになります：
 
 ```plainFile "feline/1/lakefile.toml"
 name = "feline"
@@ -54,7 +50,7 @@ def main : IO Unit :=
 ```
 あるいは、{lit}`lake new feline exe` を実行すると {lit}`lake` にライブラリセクションを含まないテンプレートを使用するように指示されるため、ファイルを編集する必要がなくなります。
 
-Ensure that the code can be built by running {command feline1 "feline/1"}`lake build`.
+{command feline1 "feline/1"}`lake build` を実行してコードがビルドできることを確認してください。
 
 
 # ストリームの連結
@@ -62,10 +58,7 @@ Ensure that the code can be built by running {command feline1 "feline/1"}`lake b
 tag := "example-cat-streams"
 %%%
 
-Now that the basic skeleton of the program has been built, it's time to actually enter the code.
-A proper implementation of {lit}`cat` can be used with infinite IO streams, such as {lit}`/dev/random`, which means that it can't read its input into memory before outputting it.
-Furthermore, it should not work one character at a time, as this leads to frustratingly slow performance.
-Instead, it's better to read contiguous blocks of data all at once, directing the data to the standard output one block at a time.
+プログラムの基本的な骨組みができたので、実際にコードを入力するときがきました。{lit}`cat` の適切な実装は {lit}`/dev/random` のような無限の IO ストリームに使うことができます。これは出力する前に入力をメモリに読み込むことができないことを意味します。さらに、一度に1文字ずつ処理すべきではありません。これは非常に遅いパフォーマンスにつながるためです。代わりに、一度に連続したデータブロックを読み取り、そのデータを標準出力に1ブロックずつ送るのがよいでしょう。
 
 最初のステップはどのくらいの大きさのブロックを読み取るかを決めることです。簡単にするため、この実装では控えめに20キロバイトのブロックを使用します。{anchorName bufsize}`USize` は C 言語の {c}`size_t` に類似しており、すべての有効な配列サイズを表すのに十分な大きさの符号なし整数型です。
 ```module (anchor:=bufsize)
@@ -78,8 +71,7 @@ def bufsize : USize := 20 * 1024
 tag := "streams"
 %%%
 
-The main work of {lit}`feline` is done by {anchorName dump}`dump`, which reads input one block at a time, dumping the result to standard output, until the end of the input has been reached.
-The end of the input is indicated by {anchorName dump}`read` returning an empty byte array:
+{lit}`feline` の主な処理は {anchorName dump}`dump` によって行われます。一度に1ブロックずつ入力を読み込み、その結果を標準出力に出力し、入力の終わりに達するまでこれを繰り返します。入力の終わりは、{anchorName dump}`read` が空のバイト配列を返すことで示されます。
 ```module (anchor:=dump)
 partial def dump (stream : IO.FS.Stream) : IO Unit := do
   let buf ← stream.read bufsize
@@ -105,23 +97,15 @@ structure Stream where
   isTty   : BaseIO Bool
 ```
 
-The type {anchorName Stream (module:=Examples.Cat)}`BaseIO` is a variant of {anchorName Stream (module:=Examples.Cat)}`IO` that rules out run-time errors.
-The Lean compiler contains {anchorName Stream (module:=Examples.Cat)}`IO` actions (such as {anchorName dump}`IO.getStdout`, which is called in {anchorName dump}`dump`) to get streams that represent standard input, standard output, and standard error.
-These are {anchorName Stream (module:=Examples.Cat)}`IO` actions rather than ordinary definitions because Lean allows these standard POSIX streams to be replaced in a process, which makes it easier to do things like capturing the output from a program into a string by writing a custom {anchorName dump}`IO.FS.Stream`.
+{anchorName Stream (module:=Examples.Cat)}`BaseIO` 型は、実行時エラーを排除した {anchorName Stream (module:=Examples.Cat)}`IO` の一種です。Lean コンパイラには、標準入力、標準出力、標準エラー出力を表すストリームを取得するための {anchorName Stream (module:=Examples.Cat)}`IO` アクションが含まれています（例えば {anchorName dump}`dump` で呼び出される {anchorName dump}`IO.getStdout`）。これらは通常の定義ではなく {anchorName Stream (module:=Examples.Cat)}`IO` アクションである理由は、Lean がプロセス内でこれらの標準 POSIX ストリームを置き換えることを許可しているためです。これにより、カスタムの {anchorName dump}`IO.FS.Stream` を作成してプログラムの出力を文字列にキャプチャするなどの操作が容易になります。
 
-The control flow in {anchorName dump}`dump` is essentially a {lit}`while` loop.
-When {anchorName dump}`dump` is called, if the stream has reached the end of the file, {anchorTerm dump}`pure ()` terminates the function by returning the constructor for {anchorName dump}`Unit`.
-If the stream has not yet reached the end of the file, one block is read, and its contents are written to {anchorName dump}`stdout`, after which {anchorName dump}`dump` calls itself directly.
-The recursive calls continue until {anchorTerm dump}`stream.read` returns an empty byte array, which indicates the end of the file.
+{anchorName dump}`dump` の制御フローは本質的には {lit}`while` ループです。{anchorName dump}`dump` が呼び出されたとき、もしストリームがファイルの終端に達していたなら、{anchorTerm dump}`pure ()` によって関数が終了します。このとき、{anchorName dump}`Unit` のコンストラクタを返します。ストリームがファイルの終端に達していない場合は、1ブロック分のデータが読み込まれ、その内容が標準出力（{anchorName dump}`stdout`）に書き出されます。その後、{anchorName dump}`dump` は再帰的に自分自身を呼び出します。この再帰呼び出しは、{anchorTerm dump}`stream.read` が空のバイト配列を返すまで続きます。空のバイト配列が返されることは、ファイルの終端を意味します。
 
 {anchorName dump}`dump` のように、{kw}`do` の中で {kw}`if` 式が使用される場合、{kw}`if` の各分岐には暗黙的に {kw}`do` が付与されます。つまり、{kw}`else` に続く一連の手順は、あたかも先頭に {kw}`do` があるかのような一連の {anchorName dump}`IO` アクションとして扱われます。また、{kw}`if` の分岐内で {kw}`let` によって導入された名前は、それぞれの分岐内でのみ有効であり、{kw}`if` の外側ではスコープに入らないことに注意してください。
 
 {anchorName dump}`dump` を呼び出してもスタック領域が不足する心配はありません。これは、再帰呼び出しが関数内での最後の処理として実行され、その結果が直接返されるだけで、追加の操作や計算が行われないためです。このような再帰は_末尾再帰_（tail recursion）と呼ばれ、{ref "tail-recursion"}[この本の後半]でより詳しく説明されています。また、コンパイルされたコードが状態を保持する必要がないため、Lean コンパイラはこの再帰呼び出しを単なるジャンプ命令に変換できます。
 
-If {lit}`feline` only redirected standard input to standard output, then {anchorName dump}`dump` would be sufficient.
-However, it also needs to be able to open files that are provided as command-line arguments and emit their contents.
-When its argument is the name of a file that exists, {anchorName fileStream}`fileStream` returns a stream that reads the file's contents.
-When the argument is not a file, {anchorName fileStream}`fileStream` emits an error and returns {anchorName fileStream}`none`.
+{lit}`feline` が単に標準入力を標準出力にリダイレクトするだけであれば、{anchorName dump}`dump` だけで十分です。しかし、コマンドライン引数として与えられたファイルを開き、その内容を出力する機能も必要です。引数が存在するファイル名である場合、{anchorName fileStream}`fileStream` はそのファイルの内容を読み取るストリームを返します。一方で、引数がファイルではない場合、{anchorName fileStream}`fileStream` はエラーを出力し、{anchorName fileStream}`none` を返します。
 ```module (anchor:=fileStream)
 def fileStream (filename : System.FilePath) : IO (Option IO.FS.Stream) := do
   let fileExists ← filename.pathExists
@@ -171,12 +155,10 @@ def process (exitCode : UInt32) (args : List String) : IO UInt32 := do
 tag := "example-cat-main"
 %%%
 
-The final step is to write the {anchorName main}`main` action.
-Unlike prior examples, {anchorName main}`main` in {lit}`feline` is a function.
-In Lean, {anchorName main}`main` can have one of three types:
- * {anchorTerm Names}`main : IO Unit` corresponds to programs that cannot read their command-line arguments and always indicate success with an exit code of {anchorTerm Names}`0`,
- * {anchorTerm Names}`main : IO UInt32` corresponds to {c}`int main(void)` in C, for programs without arguments that return exit codes, and
- * {anchorTerm Names}`main : List String → IO UInt32` corresponds to {c}`int main(int argc, char **argv)` in C, for programs that take arguments and signal success or failure.
+最後のステップは　{anchorName main}`main` アクションを記述することです。以前の例とは異なり、{lit}`feline` の {anchorName main}`main` は関数です。Lean における {anchorName main}`main` には、次の3つの種類があります：
+ * {anchorTerm Names}`main : IO Unit` は、コマンドライン引数を読み取ることができず、常に終了コード {anchorTerm Names}`0` で成功を示すプログラムに対応します。
+ * {anchorTerm Names}`main : IO UInt32` は、C 言語の {c}`int main(void)` に対応し、引数をとらず終了コードを返します。
+ * 引数を取り、成功または失敗を知らせるプログラムでは、{anchorTerm Names}`main : List String → IO UInt32` は C言語の {c}`int main(int argc, char **argv)` に相当します。
 
 引数がない場合、{lit}`feline` は標準入力から読み取るようにします。このとき、{anchorTerm main}`"-"` 引数が1つ渡されたかのように扱います。引数が提供されている場合は、それぞれの引数を順番に処理します。
 ```module (anchor:=main)
@@ -192,13 +174,11 @@ tag := "example-cat-running"
 %%%
 
 :::paragraph
-To check whether {lit}`feline` works, the first step is to build it with {command feline2 "feline/2"}`lake build`.
-First off, when called without arguments, it should emit what it receives from standard input.
-Check that
+{lit}`feline` が正しく動作するか確認するための最初のステップは、コマンドラインで {command feline2 "feline/2"}`lake build` を実行してビルドすることです。まず、引数なしで呼び出した場合、標準入力から受け取った内容をそのまま出力するはずです。次のように実行すると、
 ```command feline2 "feline/2" (shell := true)
 echo "It works!" | lake exe feline
 ```
-emits {commandOut feline2}`echo "It works!" | lake exe feline`.
+{commandOut feline2}`echo "It works!" | lake exe feline` が出力されます。
 :::
 
 :::paragraph
@@ -241,5 +221,4 @@ and curl up!
 tag := "example-cat-exercise"
 %%%
 
-Extend {lit}`feline` with support for usage information.
-The extended version should accept a command-line argument {lit}`--help` that causes documentation about the available command-line options to be written to standard output.
+{lit}`feline` が使用方法の情報をサポートするように拡張しましょう。拡張したバージョンでは、{lit}`--help` 引数を受け取るようにします。この引数が渡された場合、使用できるコマンドラインオプションについてのドキュメントが標準出力に表示されるようにします。

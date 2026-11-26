@@ -35,9 +35,9 @@ tag := none
 依存型を使う際によくあるパターンは、型システムのサブセットを切り出すことです。例えば、データベースのクエリライブラリは可変長の文字列や固定長の文字列、特定の範囲の数値を返すかもしれませんが、関数やユーザ定義のデータ型、{anchorName otherEx}`IO` アクションなどは決して返しません。型システムのドメイン固有のサブセットの定義は、まず希望する型の構造にマッチするコンストラクタを持つデータ型を定義し、次にこのデータ型からの値を正真正銘の型に解釈する関数を定義することで行えます。コンストラクタは問題の対象の型の_コード_と呼ばれ、パターン全体は_Tarski風ユニバース_と呼ばれたり、文脈から {anchorTerm otherEx}`Type 3` や {anchorTerm otherEx}`Prop` のような宇宙を意味するものではないことが明らかな場合は単に_ユニバース_と呼ばれたりします。
 
 カスタムのユニバースは関心のあるタイプごとにインスタンスを持つ型クラスを定義することの代替手段です。型クラスは拡張可能ですが、拡張性が常に望まれるとは限りません。カスタムユニバースを定義すると、型を直接扱うよりも多くの利点があります：
- * Generic operations that work for _any_ type in the universe, such as equality testing and serialization, can be implemented by recursion on codes.
- * The types accepted by external systems can be represented precisely, and the definition of the code datatype serves to document what can be expected.
- * Lean's pattern matching completeness checker ensures that no codes are forgotten, while solutions based on type classes defer missing instance errors to client code.
+ * 等値性の検査や直列化など、宇宙の_あらゆる_型に対して機能する汎用的な操作はコードの再帰によって実装することができます。
+ * 外部システムが受け入れる型を正確に表現することができ、コードによるデータ型の定義は何が期待されるかを文書化する役割を果たします。
+ * Lean のパターンマッチの完全性についてのチェッカはコードの取り忘れがないことを保証します。一方で、型クラスによる解決策ではインスタンスが無いことによるエラーはクライアントコードに先送りにされます。
 
 
 # 添字族
@@ -45,10 +45,7 @@ tag := none
 tag := none
 %%%
 
-Datatypes can take two separate kinds of arguments: _parameters_ are identical in each constructor of the datatype, while _indices_ may vary between constructors.
-For a given choice of index, only some constructors of the datatype are available.
-As an example, {anchorName otherEx}`Vect.nil` is available only when the length index is {anchorTerm Vect}`0`, and {anchorName consNotLengthN}`Vect.cons` is available only when the length index is {anchorTerm Vect}`n+1` for some {anchorName Vect}`n`.
-While parameters are typically written as named arguments before the colon in a datatype declaration, and indices as arguments in a function type after the colon, Lean can infer when an argument after the colon is used as a parameter.
+データ型は2種類の異なる引数を取ることができます。_パラメータ_はデータ型の各コンストラクタで同一の値ですが、_添字_はそれぞれのコンストラクタで異なる場合があります。与えられた添字の選択によって、データ型のコンストラクタの中で利用可能なものが限定されます。例として、{anchorName otherEx}`Vect.nil` は長さの添字が {anchorTerm Vect}`0` の場合にのみ利用可能であり、{anchorName consNotLengthN}`Vect.cons` は長さの添字が {anchorName Vect}`n` に対して {anchorTerm Vect}`n+1` の場合にのみ利用可能です。通常、パラメータはデータ宣言のコロンの前に名前付き引数として記述され、添字はコロンの後に関数型の引き数として記述されます。ただし、Lean はコロンの後にある引数がパラメータとして使用されるケースを推測することができます。
 
 添字族によってデータ間の複雑な関係を式にすることができ、すべてコンパイラによってチェックされます。データ型の不変量は直接エンコードすることができ、一時的であってもそれを変更することはできません。コンパイラがデータ型の不変量を知ることには大きな利点があります：コンパイラはプログラマにそれらを満たすために何をすべきかを知らせることができるようになります。コンパイル時のエラー、特にアンダースコアに起因するエラーを戦略的に利用することで、プログラミングの思考プロセスの一部をLeanに委ねることが可能になり、プログラマはほかのことに気を配ることができるようになります。
 

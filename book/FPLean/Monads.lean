@@ -28,9 +28,10 @@ C#とKotlinでは、{CSharp}`?.` 演算子でnullの可能性がある値に対�
 
 同様に、例外はエラーコードを手作業でチェックしたり伝播させたりするよりもはるかに便利です。また、ロギングは各関数がログの結果と戻り値の両方を返すのではなく、専用のロギングフレームワークを持つことで最も簡単に実現できます。連鎖したnullチェックと例外は、通常、言語設計者側にこのユースケースを予測する必要がある一方で、ロギングフレームワークでは通常、ログの蓄積からロギングを行うコードを切り離すために副作用を利用します。
 
-# One API, Many Applications
+# 1つの API、多くのアプリケーション
 %%%
 tag := "monad-api-examples"
+file := "One-API___-Many-Applications"
 %%%
 
 これらの機能やその他はすべて、{moduleName}`Monad` と呼ばれる共通のAPIのインスタンスとしてライブラリ化することができます。LeanはこのAPIを使うための専用の構文を提供しますが、裏で何が起こっているのかを理解することを阻害してもいます。この章では、手作業によるnullチェックのネストに関する細かい説明から始まり、そこから便利で一般的なAPIへと発展していきます。信じがたい読者におかれましては、ぜひその疑念を抱いたまま読み進めてください。
@@ -98,9 +99,7 @@ def firstThirdFifthSeventh (xs : List α) : Option (α × α × α × α) :=
 :::
 
 :::paragraph
-The fundamental problem with this code is that it addresses two concerns: extracting the numbers and checking that all of them are present.
-The second concern is addressed by copying and pasting the code that handles the {moduleName}`none` case.
-It is often good style to lift a repetitive segment into a helper function:
+このコードでは、数字の抽出と数字がすべて存在していることのチェックという2つの関心事に対処しようとしています。2つ目の関心事には {moduleName}`none` のケースを処理するコードをコピペすることで対処しています。これがこのコードの根本的な問題です。プログラミングにおいて、一般的に繰り返し処理を補助関数として抽出することは良い習慣です：
 
 ```anchor andThenOption
 def andThen (opt : Option α) (next : α → Option β) : Option β :=
@@ -137,11 +136,7 @@ tag := "defining-infix-operators"
 %%%
 
 
-In Lean, infix operators can be declared using the {kw}`infix`, {kw}`infixl`, and {kw}`infixr` commands, which create (respectively) non-associative, left-associative, and right-associative operators.
-When used multiple times in a row, a {deftech}_left associative_ operator stacks up the opening parentheses on the left side of the expression.
-The addition operator {lit}`+` is left associative, so {anchorTerm plusFixity}`w + x + y + z` is equivalent to {anchorTerm plusFixity}`(((w + x) + y) + z)`.
-The exponentiation operator {lit}`^` is right associative, so {anchorTerm powFixity}`w ^ x ^ y ^ z` is equivalent to {anchorTerm powFixity}`w ^ (x ^ (y ^ z))`.
-Comparison operators such as {lit}`<` are non-associative, so {lit}`x < y < z` is a syntax error and requires manual parentheses.
+Lean では、{kw}`infix`、{kw}`infixl`、{kw}`infixr` コマンドを使って、それぞれ非結合、左結合、右結合演算子を宣言することができます。{deftech}_左結合_（left associative）演算子が連続して複数回使用されると、式の左側に括弧が積みあがっていきます。加算演算子 {lit}`+` は左結合であるため、{anchorTerm plusFixity}`w + x + y + z` は {anchorTerm plusFixity}`(((w + x) + y) + z)` と同等です。指数演算子 {lit}`^` は右結合であるため、{anchorTerm powFixity}`w ^ x ^ y ^ z` は {anchorTerm powFixity}`w ^ (x ^ (y ^ z))` と同等です。{lit}`<` などの比較演算子は非結合演算子であるため、{lit}`x < y < z` は構文エラーであり、手作業で括弧を入れる必要があります。
 
 :::paragraph
 以下の宣言によって {anchorName andThenOptArr}`andThen` は中置演算子となります：
@@ -149,18 +144,13 @@ Comparison operators such as {lit}`<` are non-associative, so {lit}`x < y < z` i
 ```anchor andThenOptArr
 infixl:55 " ~~> " => andThen
 ```
-The number following the colon declares the {deftech}_precedence_ of the new infix operator.
-In ordinary mathematical notation, {anchorTerm plusTimesPrec}`x + y * z` is equivalent to {anchorTerm plusTimesPrec}`x + (y * z)` even though both {lit}`+` and {lit}`*` are left associative.
-In Lean, {lit}`+` has precedence 65 and {lit}`*` has precedence 70.
-Higher-precedence operators are applied before lower-precedence operators.
-According to the declaration of {lit}`~~>`, both {lit}`+` and {lit}`*` have higher precedence, and thus apply first.
-Typically, figuring out the most convenient precedences for a group of operators requires some experimentation and a large collection of examples.
+コロンの後ろの数字は新しい中置演算子の {deftech}_優先順位_（precedence）を宣言しています。通常の数学表記において {lit}`+` と {lit}`*` はどちらも左結合ですが、{anchorTerm plusTimesPrec}`x + y * z` は {anchorTerm plusTimesPrec}`x + (y * z)` と等価です。Lean では、{lit}`+` の優先順位は65で、{lit}`*` の優先順位は70です。優先順位の高い演算子は低い演算子よりも前に適用されます。{lit}`~~>` の宣言から、{lit}`+` と {lit}`*` はどちらもこの演算子よりも優先順位が高いため、先に適用されます。一般的に、演算子の集まりに対して最も便利な優先順位を定義するには、いろんなパターンを何度も試して経験値をためる必要があります。
 :::
 
 新しい中置演算子の後ろに続くのは二重矢印 {lit}`=>` で、これは中置演算子に使用する名前付き関数を指定します。Leanの標準ライブラリはこの機能を使って {lit}`+` と {lit}`*` をそれぞれ {moduleName}`HAdd.hAdd` と {moduleName}`HMul.hMul` を指し示す中置演算子として定義しており、型クラスを使ってこれらの中置演算子をオーバーロードできるようにしています。しかし、ここでは {anchorName firstThirdandThen}`andThen` は普通の関数です。
 
 :::paragraph
-Having defined an infix operator for {anchorName andThenOptArr}`andThen`, {anchorName firstThirdInfix (show := firstThird)}`firstThirdInfix` can be rewritten in a way that brings the “pipeline” feeling of {moduleName}`none`-checks front and center:
+{anchorName andThenOptArr}`andThen` のために中置演算子を定義することで、{anchorName firstThirdInfix (show := firstThird)}`firstThirdInfix` は {moduleName}`none` チェックの「パイプライン」感を前面に押し出した形で書き直すことができます：
 
 ```anchor firstThirdInfix
 def firstThirdInfix (xs : List α) : Option (α × α) :=
@@ -286,7 +276,7 @@ def andThen (attempt : Except e α) (next : α → Except e β) : Except e β :=
   | Except.error msg => Except.error msg
   | Except.ok x => next x
 ```
-Just as with {anchorName first}`Option`, this version of {anchorName andThenExcept}`andThen` allows a more concise definition of {anchorName firstThirdAndThenExcept}`firstThird'`:
+{anchorName first}`Option` とまったく同じように、このバージョンの {anchorName andThenExcept}`andThen` は {anchorName firstThirdAndThenExcept}`firstThird'` のより簡潔な定義を提供します：
 
 ```anchor firstThirdAndThenExcept
 def firstThird' (xs : List α) : Except String (α × α) :=
@@ -465,8 +455,7 @@ def inorderSum : BinTree Int → WithLog Int Int
 tag := "numbering-tree-nodes"
 %%%
 
-An {deftech}_inorder numbering_ of a tree associates each data point in the tree with the step it would be visited at in an inorder traversal of the tree.
-For example, consider {anchorName aTree}`aTree`:
+木の {deftech}_通り順_（inorder numbering）は木の中の各データポイントに、その木を通り順に訪れた際の各ステップを割り当てます。例として以下の木 {anchorName aTree}`aTree` を考えてみましょう：
 
 ```anchor aTree
 open BinTree in
@@ -549,9 +538,7 @@ def number (t : BinTree α) : BinTree (Nat × α) :=
       (i, BinTree.branch numberedLeft (k, x) numberedRight)
   (helper 0 t).snd
 ```
-This code, like the {moduleName}`none`-propagating {anchorName first}`Option` code, the {anchorName exceptNames (show := error)}`Except.error`-propagating {anchorName exceptNames}`Except` code, and the log-accumulating {moduleName}`WithLog` code, commingles two concerns: propagating the value of the counter, and actually traversing the tree to find the result.
-Just as in those cases, an {anchorName andThenState}`andThen` helper can be defined to propagate state from one step of a computation to another.
-The first step is to give a name to the pattern of taking an input state as an argument and returning an output state together with a value:
+このコードは {moduleName}`none` を伝播する {anchorName first}`Option` コードと {anchorName exceptNames (show := error)}`Except.error` を伝播する {anchorName exceptNames}`Except` コード、ログを蓄積する {moduleName}`WithLog` コードと同じように2つの関心事が混在しています：カウンタの値の伝播と、実際に木を走査して結果を見つけることです。これらの場合と同じように、{anchorName andThenState}`andThen` 補助関数を定義することで、計算のあるステップから別のステップに状態を伝播させることができます。このためにまず初めに行うことは、引数として入力状態を受け取り、値と一緒に出力状態を返すパターンに名前を付けることです：
 
 ```anchor State
 def State (σ : Type) (α : Type) : Type :=
@@ -617,15 +604,12 @@ tag := "monad-as-design-pattern"
 %%%
 
 これらの例は以下のようにまとめられます：
- * A polymorphic type, such as {anchorName first}`Option`, {anchorTerm okExcept}`Except ε`, {anchorTerm save}`WithLog α`, or {anchorTerm andThenState}`State σ`
- * An operator {lit}`andThen` that takes care of some repetitive aspect of sequencing programs that have this type
- * An operator {lit}`ok` that is (in some sense) the most boring way to use the type
- * A collection of other operations, such as {moduleName}`none`, {anchorName failExcept}`fail`, {anchorName save}`save`, and {anchorName get}`get`, that name ways of using the type
+ * {anchorName first}`Option` や {anchorTerm okExcept}`Except ε`、{anchorTerm save}`WithLog α`、{anchorTerm andThenState}`State σ` などの多相型
+ * この型を持つプログラム列における繰り返される側面のケアを行う {lit}`andThen` 演算
+ * この型を扱う中で（ある意味で）もっとも退屈な方法である {lit}`ok` 演算
+ * その他、この型を用いる {moduleName}`none` や {anchorName failExcept}`fail` 、{anchorName save}`save` 、{anchorName get}`get` などの演算のあつまり
 
-This style of API is called a {deftech}_monad_.
-While the idea of monads is derived from a branch of mathematics called category theory, no understanding of category theory is needed in order to use them for programming.
-The key idea of monads is that each monad encodes a particular kind of side effect using the tools provided by the pure functional language Lean.
-For example, {anchorName first}`Option` represents programs that can fail by returning {moduleName}`none`, {moduleName}`Except` represents programs that can throw exceptions, {moduleName}`WithLog` represents programs that accumulate a log while running, and {anchorName State}`State` represents programs with a single mutable variable.
+このAPIのスタイルは {deftech}_モナド_（monad）と呼ばれます。モナドの考え方は圏論と呼ばれる数学の1分野から派生したものですが、プログラミングで用いるにあたって圏論の理解は必要ありません。モナドの重要な考え方は、純粋関数型言語である Lean が提供するツールを用いることで、それぞれのモナドが特定の種類の副作用をエンコードするということです。例えば、{anchorName first}`Option` は {moduleName}`none` を返して失敗するプログラムを表し、{moduleName}`Except` は例外を投げるプログラムを、{moduleName}`WithLog` は実行中にログを蓄積するプログラムを、{anchorName State}`State` は単一の可変変数を持つプログラムをそれぞれ表します。
 
 {include 1 FPLean.Monads.Class}
 

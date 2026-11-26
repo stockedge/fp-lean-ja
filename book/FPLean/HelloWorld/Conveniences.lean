@@ -81,11 +81,9 @@ def fileStream (filename : System.FilePath) : IO (Option IO.FS.Stream) := do
 ここでは、{anchorName fileStream (module := Examples.Cat)}`handle` というローカル名をネストされたアクションを使って削除することもできますが、その場合は式が長く複雑になってしまいます。ネストされたアクションを使うことが良い場合が多いとはいえ、中間的な結果に名前を付けておくと便利なこともあります。
 :::
 
-It is important to remember, however, that nested actions are only a shorter notation for {moduleName (module := Examples.Cat)}`IO` actions that occur in a surrounding {moduleTerm (module := Examples.Cat)}`do` block.
-The side effects that are involved in executing them still occur in the same order, and execution of side effects is not interspersed with the evaluation of expressions.
-Therefore, nested actions cannot be lifted from the branches of an {kw}`if`.
+しかし、ネストされたアクションは {moduleTerm (module := Examples.Cat)}`do` ブロックの中で起こる {moduleName (module := Examples.Cat)}`IO` アクションの短縮表記に過ぎないことを覚えておくことが重要です。アクションの実行に伴う副作用は同じ順序で発生し、副作用の実行が式の評価と混在することはありません。したがって、入れ子になったアクションは {kw}`if` の分岐から持ち上げられません。
 
-For an example of where this might be confusing, consider the following helper definitions that return data after announcing to the world that they have been executed:
+これが混乱を招く可能性がある例として、実行されたことを世界に通知した後にデータを返す以下の補助的な定義を考えてみましょう：
 
 ```anchor getNumA (module := Examples.Cat)
 def getNumA : IO Nat := do
@@ -101,7 +99,7 @@ def getNumB : IO Nat := do
 
 これらの定義はユーザ入力を検証したり、データベースを読み込んだり、ファイルを開いたりするようなより複雑な {anchorName getNumB (module:=Examples.Cat)}`IO` コードの代用を意図しています。
 
-A program that prints {moduleTerm (module := Examples.Cat)}`0` when number A is five, or number B otherwise, might be written as follows:
+数字Aが5の時は {moduleTerm (module := Examples.Cat)}`0` を、それ以外の時は B の数値を表示するプログラムは次のように書けるかもしれません：
 
 ```anchor testEffects (module := Examples.Cat)
 def test : IO Unit := do
@@ -109,7 +107,7 @@ def test : IO Unit := do
   (← IO.getStdout).putStrLn s!"The answer is {a}"
 ```
 
-This program would be equivalent to:
+このプログラムは次と同等になります。
 
 ```anchor testEffectsExpanded (module := Examples.Cat)
 def test : IO Unit := do
@@ -119,8 +117,7 @@ def test : IO Unit := do
   (← IO.getStdout).putStrLn s!"The answer is {a}"
 ```
 
-which runs {moduleName (module := Examples.Cat)}`getNumB` regardless of whether the result of {moduleName (module := Examples.Cat)}`getNumA` is equal to {moduleTerm (module := Examples.Cat)}`5`.
-To prevent this confusion, nested actions are not allowed in an {kw}`if` that is not itself a line in the {moduleTerm (module := Examples.Cat)}`do`, and the following error message results:
+これは {moduleName (module := Examples.Cat)}`getNumB` を実行します。このとき、{moduleName (module := Examples.Cat)}`getNumA` の結果が {moduleTerm (module := Examples.Cat)}`5` と等しいかどうかは関係ありません。このような混乱を防ぐため、{kw}`if` それ自体が {moduleTerm (module := Examples.Cat)}`do` 内の行でない場合、その中では入れ子になったアクションは許可されません。その結果、次のエラーメッセージが出力されます。
 
 ```anchorError testEffects (module := Examples.Cat)
 Nested action `← getNumB` must be nested inside a `do` expression.
@@ -198,8 +195,4 @@ Blast off!
 
 これは {moduleName (module := Examples.HelloWorld)}`IO` アクションを実行することによって生成される出力であり、アクション自体の不透明な表現ではありません。言い換えれば、{moduleName (module := Examples.HelloWorld)}`IO` アクションに対して {moduleTerm (module := Examples.HelloWorld)}`#eval` は指定された式の_評価_と、結果のアクションの値の_実行_をどちらも行います。
 
-Quickly testing {moduleName (module := Examples.HelloWorld)}`IO` actions with {moduleTerm (module := Examples.HelloWorld)}`#eval` can be much more convenient that compiling and running whole programs.
-However, there are some limitations.
-For instance, reading from standard input simply returns empty input.
-Additionally, the {moduleName (module := Examples.HelloWorld)}`IO` action is re-executed whenever Lean needs to update the diagnostic information that it provides to users, and this can happen at unpredictable times.
-An action that reads and writes files, for instance, may do so unexpectedly.
+{moduleTerm (module := Examples.HelloWorld)}`#eval` を使って {moduleName (module := Examples.HelloWorld)}`IO` アクションを素早くテストすることはプログラム全体をコンパイルして実行することよりもはるかに便利です。しかし、いくつかの制限があります。例えば、標準入力からの読み込みは単に空の入力を返すだけになります。さらに、{moduleName (module := Examples.HelloWorld)}`IO` アクションは Lean がユーザに提供する新参情報を更新する必要があるたびに再実行され、これによって実行タイミングが予測できなくなります。例えば、ファイルを読み書きするアクションは、予期せず実行される可能性があります。

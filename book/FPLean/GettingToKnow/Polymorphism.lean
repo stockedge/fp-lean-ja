@@ -34,9 +34,7 @@ structure PPoint (α : Type) where
 
 :::
 
-Just as a function definition's arguments are written immediately after the name being defined, a structure's arguments are written immediately after the structure's name.
-It is customary to use Greek letters to name type arguments in Lean when no more specific name suggests itself.
-{anchorTerm PPoint}`Type` is a type that describes other types, so {anchorName Nat}`Nat`, {anchorTerm fragments}`List String`, and {anchorTerm fragments}`PPoint Int` all have type {anchorTerm PPoint}`Type`.
+関数定義の引数が定義された関数名の直後に書かれるように、構造体の引数も構造体名の直後に書かれます。引数自体から示唆される具体的な名前がない場合には、Lean の型引数名にはギリシャ文字を使うのが通例です。型 {anchorTerm PPoint}`Type` はほかの型を記述する型であるため、{anchorName Nat}`Nat` や {anchorTerm fragments}`List String` 、{anchorTerm fragments}`PPoint Int` はすべて {anchorTerm PPoint}`Type` 型を持ちます。
 
 :::paragraph
 {anchorName fragments}`List` 型のように、{anchorName PPoint}`PPoint` も引数に特定の型を指定することで使用できます：
@@ -50,10 +48,7 @@ def natOrigin : PPoint Nat :=
 :::
 
 :::paragraph
-Definitions may also take types as arguments, which makes them polymorphic.
-The function {anchorName replaceX}`replaceX` replaces the {anchorName replaceX}`x` field of a {anchorName replaceX}`PPoint` with a new value.
-In order to allow {anchorName replaceX}`replaceX` to work with _any_ polymorphic point, it must be polymorphic itself.
-This is achieved by having its first argument be the type of the point's fields, with later arguments referring back to the first argument's name.
+定義は引数として型を取ることもでき、それによって多相なものになります。{anchorName replaceX}`replaceX` は {anchorName replaceX}`PPoint` の {anchorName replaceX}`x` フィールドを新しい値に置き換える関数です。{anchorName replaceX}`replaceX` が_任意の_多相な点で動作するようにするには、それ自身が多相でなければなりません。これは、最初の引数をポイントのフィールドの型とし、それ以降の引数は最初の引数の名前を参照することで実現されます。
 
 ```anchor replaceX
 def replaceX (α : Type) (point : PPoint α) (newX : α) : PPoint α :=
@@ -85,7 +80,7 @@ replaceX : (α : Type) → PPoint α → α → PPoint α
 replaceX Nat : PPoint Nat → Nat → PPoint Nat
 ```
 
-Because the remaining arguments are not explicitly named, no further substitution occurs as more arguments are provided:
+残りの引数には明示的に名前が付けられていないため、引数が増えてもそれ以上の置換は起きません：
 
 ```anchorTerm replaceXNatOriginT
 #check replaceX Nat natOrigin
@@ -145,8 +140,7 @@ def posOrNegThree (s : Sign) :
 :::
 
 :::paragraph
-Applying {anchorName posOrNegThree}`posOrNegThree` to {anchorName Sign}`pos` results in the argument name {anchorName posOrNegThree}`s` in both the body of the function and its return type being replaced by {anchorName Sign}`pos`.
-Evaluation can occur both in the expression and its type:
+{anchorName posOrNegThree}`posOrNegThree` を {anchorName Sign}`pos` に適用すると、関数本体と戻り値の型の両方の引数名 {anchorName posOrNegThree}`s` が {anchorName Sign}`pos` に置き換えられます。評価は式と型の両方で行われます：
 
 ```anchorEvalSteps posOrNegThreePos
 (posOrNegThree Sign.pos :
@@ -187,13 +181,7 @@ inductive List (α : Type) where
   | cons : α → List α → List α
 ```
 
-The actual definition in the standard library is slightly different, because it uses features that have not yet been presented, but it is substantially similar.
-This definition says that {anchorName List}`List` takes a single type as its argument, just as {anchorName PPoint}`PPoint` did.
-This type is the type of the entries stored in the list.
-According to the constructors, a {anchorTerm List}`List α` can be built with either {anchorName List}`nil` or {anchorName List}`cons`.
-The constructor {anchorName List}`nil` represents empty lists and the constructor {anchorName List}`cons` is used for non-empty lists.
-The first argument to {anchorName List}`cons` is the head of the list, and the second argument is its tail.
-A list that contains $`n` entries contains $`n` {anchorName List}`cons` constructors, the last of which has {anchorName List}`nil` as its tail.
+標準ライブラリでの実際の定義は、まだ発表されていない機能を使用しているため若干異なりますが、実質的には似たものになっています。この定義によると、{anchorName List}`List` は {anchorName PPoint}`PPoint` と同様に引数として型を1つ取ります。この型はリストに格納される要素の型です。コンストラクタによれば、{anchorTerm List}`List α` は {anchorName List}`nil` または {anchorName List}`cons` のどちらかで構築することができます。コンストラクタ {anchorName List}`nil` は空のリストを、コンストラクタ {anchorName List}`cons` は空でないリストを表します。{anchorName List}`cons` の第1引数はリストの先頭で、第2引数はその後ろに連なるリストです。$`n` 個の要素を含むリストには $`n` 個の {anchorName List}`cons` コンストラクタが含まれ、最後のコンストラクタの後ろには {anchorName List}`nil` が続きます。
 
 :::
 
@@ -209,12 +197,7 @@ def explicitPrimesUnder10 : List Nat :=
 :::
 
 :::paragraph
-Functions that consume {anchorName List}`List`s can be defined in much the same way as functions that consume {anchorName Nat}`Nat`s.
-Indeed, one way to think of a linked list is as a {anchorName Nat}`Nat` that has an extra data field dangling off each {anchorName Nat}`succ` constructor.
-From this point of view, computing the length of a list is the process of replacing each {anchorName List}`cons` with a {anchorName Nat}`succ` and the final {anchorName List}`nil` with a {anchorName Nat}`zero`.
-Just as {anchorName replaceX}`replaceX` took the type of the fields of the point as an argument, {anchorName length1EvalSummary}`length` takes the type of the list's entries.
-For example, if the list contains strings, then the first argument is {anchorName length1EvalSummary}`String`: {anchorEvalStep length1EvalSummary 0}`length String ["Sourdough", "bread"]`.
-It should compute like this:
+{anchorName List}`List` を受け付けるような関数は {anchorName Nat}`Nat` を取る関数と同じように定義することができます。実際、連結リストは、各 {anchorName Nat}`succ` コンストラクタに余分なデータフィールドがぶら下がったような {anchorName Nat}`Nat` と考えることもできます。この観点からすると、リストの長さを計算することは、各 {anchorName List}`cons` を {anchorName Nat}`succ` に置き換え、最後の {anchorName List}`nil` を {anchorName Nat}`zero` に置き換える処理です。{anchorName replaceX}`replaceX` が点のフィールドの型を引数に取ったように、{anchorName length1EvalSummary}`length` はリストの要素の型を引数に取ります。例えば、リストに文字列が含まれている場合、最初の引数は {anchorName length1EvalSummary}`String` ：{anchorEvalStep length1EvalSummary 0}`length String ["Sourdough", "bread"]` です。これは次のように計算されます：
 
 ```anchorEvalSteps length1EvalSummary
 length String ["Sourdough", "bread"]
@@ -265,11 +248,7 @@ tag := "implicit-parameters"
 %%%
 
 :::paragraph
-Both {anchorName replaceX}`replaceX` and {anchorName length1}`length` are somewhat bureaucratic to use, because the type argument is typically uniquely determined by the later values.
-Indeed, in most languages, the compiler is perfectly capable of determining type arguments on its own, and only occasionally needs help from users.
-This is also the case in Lean.
-Arguments can be declared _implicit_ by wrapping them in curly braces instead of parentheses when defining a function.
-For example, a version of {anchorName replaceXImp}`replaceX` with an implicit type argument looks like this:
+{anchorName replaceX}`replaceX` と {anchorName length1}`length` はどちらも使うにはややお役所的です、というのも型引数は一般的にその後の引数の値で一意に決まるからです。実際、たいていの言語では、コンパイラが型引数を自分で決定する完璧な能力を備えており、ユーザの助けが必要になることはまれです。これは Lean でも同様です。関数を定義するときに、丸括弧の代わりに波括弧で囲むことで引数を_暗黙的に_（implicit）宣言することができます。例えば、暗黙の型引数を持つバージョンの {anchorName replaceXImp}`replaceX` は次のようになります：
 
 ```anchor replaceXImp
 def replaceX {α : Type} (point : PPoint α) (newX : α) : PPoint α :=
@@ -325,9 +304,7 @@ def length {α : Type} (xs : List α) : Nat :=
 :::
 
 :::paragraph
-Just as C# and Java require type arguments to be provided explicitly from time to time, Lean is not always capable of finding implicit arguments.
-In these cases, they can be provided using their names.
-For example, a version of {anchorName lengthExpNat}`List.length` that only works for lists of integers can be specified by setting {anchorTerm lengthExpNat}`α` to {anchorName lengthExpNat}`Int`:
+C#やJavaなどにおいて時折、型引数を明示的に提供することを要求するように、Lean が暗黙の引数がなんであるか常にわかるとは限りません。このような場合、引数をその名前を使って指定することができます。例えば、{anchorName lengthExpNat}`List.length` を整数のリストに対してのみ動作するようにするには、{anchorTerm lengthExpNat}`α` に {anchorName lengthExpNat}`Int` を設定します：
 
 ```anchor lengthExpNat
 #check List.length (α := Int)
@@ -344,7 +321,7 @@ List.length : List Int → Nat
 tag := "more-built-in-types"
 %%%
 
-In addition to lists, Lean's standard library contains a number of other structures and inductive datatypes that can be used in a variety of contexts.
+リストに加えて、Lean の標準ライブラリには、様々なコンテキストで使用できる構造や帰納的データ型が数多く含まれています。
 
 ## {lit}`Option`
 %%%
@@ -365,13 +342,7 @@ inductive Option (α : Type) : Type where
 
 :::
 
-The {anchorName Option}`Option` type is very similar to nullable types in languages like C# and Kotlin, but it is not identical.
-In these languages, if a type (say, {CSharp}`Boolean`) always refers to actual values of the type ({CSharp}`true` and {CSharp}`false`), the type {CSharp}`Boolean?` or {CSharp}`Nullable<Boolean>` additionally admits the {CSharp}`null` value.
-Tracking this in the type system is very useful: the type checker and other tooling can help programmers remember to check for {CSharp}`null`, and APIs that explicitly describe nullability through type signatures are more informative than ones that don't.
-However, these nullable types differ from Lean's {anchorName Option}`Option` in one very important way, which is that they don't allow multiple layers of optionality.
-{anchorTerm nullThree}`Option (Option Int)` can be constructed with {anchorTerm nullOne}`none`, {anchorTerm nullTwo}`some none`, or {anchorTerm nullThree}`some (some 360)`.
-Kotlin, on the other hand, treats {Kotlin}`T??` as being equivalent to {Kotlin}`T?`.
-This subtle difference is rarely relevant in practice, but it can matter from time to time.
+{anchorName Option}`Option` 型はC#やKotlinなどの言語のnullable型に非常に似ていますが、同じではありません。これらの言語では、ある型（例えば {CSharp}`Boolean`）が常にその型の実際の値（{CSharp}`true` と {CSharp}`false`）を参照するとします。その場合、{CSharp}`Boolean?` 型または {CSharp}`Nullable<Boolean>` 型は {CSharp}`null` 値を元の型に追加する形で許容します。それらの型システムにおいてこの型をなぞるのは非常に有用です。型チェッカやそのほかのツールはプログラマが {CSharp}`null` のチェックを忘れないようにするのに役立ちます。また、型シグネチャで明示的にnull許容性を記述しているAPIはそうでないAPIよりも有益です。しかし、これらのnull許容な型は Lean の {anchorName Option}`Option` とは非常に重要な点で異なります。{anchorTerm nullThree}`Option (Option Int)` は {anchorTerm nullOne}`none` か {anchorTerm nullTwo}`some none`、{anchorTerm nullThree}`some (some 360)` で構築できます。一方で、Kotlinでは {Kotlin}`T??` は {Kotlin}`T?` と同じものとして取り扱われます。この微妙な違いは実際にはほとんど関係ありませんが、時折問題になることがあります。
 
 :::paragraph
 リストの先頭の要素を探すには、もし存在するなら {anchorName headHuh}`List.head?` を使用します。はてなマークは名前の一部であり、C#やKotlinでnull可能な型を示すためにはてなマークを使用することとは無関係です。{anchorName headHuh}`List.head?` の定義では、リストの後続を表すためにアンダースコアが使われています。この場合、アンダースコアはあらゆるものにマッチしますが、マッチしたデータを参照する変数を導入することはできません。名前の代わりにアンダースコアを使うことで、読者に入力の一部が無視されることを明確に伝えることができます。
@@ -385,9 +356,7 @@ def List.head? {α : Type} (xs : List α) : Option α :=
 
 :::
 
-A Lean naming convention is to define operations that might fail in groups using the suffixes {lit}`?` for a version that returns an {anchorName Option}`Option`, {lit}`!` for a version that crashes when provided with invalid input, and {lit}`D` for a version that returns a default value when the operation would otherwise fail.
-Following this pattern, {anchorName fragments}`List.head` requires the caller to provide mathematical evidence that the list is not empty, {anchorName fragments}`List.head?` returns an {anchorName Option}`Option`, {anchorName fragments}`List.head!` crashes the program when passed an empty list, and {anchorName fragments}`List.headD` takes a default value to return in case the list is empty.
-The question mark and exclamation mark are part of the name, not special syntax, as Lean's naming rules are more liberal than many languages.
+Lean の命名規則として、失敗する可能性のある操作は接尾辞を付けてまとめて定義します。{anchorName Option}`Option` を返すものには {lit}`?`、無効な入力が渡されたらクラッシュするものには {lit}`!`、失敗するときにデフォルト値を返すものには {lit}`D` を使います。このパターンに従うと、{anchorName fragments}`List.head` は呼び出し元に対して、渡されたリストが空でないという数学的な根拠の提示を要求します。{anchorName fragments}`List.head?` は {anchorName Option}`Option` を返し、{anchorName fragments}`List.head!` は空のリストを渡されたときにプログラムをクラッシュさせます。{anchorName fragments}`List.headD` はリストが空の場合に返すデフォルト値を取ります。はてなマークとビックリマークは名前の一部であり、特別な構文ではありません。このように Lean の命名規則は多くの言語に比べて自由です。
 
 :::paragraph
 
@@ -424,12 +393,7 @@ context:
 :::
 
 :::paragraph
-This is because Lean was unable to fully determine the expression's type.
-In particular, it could neither find the implicit type argument to {anchorName fragments}`List.head?`, nor the implicit type argument to {anchorName fragments}`List.nil`.
-In Lean's output, {lit}`?m.XYZ` represents a part of a program that could not be inferred.
-These unknown parts are called _metavariables_, and they occur in some error messages.
-In order to evaluate an expression, Lean needs to be able to find its type, and the type was unavailable because the empty list does not have any entries from which the type can be found.
-Explicitly providing a type allows Lean to proceed:
+これは Lean が式の型を完全に決定できなかったためです。特に、{anchorName fragments}`List.head?` の暗黙の型引数も、{anchorName fragments}`List.nil` の暗黙の型引数も見つけられませんでした。Lean の出力での {lit}`?m.XYZ` は推論できなかったプログラムの一部を表しています。これらの未知の部分は_メタ変数_（metavariables）と呼ばれ、エラーメッセージに時折現れます。式を評価するために、Lean はその型を見つけられる必要があります。しかし、空リストは1つも要素を持たないことから型が見つからないため、上記の式の型を得ることができません。型を明示的に指定することで、Lean は処理を進めることができます：
 
 ```anchor headNone
 #eval [].head? (α := Int)
@@ -449,8 +413,7 @@ none
 none
 ```
 
-The error messages provide a useful clue.
-Both messages use the _same_ metavariable to describe the missing implicit argument, which means that Lean has determined that the two missing pieces will share a solution, even though it was unable to determine the actual value of the solution.
+エラーメッセージは有用な手がかりを与えてくれます。どちらのメッセージも、足りない暗黙の引数を記述するために、_同じ_メタ変数を使用しています。これは Lean が解の実際の値を決定できなかったにもかかわらず、2つの足りない部分が解を共有するだろうと判断したことを意味します。
 
 :::
 
@@ -464,7 +427,7 @@ tag := "prod"
 一方、新しい型を定義するオーバーヘッドに見合わないケースもあります。加えて、いくつかのライブラリは「ペア」以上の具体的な概念がないほど十分汎用的です。そして最後に、標準ライブラリには様々な便利関数が含まれており、組み込みのペア型をより簡単に扱うことができます。
 
 :::paragraph
-The structure {anchorName Prod}`Prod` is defined with two type arguments:
+構造体 {anchorName Prod}`Prod` は2つの型引数で定義されています：
 
 ```anchor Prod
 structure Prod (α : Type) (β : Type) : Type where
@@ -501,7 +464,7 @@ def sevens : String × Int × Nat := ("VII", 7, 4 + 3)
 def sevens : String × (Int × Nat) := ("VII", (7, 4 + 3))
 ```
 
-In other words, all products of more than two types, and their corresponding constructors, are actually nested products and nested pairs behind the scenes.
+言い換えれば、2つ以上の型を持つすべての積とそれに対応するコンストラクタは、実際には裏でネストされた積とネストされたペアなのです。
 
 :::
 
@@ -527,7 +490,7 @@ inductive Sum (α : Type) (β : Type) : Type where
 :::
 
 :::paragraph
-As an example, if pet names can either be dog names or cat names, then a type for them can be introduced as a sum of strings:
+例として、ペットの名前に犬の名前と猫の名前のどちらもあり得る場合、それらを表す型を文字列の和として導入することができます。
 
 ```anchor PetName
 def PetName : Type := String ⊕ String
@@ -554,8 +517,7 @@ def howManyDogs (pets : List PetName) : Nat :=
   | Sum.inr _ :: morePets => howManyDogs morePets
 ```
 
-Function calls are evaluated before infix operators, so {anchorTerm howManyDogsAdd}`howManyDogs morePets + 1` is the same as {anchorTerm howManyDogsAdd}`(howManyDogs morePets) + 1`.
-As expected, {anchor dogCount}`#eval howManyDogs animals` yields {anchorInfo dogCount}`3`.
+関数呼び出しは中置演算子より前に評価されるため、{anchorTerm howManyDogsAdd}`howManyDogs morePets + 1` は {anchorTerm howManyDogsAdd}`(howManyDogs morePets) + 1` と同じです。予想通り、{anchor dogCount}`#eval howManyDogs animals` は {anchorInfo dogCount}`3` を返します。
 :::
 
 ## {anchorName Unit}`Unit`
@@ -588,11 +550,7 @@ inductive ArithExpr (ann : Type) : Type where
 
 :::
 
-Additionally, because all Lean functions have arguments, zero-argument functions in other languages can be represented as functions that take a {anchorName ArithExprEx}`Unit` argument.
-In a return position, the {anchorName ArithExprEx}`Unit` type is similar to {CSharp}`void` in languages derived from C.
-In the C family, a function that returns {CSharp}`void` will return control to its caller, but it will not return any interesting value.
-By being an intentionally uninteresting value, {anchorName ArithExprEx}`Unit` allows this to be expressed without requiring a special-purpose {CSharp}`void` feature in the type system.
-Unit's constructor can be written as empty parentheses: {anchorTerm unitParens}`() : Unit`.
+さらに、すべての Lean での関数は引数を持つため、ほかの言語での引数が無い関数は、{anchorName ArithExprEx}`Unit` 引数を取る関数として表すことができます。戻り値の観点では、{anchorName ArithExprEx}`Unit` 型はC言語から派生した言語での {CSharp}`void` 型に似ています。C言語ファミリーでは、{CSharp}`void` を返す関数は呼び出し元に制御を返すが、興味深い値を返すことはありません。{anchorName ArithExprEx}`Unit` は意図的に興味のない値であることで、型システムの中に特別な目的の {CSharp}`void` 機能を必要とすることなく、これを表現することができます。Unit のコンストラクタは空の括弧で書くことができます：{anchorTerm unitParens}`() : Unit`
 
 ## {lit}`Empty`
 %%%
@@ -608,13 +566,7 @@ tag := "Empty"
 tag := "sum-products-units"
 %%%
 
-Generally speaking, types that offer multiple constructors are called _sum types_, while types whose single constructor takes multiple arguments are called {deftech}_product types_.
-These terms are related to sums and products used in ordinary arithmetic.
-The relationship is easiest to see when the types involved contain a finite number of values.
-If {anchorName SumProd}`α` and {anchorName SumProd}`β` are types that contain $`n` and $`k` distinct values, respectively, then {anchorTerm SumProd}`α ⊕ β` contains $`n + k` distinct values and {anchorTerm SumProd}`α × β` contains $`n \times k` distinct values.
-For instance, {anchorName fragments}`Bool` has two values: {anchorName BoolNames}`true` and {anchorName BoolNames}`false`, and {anchorName Unit}`Unit` has one value: {anchorName BooloUnit}`Unit.unit`.
-The product {anchorTerm fragments}`Bool × Unit` has the two values {anchorTerm BoolxUnit}`(true, Unit.unit)` and {anchorTerm BoolxUnit}`(false, Unit.unit)`, and the sum {anchorTerm fragments}`Bool ⊕ Unit` has the three values {anchorTerm BooloUnit}`Sum.inl true`, {anchorTerm BooloUnit}`Sum.inl false`, and {anchorTerm BooloUnit}`Sum.inr Unit.unit`.
-Similarly, $`2 \times 1 = 2`, and $`2 + 1 = 3`.
+一般的に、複数のコンストラクタを持つ型は_直和型_（sum type）と呼ばれ、単一のコンストラクタが複数の引数を取る型は {deftech}_直積型_（product types）と呼ばれます。これらの用語は、通常の算術で使われる和と積に関連しています。この関係は、関係する型が有限個の値を含む場合に最もわかりやすいでしょう。{anchorName SumProd}`α` と {anchorName SumProd}`β` がそれぞれ $`n` 個と $`k` 個の異なる値を含む型だとすると、{anchorTerm SumProd}`α ⊕ β` は $`n + k` 個の異なる値を含み、{anchorTerm SumProd}`α × β` は $`n \times k` 個の異なる値を含みます。たとえば {anchorName fragments}`Bool` は {anchorName BoolNames}`true` と {anchorName BoolNames}`false` の2つの値を持ち、{anchorName Unit}`Unit` には {anchorName BooloUnit}`Unit.unit` という1つの値があります。積 {anchorTerm fragments}`Bool × Unit` は2つの値 {anchorTerm BoolxUnit}`(true, Unit.unit)` と {anchorTerm BoolxUnit}`(false, Unit.unit)` を持ち、和 {anchorTerm fragments}`Bool ⊕ Unit` は3つの値 {anchorTerm BooloUnit}`Sum.inl true` と {anchorTerm BooloUnit}`Sum.inl false` 、{anchorTerm BooloUnit}`Sum.inr Unit.unit` を持ちます。これと同様に、 $`2 \times 1 = 2` と $`2 + 1 = 3` となります。
 
 # 見るかもしれないメッセージ
 %%%
@@ -661,9 +613,7 @@ inductive MyType : Type where
 :::
 
 :::paragraph
-Recursive functions that take two parameters should not match against the pair, but rather match each parameter independently.
-Otherwise, the mechanism in Lean that checks whether recursive calls are made on smaller values is unable to see the connection between the input value and the argument in the recursive call.
-For example, this function that determines whether two lists have the same length is rejected:
+2つのパラメータを受け取る再帰関数では、ペアをマッチさせるのではなく、各パラメータを個別にマッチさせるべきです。そうしないと、より小さい値で再帰呼び出しが行われているかを調べる Lean の仕組みが、入力値と再帰呼び出しの引数のつながりを把握できません。たとえば、2つのリストが同じ長さかどうかを判定する次の関数は拒否されます：
 
 ```anchor sameLengthPair
 def sameLength (xs : List α) (ys : List β) : Bool :=
@@ -673,7 +623,7 @@ def sameLength (xs : List α) (ys : List β) : Bool :=
   | _ => false
 ```
 
-The error message is:
+エラーメッセージは次のとおりです：
 
 ```anchorError sameLengthPair
 fail to show termination for
@@ -700,7 +650,7 @@ The basic measures relate at each recursive call as follows:
 Please use `termination_by` to specify a decreasing measure.
 ```
 
-The problem can be fixed through nested pattern matching:
+この問題は、入れ子になったパターンマッチングで解決できます：
 
 ```anchor sameLengthOk1
 def sameLength (xs : List α) (ys : List β) : Bool :=
@@ -715,7 +665,7 @@ def sameLength (xs : List α) (ys : List β) : Bool :=
     | _ => false
 ```
 
-{ref "simultaneous-matching"}[Simultaneous matching], described in the next section, is another way to solve the problem that is often more elegant.
+次の節で説明する {ref "simultaneous-matching"}[同時パターンマッチング]は、この問題を解決するもう1つの方法です。多くの場合、より洗練されています。
 :::
 
 :::paragraph
@@ -757,10 +707,7 @@ type expected, got
 :::
 
 :::paragraph
-Evaluating expressions that use polymorphic types may trigger a situation in which Lean is incapable of displaying a value.
-The {anchorTerm evalAxe}`#eval` command evaluates the provided expression, using the expression's type to determine how to display the result.
-For some types, such as functions, this process fails, but Lean is perfectly capable of automatically generating display code for most other types.
-There is no need, for example, to provide Lean with any specific display code for {anchorName WoodSplittingTool}`WoodSplittingTool`:
+多相型を使う式を評価すると、Lean が値を表示できない状況になることがあります。{anchorTerm evalAxe}`#eval` コマンドは与えられた式を評価し、その式の型を使って結果の表示方法を決定します。関数などの一部の型では、この処理は失敗します。しかし、他のほとんどの型では、Lean が問題なく表示用コードを自動生成できます。たとえば、Lean に {anchorName WoodSplittingTool}`WoodSplittingTool` 用の専用の表示コードを用意する必要はありません：
 ```anchor WoodSplittingTool
 inductive WoodSplittingTool where
   | axe
@@ -773,8 +720,7 @@ inductive WoodSplittingTool where
 ```anchorInfo evalAxe
 WoodSplittingTool.axe
 ```
-There are limits to the automation that Lean uses here, however.
-{anchorName allTools}`allTools` is a list of all three tools:
+しかし、ここで Lean が使う自動化には限界があります。{anchorName allTools}`allTools` は3つのツールすべてのリストです：
 ```anchor allTools
 def allTools : List WoodSplittingTool := [
   WoodSplittingTool.axe,
@@ -782,7 +728,7 @@ def allTools : List WoodSplittingTool := [
   WoodSplittingTool.froe
 ]
 ```
-Evaluating it leads to an error:
+それを評価するとエラーになります：
 ```anchor evalAllTools
 #eval allTools
 ```
@@ -790,8 +736,7 @@ Evaluating it leads to an error:
 Could not synthesize a `ToExpr`, `Repr`, or `ToString` instance for type
   List WoodSplittingTool
 ```
-This is because Lean attempts to use code from a built-in table to display a list, but this code demands that display code for {anchorName WoodSplittingTool}`WoodSplittingTool` already exists.
-This error can be worked around by instructing Lean to generate this display code when a datatype is defined, instead of at the last moment as part of {anchorTerm evalAllTools}`#eval`, by adding {anchorTerm Firewood}`deriving Repr` to its definition:
+これは、Lean がリストを表示するために組み込みテーブルのコードを使おうとするためです。しかし、このコードを使うには {anchorName WoodSplittingTool}`WoodSplittingTool` 用の表示コードがすでに存在している必要があります。このエラーを回避するには、データ型の定義時にこの表示コードを生成するよう Lean に指示します。{anchorTerm evalAllTools}`#eval` の一部として最後に生成するのではなく、定義に {anchorTerm Firewood}`deriving Repr` を追加して指示します：
 ```anchor Firewood
 inductive Firewood where
   | birch
@@ -799,7 +744,7 @@ inductive Firewood where
   | beech
 deriving Repr
 ```
-Evaluating a list of {anchorName Firewood}`Firewood` succeeds:
+{anchorName Firewood}`Firewood` のリストを評価すると成功します：
 ```anchor allFirewood
 def allFirewood : List Firewood := [
   Firewood.birch,
@@ -821,10 +766,10 @@ tag := "polymorphism-exercises"
 %%%
 
  * リストの最後の要素を探す関数を書いてください。これは {anchorName fragments}`Option` を返すべきです。
- * Write a function that finds the first entry in a list that satisfies a given predicate. Start the definition with {anchorTerm List.findFirst?Ex}`def List.findFirst? {α : Type} (xs : List α) (predicate : α → Bool) : Option α := …`.
- * Write a function {anchorName Prod.switchEx}`Prod.switch` that switches the two fields in a pair for each other. Start the definition with {anchor Prod.switchEx}`def Prod.switch {α β : Type} (pair : α × β) : β × α := …`.
+ * リストの中で与えられた述語を満たす最初の要素を探す関数を書いてください。定義は {anchorTerm List.findFirst?Ex}`def List.findFirst? {α : Type} (xs : List α) (predicate : α → Bool) : Option α := …` から始めてください。
+ * ペアの2つのフィールドを互いに交換する関数 {anchorName Prod.switchEx}`Prod.switch` を書いてください。定義は {anchor Prod.switchEx}`def Prod.switch {α β : Type} (pair : α × β) : β × α := …` から始めてください。
  * カスタムのデータ型を使って {anchorName PetName}`PetName` の例を書き換えて、{anchorName Sum}`Sum` のバージョンを比較してください。
- * Write a function {anchorName zipEx}`zip` that combines two lists into a list of pairs. The resulting list should be as long as the shortest input list. Start the definition with {anchor zipEx}`def zip {α β : Type} (xs : List α) (ys : List β) : List (α × β) := …`.
- * Write a polymorphic function {anchorName takeOne}`take` that returns the first $`n` entries in a list, where $`n` is a {anchorName fragments}`Nat`. If the list contains fewer than $`n` entries, then the resulting list should be the entire input list. {anchorTerm takeThree}`#eval take 3 ["bolete", "oyster"]` should yield {anchorInfo takeThree}`["bolete", "oyster"]`, and {anchor takeOne}`#eval take 1 ["bolete", "oyster"]` should yield {anchorInfo takeOne}`["bolete"]`.
+ * 2つのリストのペアを紐づける関数 {anchorName zipEx}`zip` を書いてください。出力されるリストは入力のリストのうち短い方と同じ長さにしてください。定義は {anchor zipEx}`def zip {α β : Type} (xs : List α) (ys : List β) : List (α × β) := …` から始めてください。
+ * リストの先頭から $`n` 個の要素を返す多相関数 {anchorName takeOne}`take` を書いてください。ここで $`n` は {anchorName fragments}`Nat` です。もしリストの要素が $`n` 個未満の場合、出力のリストは入力のリスト全体にしてください。また {anchorTerm takeThree}`#eval take 3 ["bolete", "oyster"]` は {anchorInfo takeThree}`["bolete", "oyster"]` を出力し、{anchor takeOne}`#eval take 1 ["bolete", "oyster"]` は {anchorInfo takeOne}`["bolete"]` を出力させてください。
  * 型と算術の間の類似を使って、直積を直和に分配する関数を書いてください。言い換えると、この型は {anchorTerm distr}`α × (β ⊕ γ) → (α × β) ⊕ (α × γ)` になります。
  * 型と算術の間の類似を使って、2倍が和になる関数を書いてください。言い換えると、この方は {anchorTerm distr}`Bool × α → α ⊕ α` になります。

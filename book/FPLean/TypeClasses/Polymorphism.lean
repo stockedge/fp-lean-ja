@@ -20,11 +20,7 @@ tag := "tc-polymorphism"
 file := "Type-Classes-and-Polymorphism"
 %%%
 
-It can be useful to write functions that work for _any_ overloading of a given function.
-For example, {anchorTerm printlnType}`IO.println` works for any type that has an instance of {anchorTerm printlnType}`ToString`.
-This is indicated using square brackets around the required instance: the type of {anchorTerm printlnType}`IO.println` is {anchorTerm printlnType}`{α : Type} → [ToString α] → α → IO Unit`.
-This type says that {anchorTerm printlnType}`IO.println` accepts an argument of type {anchorTerm printlnType}`α`, which Lean should determine automatically, and that there must be a {anchorTerm printlnType}`ToString` instance available for {anchorTerm printlnType}`α`.
-It returns an {anchorTerm printlnType}`IO` action.
+与えられた関数の_任意の_オーバーロードにおいて動作するような関数を書くと便利です。例えば、{anchorTerm printlnType}`IO.println` は {anchorTerm printlnType}`ToString` のインスタンスを持つすべての型で動作します。これを実現するには対象のインスタンスを角括弧で囲むことが必要とされ、実際に {anchorTerm printlnType}`IO.println` の型は {anchorTerm printlnType}`{α : Type} → [ToString α] → α → IO Unit` となっています。この型は {anchorTerm printlnType}`IO.println` が受け取る {anchorTerm printlnType}`α` 型の引数を Lean によって自動的に決定され、{anchorTerm printlnType}`α` に対して利用可能な {anchorTerm printlnType}`ToString` インスタンスがなければならないことを表しています。この関数は {anchorTerm printlnType}`IO` アクションを返します。
 
 
 # 多相関数の型のチェック
@@ -47,8 +43,7 @@ Leanは暗黙の引数の発見に最善を尽くしますが、それでもメ�
 ```anchorInfo printlnNoMetas
 @IO.println : {α : Type u_1} → [ToString α] → α → IO Unit
 ```
-There is a {lit}`u_1` after {lit}`Type`, which uses a feature of Lean that has not yet been introduced.
-For now, ignore these parameters to {lit}`Type`.
+{lit}`Type` の後に {lit}`u_1` が続いていますが、これはまだ紹介していない Lean の機能を使用しています。今時点ではこれらの {lit}`Type` へのパラメータは無視してください。
 
 # 暗黙のインスタンスを取る多相関数の定義
 %%%
@@ -63,8 +58,7 @@ def List.sumOfContents [Add α] [OfNat α 0] : List α → α
   | [] => 0
   | x :: xs => x + xs.sumOfContents
 ```
-This function can be also defined with a {anchorTerm ListSumZ}`Zero α` requirement instead of {anchorTerm ListSum}`OfNat α 0`.
-Both are equivalent, but {anchorTerm ListSumZ}`Zero α` can be easier to read:
+この関数は、{anchorTerm ListSumZ}`Zero α` の要件を使って {anchorTerm ListSum}`OfNat α 0` の代わりに定義することもできます。どちらも同等ですが、{anchorTerm ListSumZ}`Zero α` の方が読みやすい場合があります：
 
 ```anchor ListSumZ
 def List.sumOfContents [Add α] [Zero α] : List α → α
@@ -100,7 +94,7 @@ failed to synthesize instance of type class
 
 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 ```
-The Lean standard library includes this function, where it is called {moduleName}`List.sum`.
+この関数は Lean の標準ライブラリに含まれており、{moduleName}`List.sum` と呼ばれています。
 
 :::
 
@@ -131,29 +125,17 @@ Leanが2つの点の足し算に遭遇すると、まずこのインスタンス
 tag := "method-implicit-params"
 %%%
 
-The type of {anchorTerm ofNatType}`OfNat.ofNat` may be surprising.
-It is {anchorTerm ofNatType}`: {α : Type} → (n : Nat) → [OfNat α n] → α`, in which the {anchorTerm ofNatType}`Nat` argument {anchorTerm ofNatType}`n` occurs as an explicit function parameter.
-In the declaration of the method, however, {anchorName OfNat}`ofNat` simply has type {anchorName ofNatType}`α`.
-This seeming discrepancy is because declaring a type class really results in the following:
+{anchorTerm ofNatType}`OfNat.ofNat` の型は意外に思われるかもしれません。これは {anchorTerm ofNatType}`: {α : Type} → (n : Nat) → [OfNat α n] → α` であり、{anchorTerm ofNatType}`Nat` の引数 {anchorTerm ofNatType}`n` は明示的な関数のパラメータとして渡されます。しかし、メソッドの宣言においては {anchorName OfNat}`ofNat` は単に {anchorName ofNatType}`α` 型を持ちます。このように一見矛盾しているように見えるのは、型クラスを宣言すると実際には以下のものが生成されるからです：
 
- * A structure type to contain the implementation of each overloaded operation
- * A namespace with the same name as the class
- * For each method, a function in the class's namespace that retrieves its implementation from an instance
+ * 各オーバーロードされた演算の実装を持った構造体型
+ * クラスと同じ名前の名前空間
+ * 各メソッドについて、インスタンスから実装を読んでくるためのクラスの名前空間にある関数
 
-This is analogous to the way that declaring a new structure also declares accessor functions.
-The primary difference is that a structure's accessors take the structure value as an explicit parameter, while the type class methods take the instance value as an instance implicit to be found automatically by Lean.
+これは新しい構造体を宣言すると、アクセサ関数も宣言されるのと似ています。主な違いは、構造体のアクセサが構造体の値を明示的なパラメータとして受け取る点です。一方、型クラスのメソッドはインスタンスの値を暗黙のインスタンスとして受け取り、Lean が自動的に判定します。
 
-In order for Lean to find an instance, its parameters must be available.
-This means that each parameter to the type class must be a parameter to the method that occurs before the instance.
-It is most convenient when these parameters are implicit, because Lean does the work of discovering their values.
-For example, {anchorTerm addType}`Add.add` has the type {anchorTerm addType}`{α : Type} → [Add α] → α → α → α`.
-In this case, the type parameter {anchorTerm addType}`α` can be implicit because the arguments to {anchorTerm addType}`Add.add` provide information about which type the user intended.
-This type can then be used to search for the {anchorTerm addType}`Add` instance.
+Lean がインスタンスを見つけるためには、そのインスタンスのパラメータが利用可能でなければなりません。これは型クラスへの各パラメータが、メソッドのパラメータとしてインスタンスの前に現れなければならないことを意味します。これらのパラメータを暗黙的にすると、Lean がその値を発見する作業を行ってくれるためとても便利です。例えば、{anchorTerm addType}`Add.add` は {anchorTerm addType}`{α : Type} → [Add α] → α → α → α` という型を持っています。この場合、{anchorTerm addType}`Add.add` の引数がユーザが意図した型に関する情報を提供するため、型パラメータ {anchorTerm addType}`α` は暗黙に指定することができます。この型を使用して {anchorTerm addType}`Add` インスタンスを検索することができます。
 
-In the case of {anchorName ofNatType}`OfNat.ofNat`, however, the particular {moduleName}`Nat` literal to be decoded does not appear as part of any other parameter's type.
-This means that Lean would have no information to use when attempting to figure out the implicit parameter {anchorName ofNatType}`n`.
-The result would be a very inconvenient API.
-Thus, in these cases, Lean uses an explicit parameter for the class's method.
+しかし {anchorName ofNatType}`OfNat.ofNat` の場合、デコードされる特定の {moduleName}`Nat` リテラルはほかのパラメータの型の一部として現れません。これは、仮に Lean が暗黙のパラメータ {anchorName ofNatType}`n` を解釈しようとすると、使用する情報がないことを意味します。その結果、非常に不便なAPIになってしまいます。したがってこのような場合、Lean はクラスのメソッドに明示的なパラメータを使用します。
 
 
 
@@ -168,7 +150,7 @@ tag := none
 %%%
 
 
-Write an instance of {anchorName ofNatType}`OfNat` for the even number datatype from the {ref "even-numbers-ex"}[previous section's exercises] that uses recursive instance search.
+{ref "even-numbers-ex"}[前節の練習問題] に出てきた偶数データ型用の {anchorName ofNatType}`OfNat` のインスタンスを再帰的なインスタンス探索を使って書いてください。
 
 ## 再帰的なインスタンス探索の深さ
 %%%

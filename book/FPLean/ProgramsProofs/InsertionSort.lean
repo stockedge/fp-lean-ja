@@ -17,10 +17,10 @@ file := "Insertion-Sort-and-Array-Mutation"
 %%%
 
 挿入ソートはソートアルゴリズムとしては最悪計算時間の複雑性において最適ではありませんが、それでもいくつもの有用な性質を持ちます：
- * It is simple and straightforward to implement and understand
- * It is an in-place algorithm, requiring no additional space to run
- * It is a stable sort
- * It is fast when the input is already almost sorted
+ * 実装および理屈がシンプルで直観的であること
+ * in-placeアルゴリズムであり、実行時に追加の領域を必要としないこと
+ * 安定ソートである
+ * 入力がソート済みである場合は高速
 
 特にin-placeアルゴリズムである点はLeanにおいてメモリ管理の方法から有用です。いくつかのケースでは、通常では配列のコピーの操作は更新に最適化されます。これは配列内の要素の交換も含みます。
 
@@ -28,17 +28,14 @@ JavaScriptやJVM、.NETを含むメモリを動的に管理するほとんどの
 
 ガベージコレクションの追跡の代替手段として、Python・Swift・Leanを含む多くの言語では参照カウントが用いられます。参照カウントを持つシステムでは、メモリ内のオブジェクトはそれへの参照がいくつあるかを追跡するフィールドを持ちます。新しい参照が確立されるとカウントが1増えます。参照が存在しなくなるとカウントが1減ります。カウントが0になると、オブジェクトは直ちに解放されます。
 
-Reference counting has one major disadvantage compared to a tracing garbage collector: circular references can lead to memory leaks.
-If object $`A` references object $`B` , and object $`B` references object $`A`, they will never be deallocated, even if nothing else in the program references either $`A` or $`B`.
-Circular references result either from uncontrolled recursion or from mutable references.
-Because Lean supports neither, it is impossible to construct circular references.
+参照カウントはガベージコレクションの追跡に対して1つの大きな欠点があります：循環参照によるメモリーリークです。あるオブジェクト $`A` がオブジェクト $`B` を参照し、オブジェクト $`B` がオブジェクト $`A` を参照しているとします。この場合、たとえそのプログラム内で $`A` と $`B` に対して他に参照が無くても、これらは決して解放されません。循環参照は制御されていない再帰か、変更可能な参照のどちらかに起因します。Lean はどちらもサポートしていないため、循環参照を構築することは不可能です。
 
 参照カウントによってLeanのランタイムシステムのデータ構造の割り当て・解放のプリミティブが、あるオブジェクトの参照カウントが0になるかどうか、既存のオブジェクトを新しく割り当てることなく再利用するかをチェックできるようになります。これは大きな配列を扱う際には特に重要になります。
 
 
 Leanの配列についての挿入ソートの実装は以下の性質を満たさなければなりません：
- 1. Lean should accept the function without a {kw}`partial` annotation
- 2. If passed an array to which there are no other references, it should modify the array in-place rather than allocating a new one
+ 1. Lean がこの関数を {kw}`partial` 注釈無しで許容するべきである
+ 2. 他に参照がない配列が渡された場合、新しい配列を確保するのではなく、in-placeで配列を変更すること
 
 最初の性質は簡単にチェックできます：もしLeanがその定義を受け入れるならば満足します。しかし2つ目は検証方法が必要になります。Leanには下記のシグネチャを持つ {anchorName dbgTraceIfSharedSig}`dbgTraceIfShared` という関数が組み込まれています：
 ```anchor dbgTraceIfSharedSig
@@ -49,7 +46,7 @@ dbgTraceIfShared.{u} {α : Type u} (s : String) (a : α) : α
 ```
 これは引数として文字列と値を受け取り、もしその値に複数の参照があれば渡された文字列を使用したメッセージを標準エラーに出力し、値を返します。これは厳密には純粋関数ではありません。しかし、これは関数が実際にメモリを割り当てたりコピーしたりせずにメモリを再利用できるかどうかをチェックするために、開発中にのみ使用することを意図しています。
 
-{anchorName dbgTraceIfSharedSig}`dbgTraceIfShared` の使い方を学ぶにあたって、{kw}`#eval` がコンパイルされたコード中のものよりも多くの値が共有されていると報告することを知ることが大事です。これは混乱を招く恐れがあります。エディタで実験するよりも、{lit}`lake` を使って実行ファイルをビルドすることが重要です。
+{anchorName dbgTraceIfSharedSig}`dbgTraceIfShared` の使い方を学ぶにあたって、{kw}`#eval` がコンパイルされたコード中のものよりも多くの値が共有されていると報告することを知ることが大事です。これは混乱を招く恐れがあります。エディタで実験するよりも、{lit}`lake` を使って実行可能ファイルをビルドすることが重要です。
 
 挿入ソートは2つのループから構成されます。外側のループはポインタをソート対象の配列中で左から右に動かします。各繰り返しの後に、配列内のポインタの左側はソートされる一方で右側は未ソートとなります。内側のループはポインタが指す要素を受け取り、それを適切な場所が見つかりループの不変条件が復元するまで左へと移動させます。言い換えると、各繰り返しは配列の次の要素をソート済み領域の適切な位置に挿入します。
 
@@ -70,19 +67,11 @@ def insertSorted [Ord α] (arr : Array α) (i : Fin arr.size) : Array α :=
     | .gt =>
       insertSorted (arr.swap i' i) ⟨i', by grind⟩
 ```
-If the index {anchorName insertSorted}`i` is {anchorTerm insertSorted}`0`, then the element being inserted into the sorted region has reached the beginning of the region and is the smallest.
-If the index is {anchorTerm insertSorted}`i' + 1`, then the element at {anchorName insertSorted}`i'` should be compared to the element at {anchorName insertSorted}`i`.
-Note that while {anchorName insertSorted}`i` is a {anchorTerm insertSorted}`Fin arr.size`, {anchorName insertSorted}`i'` is just a {anchorName insertionSortLoop}`Nat` because it results from the {anchorName names}`val` field of {anchorName insertSorted}`i`.
-Nonetheless, the proof automation used for checking array index notation includes a solver for linear integer arithmetic, so {anchorName insertSorted}`i'` is automatically usable as an index.
+インデックス {anchorName insertSorted}`i` が {anchorTerm insertSorted}`0` ならば、ソート済み領域に挿入されるこの要素はすでに領域の先頭であり最小の値です。インデックスが {anchorTerm insertSorted}`i' + 1` ならば、{anchorName insertSorted}`i'` 番目の要素は {anchorName insertSorted}`i` 番目の要素と比較されるべきです。ここで {anchorName insertSorted}`i` は {anchorTerm insertSorted}`Fin arr.size` 型ですが、{anchorName insertSorted}`i'` は {anchorName insertSorted}`i` の {anchorName names}`val` フィールドから得られたものなのでただの {anchorName insertionSortLoop}`Nat` であることに注意してください。それでも、配列のインデックス記法をチェックする証明の自動化には、線形整数算術のソルバが含まれています。そのため、{anchorName insertSorted}`i'` は自動的にインデックスとして使えます。
 
-The two elements are looked up and compared.
-If the element to the left is less than or equal to the element being inserted, then the loop is finished and the invariant has been restored.
-If the element to the left is greater than the element being inserted, then the elements are swapped and the inner loop begins again.
-{anchorName names}`Array.swap` takes both of its indices as {anchorName names}`Nat`s, using the same tactics as array indexing behind the scenes to ensure that they are in bounds.
+これら2つの要素を調べて比較します。左の要素が挿入される要素以下であれば、ループは終了し、ループ不変条件が復元されます。もし左の要素が挿入される要素より大きければ、要素が入れ替わり内側のループが再び始まります。{anchorName names}`Array.swap` は両方のインデックスを {anchorName names}`Nat` として受け取り、裏では配列のインデックス付けと同じタクティクを使って、それらが範囲内にあることを保証します。
 
-Nonetheless, the {anchorName names}`Fin` used for the recursive call needs a proof that {anchorName insertSorted}`i'` is in bounds for the result of swapping two elements.
-The {anchorTerm insertSorted}`grind` tactic's database contains the fact that swapping two elements of an array doesn't change its size.
-Combining this with the fact that {anchorTerm insertSorted}`i' + 1` is in bounds for the original array, {anchorTerm insertSorted}`grind` can conclude that {anchorName insertSorted}`i'` is in bounds after the swap.
+それでも、再帰呼び出しに使う {anchorName names}`Fin` には、2つの要素を入れ替えた結果で {anchorName insertSorted}`i'` が範囲内にあるという証明が必要です。{anchorTerm insertSorted}`grind` タクティクのデータベースには、配列の2つの要素を入れ替えてもサイズは変わらないという事実が含まれています。これと、元の配列で {anchorTerm insertSorted}`i' + 1` が範囲内にあるという事実を組み合わせると、{anchorTerm insertSorted}`grind` は入れ替え後も {anchorName insertSorted}`i'` が範囲内にあると結論づけられます。
 
 
 # 外側のループ
@@ -98,7 +87,7 @@ def insertionSortLoop [Ord α] (arr : Array α) (i : Nat) : Array α :=
   else
     arr
 ```
-An error occurs because there is no argument that decreases at every recursive call:
+エラーが発生します。というのも再帰呼び出しのたびに減少する引数がないからです：
 ```anchorError insertionSortLoopTermination
 fail to show termination for
   insertionSortLoop
@@ -125,7 +114,7 @@ The basic measures relate at each recursive call as follows:
 
 Please use `termination_by` to specify a decreasing measure.
 ```
-While Lean can prove that a {anchorName insertionSortLoop}`Nat` that increases towards a constant bound at each iteration leads to a terminating function, this function has no constant bound because the array is replaced with the result of calling {anchorName insertionSortLoop}`insertSorted` at each iteration.
+Lean を使うと、反復ごとに定数の上限に向かって増加する {anchorName insertionSortLoop}`Nat` が停止する関数につながることを証明できます。しかし、この関数では反復ごとに配列が {anchorName insertionSortLoop}`insertSorted` を呼び出した結果に置き換えられるため、定数の上限がありません。
 
 停止についての証明を構築する前に、{kw}`partial` 修飾子を使って定義をテストし、これが期待される答えを返すことを確認しておくと便利です：
 
@@ -220,7 +209,7 @@ isLt : j' + 1 < arr.size
     | Ordering.gt => insertSorted (arr.swap j' (j' + 1) ⋯ ⋯) ⟨j', ⋯⟩).size =
   arr.size
 ```
-When faced with a goal that includes {kw}`if` or {kw}`match`, the {anchorTerm insert_sorted_size_eq_1}`split` tactic (not to be confused with the {anchorName splitList (module := Examples.ProgramsProofs.Inequalities)}`splitList` function used in the definition of merge sort) replaces the goal with one new goal for each path of control flow:
+{kw}`if` や {kw}`match` を含むゴールに直面した時、{anchorTerm insert_sorted_size_eq_1}`split` タクティク（マージソートの定義で使われている {anchorName splitList (module := Examples.ProgramsProofs.Inequalities)}`splitList` 関数と混同しないように）は制御フローのパスごとにゴールを新しいゴールに置き換えます：
 ```anchor insert_sorted_size_eq_1
 theorem insert_sorted_size_eq [Ord α] (arr : Array α) (i : Fin arr.size) :
     (insertSorted arr i).size = arr.size := by
@@ -232,8 +221,7 @@ theorem insert_sorted_size_eq [Ord α] (arr : Array α) (i : Fin arr.size) :
       simp [insertSorted]
       split
 ```
-Because it typically doesn't matter _how_ a statement was proved, but only _that_ it was proved, proofs in Lean's output are typically replaced by {lit}`⋯`.
-Additionally, each new goal has an assumption that indicates which branch led to that goal, named {lit}`heq✝` in this case:
+通常、文が_どのように_証明されたかは問題にならず、_証明されたこと_だけが重要です。そのため、Lean の出力では、証明は通常 {lit}`⋯` に置き換えられます。また、新しいゴールにはそれぞれ、どの分岐からそのゴールに至ったかを示す前提があり、この場合は {lit}`heq✝` という名前が付いています：
 ```anchorError insert_sorted_size_eq_1
 unsolved goals
 case h_1
@@ -330,10 +318,7 @@ heq✝ : compare arr[j'] arr[j' + 1] = Ordering.gt
 ```
 
 :::paragraph
-However, this whole proof is beginning to get unmanageable.
-The next step would be to introduce a variable standing for the length of the result of swapping, show that it is equal to {anchorTerm insert_sorted_size_eq_3}`arr.size`, and then show that this variable is also equal to the length of the array that results from the recursive call.
-These equality statements can then be chained together to prove the goal.
-It's much easier, however, to use functional induction:
+しかし、この証明全体は手に負えなくなっていきます。次のステップは置換結果の長さを表す変数を導入し、それが {anchorTerm insert_sorted_size_eq_3}`arr.size` と等しいことを示し、この変数が再帰呼び出しの結果得られる配列の長さとも等しいことを示すことです。これらの等式を連鎖させて、ゴールを証明することができます。しかし、_関数帰納法_（functional induction）を使う方がはるかに簡単です：
 ```anchor insert_sorted_size_eq_funInd1
 theorem insert_sorted_size_eq [Ord α]
     (arr : Array α) (i : Fin arr.size) :
@@ -344,8 +329,7 @@ theorem insert_sorted_size_eq [Ord α]
   | case3 arr i this isEq => skip
   | case4 arr i this isGt ih => skip
 ```
-The first goal is the case for index {anchorTerm insertSorted}`0`.
-Here, the array is not modified, so proving that its size is unmodified will not require any complicated steps:
+最初のゴールは、インデックス {anchorTerm insertSorted}`0` のケースです。ここでは配列が変更されないため、サイズが変わらないことを証明するのに複雑な手順は必要ありません：
 ```anchorError insert_sorted_size_eq_funInd1
 unsolved goals
 case case1
@@ -355,8 +339,7 @@ arr✝ arr : Array α
 isLt✝ : 0 < arr.size
 ⊢ arr.size = arr.size
 ```
-The next two goals are the same, and cover the {anchorName insertSorted}`.lt` and {anchorName insertSorted}`.eq` cases for the element comparison.
-The local assumptions {anchorName insert_sorted_size_eq_funInd1}`isLt` and {anchorName insert_sorted_size_eq_funInd1}`isEq` will allow the correct branch of the {anchorTerm insertSorted}`match` to be selected:
+次の2つのゴールは同じで、要素比較の {anchorName insertSorted}`.lt` と {anchorName insertSorted}`.eq` のケースに対応します。ローカルな前提 {anchorName insert_sorted_size_eq_funInd1}`isLt` と {anchorName insert_sorted_size_eq_funInd1}`isEq` を使うと、{anchorTerm insertSorted}`match` の正しい分岐を選択できます：
 ```anchorError insert_sorted_size_eq_funInd1
 unsolved goals
 case case2
@@ -387,8 +370,7 @@ isEq : compare arr[i] arr[⟨i.succ, this⟩] = Ordering.eq
     | Ordering.gt => insertSorted (arr.swap i ↑⟨i.succ, this⟩ ⋯ ⋯) ⟨i, ⋯⟩).size =
   arr.size
 ```
-In the final case, once the {anchorTerm insertSorted}`match` is reduced, there will be some work left to do to prove that the next step of the insertion preserves the size of the array.
-In particular, the induction hypothesis states that the size of the next step is equal to the size of the result of the swap, but the desired conclusion is that it's equal to the size of the original array:
+最後のケースでは、{anchorTerm insertSorted}`match` が簡約されたあと、挿入の次のステップで配列のサイズが保たれることを証明する作業が残ります。具体的には、帰納法の仮定では、次のステップのサイズは入れ替えた結果のサイズと等しくなります。しかし、求めたい結論は、元の配列のサイズと等しいことです：
 ```anchorError insert_sorted_size_eq_funInd1
 unsolved goals
 case case4
@@ -408,7 +390,7 @@ ih : (insertSorted (arr.swap i ↑⟨i.succ, this⟩ ⋯ ⋯) ⟨i, ⋯⟩).size
 :::
 
 :::paragraph
-The {tactic}`grind` tactic can take care of all four cases:
+{tactic}`grind` タクティクを使うと、4つのケースすべてを処理できます：
 ```anchor insert_sorted_size_eq_funInd
 theorem insert_sorted_size_eq [Ord α]
     (arr : Array α) (i : Fin arr.size) :
@@ -418,8 +400,7 @@ theorem insert_sorted_size_eq [Ord α]
 :::
 
 :::paragraph
-This proof can now be used to replace the {anchorTerm insertionSortLoopSorry}`sorry` in {anchorName insertionSortLoopSorry}`insertionSortLoop`.
-In particular, this theorem allows {anchorTerm insertionSortLoop}`grind` to succeed:
+これでこの証明を使って {anchorName insertionSortLoopSorry}`insertionSortLoop` の {anchorTerm insertionSortLoopSorry}`sorry` を置き換えることができます。特に、この定理を使うと {anchorTerm insertionSortLoop}`grind` が成功します：
 ```anchor insertionSortLoop
 def insertionSortLoop [Ord α] (arr : Array α) (i : Nat) : Array α :=
   if h : i < arr.size then
@@ -471,10 +452,7 @@ tag := "insertion-sort-in-place"
 
 Leanの証明論理は純粋関数型プログラムのレベルで機能するのであって、その下にある実装に対しては機能しません。つまりプログラムが不必要にデータをコピーしているかどうかを発見する最善の方法は、それをテストすることです。更新が必要な各ポイントで {anchorName dbgTraceIfSharedSig}`dbgTraceIfShared` の呼び出しを追加すると、問題の値が複数の参照を持つ場合に提供されたメッセージが {lit}`stderr` に出力されます。
 
-Insertion sort has precisely one place that is at risk of copying rather than mutating: the call to {anchorName names}`Array.swap`.
-Replacing {anchorTerm insertSorted}`arr.swap i' i` with {anchorTerm InstrumentedInsertionSort (module := Examples.ProgramsProofs.InstrumentedInsertionSort)}`(dbgTraceIfShared "array to swap" arr).swap i' i` causes the program to emit {lit}`shared RC array to swap` whenever it is unable to mutate the array.
-However, this change to the program changes the proofs as well, because now there's a call to an additional function.
-Adding a local assumption that {anchorName dbgTraceIfSharedSig}`dbgTraceIfShared` preserves the length of its argument and adding it to some calls to {anchorTerm InstrumentedInsertionSort (module:=Examples.ProgramsProofs.InstrumentedInsertionSort)}`grind` is enough to fix the program and proofs.
+挿入ソートは変更ではなくコピーをしてしまう恐れのある箇所がまさに一か所あります：{anchorName names}`Array.swap` の呼び出しです。{anchorTerm insertSorted}`arr.swap i' i` を {anchorTerm InstrumentedInsertionSort (module := Examples.ProgramsProofs.InstrumentedInsertionSort)}`(dbgTraceIfShared "array to swap" arr).swap i' i` に置き換えることで、プログラムはプログラムを変更できない時は必ず {lit}`shared RC array to swap` を出力するようになります。しかし、追加の関数呼び出しが加わることの変化によって証明も変わってしまいます。{anchorName dbgTraceIfSharedSig}`dbgTraceIfShared` が引数の長さを保つという局所的な前提を追加し、いくつかの {anchorTerm InstrumentedInsertionSort (module:=Examples.ProgramsProofs.InstrumentedInsertionSort)}`grind` の呼び出しに追加するだけでプログラムと証明は修正されます。
 
 挿入ソートの計装用の完全なコードは以下の通りです：
 ```anchor InstrumentedInsertionSort (module := Examples.ProgramsProofs.InstrumentedInsertionSort)
@@ -629,10 +607,7 @@ shared RC array to swap
 tag := none
 %%%
 
-The use of mutation instead of copying when references are unique is not limited to array update operators.
-Lean also attempts to “recycle” constructors whose reference counts are about to fall to zero, reusing them instead of allocating new data.
-This means, for instance, that {anchorName names}`List.map` will mutate a linked list in place, at least in cases when nobody could possibly notice.
-One of the most important steps in optimizing hot loops in Lean code is making sure that the data being modified is not referred to from multiple locations.
+参照が一意である場合にコピーの代わりに更新を使用するのは配列更新演算子に限ったことではありません。Lean は参照カウントが0になりそうなコンストラクタを「リサイクル」し、新しいデータを割り当てる代わりに再利用しようとします。これは例えば、{anchorName names}`List.map` が連結リストをその場で更新することを意味します。Lean のコードでホット・ループを最適化する最も重要なステップの1つは、変更されるデータが複数の場所から参照されないようにすることです。
 
 # 演習問題
 %%%

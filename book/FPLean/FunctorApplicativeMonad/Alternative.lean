@@ -24,10 +24,10 @@ tag := "alternative-recovery"
 
 {anchorName Validate}`Validate` は入力を受け付ける方法が複数ある場合にも使用することができます。{anchorName RawInput}`RawInput` の形式の入力に対して前節の方法の代わりに、レガシーなシステムからの慣習に則ったビジネスルールは以下のようになります：
 
- 1. All human users must provide a birth year that is four digits.
- 2. Users born prior to 1970 do not need to provide names, due to incomplete older records.
- 3. Users born after 1970 must provide names.
- 4. Companies should enter {anchorTerm checkCompany}`"FIRM"` as their year of birth and provide a company name.
+ 1. すべての人間ユーザは、4桁の誕生年を記入しなければならない。
+ 2. 1970年より前に生まれたユーザは古い記録が不完全なため氏名を記入する必要はない。
+ 3. 1970年より後に生まれたユーザは氏名を記入しなければならない。
+ 4. 企業は誕生年を {anchorTerm checkCompany}`"FIRM"` とし、会社名を記入すること。
 
 1970年生まれの利用者に該当する規定はありません。これに該当する場合は入力を諦めるか、誕生年を偽るか、このサービスの会社に電話をかけるかのいずれかになるでしょう。この会社は、これはビジネス上許容できるコストだと考えています。
 
@@ -66,14 +66,13 @@ def Validate.orElse
     | .errors errs2 => .errors (errs1 ++ errs2)
 ```
 
-This pattern of recovery from failures is common enough that Lean has built-in syntax for it, attached to a type class named {anchorName OrElse}`OrElse`:
+この失敗からの復帰パターンは、Lean に {anchorName OrElse}`OrElse` という名前の型クラスとそれに伴う組み込みの構文があるほど一般的です：
 
 ```anchor OrElse
 class OrElse (α : Type) where
   orElse : α → (Unit → α) → α
 ```
-The expression {anchorTerm OrElseSugar}`E1 <|> E2` is short for {anchorTerm OrElseSugar}`OrElse.orElse E1 (fun () => E2)`.
-An instance of {anchorName OrElse}`OrElse` for {anchorName Validate}`Validate` allows this syntax to be used for error recovery:
+式 {anchorTerm OrElseSugar}`E1 <|> E2` は {anchorTerm OrElseSugar}`OrElse.orElse E1 (fun () => E2)` の省略形です。{anchorName Validate}`Validate` の {anchorName OrElse}`OrElse` インスタンスを使うことで、この構文をエラー復帰に使用することができます：
 
 ```anchor OrElseValidate
 instance : OrElse (Validate ε α) where
@@ -101,10 +100,7 @@ def checkCompany (input : RawInput) :
     checkName input.name
 ```
 
-However, this definition is quite noisy.
-It can be simplified in two ways.
-The first is to replace the first use of {anchorTerm checkCompanyProv}`<*>` with a specialized version that automatically ignores the value returned by the first argument, called {anchorTerm checkCompany}`*>`.
-This operator is also controlled by a type class, called {anchorName ClassSeqRight}`SeqRight`, and {anchorTerm seqRightSugar}`E1 *> E2` is syntactic sugar for {anchorTerm seqRightSugar}`SeqRight.seqRight E1 (fun () => E2)`:
+しかし、この定義はかなり煩雑です。これをシンプルにするにあたって2つの方法があります。1つ目は、最初の {anchorTerm checkCompanyProv}`<*>` の使用を、最初の引数が返す値を自動的に無視する {anchorTerm checkCompany}`*>` という特殊なバージョンに置き換えることです。この演算子も {anchorName ClassSeqRight}`SeqRight` と呼ばれる型クラスによって制御され、{anchorTerm seqRightSugar}`E1 *> E2` は {anchorTerm seqRightSugar}`SeqRight.seqRight E1 (fun () => E2)` の糖衣構文です：
 
 ```anchor ClassSeqRight
 class SeqRight (f : Type → Type) where
@@ -121,10 +117,7 @@ def checkCompany (input : RawInput) :
     "birth year" "FIRM if a company" *>
   pure .company <*> checkName input.name
 ```
-One more simplification is possible.
-For every {anchorName ApplicativeExcept}`Applicative`, {anchorTerm ApplicativeLaws}`pure f <*> E` is equivalent to {anchorTerm ApplicativeLaws}`f <$> E`.
-In other words, using {anchorName fakeSeq}`seq` to apply a function that was placed into the {anchorName ApplicativeExtendsFunctorOne}`Applicative` type using {anchorName ApplicativeExtendsFunctorOne}`pure` is overkill, and the function could have just been applied using {anchorName ApplicativeLaws}`Functor.map`.
-This simplification yields:
+さらなる簡略化も可能です。すべての {anchorName ApplicativeExcept}`Applicative` に対して、{anchorTerm ApplicativeLaws}`pure f <*> E` は {anchorTerm ApplicativeLaws}`f <$> E` と等価です。言い換えると、{anchorName ApplicativeExtendsFunctorOne}`pure` で {anchorName ApplicativeExtendsFunctorOne}`Applicative` 内に置かれた関数を {anchorName fakeSeq}`seq` を使って適用するのはやりすぎであり、{anchorName ApplicativeLaws}`Functor.map` を使って適用すればよかったのです。この簡略化は以下のようになります：
 
 ```anchor checkCompany
 def checkCompany (input : RawInput) :
@@ -296,10 +289,10 @@ tag := none
 
 {anchorTerm OrElseSugar}`<|>` を使用した {anchorName Validate}`Validate` プログラムから返されるエラーは読みにくいものになります。というのも、あるエラーがエラーのリストに含まれているということは、ただ単にそのエラーがバリデーション中の経路の_どこか_で発生したということを意味します。より構造化されたエラーレポートがあれば、ユーザをより正確に導くことができます：
 
- * Replace the {anchorName Validate}`NonEmptyList` in {anchorName misc}`Validate.errors` with a bare type variable, and then update the definitions of the {anchorTerm ApplicativeValidate}`Applicative (Validate ε)` and {anchorTerm OrElseValidate}`OrElse (Validate ε α)` instances to require only that there be an {anchorTerm misc}`Append ε` instance available.
- * Define a function {anchorTerm misc}`Validate.mapErrors : Validate ε α → (ε → ε') → Validate ε' α` that transforms all the errors in a validation run.
- * Using the datatype {anchorName TreeError}`TreeError` to represent errors, rewrite the legacy validation system to track its path through the three alternatives.
- * Write a function {anchorTerm misc}`report : TreeError → String` that outputs a user-friendly view of the {anchorName TreeError}`TreeError`'s accumulated warnings and errors.
+ * {anchorName misc}`Validate.errors` 内の {anchorName Validate}`NonEmptyList` をただの型変数に置き換え、{anchorTerm ApplicativeValidate}`Applicative (Validate ε)` と {anchorTerm OrElseValidate}`OrElse (Validate ε α)` インスタンスの定義を更新して {anchorTerm misc}`Append ε` インスタンスが利用可能であることだけを要求するようにしてください。
+ * バリデーション実行時のすべてのエラーを変換する関数 {anchorTerm misc}`Validate.mapErrors : Validate ε α → (ε → ε') → Validate ε' α` を定義してください。
+ * エラーを表すデータ型 {anchorName TreeError}`TreeError` を使って、レガシーなバリデーションシステムを書き換えることで3つの選択肢を通してその経路を追跡できるようにしてください。
+ * 関数 {anchorTerm misc}`report : TreeError → String` を書いてください。{anchorName TreeError}`TreeError` に蓄積された警告とエラーを、ユーザにわかりやすい表示で出力します。
 
 ```anchor TreeError
 inductive TreeError where

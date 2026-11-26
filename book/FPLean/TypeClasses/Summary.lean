@@ -26,18 +26,11 @@ tag := none
 
 型クラスは、関数や演算子をオーバーロードするための機構です。多相関数は複数の型で使用できますが、どの型で使用しても同じように動作します。例えば、2つのリストを結合する多相関数は、リスト内の要素の型に関係なく使用できますが、どの型が見つかったかによって異なる動作をすることはできません。一方で、型クラスでオーバーロードされる演算もまた複数の型で使用することができます。しかし、それぞれの型はオーバーロードされた演算の独自の実装を必要とします。つまり、与えられた型によって動作が異なる可能性があります。
 
-A _type class_ has a name, parameters, and a body that consists of a number of names with types.
-The name is a way to refer to the overloaded operations, the parameters determine which aspects of the definitions can be overloaded, and the body provides the names and type signatures of the overloadable operations.
-Each overloadable operation is called a {deftech}_method_ of the type class.
-Type classes may provide default implementations of some methods in terms of the others, freeing implementors from defining each overload by hand when it is not needed.
+_型クラス_は名前とパラメータ、そしていくつかの名前と型からなる本体を持ちます。名前はオーバーロードされる演算を参照するためのもので、パラメータはオーバーロード可能な定義を決定し、そして本体はオーバーロードされる演算の名前と型シグネチャを提供します。オーバーロード可能な各演算は、型クラスの {deftech}_メソッド_（method）と呼ばれます。型クラスのいくつかのメソッドはほかのメソッドによるデフォルトの実装をされることもあり、実装者にとって必要がない場合はそれらを手で実装する必要はありません。
 
-An {deftech}_instance_ of a type class provides implementations of the methods for given parameters.
-Instances may be polymorphic, in which case they can work for a variety of parameters, and they may optionally provide more specific implementations of default methods in cases where a more efficient version exists for some particular type.
+型クラスの {deftech}_インスタンス_（instance）は、与えられたパラメータに対するメソッドの実装を提供します。インスタンスは多相的であることもあり。その場合はさまざまなパラメータに対して動作することができます。また、ある特定の型に対してより効率的なバージョンが存在する場合には、デフォルトメソッドのより具体的な実装を提供することもあります。
 
-Type class parameters are either {deftech}_input parameters_ (the default), or {deftech}_output parameters_ (indicated by an {moduleName}`outParam` modifier).
-Lean will not begin searching for an instance until all input parameters are no longer metavariables, while output parameters may be solved while searching for instances.
-Parameters to a type class need not be types—they may also be ordinary values.
-The {moduleName}`OfNat` type class, used to overload natural number literals, takes the overloaded {moduleName}`Nat` itself as a parameter, which allows instances to restrict the allowed numbers.
+型クラスのパラメータは、デフォルトでは {deftech}_入力パラメータ_（input parameters）です。あるいは、{moduleName}`outParam` 修飾子で示される {deftech}_出力パラメータ_（output parameters）です。Lean はすべての入力パラメータがメタ変数でなくなるまでインスタンスの検索を開始しませんが、出力パラメータはインスタンスの検索中に解決することができます。型クラスのパラメータは型である必要ではなく、通常の値も可能です。自然数リテラルをオーバーロードするために使用される {moduleName}`OfNat` 型クラスは、オーバーロードされた {moduleName}`Nat` 自身をパラメータとして受け取ります。これによりインスタンスにその数値を限定させることができます。
 
 インスタンスには {anchorTerm defaultAdd}`@[default_instance]` 属性を付けることができます。インスタンス検索において型にメタ変数が存在してインスタンスを見つけることができない場合にはデフォルトインスタンスがフォールバックとして選択されます。
 
@@ -46,15 +39,9 @@ The {moduleName}`OfNat` type class, used to overload natural number literals, ta
 tag := none
 %%%
 
-Most infix operators in Lean are overridden with a type class.
-For instance, the addition operator corresponds to a type class called {moduleName}`Add`.
-Most of these operators have a corresponding heterogeneous version, in which the two arguments need not have the same type.
-These heterogeneous operators are overloaded using a version of the class whose name starts with {lit}`H`, such as {moduleName}`HAdd`.
+Lean のほとんどの中置演算子は型クラスでオーバーライドされています。例えば、加算演算子は {moduleName}`Add` という型クラスに対応しています。これらの演算子のほとんどには2つの引数が同じ型でなくても良い異なる型上の演算子が存在します。これらの異なる型上の演算子は {moduleName}`HAdd` のような {lit}`H` で始まるバージョンのクラスを使ってオーバーロードされます。
 
-Indexing syntax is overloaded using a type class called {moduleName}`GetElem`, which involves proofs.
-{moduleName}`GetElem` has two output parameters, which are the type of elements to be extracted from the collection and a function that can be used to determine what counts as evidence that the index value is in bounds for the collection.
-This evidence is described by a proposition, and Lean attempts to prove this proposition when array indexing is used.
-When Lean is unable to check that list or array access operations are in bounds at compile time, the check can be deferred to run time by appending a {lit}`?` to the indexing syntax.
+インデックス構文は {moduleName}`GetElem` という型クラスを使ってオーバーロードされます。{moduleName}`GetElem` には2つの出力パラメータがあります。コレクションから抽出される要素の型と、添え字の値がコレクションの範囲内にあることの根拠となるものを決定するために使用できる関数の2つです。この根拠は命題として記述され、インデックス記法が使用されると、Lean はこの命題の証明を試みます。Lean がコンパイル時にリストや配列のアクセス操作が境界内にあることをチェックできない場合があります。その場合、インデックス構文に {lit}`?` を追加することで、このチェックを実行時に行うように遅延できます。
 
 # 関手
 %%%
@@ -74,9 +61,7 @@ tag := none
 
 多くの型クラスはとても標準的な実装を持っています。例えば、真偽値の同値クラス {moduleName}`BEq` は通常、まず両方の引数が同じコンストラクタでビルドされているかどうかをチェックし、次にすべての引数が等しいかどうかをチェックすることで実装されています。これらのクラスのインスタンスは_自動的に_生成されます。
 
-When defining an inductive type or a structure, a {kw}`deriving` clause at the end of the declaration will cause instances to be created automatically.
-Additionally, the {kw}`deriving instance`﻿{lit}` ... `﻿{kw}`for`﻿{lit}` ...` command can be used outside of the definition of a datatype to cause an instance to be generated.
-Because each class for which instances can be derived requires special handling, not all classes are derivable.
+帰納型や構造体を定義するとき、宣言の最後に {kw}`deriving` 節を記述すると、自動的にインスタンスが生成されます。さらに {kw}`deriving instance`{lit}` ... `{kw}`for`{lit}` ...` コマンドをデータ型の定義の外側で使用すると、インスタンスを生成することができます。インスタンスを導出させることができるクラスはそれぞれ特別な処理を必要とするため、すべてのクラスが導出できるわけではありません。
 
 # 型強制
 %%%

@@ -28,7 +28,7 @@ class Monad (m : Type → Type) where
 :::
 
 :::paragraph
-The {anchorName MonadOptionExcept}`Monad` instances for {anchorName MonadOptionExcept}`Option` and {anchorTerm MonadOptionExcept}`Except ε` can be created by adapting the definitions of their respective {lit}`andThen` operations:
+{anchorName MonadOptionExcept}`Option` と {anchorTerm MonadOptionExcept}`Except ε` の {anchorName MonadOptionExcept}`Monad` インスタンスは、それぞれの {lit}`andThen` 演算を適合させることで作成できます：
 
 ```anchor MonadOptionExcept
 instance : Monad Option where
@@ -124,8 +124,7 @@ tag := "monad-class-polymorphism"
 %%%
 
 :::paragraph
-Because many different types are monads, functions that are polymorphic over _any_ monad are very powerful.
-For example, the function {anchorName mapM}`mapM` is a version of {anchorName Names (show:=map)}`Functor.map` that uses a {anchorName mapM}`Monad` to sequence and combine the results of applying a function:
+実に多くの型がモナドであるため、_任意の_モナドに対して多相性を持つ関数は非常に強力です。例えば、関数 {anchorName mapM}`mapM` はモナド用の {anchorName Names (show:=map)}`Functor.map` で、{anchorName mapM}`Monad` を使って関数を適用した結果を順番に並べたり組み合わせたりします：
 
 ```anchor mapM
 def mapM [Monad m] (f : α → m β) : List α → m (List β)
@@ -139,10 +138,7 @@ def mapM [Monad m] (f : α → m β) : List α → m (List β)
 :::
 
 :::paragraph
-As described in {ref "numbering-tree-nodes"}[this chapter's introduction], {anchorTerm StateEx}`State σ α` represents programs that make use of a mutable variable of type {anchorName StateEx}`σ` and return a value of type {anchorName StateEx}`α`.
-These programs are actually functions from a starting state to a pair of a value and a final state.
-The {anchorName StateMonad}`Monad` class requires that its parameter expect a single type argument—that is, it should be a {anchorTerm StateEx}`Type → Type`.
-This means that the instance for {anchorName StateMonad}`State` should mention the state type {anchorName StateMonad}`σ`, which becomes a parameter to the instance:
+{ref "numbering-tree-nodes"}[本章の導入] で説明したように、{anchorTerm StateEx}`State σ α` という型は {anchorName StateEx}`σ` 型の可変変数を使用し、{anchorName StateEx}`α` 型の値を返すプログラムを表します。これらのプログラムは、実際には初期状態から値と最終状態のペアへの関数です。{anchorName StateMonad}`Monad` クラスは引数がただの型であることを求めます。つまり、それは {anchorTerm StateEx}`Type → Type` であることを要求されます。したがって {anchorName StateMonad}`State` のインスタンスは状態の型 {anchorName StateMonad}`σ` を指定しておく必要があり、これがインスタンスのパラメータになることを意味します：
 
 ```anchor StateMonad
 instance : Monad (State σ) where
@@ -163,10 +159,7 @@ def increment (howMuch : Int) : State Int Int :=
 :::
 
 :::paragraph
-Using {anchorName mapMincrementOut}`mapM` with {anchorName mapMincrementOut}`increment` results in a program that computes the sum of the entries in a list.
-More specifically, the mutable variable contains the sum so far, while the resulting list contains a running sum.
-In other words, {anchorTerm mapMincrement}`mapM increment` has type {anchorTerm mapMincrement}`List Int → State Int (List Int)`, and expanding the definition of {anchorName StateMonad}`State` yields {anchorTerm mapMincrement2}`List Int → Int → (Int × List Int)`.
-It takes an initial sum as an argument, which should be {anchorTerm mapMincrementOut}`0`:
+{anchorName mapMincrementOut}`mapM` を {anchorName mapMincrementOut}`increment` と一緒に使うと、リスト内の要素の合計を計算するプログラムになります。より具体的には、可変変数には最終的な合計が格納され、戻り値のリストには実行中の各合計が格納されます。言い換えると、{anchorTerm mapMincrement}`mapM increment` は {anchorTerm mapMincrement}`List Int → State Int (List Int)` 型を持ち、{anchorName StateMonad}`State` の定義を展開すると {anchorTerm mapMincrement2}`List Int → Int → (Int × List Int)` が得られます。これらは引数として合計の初期値を引数に取り、これは {anchorTerm mapMincrementOut}`0` でなければなりません：
 ```anchor mapMincrementOut
 #eval mapM increment [1, 2, 3, 4, 5] 0
 ```
@@ -213,10 +206,7 @@ def saveIfEven (i : Int) : WithLog Int Int :=
 tag := "Id-monad"
 %%%
 
-Monads encode programs with effects, such as failure, exceptions, or logging, into explicit representations as data and functions.
-Sometimes, however, an API will be written to use a monad for flexibility, but the API's client may not require any encoded effects.
-The {deftech}_identity monad_ is a monad that has no effects.
-It allows pure code to be used with monadic APIs:
+モナドは失敗、例外、ロギングなどの作用を持つプログラムをデータや関数として明示的に表現します。しかし、柔軟性のためにモナドを使用するように設計されたAPIに対して、時にはエンコードされた作用を必要としない利用者もいます。{deftech}_恒等モナド_（identity monad）は作用を持たないモナドです。これを使うと、純粋なコードをモナド API で使用できます：
 
 ```anchor IdMonad
 def Id (t : Type) : Type := t
@@ -228,12 +218,11 @@ instance : Monad Id where
 {anchorName IdMonad}`pure` の型は {anchorTerm IdMore}`α → Id α` であるべきですが、{anchorTerm IdMore}`Id α` はただの {anchorTerm IdMore}`α` に簡約されます。同様に、{anchorName IdMonad}`bind` の型は {anchorTerm IdMore}`α → (α → Id β) → Id β` であるべきです。これは {anchorTerm IdMore}`α → (α → β) → β` に簡約されるため、2番目の引数を1番目の引数に適用して結果を求めることができます。
 
 :::paragraph
-With the identity monad, {anchorName mapMId}`mapM` becomes equivalent to {anchorName Names (show:=map)}`Functor.map`
-To call it this way, however, Lean requires a hint that the intended monad is {anchorName mapMId}`Id`:
+恒等関手を使うことで、{anchorName mapMId}`mapM` は {anchorName Names (show:=map)}`Functor.map` と同じものになりますが、このように呼ぶにあたって、Lean は意図したモナドが {anchorName mapMId}`Id` であることのヒントを要求します：
 ```anchor mapMId
 def numbers := mapM (m := Id) (do return · + 1) [1, 2, 3, 4, 5]
 ```
-Using {anchorName mapMIdId}`mapM` in a context in which the type doesn't provide any specific hints about which monad is to be used results in an “instance problem is stuck” message:
+型がどのモナドを使用するかについての具体的なヒントを提供しない文脈で {anchorName mapMIdId}`mapM` を使用すると、「インスタンス問題のスタック」というメッセージが表示されます：
 ```anchor mapMIdId
 def numbers := mapM (do return · + 1) [1, 2, 3, 4, 5]
 ```
@@ -252,11 +241,7 @@ Hint: Adding type annotations and supplying implicit arguments to functions can 
 tag := "monad-contract"
 %%%
 
-Just as every pair of instances of {anchorName MonadContract}`BEq` and {anchorName MonadContract}`Hashable` should ensure that any two equal values have the same hash, there is a contract that each instance of {anchorName MonadContract}`Monad` should obey.
-First, {anchorName MonadContract}`pure` should be a left identity of {anchorName MonadContract}`bind`.
-That is, {anchorTerm MonadContract}`bind (pure v) f` should be the same as {anchorTerm MonadContract}`f v`.
-Secondly, {anchorName MonadContract}`pure` should be a right identity of {anchorName MonadContract}`bind`, so {anchorTerm MonadContract}`bind v pure` is the same as {anchorName MonadContract2}`v`.
-Finally, {anchorName MonadContract}`bind` should be associative, so {anchorTerm MonadContract}`bind (bind v f) g` is the same as {anchorTerm MonadContract}`bind v (fun x => bind (f x) g)`.
+{anchorName MonadContract}`BEq` と {anchorName MonadContract}`Hashable` のインスタンスのすべてのペアが等しい2つの値が同じハッシュ値を持つことを保証しなければならないように、{anchorName MonadContract}`Monad` のインスタンスにも従うべき約定が存在します。まず、{anchorName MonadContract}`pure` は {anchorName MonadContract}`bind` の左単位でなければなりません。つまり、{anchorTerm MonadContract}`bind (pure v) f` は {anchorTerm MonadContract}`f v` と同じでなければなりません。次に、{anchorName MonadContract}`pure` は {anchorName MonadContract}`bind` の右単位でもあるべきで、{anchorTerm MonadContract}`bind v pure` は {anchorName MonadContract2}`v` と同じとなります。最後に、{anchorName MonadContract}`bind` は結合的であるべきで、{anchorTerm MonadContract}`bind (bind v f) g` は {anchorTerm MonadContract}`bind v (fun x => bind (f x) g)` と同じです。
 
 この約定はより一般的に作用を持つプログラムに期待される特性を規定しています。{anchorName MonadContract}`pure` は作用を持たないため、{anchorName MonadContract}`bind` で作用を続けても結果は変わらないはずです。{anchorName MonadContract}`bind` の結合性は、基本的に物事が起こっている順序が保たれていれば、処理の実行順番自体はどう行っても問題ないことを言っています。
 

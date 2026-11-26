@@ -19,16 +19,13 @@ file := "Additional-Conveniences"
 
 Leanにはプログラムをより簡潔にする便利な機能がたくさんあります。
 
-# Automatic Implicit Parameters
+# 自動的な暗黙パラメータ
 %%%
 tag := "automatic-implicit-parameters"
 %%%
 
 :::paragraph
-When writing polymorphic functions in Lean, it is typically not necessary to list all the implicit parameters.
-Instead, they can simply be mentioned.
-If Lean can determine their type, then they are automatically inserted as implicit parameters.
-In other words, the previous definition of {anchorName lengthImp}`length`:
+Lean で多相関数を書く場合、基本的にすべての暗黙パラメータを列挙する必要はありません。その代わりに、単にそれらを参照するだけでよいのです。Lean が引数に現れなかった変数の型を決定できる場合、それらは自動的に暗黙のパラメータとして挿入されます。例えば、先ほどの {anchorName lengthImp}`length` の定義について：
 
 ```anchor lengthImp
 def length {α : Type} (xs : List α) : Nat :=
@@ -46,7 +43,7 @@ def length (xs : List α) : Nat :=
   | y :: ys => Nat.succ (length ys)
 ```
 
-This can greatly simplify highly polymorphic definitions that take many implicit parameters.
+これにより、多くの暗黙パラメータをとるような高度に多相的な定義を大幅に簡略化することができます。
 
 :::
 
@@ -66,9 +63,7 @@ def length : List α → Nat
   | y :: ys => Nat.succ (length ys)
 ```
 
-This syntax can also be used to define functions that take more than one argument.
-In this case, their patterns are separated by commas.
-For instance, {anchorName drop}`drop` takes a number $`n` and a list, and returns the list after removing the first $`n` entries.
+この構文は複数の引数を取る関数を定義するのにも使えます。この場合、パターンはカンマで区切られます。例えば、{anchorName drop}`drop` は整数値 $`n` とリストを受け取り、先頭から $`n` 個の要素を取り除いたリストを返します。
 
 ```anchor drop
 def drop : Nat → List α → List α
@@ -121,10 +116,7 @@ tag := "local-definitions"
 
 :::paragraph
 
-For instance, {anchorName unzipBad}`unzip` is a function that transforms a list of pairs into a pair of lists.
-When the list of pairs is empty, then the result of {anchorName unzipBad}`unzip` is a pair of empty lists.
-When the list of pairs has a pair at its head, then the two fields of the pair are added to the result of unzipping the rest of the list.
-This definition of {anchorName unzipBad}`unzip` follows that description exactly:
+例えば、{anchorName unzipBad}`unzip` はペアからなるリストをリストのペアに変換する関数です。ペアのリストが空の場合、{anchorName unzipBad}`unzip` の結果は空のリストのペアになります。ペアのリストの先頭にペアがある場合、そのペアの2つのフィールドが残りのリストを unzip した結果に追加されます。この {anchorName unzipBad}`unzip` の定義を完全に起こすと以下のようになります：
 
 ```anchor unzipBad
 def unzip : List (α × β) → List α × List β
@@ -137,10 +129,7 @@ def unzip : List (α × β) → List α × List β
 :::
 
 :::paragraph
-In Lean, the result of the recursive call can be named, and thus saved, using {kw}`let`.
-Local definitions with {kw}`let` resemble top-level definitions with {kw}`def`: it takes a name to be locally defined, arguments if desired, a type signature, and then a body following {lit}`:=`.
-After the local definition, the expression in which the local definition is available (called the _body_ of the {kw}`let`-expression) must be on a new line, starting at a column in the file that is less than or equal to that of the {kw}`let` keyword.
-A local definition with {kw}`let` in {anchorName unzip}`unzip` looks like this:
+Lean では再帰呼び出しの結果を {kw}`let` を使って名前を付け、保存することができます。{kw}`let` によるローカル定義は {kw}`def` によるトップレベル定義と似ています：この構文ではローカル定義する名前、必要であれば引数、型シグネチャ、そして {lit}`:=` に続く本体を取ります。ローカル定義の後、この定義が使用可能な式（ {kw}`let` 式の_本体_（body）と呼ばれます）は次の行からかつ {kw}`let` キーワードが定義された列と同じかそれよりも後ろから始まる必要があります。{anchorName unzip}`unzip` での {kw}`let` によるローカル定義は次のようになります：
 
 ```anchor unzip
 def unzip : List (α × β) → List α × List β
@@ -187,9 +176,7 @@ tag := "type-inference"
 %%%
 
 :::paragraph
-In many situations, Lean can automatically determine an expression's type.
-In these cases, explicit types may be omitted from both top-level definitions (with {kw}`def`) and local definitions (with {kw}`let`).
-For example, the recursive call to {anchorName unzipNT}`unzip` does not need an annotation:
+多くの場合、Lean は式の型を自動的に決定することができます。このような場合、（ {kw}`def` による）トップレベルの定義と（ {kw}`let` による）ローカル定義のどちらでも明示的な型の省略ができます。例えば、再帰的に呼び出される {anchorName unzipNT}`unzip` には注釈は不要です：
 
 ```anchor unzipNT
 def unzip : List (α × β) → List α × List β
@@ -201,10 +188,7 @@ def unzip : List (α × β) → List α × List β
 
 :::
 
-As a rule of thumb, omitting the types of literal values (like strings and numbers) usually works, although Lean may pick a type for literal numbers that is more specific than the intended type.
-Lean can usually determine a type for a function application, because it already knows the argument types and the return type.
-Omitting return types for function definitions will often work, but function parameters typically require annotations.
-Definitions that are not functions, like {anchorName unzipNT}`unzipped` in the example, do not need type annotations if their bodies do not need type annotations, and the body of this definition is a function application.
+経験則として、（文字列や数値のような）リテラル値の型を省略することは通常うまくいきます。ただし、Lean はリテラルの数値に対して意図した型よりも特殊な型を選ぶことがあります。Lean は関数適用の型を決定することができます、というのもすでに引数の型と戻り値の型を知っているからです。関数の定義で戻り値の型を省略することはよくありますが、関数のパラメータには通常注釈が必要です。先ほどの {anchorName unzipNT}`unzipped` のような関数ではない定義においては、その本体が型注釈を必要とせず、かつ定義の本体が関数適用である場合は型注釈を必要としません。
 
 :::paragraph
 明示的な {kw}`match` 式を使用する場合、{anchorName unzipNRT}`unzip` の戻り値の型を省略することができます：
@@ -222,18 +206,7 @@ def unzip (pairs : List (α × β)) :=
 
 :::paragraph
 
-Generally speaking, it is a good idea to err on the side of too many, rather than too few, type annotations.
-First off, explicit types communicate assumptions about the code to readers.
-Even if Lean can determine the type on its own, it can still be easier to read code without having to repeatedly query Lean for type information.
-Secondly, explicit types help localize errors.
-The more explicit a program is about its types, the more informative the error messages can be.
-This is especially important in a language like Lean that has a very expressive type system.
-Thirdly, explicit types make it easier to write the program in the first place.
-The type is a specification, and the compiler's feedback can be a helpful tool in writing a program that meets the specification.
-Finally, Lean's type inference is a best-effort system.
-Because Lean's type system is so expressive, there is no “best” or most general type to find for all expressions.
-This means that even if you get a type, there's no guarantee that it's the _right_ type for a given application.
-For instance, {anchorTerm fourteenNat}`14` can be a {anchorName length1}`Nat` or an {anchorName fourteenInt}`Int`:
+一般論として、型注釈は少なすぎるよりは多すぎる方が良いです。まず、明示的な型は読み手にコードの前提を伝えます。たとえ Lean によって型が決定できるものでも、Lean に型情報をいちいち問い合わせることなくコードを読むことができます。第二に、明示的な型はエラーの特定に役立ちます。プログラムが型について明示的であればあるほど、エラーメッセージはより有益なものになります。これは Lean に限らず非常に表現力豊かな型システムを持つ言語では特に重要です。第三に、型が明示されていることによって、そもそもプログラムを書くのが簡単になります。型は仕様であり、コンパイラのフィードバックは仕様を満たすプログラムを書くのに役立つツールになります。最後に、Lean の型推論はベストエフォートなシステムです。Lean の型システムは非常に表現力が豊かであるため、すべての式に対して「最良」な型や最も一般的な型を見つけることができません。つまり、型が得られたとしても、それが与えられたアプリケーションにとって「正しい」型であるという保証はないということです。例えば、{anchorTerm fourteenNat}`14` は {anchorName length1}`Nat` にも {anchorName fourteenInt}`Int` にもなり得ます：
 
 ```anchor fourteenNat
 #check 14
@@ -325,9 +298,7 @@ def drop (n : Nat) (xs : List α) : List α :=
 
 :::paragraph
 
-Simultaneous matching resembles matching on a pair, but there is an important difference.
-Lean tracks the connection between the expression being matched and the patterns, and this information is used for purposes that include checking for termination and propagating static type information.
-As a result, the version of {anchorName sameLengthPair}`sameLength` that matches a pair is rejected by the termination checker, because the connection between {anchorName sameLengthPair}`xs` and {anchorTerm sameLengthPair}`x :: xs'` is obscured by the intervening pair:
+同時パターンマッチングはペアのパターンマッチに似ていますが、重要な違いがあります。Lean は、マッチ対象の式とパターンの結びつきを追跡します。この情報は、停止性のチェックや静的な型情報の伝播などの目的で使われます。その結果、ペアにマッチするバージョンの {anchorName sameLengthPair}`sameLength` は停止性チェッカに拒否されます。間にペアが挟まり、{anchorName sameLengthPair}`xs` と {anchorTerm sameLengthPair}`x :: xs'` の結びつきが不明瞭になるためです：
 
 ```anchor sameLengthPair
 def sameLength (xs : List α) (ys : List β) : Bool :=
@@ -362,7 +333,7 @@ The basic measures relate at each recursive call as follows:
 Please use `termination_by` to specify a decreasing measure.
 ```
 
-Simultaneously matching both lists is accepted:
+両方のリストを同時にマッチする場合は受け入れられます：
 
 ```anchor sameLengthOk2
 def sameLength (xs : List α) (ys : List β) : Bool :=
@@ -390,8 +361,7 @@ def even (n : Nat) : Bool :=
   | Nat.succ k => not (even k)
 ```
 
-Just as there is special syntax to make list patterns more readable than using {anchorName length1}`List.cons` and {anchorName length1}`List.nil` directly, natural numbers can be matched using literal numbers and {anchorTerm evenFancy}`+`.
-For example, {anchorName evenFancy}`even` can also be defined like this:
+リストのパターンマッチを {anchorName length1}`List.cons` や {anchorName length1}`List.nil` を使うよりも読みやすくするための特別な構文があるように、自然数もリテラル数値と {anchorTerm evenFancy}`+` を使ってマッチさせることができます。例えば、{anchorName evenFancy}`even` は以下のように定義することもできます：
 
 ```anchor evenFancy
 def even : Nat → Bool
@@ -448,10 +418,7 @@ tag := "anonymous-functions"
 
 :::paragraph
 
-Functions in Lean need not be defined at the top level.
-As expressions, functions are produced with the {kw}`fun` syntax.
-Function expressions begin with the keyword {kw}`fun`, followed by one or more parameters, which are separated from the return expression using {lit}`=>`.
-For instance, a function that adds one to a number can be written:
+Lean の関数はトップレベルで定義する必要はありません。式としての関数は {kw}`fun` 構文で生成されます。関数式はキーワード {kw}`fun` で始まり、1つ以上のパラメータが続き、その後に {lit}`=>` を挟んで返される式が続きます。例えば、ある数値に1を足す関数は次のように書くことができます：
 
 ```anchor incr
 #check fun x => x + 1
@@ -472,7 +439,7 @@ fun x => x + 1 : Nat → Nat
 fun x => x + 1 : Int → Int
 ```
 
-Similarly, implicit parameters may be written with curly braces:
+同じように、暗黙パラメータは波括弧を使って記述します：
 
 ```anchor identLambda
 #check fun {α : Type} (x : α) => x
@@ -519,18 +486,12 @@ def double : Nat → Nat := fun
 ```
 
 
-When an anonymous function is very simple, like {anchorEvalStep incrSteps 0}`fun x => x + 1`, the syntax for creating the function can be fairly verbose.
-In that particular example, six non-whitespace characters are used to introduce the function, and its body consists of only three non-whitespace characters.
-For these simple cases, Lean provides a shorthand.
-In an expression surrounded by parentheses, a centered dot character {anchorTerm incrSteps}`·` can stand for a parameter, and the expression inside the parentheses becomes the function's body.
-That particular function can also be written {anchorEvalStep incrSteps 1}`(· + 1)`.
+無名関数が、{anchorEvalStep incrSteps 0}`fun x => x + 1` のように非常に単純な場合、関数を作成する構文はかなり冗長になります。この例では、6つの非空白文字が関数の導入に使用され、本体は3つの非空白文字で構成されています。このような単純なケースのために、Lean は省略記法を用意しています。括弧で囲まれた式の中で、中黒点 {anchorTerm incrSteps}`·` がパラメータを表し、括弧の中の式が関数の本体になります。この関数は {anchorEvalStep incrSteps 1}`(· + 1)` と書くこともできます。
 :::
 
 :::paragraph
 
-The centered dot always creates a function out of the _closest_ surrounding set of parentheses.
-For instance, {anchorEvalStep funPair 0}`(· + 5, 3)` is a function that returns a pair of numbers, while {anchorEvalStep pairFun 0}`((· + 5), 3)` is a pair of a function and a number.
-If multiple dots are used, then they become parameters from left to right:
+中黒点は常に最も近い括弧から関数を生成します。例えば、{anchorEvalStep funPair 0}`(· + 5, 3)` は数字のペアを返す関数で、{anchorEvalStep pairFun 0}`((· + 5), 3)` は関数と数字のペアです。複数の点が使用された場合、それらは左から右の順に複数のパラメータになります：
 
 ```anchorEvalSteps twoDots
 (· , ·) 1 2
@@ -540,14 +501,13 @@ If multiple dots are used, then they become parameters from left to right:
 (1, 2)
 ```
 
-Anonymous functions can be applied in precisely the same way as functions defined using {kw}`def` or {kw}`let`.
-The command {anchor applyLambda}`#eval (fun x => x + x) 5` results in:
+無名関数は {kw}`def` や {kw}`let` で定義された関数とまったく同じように適用することができます。コマンド {anchor applyLambda}`#eval (fun x => x + x) 5` の結果は以下のようになります：
 
 ```anchorInfo applyLambda
 10
 ```
 
-while {anchor applyCdot}`#eval (· * 2) 5` results in:
+一方で {anchor applyCdot}`#eval (· * 2) 5` の結果は以下のようになります：
 
 ```anchorInfo applyCdot
 10
@@ -614,9 +574,7 @@ NewNamespace.quadruple (x : Nat) : Nat
 :::
 
 :::paragraph
-Namespaces may be _opened_, which allows the names in them to be used without explicit qualification.
-Writing {kw}`open` {lit}`MyNamespace `{kw}`in` before an expression causes the contents of {lit}`MyNamespace` to be available in the expression.
-For example, {anchorName quadrupleOpenDef}`timesTwelve` uses both {anchorName quadrupleOpenDef}`quadruple` and {anchorName quadrupleOpenDef}`triple` after opening {anchorTerm NewNamespace}`NewNamespace`:
+名前空間は_開く_（open）ことができます。これによって名前空間内の名前を明示的に指定することなく使うことができるようになります。式の前に {kw}`open` {lit}`MyNamespace `{kw}`in` と書くと、その式で {lit}`MyNamespace` の内容が使用できるようになります。以下の例で、{anchorName quadrupleOpenDef}`timesTwelve` は {anchorTerm NewNamespace}`NewNamespace` を開いた後に {anchorName quadrupleOpenDef}`quadruple` と {anchorName quadrupleOpenDef}`triple` の両方を使用しています：
 
 ```anchor quadrupleOpenDef
 def timesTwelve (x : Nat) :=
@@ -627,9 +585,7 @@ def timesTwelve (x : Nat) :=
 :::
 
 :::paragraph
-Namespaces can also be opened prior to a command.
-This allows all parts of the command to refer to the contents of the namespace, rather than just a single expression.
-To do this, place the {kw}`open`﻿{lit}` ... `{kw}`in` prior to the command.
+名前空間はコマンドの前に開くこともできます。これにより単一の式内ではなく、コマンドのすべての部分で名前空間の内容を参照できるようになります。これを行うには、コマンドの前に {kw}`open`{lit}` ... `{kw}`in` を置きます：
 
 ```anchor quadrupleNamespaceOpen
 open NewNamespace in
@@ -650,8 +606,7 @@ tag := "if-let"
 %%%
 
 :::paragraph
-When consuming values that have a sum type, it is often the case that only a single constructor is of interest.
-For example, given this type that represents a subset of Markdown inline elements:
+直和型を持つ値を計算する場合、複数のコンストラクタの中のどれか一つだけが注目されることがよくあります。例えば、Markdownのインライン要素のサブセットを表す以下の型を考えます：
 
 ```anchor Inline
 inductive Inline : Type where
@@ -692,27 +647,19 @@ tag := "positional-structure-arguments"
 %%%
 
 {ref "structures"}[「構造体」の節] では構造体の構築の仕方について2つの方法を紹介しました：
- 1. The constructor can be called directly, as in {anchorTerm pointCtor}`Point.mk 1 2`.
- 2. Brace notation can be used, as in {anchorTerm pointBraces}`{ x := 1, y := 2 }`.
+ 1. {anchorTerm pointCtor}`Point.mk 1 2` のようにコンストラクタを直接呼ぶ。
+ 2. {anchorTerm pointBraces}`{ x := 1, y := 2 }` のように括弧記法を使う。
 
-In some contexts, it can be convenient to pass arguments positionally, rather than by name, but without naming the constructor directly.
-For instance, defining a variety of similar structure types can help keep domain concepts separate, but the natural way to read the code may treat each of them as being essentially a tuple.
-In these contexts, the arguments can be enclosed in angle brackets {lit}`⟨` and {lit}`⟩`.
-A {anchorName pointBraces}`Point` can be written {anchorTerm pointPos}`⟨1, 2⟩`.
-Be careful!
-Even though they look like the less-than sign {lit}`<` and greater-than sign {lit}`>`, these brackets are different.
-They can be input using {lit}`\<` and {lit}`\>`, respectively.
+文脈によっては、コンストラクタに直接名前を付けずに、名前ではなく位置で引数を渡すと便利な場合があります。例えば、様々な似たような構造体タイプを定義することで、ドメイン概念を分離しておくことができますが、コードを読む際にはそれらを実質的にタプルとして扱う方が自然です。このような文脈では、引数を角括弧 {lit}`⟨` と {lit}`⟩` で囲むことができます。{anchorName pointBraces}`Point` は {anchorTerm pointPos}`⟨1, 2⟩` と書くことができます。ここで注意点です！この括弧は小なり記号 {lit}`<` と大なり記号 {lit}`>` のように見えますが、これらの括弧は違うものです。それぞれ {lit}`\<` と {lit}`\>` で入力できます。
 
 :::paragraph
-Just as with the brace notation for named constructor arguments, this positional syntax can only be used in a context where Lean can determine the structure's type, either from a type annotation or from other type information in the program.
-For instance, {anchorTerm pointPosEvalNoType}`#eval ⟨1, 2⟩` yields the following error:
+名前付きコンストラクタ引数の波括弧表記と同様に、この位置指定構文は、Lean が構造体の型を決定できるコンテキストでのみ使用できます。その型は、型注釈やプログラム内の他の型情報から決定されます。例えば、{anchorTerm pointPosEvalNoType}`#eval ⟨1, 2⟩` は以下のエラーを返します：
 
 ```anchorError pointPosEvalNoType
 Invalid `⟨...⟩` notation: The expected type of this term could not be determined
 ```
 
-This error occurs because there is no type information available.
-Adding an annotation, such as in {anchorTerm pointPosWithType}`#eval (⟨1, 2⟩ : Point)`, solves the problem:
+このエラーは、利用可能な型情報がないために発生します。例えば、{anchorTerm pointPosWithType}`#eval (⟨1, 2⟩ : Point)` のような注釈を追加することで問題は解決します：
 
 ```anchorInfo pointPosWithType
 { x := 1.000000, y := 2.000000 }
@@ -747,7 +694,7 @@ Leanでは、文字列の先頭に {kw}`s!` を付けると_内挿_が発動し�
 #check s!"three fives is {NewNamespace.triple}"
 ```
 
-yields the error
+はエラーを出します
 
 ```anchorError interpolationOops
 failed to synthesize instance of type class
@@ -756,8 +703,5 @@ failed to synthesize instance of type class
 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 ```
 
-This is because there is no standard way to convert functions into strings.
-Just as the compiler maintains a table that describes how to display the result of evaluating expressions of various types, it maintains a table that describes how to convert values of various types into strings.
-The message {lit}`failed to synthesize instance` means that the Lean compiler didn't find an entry in this table for the given type.
-The chapter on {ref "type-classes"}[type classes] describes this mechanism in more detail, including the means of adding new entries to the table.
+これは、関数を文字列に変換する標準的な方法がないからです。コンパイラは、さまざまな型の式を評価した結果を表示する方法を記述したテーブルを保持しています。それと同様に、さまざまな型の値を文字列に変換する方法を記述したテーブルも保持しています。{lit}`failed to synthesize instance` というメッセージは Lean コンパイラがこのテーブルの中から指定された型の要素を見つけられなかったことを意味します。この仕組みや、テーブルに新しい要素を追加する方法については、{ref "type-classes"}[型クラス] の章でより詳しく説明します。
 :::

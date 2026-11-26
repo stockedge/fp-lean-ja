@@ -180,14 +180,9 @@ def BinTree.mirror : BinTree α → BinTree α
   | .leaf => .leaf
   | .branch l x r => .branch (mirror r) x (mirror l)
 ```
-Just as imperative languages would typically use a while loop for functions like {anchorName NonTailReverse}`reverse` and {anchorName NonTailSum}`sum`, they would typically use recursive functions for this kind of traversal.
-This function cannot be straightforwardly rewritten to be tail recursive using accumulator-passing style, at least not using the techniques presented in this book.
+命令型言語が {anchorName NonTailReverse}`reverse` や {anchorName NonTailSum}`sum` のような関数にwhileループを使うように、この種の走査には再帰関数を使うことが一般的です。少なくとも本書で紹介するテクニックでは、この関数はアキュムレータを渡すスタイルを使って末尾再帰的に書き換えることは簡単にはできません。
 
-Typically, if more than one recursive call is required for each recursive step, then it will be difficult to use accumulator-passing style.
-This difficulty is similar to the difficulty of rewriting a recursive function to use a loop and an explicit data structure, with the added complication of convincing Lean that the function terminates.
-However, as in {anchorName mirrorNew (module:=Examples.Monads.Conveniences)}`BinTree.mirror`, multiple recursive calls often indicate a data structure that has a constructor with multiple recursive occurrences of itself.
-In these cases, the depth of the structure is often logarithmic with respect to its overall size, which makes the tradeoff between stack and heap less stark.
-There are systematic techniques for making these functions tail-recursive, such as using _continuation-passing style_ and _defunctionalization_, but they are outside the scope of this book.
+通常、各再帰ステップに1回より多い再帰呼び出しが必要な場合、アキュムレータを渡すスタイルを使用することは難しいです。この難しさは、再帰関数をループと明示的なデータ構造を使用するように書き換える難しさと似ており、さらに関数が終了することを Lean に納得させる複雑さも備わっています。しかし、{anchorName mirrorNew (module:=Examples.Monads.Conveniences)}`BinTree.mirror` のように複数の再帰呼び出しは、それ自体が複数回再帰的に出現するコンストラクタを持つデータ構造を示すことが多いです。このような場合、構造体の深さは全体のサイズに対して対数になることが多く、スタックとヒープのトレードオフが小さくなります。これらの関数を末尾再帰にするための体系的なテクニックとして_継続渡しスタイル_（continuation-passing style）や_脱関数化_（defunctionalization）を使用するなどの方法がありますが、本書の範囲外です。
 
 # 演習問題
 %%%

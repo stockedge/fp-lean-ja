@@ -10,16 +10,13 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.ProgramsProofs.Fin"
 
-#doc (Manual) "Bounded Numbers" =>
+#doc (Manual) "有界な数" =>
 %%%
 tag := "Fin"
 file := "Bounded-Numbers"
 %%%
 
-The {anchorTerm sundries}`GetElem` instance for {anchorName sundries}`Array` and {anchorName sundries}`Nat` requires a proof that the provided {anchorName sundries}`Nat` is smaller than the array.
-In practice, these proofs often end up being passed to functions along with the indices.
-Rather than passing an index and a proof separately, a type called {anchorName Fin}`Fin` can be used to bundle up the index and the proof into a single value.
-This can make code easier to read.
+{anchorName sundries}`Array` と {anchorName sundries}`Nat` についての {anchorTerm sundries}`GetElem` インスタンスは与えられた {anchorName sundries}`Nat` が配列よりも小さいことの証明を要求します。実際には、これらの証明はインデックスと一緒に関数に渡されることが多いです。インデックスと証明を別々に渡すのではなく、{anchorName Fin}`Fin` という型を使うことで、インデックスと証明を1つの値にまとめることができます。これによりコードはさらに読みやすくなります。
 
 型 {anchorTerm sundries}`Fin n` は {anchorName sundries}`n` 未満の数を表します。つまり、{anchorTerm sundries}`Fin 3` は {anchorTerm sundries}`0` ・{anchorTerm sundries}`1` ・{anchorTerm sundries}`2` を表し、{anchorTerm sundries}`Fin 0` は全く値を持ちません。{anchorTerm sundries}`Fin n` はある {anchorName Fin}`Nat` とそれが {anchorName sundries}`n` より小さいことの証明を含む構造体であるため、{anchorName Fin}`Fin` の定義は {anchorName sundries}`Subtype` に似ています：
 
@@ -29,11 +26,9 @@ structure Fin (n : Nat) where
   isLt : LT.lt val n
 ```
 
-Lean includes instances of {anchorName sundries}`ToString` and {anchorName sundries}`OfNat` that allow {anchorName Fin}`Fin` values to be conveniently used as numbers.
-In other words, the output of {anchorTerm fiveFinEight}`#eval (5 : Fin 8)` is {anchorInfo fiveFinEight}`5`, rather than something like {lit}`{val := 5, isLt := _}`.
+Lean は {anchorName Fin}`Fin` の値を数値として便利に使うために {anchorName sundries}`ToString` と {anchorName sundries}`OfNat` のインスタンスを有しています。つまり、{anchorTerm fiveFinEight}`#eval (5 : Fin 8)` の結果は {lit}`{val := 5, isLt := _}` ではなく {anchorInfo fiveFinEight}`5` です。
 
-Instead of failing when the provided number is larger than the bound, the {anchorName sundries}`OfNat` instance for {anchorName Fin}`Fin` returns a value modulo the bound.
-This means that {anchorTerm finOverflow}`#eval (45 : Fin 10)` results in {anchorInfo finOverflow}`5` rather than a compile-time error.
+与えた数値がその範囲より大きい場合に {anchorName sundries}`OfNat` インスタンスは失敗ではなく範囲の値によるその値の剰余の {anchorName Fin}`Fin` を返します。つまり {anchorTerm finOverflow}`#eval (45 : Fin 10)` はコンパイルエラーにならずに {anchorInfo finOverflow}`5` となります。
 
 戻り値の型において、見つかったインデックスとして返される {anchorName Fin}`Fin` はそれが見つかったデータ構造との関連をより明確にします。{ref "proving-termination"}[前節] での {anchorName ArrayFind}`Array.find` はその有効性に関する情報が失われているため、そのインデックスを使って配列検索がすぐには実行できません。より具体的な型によって、プログラムを著しく複雑にすることなく使用できる値が返されます：
 

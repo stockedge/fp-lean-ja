@@ -23,50 +23,35 @@ file := "Types"
 
  1. 型により、コンパイラが値のメモリ内表現について判断できるようになります。
 
- 2. They help programmers to communicate their intent to others, serving as a lightweight specification for the inputs and outputs of a function.
-    The compiler ensures that the program adheres to this specification.
+ 2. 型は、プログラマが自分の意図を他者に伝えるのに役立ちます。また型は、関数の入力と出力に対する軽量な仕様として機能します。コンパイラはプログラムがこの仕様を満たすことを保証します。
 
  3. 型は文字列に数字を足してしまうようなミスを未然に防ぎ、プログラムに必要なテストの数を減らすことができます。
 
  4. 型は Lean のコンパイラが補助コードを自動生成するのを助け、ボイラープレートを減らすことができます。
 
-Lean's type system is unusually expressive.
-Types can encode strong specifications like “this sorting function returns a permutation of its input” and flexible specifications like “this function has different return types, depending on the value of its argument”.
-The type system can even be used as a full-blown logic for proving mathematical theorems.
-This cutting-edge expressive power doesn't make simpler types unnecessary, however, and understanding these simpler types is a prerequisite for using the more advanced features.
+Lean の型システムは非常に表現力に富んでいます。型によって「このソート関数は入力の並べ替えを返す」というような強力な仕様や、「この関数は引数の値によって戻り値の型が異なる」というような柔軟な仕様をエンコードすることができます。型システムは、数学の定理を証明するための本格的な論理として使うこともできます。しかし、この最先端の表現力があっても、より単純な型が不要になるわけではありません。単純な型を理解することは、より高度な機能を使うための前提条件です。
 
 :::paragraph
-Every program in Lean must have a type. In particular, every
-expression must have a type before it can be evaluated. In the
-examples so far, Lean has been able to discover a type on its own, but
-it is sometimes necessary to provide one. This is done using the colon
-operator inside parentheses:
+Lean のすべてのプログラムは型を持たなければなりません。特に、すべての式は評価される前に型を持っていなければいけません。これまでの例では、Lean は自分で型を推測することができましたが、時には型を提供する必要があります。型の指定は括弧の中でコロン演算子を使って行います：
 
 ```anchor onePlusTwoEval
 #eval (1 + 2 : Nat)
 ```
 
 
-Here, {anchorName onePlusTwoEval}`Nat` is the type of _natural numbers_, which are arbitrary-precision unsigned integers.
-In Lean, {anchorName onePlusTwoEval}`Nat` is the default type for non-negative integer literals.
-This default type is not always the best choice.
-In C, unsigned integers underflow to the largest representable numbers when subtraction would otherwise yield a result less than zero.
-{anchorName onePlusTwoEval}`Nat`, however, can represent arbitrarily-large unsigned numbers, so there is no largest number to underflow to.
-Thus, subtraction on {anchorName onePlusTwoEval}`Nat` returns {anchorName Nat}`zero` when the answer would have otherwise been negative.
-For instance,
+ここで {anchorName onePlusTwoEval}`Nat` は自然数の型で、任意精度の符号なし整数です。Lean では、{anchorName onePlusTwoEval}`Nat` は非負整数リテラルのデフォルト型です。このデフォルトの型は必ずしも最良の選択ではありません。C 言語では、符号なし整数は、引き算の結果が0未満になる場合、表現可能な最大の数までアンダーフローします。しかし {anchorName onePlusTwoEval}`Nat` 型は任意の大きさの符号なし整数を表現できますから、アンダーフローすべき最大の数が存在しません。したがって、{anchorName onePlusTwoEval}`Nat` の引き算は、そうでなければ答えが負になるはずのときに {anchorName Nat}`zero` を返します。例えば
 
 ```anchor oneMinusTwoEval
 #eval (1 - 2 : Nat)
 ```
 
-evaluates to {anchorInfo oneMinusTwoEval}`0` rather than {lit}`-1`.
-To use a type that can represent the negative integers, provide it directly:
+は {lit}`-1` ではなく {anchorInfo oneMinusTwoEval}`0` を返します。負の整数を表現できる型を使うには、型を直接指定します：
 
 ```anchor oneMinusTwoIntEval
 #eval (1 - 2 : Int)
 ```
 
-With this type, the result is {anchorInfo oneMinusTwoIntEval}`-1`, as expected.
+この型では、結果は予想通り {anchorInfo oneMinusTwoIntEval}`-1` です。
 :::
 
 :::paragraph
@@ -76,7 +61,7 @@ With this type, the result is {anchorInfo oneMinusTwoIntEval}`-1`, as expected.
 #check (1 - 2 : Int)
 ```
 
-reports {anchorInfo oneMinusTwoIntType}`1 - 2 : Int` without actually performing the subtraction.
+は、実際の引き算は実行せず、{anchorInfo oneMinusTwoIntType}`1 - 2 : Int` を報告します。
 :::
 
 :::paragraph
@@ -99,5 +84,5 @@ in the application
   String.append ["hello", " "]
 ```
 
-because the first argument to {anchorName stringAppendList}`String.append` is expected to be a string, but a list of strings was provided instead.
+{anchorName stringAppendList}`String.append` の第1引数は文字列であることが期待されていますが、代わりに文字列のリストが代入されているからです。
 :::

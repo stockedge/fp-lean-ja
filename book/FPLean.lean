@@ -28,18 +28,18 @@ def versionString : RoleExpander
   | _, _ => throwError "Unexpected arguments"
 
 
-#doc (Manual) "Functional Programming in Lean" =>
+#doc (Manual) "Lean による関数型プログラミング" =>
 
 %%%
 authors := ["David Thrane Christiansen"]
 %%%
 
 
-_Copyright Microsoft Corporation 2023 and Lean FRO, LLC 2023–2026_
+_Copyright Microsoft Corporation 2023および Lean FRO, LLC 2023–2026_
 
 
 
-This is a free book on using Lean as a programming language. All code samples are tested with Lean release {versionString}[].
+本書は、Lean をプログラミング言語として使うための無料の書籍です。すべてのコード例は、Lean のリリース {versionString}[] でテストされています。
 
 {include 1 FPLean.Intro}
 

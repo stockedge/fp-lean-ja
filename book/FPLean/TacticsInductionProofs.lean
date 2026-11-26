@@ -35,8 +35,8 @@ tag := "recursion-vs-induction"
 前章の関数 {anchorName plusR_succ_left (module := Examples.DependentTypes.Pitfalls)}`plusR_succ_left` と {anchorName plusR_zero_left_thm (module:=Examples.DependentTypes.Pitfalls)}`plusR_zero_left` は2つの観点から見ることができます。一方からは、他の再帰関数がリストや文字列などのデータ構造を構築するのと同じように、命題の根拠を構築する再帰関数となります。他方からは、これは_数学的帰納法_（mathematical induction）による証明でもあります。
 
 数学的帰納法はある文が以下の2つのステップによって_すべての_自然数について証明されるという証明技法です：
- 1. The statement is shown to hold for $`0`. This is called the _base case_.
- 2. Under the assumption that the statement holds for some arbitrarily chosen number $`n`, it is shown to hold for $`n + 1`. This is called the _induction step_. The assumption that the statement holds for $`n` is called the _induction hypothesis_.
+ 1. その文が $`0` について成り立つことを示す。これは_基本ケース_（base case）と呼ばれます。
+ 2. その文がとある任意に選ばれた整数 $`n` について成り立つという仮定の下で $`n + 1` について成り立つことを示す。これは_帰納法のステップ_（induction step）と呼ばれます。その文が $`n` について成り立つという仮定は_帰納法の仮定_（induction hypothesis）と呼ばれます。
 
 ある文を_すべての_自然数についてチェックすることは不可能であるため、帰納法は原理的にはどのような自然数にも拡張できる証明を書く手段を提供します。例えば、3という値について具体的な証明が必要な場合、まず基本ケースを使い、次に帰納法のステップを3回使うことで、0・1・2、そして最後に3について証明することができます。こうして、すべての自然数についての証明ができます。
 
@@ -47,8 +47,7 @@ tag := "induction-tactic"
 
 {anchorName plusR_zero_left_done (module:=Examples.DependentTypes.Pitfalls)}`congrArg` のような補助関数を使用する再帰関数として帰納法による証明を書くことは、証明の背後にある意図を表現するにあたっては必ずしも良い仕事ではありません。再帰関数は確かに帰納法の構造を持っていますが、これは証明を_エンコード_したものと見なすべきでしょう。さらに、Leanのタクティクシステムは、再帰関数を明示的に記述する時には利用できない、証明の構築を自動化する多くの機会を提供します。Leanは1つのタクティクブロックで帰納法による証明全体を実行できる帰納法用の_タクティク_を提供しています。裏では、Leanは帰納法の使用に対応する再帰関数を構築しています。
 
-To prove {anchorName plusR_zero_left_done (module:=Examples.DependentTypes.Pitfalls)}`plusR_zero_left` with the {kw}`induction` tactic, begin by writing its signature (using {kw}`theorem`, because this really is a proof).
-Then, use {anchorTerm plusR_ind_zero_left_1}`by induction k` as the body of the definition:
+{kw}`induction` タクティクで {anchorName plusR_zero_left_done (module:=Examples.DependentTypes.Pitfalls)}`plusR_zero_left` を証明するには、まずそのシグネチャを書くことから始めます（これは正真正銘の証明であるため、{kw}`theorem` を使います）。続いて、{anchorTerm plusR_ind_zero_left_1}`by induction k` を定義の本体として使います：
 ```anchor plusR_ind_zero_left_1
 theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
   induction k
@@ -93,8 +92,7 @@ ih : n = Nat.plusR 0 n
 ```
 帰納法のステップにて、ダガーが付いたアクセスできない名前は {lit}`succ` の後に置いた名前、すなわち {anchorName plusR_ind_zero_left_2a}`n` と {anchorName plusR_ind_zero_left_2a}`ih` によって置き換えられています。
 
-The cases after {kw}`induction`{lit}` ...`{kw}`with` are not patterns: they consist of the name of a goal followed by zero or more names.
-The names are used for assumptions introduced in the goal; it is an error to provide more names than the goal introduces:
+{kw}`induction`{lit}` ...`{kw}`with` の後にあるこれらのケースはパターンではありません：これらは0個以上の名前を伴うゴールの名前です。この名前はゴールで導入される仮定に使われます；ゴールが導入する以上の名前を指定するとエラーになります：
 ```anchor plusR_ind_zero_left_3
 theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
   induction k with
@@ -146,7 +144,7 @@ n : Nat
 ih : n = Nat.plusR 0 n
 ⊢ Nat.plusR 0 n + 1 = Nat.plusR 0 (Nat.plusR 0 n) + 1
 ```
-This can be remedied by placing a left arrow before {anchorName plusR_zero_left_done}`ih` in the call to {kw}`rw`, which instructs it to replace the right-hand side of the equality with the left-hand side:
+これは {kw}`rw` の呼び出しで {anchorName plusR_zero_left_done}`ih` の前に左向き矢印を置くことで改善されます。これは等式の右辺を左辺で置き換えるよう指示します：
 
 ```anchor plusR_zero_left_done
 theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
@@ -215,9 +213,7 @@ theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
 
 この証明は展開と明示的な書き換えを行った以前の証明よりも短くありません。しかし、{tactic}`simp` が多くの種類のゴールを解決できるという事実を利用して、一連の変換を変換をより短くすることができます。最初のステップは {kw}`induction` の後ろの {kw}`with` を削除することです。構造化された読みやすい証明のためには、{kw}`with` 構文は便利です。ケースが欠けていれば文句を言い、帰納法の構造を明確に示すことができます。しかし、証明を短くするには、もっと自由なアプローチが必要になることがよくあります。
 
-Using {kw}`induction` without {kw}`with` simply results in a proof state with two goals.
-The {kw}`case` tactic can be used to select one of them, just as in the branches of the {kw}`induction`{lit}` ...`{kw}`with` tactic.
-In other words, the following proof is equivalent to the prior proof:
+{kw}`with` 無しの {kw}`induction` を使用すると証明の状態は単純に2つのゴールを持ったものになります。{kw}`induction`{lit}` ...`{kw}`with` タクティクの分岐と同じように、{kw}`case` タクティクをそのどちらかのゴールを選択するために使うことができます。言い換えると、次の証明は前の証明と等価です：
 
 ```anchor plusR_zero_left_golf_5
 theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
@@ -230,10 +226,7 @@ theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
 
 ゴールを1つ持つコンテキスト（つまり {anchorTerm plusR_zero_left_golf_6a}`k = Nat.plusR 0 k` ）では、{anchorTerm plusR_zero_left_golf_5}`induction k` タクティクは2つのゴールを生成します。一般的には、タクティクはエラーで失敗するかあるゴールを0個以上の新しいゴールに変換します。それぞれの新しいゴールは証明すべきことが残っていることを表します。もしその結果ゴールが0個になれば、そのタクティクは成功であり、その部分の証明は終わったことになります。
 
-The {kw}`<;>` operator takes two tactics as arguments, resulting in a new tactic.
-{lit}`T1 `{kw}`<;>`{lit}` T2` applies {lit}`T1` to the current goal, and then applies {lit}`T2` in _all_ goals created by {lit}`T1`.
-In other words, {kw}`<;>` enables a general tactic that can solve many kinds of goals to be used on multiple new goals all at once.
-One such general tactic is {tactic}`simp`.
+{kw}`<;>` 演算子は2つのタクティクを引数に取り、新しいタクティクを生成します。{lit}`T1 `{kw}`<;>`{lit}` T2` は {lit}`T1` を現在のゴールに適用し、続いて {lit}`T2` を {lit}`T1` が作成した_すべての_ゴールに適用します。言い換えると、{kw}`<;>` は多くの種類のゴールを解決することができる一般的なタクティクを、一度に複数のゴールに使用することを可能にします。そのような一般的なタクティクの1つが {tactic}`simp` です。
 
 {tactic}`simp` はこの証明の基本ケースの完成と帰納法のステップを進めることの両方を行うことができるため、{kw}`induction` と {kw}`<;>` と一緒に使うことで証明を短縮することができます：
 ```anchor plusR_zero_left_golf_6a
@@ -266,8 +259,8 @@ tag := "induction-other-types"
 数学的帰納法は {anchorName others}`Nat.zero` の基本ケースと {anchorName others}`Nat.succ` の帰納法のステップを提供することで自然数についての文を証明します。帰納法の原理はほかのデータ型でも有効です。再帰引数を持たないコンストラクタが基本ケースを形成し、再帰引数を持つコンストラクタが帰納法のステップを形成します。帰納法によって証明を実行できるこの能力がまさにこれらのデータ型を_帰納的_データ型と呼ぶ所以です。
 
 その一例が二分木に対する帰納法です。二分木に対する帰納法は、ある文が以下の2つのステップによって_すべての_二分木について証明されるという証明技法です：
- 1. The statement is shown to hold for {anchorName TreeCtors}`BinTree.leaf`. This is called the base case.
- 2. Under the assumption that the statement holds for some arbitrarily chosen trees {anchorName TreeCtors}`l` and {anchorName TreeCtors}`r`, it is shown to hold for {anchorTerm TreeCtors}`BinTree.branch l x r`, where {anchorName TreeCtors}`x` is an arbitrarily-chosen new data point. This is called the _induction step_. The assumptions that the statement holds for {anchorName TreeCtors}`l` and {anchorName TreeCtors}`r` are called the _induction hypotheses_.
+ 1. その文が {anchorName TreeCtors}`BinTree.leaf` について成り立つことを示す。これは基本ケースと呼ばれます。
+ 2. その文がとある任意に選ばれた木 {anchorName TreeCtors}`l` と {anchorName TreeCtors}`r` について成り立つという仮定の下で {anchorTerm TreeCtors}`BinTree.branch l x r` について成り立つことを示す。ここで {anchorName TreeCtors}`x` は任意に選ばれた新しいデータの点です。これは_帰納法のステップ_と呼ばれます。その文が {anchorName TreeCtors}`l` と {anchorName TreeCtors}`r` について成り立つという仮定は_帰納法の仮定_と呼ばれます。
 
 {anchorName BinTree_count}`BinTree.count` は木にある枝の数を数えます：
 
@@ -356,8 +349,7 @@ ihr : r.mirror.count = r.count
 ⊢ 1 + r.count + l.count = 1 + l.count + r.count
 ```
 
-The {tactic}`simp` tactic can use additional arithmetic identities when passed the {anchorTerm mirror_count_4}`+arith` option.
-It is enough to prove this goal, yielding:
+{tactic}`simp` タクティクは {anchorTerm mirror_count_4}`+arith` オプションを渡すと、追加で算術的な等式を使用できます。これはこの目標を証明するにあたって十分であり、以下を出力します：
 
 ```anchor mirror_count_4
 theorem BinTree.mirror_count (t : BinTree α) :
@@ -380,10 +372,7 @@ theorem BinTree.mirror_count (t : BinTree α) :
   | branch l x r ihl ihr =>
     simp +arith [BinTree.mirror, BinTree.count, ihl, ihr]
 ```
-As proofs grow more complicated, listing assumptions by hand can become tedious.
-Furthermore, manually writing assumption names can make it more difficult to re-use proof steps for multiple subgoals.
-The argument {lit}`*` to {tactic}`simp` or {kw}`simp +arith` instructs them to use _all_ assumptions while simplifying or solving the goal.
-In other words, the proof could also be written:
+証明が複雑になると、手作業で仮定を列挙することは面倒になります。さらに、手作業で仮定の名前を書くと複数のサブゴールの証明ステップでの再利用が難しくなります。{tactic}`simp` や {kw}`simp +arith` に {lit}`*` という引数を与えることで、ゴールを単純化したり解いたりする際に、_全ての_仮定を使用するように指示することができます。つまり、証明は以下のようにも書けます：
 
 ```anchor mirror_count_6
 theorem BinTree.mirror_count (t : BinTree α) :
@@ -401,32 +390,28 @@ theorem BinTree.mirror_count (t : BinTree α) :
   induction t <;> simp +arith [BinTree.mirror, BinTree.count, *]
 ```
 
-# The {lit}`grind` Tactic
+# {lit}`grind` タクティク
 %%%
 tag := "grind"
 %%%
 
-The {tactic}`grind` tactic can automatically prove many theorems.
-Like {tactic}`simp`, it accepts an optional list of additional facts to take into consideration or functions to unfold; unlike {tactic}`simp`, it automatically takes local hypotheses into consideration.
-Additionally, {tactic}`grind`'s support for reasoning about specific mathematical domains is far stronger than {tactic}`simp`'s arithmetic support.
-The proof of {anchorName mirror_count_8}`BinTree.mirror_count` can rewritten to use {tactic}`grind`:
+{tactic}`grind` タクティクを使うと、多くの定理を自動的に証明できます。{tactic}`simp` と同様に、考慮する追加の事実や展開する関数のリストをオプションで受け取ります。また、{tactic}`simp` とは異なり、ローカルな仮定を自動的に考慮します。さらに、特定の数学領域における推論について、{tactic}`grind` のサポートは {tactic}`simp` の算術サポートよりもはるかに強力です。{anchorName mirror_count_8}`BinTree.mirror_count` の証明は、{tactic}`grind` を使うように書き換えられます：
 ```anchor mirror_count_8
 theorem BinTree.mirror_count (t : BinTree α) :
     t.mirror.count = t.count := by
   induction t <;> grind [BinTree.mirror, BinTree.count]
 ```
 
-Because the proofs in this book are fairly modest, most of them do not provide an opportunity for {tactic}`grind` to show its full power.
-However, it is very convenient in some of the later proofs in the book.
+本書の証明はかなり小規模なため、そのほとんどで {tactic}`grind` が本来の力を発揮する機会はありません。しかし、本書の後半にあるいくつかの証明では非常に便利です。
 
 # 演習問題
 %%%
 tag := "tactics-induction-proofs-exercises"
 %%%
 
- * Prove {anchorName plusR_succ_left (module:=Examples.DependentTypes.Pitfalls)}`plusR_succ_left` using the {kw}`induction`{lit}` ...`{kw}`with` tactic.
- * Rewrite the proof of {anchorName plusR_succ_left (module:=Examples.DependentTypes.Pitfalls)}`plusR_succ_left` to use {kw}`<;>` in a single line.
- * Prove that appending lists is associative using induction on lists:
+ * {kw}`induction`{lit}` ...`{kw}`with` タクティクを使って {anchorName plusR_succ_left (module:=Examples.DependentTypes.Pitfalls)}`plusR_succ_left` を証明してください。
+ * {anchorName plusR_succ_left (module:=Examples.DependentTypes.Pitfalls)}`plusR_succ_left` の証明を {kw}`<;>` を使って一行になるよう書き換えてください。
+ * リストについての帰納法を使って、リストの連結が結合的であることを証明してください：
    ```anchorTerm ex
    theorem List.append_assoc (xs ys zs : List α) :
        xs ++ (ys ++ zs) = (xs ++ ys) ++ zs

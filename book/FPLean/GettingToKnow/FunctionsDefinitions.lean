@@ -18,8 +18,7 @@ file := "Functions-and-Definitions"
 %%%
 
 :::paragraph
-In Lean, definitions are introduced using the {kw}`def` keyword.
-For instance, to define the name {anchorTerm helloNameVal}`hello` to refer to the string {anchorTerm helloNameVal}`"Hello"`, write:
+Lean では、定義は {kw}`def` というキーワードを使って導入されます。例えば、文字列 {anchorTerm helloNameVal}`"Hello"` を指す名前として {anchorTerm helloNameVal}`hello` を定義するには、こう書きます：
 
 ```anchor hello
 def hello := "Hello"
@@ -29,9 +28,7 @@ Lean では、新しい名前は {anchorTerm helloNameVal}`=` ではなくコロ
 :::
 
 :::paragraph
-In the definition of {anchorTerm helloNameVal}`hello`, the expression {anchorTerm helloNameVal}`"Hello"` is simple enough that Lean is able to determine the definition's type automatically.
-However, most definitions are not so simple, so it will usually be necessary to add a type.
-This is done using a colon after the name being defined:
+{anchorTerm helloNameVal}`hello` の定義の場合、{anchorTerm helloNameVal}`"Hello"` という式は単純なので、Lean は定義の型を自動的に判断することができます。しかし、ほとんどの定義はそれほど単純ではないので、通常は型を注釈する必要があります。これは、定義する名前の後にコロンを使って行います：
 
 ```anchor lean
 def lean : String := "Lean"
@@ -69,7 +66,7 @@ Lean で関数を定義するには様々な方法があります。最もシン
 def add1 (n : Nat) : Nat := n + 1
 ```
 
-Testing this function with {kw}`#eval` gives {anchorInfo add1_7}`8`, as expected:
+この関数を {kw}`#eval` でテストすると、予想通り {anchorInfo add1_7}`8` が得られます：
 
 ```anchor add1_7
 #eval add1 7
@@ -87,7 +84,7 @@ def maximum (n : Nat) (k : Nat) : Nat :=
   else n
 ```
 
-Similarly, the function {anchorName spaceBetween}`spaceBetween` joins two strings with a space between them.
+同様に、関数 {anchorName spaceBetween}`spaceBetween` は2つの文字列の間にスペースを入れて連結します。
 
 ```anchor spaceBetween
 def spaceBetween (before : String) (after : String) : String :=
@@ -113,24 +110,16 @@ if 13 < 14 then 14 else 13
 
 自然数、整数、文字列を表す式は、それぞれ {anchorName Nat}`Nat`、{anchorName Positivity}`Int`、{anchorName Book}`String` 型を持ちます。{anchorName Nat}`Nat` を受け取って {anchorName Bool}`Bool` を返す関数は {anchorTerm evenFancy}`Nat → Bool` 型を持ち、2つの {anchorName Nat}`Nat` を受け取って {anchorName Nat}`Nat` を返す関数は {anchorTerm currying}`Nat → Nat → Nat` 型を持ちます。
 
-As a special case, Lean returns a function's signature when its name is used directly with {kw}`#check`.
-Entering {anchorTerm add1sig}`#check add1` yields {anchorInfo add1sig}`add1 (n : Nat) : Nat`.
-However, Lean can be “tricked” into showing the function's type by writing the function's name in parentheses, which causes the function to be treated as an ordinary expression, so {anchorTerm add1type}`#check (add1)` yields {anchorInfo add1type}`add1 : Nat → Nat` and {anchorTerm maximumType}`#check (maximum)` yields {anchorInfo maximumType}`maximum : Nat → Nat → Nat`.
-This arrow can also be written with an ASCII alternative arrow {anchorTerm add1typeASCII}`->`, so the preceding function types can be written {anchorTerm add1typeASCII}`example : Nat -> Nat := add1` and {anchorTerm maximumTypeASCII}`example : Nat -> Nat -> Nat := maximum`, respectively.
+特別な場合として、Lean は関数名が {kw}`#check` で直接使われた場合、その関数のシグネチャを返します。{anchorTerm add1sig}`#check add1` と入力すると、{anchorInfo add1sig}`add1 (n : Nat) : Nat` が得られます。しかし、関数名を括弧で囲むことで関数の型を示すように Lean を「騙す」ことができます。したがって {anchorTerm add1type}`#check (add1)` は {anchorInfo add1type}`add1 : Nat → Nat` という出力を返し、{anchorTerm maximumType}`#check (maximum)` は {anchorInfo maximumType}`maximum : Nat → Nat → Nat` という出力を返します。この矢印は ASCII の代替矢印 {anchorTerm add1typeASCII}`->` で書くこともできるので、先の関数型はそれぞれ {anchorTerm add1typeASCII}`example : Nat -> Nat := add1`、{anchorTerm maximumTypeASCII}`example : Nat -> Nat -> Nat := maximum` と書くことができます。
 
-Behind the scenes, all functions actually expect precisely one argument.
-Functions like {anchorName maximum3Type}`maximum` that seem to take more than one argument are in fact functions that take one argument and then return a new function.
-This new function takes the next argument, and the process continues until no more arguments are expected.
-This can be seen by providing one argument to a multiple-argument function: {anchorTerm maximum3Type}`#check maximum 3` yields {anchorInfo maximum3Type}`maximum 3 : Nat → Nat` and {anchorTerm stringAppendHelloType}`#check spaceBetween "Hello "` yields {anchorInfo stringAppendHelloType}`spaceBetween "Hello " : String → String`.
-Using a function that returns a function to implement multiple-argument functions is called _currying_ after the mathematician Haskell Curry.
-Function arrows associate to the right, which means that {anchorTerm currying}`Nat → Nat → Nat` should be parenthesized {anchorTerm currying}`Nat → (Nat → Nat)`.
+舞台裏では、すべての関数は実際にはちょうど1つの引数を受け付けます。複数の引数を取るように見える {anchorName maximum3Type}`maximum` 関数などは、実際には1つの引数を取って新しい関数を返す関数です。この新しい関数は次の引数を取り、その処理は引数がなくなるまで続きます。これは、複数の引数を持つ関数に1つの引数を与えることでわかります：{anchorTerm maximum3Type}`#check maximum 3` は {anchorInfo maximum3Type}`maximum 3 : Nat → Nat` を返し、{anchorTerm stringAppendHelloType}`#check spaceBetween "Hello "` は {anchorInfo stringAppendHelloType}`spaceBetween "Hello " : String → String` を返します。複数引数の関数を実装するために関数を返す関数を使うことを、数学者のハスケル・カリー(Haskell Curry)にちなんで_カリー化_(currying)と呼びます。矢印は右結合です。つまり、{anchorTerm currying}`Nat → Nat → Nat` に括弧を付けるなら {anchorTerm currying}`Nat → (Nat → Nat)` となります。
 
 ## 演習問題
 %%%
 tag := "function-definition-exercises"
 %%%
 
- * Define the function {anchorName joinStringsWithEx}`joinStringsWith` with type {anchorTerm joinStringsWith}`String → String → String → String` that creates a new string by placing its first argument between its second and third arguments. {anchorEvalStep joinStringsWithEx 0}`joinStringsWith ", " "one" "and another"` should evaluate to {anchorEvalStep joinStringsWithEx 1}`"one, and another"`.
+ * 関数 {anchorName joinStringsWithEx}`joinStringsWith` を {anchorTerm joinStringsWith}`String → String → String → String` 型の関数であって、その第一引数を第二引数と第三引数の間に配置して新しい文字列を作成するようなものとして定義してください。{anchorEvalStep joinStringsWithEx 0}`joinStringsWith ", " "one" "and another"` は {anchorEvalStep joinStringsWithEx 1}`"one, and another"` に等しくなるはずです。
  * {anchorTerm joinStringsWith}`joinStringsWith ": "` の型は何でしょうか？ Lean で答えを確認してください。
  * 与えられた高さ、幅、奥行きを持つ直方体の体積を計算する関数 {anchorName volume}`volume` を {anchorTerm volume}`Nat → Nat → Nat → Nat` 型の関数として定義してください。
 
@@ -142,7 +131,7 @@ tag := "defining-types"
 ほとんどの型付きプログラミング言語には、C 言語の {c}`typedef` のように、型のエイリアスを定義する手段があります。しかし Lean では、型は言語の第一級の部分であり、他の式と同じように扱われます。これは、定義が他の値を参照するのと同様に、型を参照できることを意味します。
 
 :::paragraph
-For example, if {anchorName StringTypeDef}`String` is too much to type, a shorter abbreviation {anchorName StringTypeDef}`Str` can be defined:
+例えば、{anchorName StringTypeDef}`String` が入力するには長すぎる場合、より短い省略形 {anchorName StringTypeDef}`Str` を定義することができます：
 
 ```anchor StringTypeDef
 def Str : Type := String
@@ -190,10 +179,7 @@ Hint: Type class instance resolution failures can be inspected with the `set_opt
 
 :::
 
-This error occurs because Lean allows number literals to be _overloaded_.
-When it makes sense to do so, natural number literals can be used for new types, just as if those types were built in to the system.
-This is part of Lean's mission of making it convenient to represent mathematics, and different branches of mathematics use number notation for very different purposes.
-The specific feature that allows this overloading does not replace all defined names with their definitions before looking for overloading, which is what leads to the error message above.
+このエラーは、Lean が数値リテラルの_オーバーロード_（overload）を許可しているために発生します。ある型に対して数値リテラルのオーバーロードを適切に設定することで、自然数リテラルはあたかもその型がシステムに組み込まれているかのように、新しい型に使用することができます。これは、数学の表現を便利にするという Lean の使命の一部です。数学でも分野によって、数字をまったく異なる概念を表すのに使っています。このオーバーロードを可能にするための機能は、定義された名前をすべてその定義に置き換える前に、オーバーロードを探します。それが上のエラーメッセージを引き起こします。
 
 :::paragraph
 このエラーを回避する1つの方法は、定義の右側に {anchorName thirtyEightFixed}`Nat` 型を指定し、{anchorName thirtyEightFixed}`Nat` のオーバーロード・ルールを {anchorTerm thirtyEightFixed}`38` に使用させることです：
@@ -202,7 +188,7 @@ The specific feature that allows this overloading does not replace all defined n
 def thirtyEight : NaturalNumber := (38 : Nat)
 ```
 
-The definition is still type-correct because {anchorEvalStep NaturalNumberDef 0}`NaturalNumber` is the same type as {anchorEvalStep NaturalNumberDef 1}`Nat`—by definition!
+{anchorEvalStep NaturalNumberDef 0}`NaturalNumber` は定義から {anchorEvalStep NaturalNumberDef 1}`Nat` と同じ型なので、この定義は正しく型付けされています。
 :::
 
 もう一つの解決策は、{anchorName NaturalNumberDef}`Nat` と同等に機能する {anchorName NaturalNumberDef}`NaturalNumber` のオーバーロードを定義することです。しかし、これには Lean のより高度な機能が必要です。
@@ -223,7 +209,4 @@ def thirtyNine : N := 39
 はエラーになりません。
 :::
 
-Behind the scenes, some definitions are internally marked as being unfoldable during overload resolution, while others are not.
-Definitions that are to be unfolded are called _reducible_.
-Control over reducibility is essential to allow Lean to scale: fully unfolding all definitions can result in very large types that are slow for a machine to process and difficult for users to understand.
-Definitions produced with {kw}`abbrev` are marked as reducible.
+舞台裏では、オーバーロードの解決時に、_展開可能_（unfoldable）であると内部でマークされる定義もあれば、そうでない定義もあります。展開される定義は_簡約可能_（reducible）と呼ばれます。Lean をスケールさせるためには、定義の展開可能性のコントロールが不可欠です：すべての定義を完全に展開すると、型が非常に大きくなり、機械が処理するのに時間がかかりますし、ユーザにとっても理解しづらいものになります。{kw}`abbrev` で生成された定義は reducible であるとマークされます。

@@ -37,8 +37,7 @@ abbrev DBType.asType : DBType → Type
   | .bool => Bool
 ```
 
-Using {anchorName DBType}`DBType.asType` allows these codes to be used for types.
-For example:
+{anchorName DBType}`DBType.asType` を使用すると、これらのコードを型として使用することができます。例えば：
 ```anchor mountHoodEval
 #eval ("Mount Hood" : DBType.string.asType)
 ```
@@ -66,14 +65,13 @@ def DBType.beq (t : DBType) (x y : t.asType) : Bool :=
   | .string => x == y
   | .bool => x == y
 ```
-In this version of the function, {anchorName dbEq}`x` and {anchorName dbEq}`y` have types {anchorName DBType}`Int`, {anchorName DBType}`String`, and {anchorName DBType}`Bool` in the three respective cases, and these types all have {anchorName BEqDBType}`BEq` instances.
-The definition of {anchorName dbEq}`DBType.beq` can be used to define a {anchorName BEqDBType}`BEq` instance for the types that are coded for by {anchorName DBType}`DBType`:
+このバージョンの関数では、{anchorName dbEq}`x` と {anchorName dbEq}`y` はそれぞれ {anchorName DBType}`Int` ・{anchorName DBType}`String` ・{anchorName DBType}`Bool` 型を持ち、これらの型すべてが {anchorName BEqDBType}`BEq` インスタンスを持っています。{anchorName dbEq}`DBType.beq` の定義では、{anchorName DBType}`DBType` でコード化された型に対して {anchorName BEqDBType}`BEq` インスタンスを定義することができます：
 
 ```anchor BEqDBType
 instance {t : DBType} : BEq t.asType where
   beq := t.beq
 ```
-This is not the same as an instance for the codes:
+これはコードによるインスタンスとは異なります：
 
 ```anchor BEqDBTypeCodes
 instance : BEq DBType where
@@ -209,9 +207,7 @@ instance : BEq (Row s) where
 tag := "column-pointers"
 %%%
 
-Some queries only make sense if a schema contains a particular column.
-For example, a query that returns mountains with an elevation greater than 1000 meters only makes sense in the context of a schema with an {anchorTerm peak}`"elevation"` column that contains integers.
-One way to indicate that a column is contained in a schema is to provide a pointer directly to it, and defining the pointer as an indexed family makes it possible to rule out invalid pointers.
+クエリの中にはスキーマが特定のカラムを含んでいる場合にのみ意味を為すものがあります。例えば、標高が1000mを超える山を返すクエリは、整数からなるカラム {anchorTerm peak}`"elevation"` を持つスキーマでのみ意味を持ちます。あるカラムがスキーマに含まれていることを示す1つの方法は、そのカラムへのポインタを直接提供し、無効なポインタを除外するような添字族としてポインタを定義することです。
 
 あるカラムがスキーマに存在するには2つの方法があります：スキーマの先頭にあるか、その後続に存在するかです。結果的にカラムがスキーマの後続にある場合、それはスキーマの後続リストの先頭になります。
 
@@ -224,10 +220,7 @@ inductive HasCol : Schema → String → DBType → Type where
 ```
 この族の3つの引数はスキーマ、カラム名、そしてその型です。3つとも添字ですが、引数を列名と型の後にスキーマが来るように並べ替えると、名前と型をパラメータにすることができます。コンストラクタ {anchorName HasCol}`here` はスキーマがカラム {anchorTerm HasCol}`⟨name, t⟩` から始まっている場合に使用できます；つまりこれはスキーマの最初のカラムへのポインタであり、最初のカラムが期待する名前と型を持つ場合にのみ使用できます。コンストラクタ {anchorName HasCol}`there` はある小さいスキーマへのポインタを、このスキーマに1つカラムを追加したスキーマへのポインタに変換します。
 
-Because {anchorTerm peak}`"elevation"` is the third column in {anchorName peak}`peak`, it can be found by looking past the first two columns with {anchorName HasCol}`there`, after which it is the first column.
-In other words, to satisfy the type {anchorTerm peakElevationInt}`HasCol peak "elevation" .int`, use the expression {anchorTerm peakElevationInt}`.there (.there .here)`.
-One way to think about {anchorName HasCol}`HasCol` is as a kind of decorated {anchorName Naturals}`Nat`—{anchorName Naturals}`zero` corresponds to {anchorName HasCol}`here`, and {anchorName Naturals}`succ` corresponds to {anchorName HasCol}`there`.
-The extra type information makes it impossible to have off-by-one errors.
+{anchorTerm peak}`"elevation"` は {anchorName peak}`peak` の3番目のカラムであるため、最初の2カラムを {anchorName HasCol}`there` で通過することでこのカラムが先頭のカラムとなることで発見できます。言い換えると {anchorTerm peakElevationInt}`HasCol peak "elevation" .int` という型を満たすには、{anchorTerm peakElevationInt}`.there (.there .here)` という式を使用します。{anchorName HasCol}`HasCol` は装飾された一種の {anchorName Naturals}`Nat` と考えることができるでしょう。{anchorName Naturals}`zero` は {anchorName HasCol}`here` 、{anchorName Naturals}`succ` は {anchorName HasCol}`there` にそれぞれ対応します。型情報が追加されたことで、off-by-oneエラーは発生しなくなります。
 
 あるスキーマの特定のカラムへのポインタによってそのカラムの値を行から抽出することができます：
 
@@ -280,14 +273,11 @@ example : Subschema travelDiary peak :=
     (.cons (.there .here)
       (.cons (.there (.there (.there .here))) .nil))
 ```
-However, code like this is difficult to read and difficult to maintain.
-One way to improve it is to instruct Lean to write the {anchorName Subschema}`Subschema` and {anchorName HasCol}`HasCol` constructors automatically.
-This can be done using the tactic feature that was introduced in {ref "props-proofs-indexing"}[the Interlude on propositions and proofs].
-That interlude uses {kw}`by decide` and {kw}`by simp` to provide evidence of various propositions.
+しかし、このようなコードは読みにくく、保守も難しいです。これを改善する一つの方法は、{anchorName Subschema}`Subschema` と {anchorName HasCol}`HasCol` のコンストラクタを自動的に書くように Lean に指示することです。これは {ref "props-proofs-indexing"}[命題と証明に関する幕間] で紹介したタクティク機能を使って行うことができます。その幕間では {kw}`by decide` と {kw}`by simp` を使って様々な命題の根拠を提供しました。
 
 今回の文脈では、2つのタクティクが有効です：
- * The {kw}`constructor` tactic instructs Lean to solve the problem using the constructor of a datatype.
- * The {kw}`repeat` tactic instructs Lean to repeat a tactic over and over until it either fails or the proof is finished.
+ * {kw}`constructor` タクティクは、データ型のコンストラクタを使って問題を解決するよう Lean に指示します。
+ * {kw}`repeat` タクティクは受け取ったタクティクを失敗するか証明が完了するまで何度も繰り返すよう Lean に指示します。
 
 次の例では、{kw}`by constructor` は {anchorName peakDiarySub}`.nil` と書くのと同じ効果があります：
 
@@ -306,10 +296,7 @@ case a
 case a
 ⊢ Subschema [] peak
 ```
-Errors that begin with {lit}`unsolved goals` describe tactics that failed to completely build the expressions that they were supposed to.
-In Lean's tactic language, a _goal_ is a type that a tactic is to fulfill by constructing an appropriate expression behind the scenes.
-In this case, {kw}`constructor` caused {anchorName SubschemaNames}`Subschema.cons` to be applied, and the two goals represent the two arguments expected by {anchorName Subschema}`cons`.
-Adding another instance of {kw}`constructor` causes the first goal ({anchorTerm SubschemaNames}`HasCol peak "location" DBType.string`) to be addressed with {anchorName SubschemaNames}`HasCol.there`, because {anchorName peak}`peak`'s first column is not {anchorTerm SubschemaNames}`"location"`:
+{lit}`unsolved goals` から始まるエラーはタクティクが想定した式を完全に構築できなかったことを表します。Lean のタクティク言語では、_ゴール_（goal）はタクティクが裏で適切な式を構築することで満たすべき型を指します。この場合、{kw}`constructor` によって {anchorName SubschemaNames}`Subschema.cons` が適用と {anchorName Subschema}`cons` が期待する2つの引数を表す2つのゴールが発生します。もう1つ {kw}`constructor` のインスタンスを追加すると、最初のゴール（{anchorTerm SubschemaNames}`HasCol peak "location" DBType.string`）は {anchorName peak}`peak` の最初のカラムが {anchorTerm SubschemaNames}`"location"` ではないことから {anchorName SubschemaNames}`HasCol.there` で処理されます：
 ```anchor notDone2
 example : Subschema [⟨"location", .string⟩] peak := by
   constructor
@@ -378,13 +365,9 @@ def Subschema.addColumn :
   | .nil  => .nil
   | .cons col sub' => .cons (.there col) sub'.addColumn
 ```
-A subschema describes where to find each column from the smaller schema in the larger schema.
-{anchorName SubschemaAdd}`Subschema.addColumn` must translate these descriptions from the original larger schema into the extended larger schema.
-In the {anchorName Subschema}`nil` case, the smaller schema is {lit}`[]`, and {anchorName Subschema}`nil` is also evidence that {lit}`[]` is a subschema of {anchorTerm SubschemaAdd}`c :: bigger`.
-In the {anchorName Subschema}`cons` case, which describes how to place one column from {anchorName SubschemaAdd}`smaller` into {anchorName SubschemaAdd}`bigger`, the placement of the column needs to be adjusted with {anchorName HasCol}`there` to account for the new column {anchorName SubschemaAdd}`c`, and a recursive call adjusts the rest of the columns.
+副スキーマは小さい方のスキーマの各カラムが大きい方のどこにあるかを記述します。{anchorName SubschemaAdd}`Subschema.addColumn` はこれらの記述をもとの大きいスキーマから拡張されたスキーマへ変換しなければなりません。{anchorName Subschema}`nil` の場合、小さい方のスキーマは {lit}`[]` であり、また {anchorName Subschema}`nil` は {lit}`[]` が {anchorTerm SubschemaAdd}`c :: bigger` の副スキーマである根拠でもあります。{anchorName Subschema}`cons` 、つまり {anchorName SubschemaAdd}`smaller` のあるカラムを {anchorName SubschemaAdd}`bigger` に配置する方法を記述したケースの場合、そのカラムを配置するには新しいカラム {anchorName SubschemaAdd}`c` を考慮するために {anchorName HasCol}`there` でカラムの位置を調節する必要があります。そして再帰呼び出しで残りのカラムを調整します。
 
-Another way to think about {anchorName Subschema}`Subschema` is that it defines a _relation_ between two schemas—the existence of an expression  with type {anchorTerm misc}`Subschema smaller bigger` means that {anchorTerm misc}`(smaller, bigger)` is in the relation.
-This relation is reflexive, meaning that every schema is a subschema of itself:
+{anchorName Subschema}`Subschema` の別の考え方はこれが2つのスキーマの_関係_を定義しているというものです。つまり {anchorTerm misc}`Subschema smaller bigger` 型の式が存在するということは、{anchorTerm misc}`(smaller, bigger)` がその関係にあるということです。この関係は反射的であり、すべてのスキーマはそれ自身の副スキーマであることを意味します：
 
 ```anchor SubschemaSame
 def Subschema.reflexive : (s : Schema) → Subschema s s
@@ -490,13 +473,13 @@ tag := "typed-query-language"
 %%%
 
 クエリ言語は関係代数に基づいています。テーブルに加え、以下の演算子があります：
- 1. The union of two expressions that have the same schema combines the rows that result from two queries
- 2. The difference of two expressions that have the same schema removes rows found in the second result from the rows in the first result
- 3. Selection by some criterion filters the result of a query according to an expression
- 4. Projection into a subschema, removing columns from the result of a query
- 5. Cartesian product, combining every row from one query with every row from another
- 6. Renaming a column in the result of a query, which modifies its schema
- 7. Prefixing all columns in a query with a name
+ 1. 2つのクエリの結果を結合する2つの式の和
+ 2. 同じスキーマを持つ2つの式において、最初の結果から2番目の結果の行を削除する差
+ 3. 何らかの基準で式に従ってクエリの結果をフィルタリングする選択
+ 4. クエリの結果から列を削除する、サブスキーマへの射影
+ 5. 直積、あるクエリのすべての行と別のクエリのすべての行を結合します
+ 6. クエリの結果の列の名前を変更し、スキーマを変更すること
+ 7. クエリ内のすべての列にプレフィックスとして名前を付けること
 
 厳密には最後の演算子は必要ではありませんが、言語をより便利に使うことができます。
 
@@ -568,7 +551,7 @@ def Row.append (r1 : Row s1) (r2 : Row s2) : Row (s1 ++ s2) :=
   | _::_::_, (v, r') => (v, r'.append r2)
 ```
 
-{anchorName ListFlatMap}`List.flatMap`, found in the standard library, applies a function that itself returns a list to every entry in an input list, returning the result of appending the resulting lists in order:
+標準ライブラリにある {anchorName ListFlatMap}`List.flatMap` は入力リストの各要素に対してリストを返す関数を適用し、その結果のリストを順番に追加した結果を返します：
 
 ```anchor ListFlatMap
 def List.flatMap (f : α → List β) : (xs : List α) → List β
@@ -631,10 +614,7 @@ def Row.rename (c : HasCol s n t) (row : Row s) :
   | _::_::_, (v, r), .here => (v, r)
   | _::_::_, (v, r), .there next => addVal v (r.rename next)
 ```
-While this function changes the _type_ of its argument, the actual return value contains precisely the same data as the original argument.
-From a run-time perspective, {anchorName renameRow}`Row.rename` is nothing but a slow identity function.
-One difficulty in programming with indexed families is that when performance matters, this kind of operation can get in the way.
-It takes a very careful, often brittle, design to eliminate these kinds of “re-indexing” functions.
+この関数は引数の_型_を変更しますが、実際の戻り値には元の引数とまったく同じデータを含みます。実行時においては、{anchorName renameRow}`Row.rename` はただ遅いだけの恒等関数でしかありません。添字族を使用したプログラミングの難しさの1つは、パフォーマンスが重要な場合にこの種の操作が邪魔になることです。このような「再インデックス」関数を排除するには、とても注意深く、時に脆い設計が必要です。
 
 ## カラム名への接頭辞の付与
 %%%
@@ -675,10 +655,7 @@ def Query.exec : Query s → Table s
 
 ドット記法は {anchorName misc}`List.map` や {anchorName misc}`List.filter` 、{anchorName TableCartProd}`Table.cartesianProduct` などの {lit}`Table` と {lit}`List` の両方の名前空間で定義された関数を呼び出すクエリの結果で使用されます。これは {anchorName Table}`Table` が {kw}`abbrev` を使って定義されているためです。型クラス検索と同じように、ドット記法は {kw}`abbrev` で作成された定義を見抜くことができます。
 
-The implementation of {anchorName Query}`select` is also quite concise.
-After executing the query {anchorName selectCase}`q`, {anchorName misc}`List.filter` is used to remove the rows that do not satisfy the expression.
-{anchorName misc}`List.filter` expects a function from {anchorTerm Table}`Row s` to {anchorName misc}`Bool`, but {anchorName DBExprEval}`DBExpr.evaluate` has type {anchorTerm DBExprEvalType}`Row s → DBExpr s t → t.asType`.
-Because the type of the {anchorName Query}`select` constructor requires that the expression have type {anchorTerm Query}`DBExpr s .bool`, {anchorTerm DBExprEvalType}`t.asType` is actually {anchorName misc}`Bool` in this context.
+{anchorName Query}`select` の実装も非常に簡潔です。クエリ {anchorName selectCase}`q` を実行した後、{anchorName misc}`List.filter` を使用して式を満たさない行を除外します。{anchorName misc}`List.filter` には {anchorTerm Table}`Row s` から {anchorName misc}`Bool` への関数が期待されますが、{anchorName DBExprEval}`DBExpr.evaluate` の型は {anchorTerm DBExprEvalType}`Row s → DBExpr s t → t.asType` です。{anchorName Query}`select` コンストラクタの型は式が {anchorTerm Query}`DBExpr s .bool` 型であることを要求するため、{anchorTerm DBExprEvalType}`t.asType` はこのコンテキストでは {anchorName misc}`Bool` となります。
 
 標高が500mを超えるすべての山の高さを求めるクエリは次のように書くことができます：
 
@@ -745,7 +722,7 @@ waterfalls : Query (List.map (fun c => { name := "waterfall" ++ "." ++ c.name, c
 ⊢ HasCol (List.map (fun c => { name := "waterfall" ++ "." ++ c.name, contains := c.contains }) []) "location" ?m.31
 ```
 
-Similarly, forgetting to add prefixes to the names of the two tables results in an error on {kw}`by decide`, which should provide evidence that the schemas are in fact disjoint:
+同じように、2つのテーブルの名前に接頭辞をつけ忘れると、スキーマに同じフィールド名が無いことの根拠を提供すべきところの {kw}`by decide` でエラーになります：
 ```anchor QueryOops2
 open Query in
 def example2 :=
@@ -756,7 +733,7 @@ def example2 :=
     |>.project [⟨"mountain.name", .string⟩, ⟨"waterfall.name", .string⟩]
       (by repeat constructor)
 ```
-This error message is more helpful:
+このエラーメッセージはよりわかりやすいです：
 ```anchorError QueryOops2
 Tactic `decide` proved that the proposition
   disjoint (List.map Column.name peak) (List.map Column.name waterfall) = true
@@ -775,7 +752,7 @@ tag := "typed-query-exercises"
 tag := none
 %%%
 
-Define a structure to represent dates. Add it to the {anchorName DBExpr}`DBType` universe and update the rest of the code accordingly. Provide the extra {anchorName DBExpr}`DBExpr` constructors that seem to be necessary.
+日付を表す構造体を定義してください。それを {anchorName DBExpr}`DBType` ユニバースに追加し、それに合わせて残りの実装を更新してください。必要と思われる {anchorName DBExpr}`DBExpr` のコンストラクタも追加してください。
 
 ## nullable型
 %%%
@@ -795,7 +772,7 @@ abbrev NDBType.asType (t : NDBType) : Type :=
     t.underlying.asType
 ```
 
-Use this type in place of {anchorName DBExpr}`DBType` in {anchorName Schema}`Column` and {anchorName DBExpr}`DBExpr`, and look up SQL's rules for {lit}`NULL` and comparison operators to determine the types of {anchorName DBExpr}`DBExpr`'s constructors.
+この型を {anchorName Schema}`Column` と {anchorName DBExpr}`DBExpr` の中の {anchorName DBExpr}`DBType` と置き換え、{anchorName DBExpr}`DBExpr` のコンストラクタの型を決定するために {lit}`NULL` と比較演算子に関するSQLのルールを探索してください。
 
 ## タクティクの実験
 %%%
@@ -803,7 +780,7 @@ tag := none
 %%%
 
 
-What is the result of asking Lean to find values of the following types using {kw}`by repeat constructor`? Explain why each gives the result that it does.
+Lean に {kw}`by repeat constructor` を使って以下の型の値を求めるとどのような結果になるでしょうか？それぞれがなぜその結果になるのかを説明してください。
  * {anchorName Naturals}`Nat`
  * {anchorTerm misc}`List Nat`
  * {anchorTerm misc}`Vect Nat 4`

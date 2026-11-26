@@ -143,10 +143,10 @@ inductive NatParam (n : Nat) : Nat → Type u where
 
 
 これらの実験から何が結論付けられるでしょうか？パラメータと添字のルールは以下の通りです：
- 1. Parameters must be used identically in each constructor's type.
- 2. All parameters must come before all indices.
- 3. The universe level of the datatype being defined must be at least as large as the largest parameter, and strictly larger than the largest index.
- 4. Named arguments written before the colon are always parameters, while arguments after the colon are typically indices. Lean may determine that the usage of arguments after the colon makes them into parameters if they are used consistently in all constructors and don't come after any indices.
+ 1. パラメータは、各コンストラクタの型で同じように使われる必要があります。
+ 2. すべてのパラメータはすべての添字より前に来る必要があります。
+ 3. 定義されるデータ型の宇宙レベルは最も低くても最大のパラメータのものと同じ大きさでなければならず、最大の添字より大きくなければなりません。
+ 4. コロンの前に書かれた名前付きの引数は常にパラメータであり、コロンの後ろに書かれた引数は通常は添字です。コロンの後ろにある引数が一貫して使われ、かつ添字より後ろに来ないように使われている場合、Lean はそれらをパラメータに変更するよう判断できます。
 
 どれがパラメータであるかわからない場合は、Leanのコマンド {kw}`#print` を使ってデータ型の引き数のうちいくつがパラメータなのかをチェックすることができます。例えば、{anchorTerm printVect}`Vect` の場合、パラメータ数が1であることが示されます：
 ```anchor printVect

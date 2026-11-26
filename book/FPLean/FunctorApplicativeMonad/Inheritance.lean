@@ -60,8 +60,7 @@ def troll : Monster where
 ```anchorInfo MonsterMk
 Monster.mk (toMythicalCreature : MythicalCreature) (vulnerability : String) : Monster
 ```
-In addition to defining functions to extract the value of each new field, a function {anchorTerm MonsterToCreature}`Monster.toMythicalCreature` is defined with type {anchorTerm MonsterToCreature}`Monster → MythicalCreature`.
-This can be used to extract the underlying creature.
+各新しいフィールドの値を抽出する関数の定義に加えて、{anchorTerm MonsterToCreature}`Monster → MythicalCreature` 型の関数 {anchorTerm MonsterToCreature}`Monster.toMythicalCreature` が定義されています。これはベースになっている生き物を抽出するために使用できます。
 
 Leanにおける継承の階層の移動はオブジェクト指向言語におけるアップキャストとは異なります。アップキャスト演算子は派生クラスの値を親クラスのインスタンスとして扱いますが、値自体は中身も構造もそのままです。しかしLeanでは、継承階層を上がることで実際にその中に含まれる情報を削除します。このことを実際に見るために、{anchorTerm evalTrollCast}`troll.toMythicalCreature` の評価結果を考察してみましょう：
 ```anchor evalTrollCast
@@ -99,9 +98,7 @@ def troll : Monster := ⟨⟨true⟩, "sunlight"⟩
 ```
 
 
-Lean's dot notation is capable of taking inheritance into account.
-In other words, the existing {anchorName trollLargeNoDot}`MythicalCreature.large` can be used with a {anchorName Monster}`Monster`, and Lean automatically inserts the call to {anchorTerm MonsterToCreature}`Monster.toMythicalCreature` before the call to {anchorName trollLargeNoDot}`MythicalCreature.large`.
-However, this only occurs when using dot notation, and applying the field lookup function using normal function call syntax results in a type error:
+Lean のドット記法は継承を考慮にいれることを許容しています。言い換えると、既存の {anchorName trollLargeNoDot}`MythicalCreature.large` は {anchorName Monster}`Monster` で使用することができ、その際には Lean が自動的に {anchorName trollLargeNoDot}`MythicalCreature.large` の呼び出し前に {anchorTerm MonsterToCreature}`Monster.toMythicalCreature` の呼び出しを挿入します。しかしこれはドット記法を使った場合のみに発生し、通常の関数呼び出し構文を使用してフィールド検索関数を適用すると型エラーが発生します：
 ```anchor trollLargeNoDot
 #eval MythicalCreature.large troll
 ```
@@ -120,7 +117,7 @@ in the application
 ```anchor small
 def MythicalCreature.small (c : MythicalCreature) : Bool := !c.large
 ```
-Evaluating {anchorTerm smallTroll}`troll.small` yields {anchorTerm smallTroll}`false`, while attempting to evaluate {anchorTerm smallTrollWrong}`MythicalCreature.small troll` results in:
+{anchorTerm smallTroll}`troll.small` を評価すると {anchorTerm smallTroll}`false` が出力される一方で、{anchorTerm smallTrollWrong}`MythicalCreature.small troll` は評価しようとすると以下の結果になります：
 ```anchorError smallTrollWrong
 Application type mismatch: The argument
   troll
@@ -216,9 +213,9 @@ def nonsenseCreature : SizedCreature where
 ```
 子構造が親構造から逸脱してはならない場合、いくつかの手段があります：
 
- 1. Documenting the relationship, as is done for {anchorName SizedCreature}`BEq` and {anchorName MonstrousAssistantMore}`Hashable`
- 2. Defining a proposition that the fields are related appropriately, and designing the API to require evidence that the proposition is true where it matters
- 3. Not using inheritance at all
+ 1. 関係性を文書化すること、これは {anchorName SizedCreature}`BEq` と {anchorName MonstrousAssistantMore}`Hashable` で行われているような感じです
+ 2. それらのフィールドが適切に関係していることを示す命題を定義し、APIをその命題が真であるという根拠を重要な部分として要求するように設計すること
+ 3. 継承を全く用いない
 
 2番目の選択肢は以下のような感じです：
 
@@ -226,8 +223,7 @@ def nonsenseCreature : SizedCreature where
 abbrev SizesMatch (sc : SizedCreature) : Prop :=
   sc.large = (sc.size == Size.large)
 ```
-Note that a single equality sign is used to indicate the equality _proposition_, while a double equality sign is used to indicate a function that checks equality and returns a {anchorName MythicalCreature}`Bool`.
-{anchorName sizesMatch}`SizesMatch` is defined as an {kw}`abbrev` because it should automatically be unfolded in proofs, so that {tactic}`decide` can see the equality that should be proven.
+ここで等号1つは_命題の_同値を示すために使用され、等号2つは同値をチェックしてから {anchorName MythicalCreature}`Bool` を返す関数を示すために使用されることに注意してください。{anchorName sizesMatch}`SizesMatch` は {kw}`abbrev` として定義されていますが、これは証明の際に自動的に展開され、{tactic}`decide` で証明したい同値を示すことができるようにするためです。
 
 _ハルダー_は中くらいの大きさの神話上の生き物です。もっと言うと人間と同じ大きさの生き物です。{anchorName huldresize}`huldre` の2つの大きさについてのフィールドは互いに一致します：
 

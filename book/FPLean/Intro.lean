@@ -17,11 +17,7 @@ number := false
 file := "Introduction"
 %%%
 
-Lean is an interactive theorem prover based on dependent type theory.
-Originally developed at Microsoft Research, development now takes place at the [Lean FRO](https://lean-fro.org).
-Dependent type theory unites the worlds of programs and proofs; thus, Lean is also a programming language.
-Lean takes its dual nature seriously, and it is designed to be suitable for use as a general-purpose programming language—Lean is even implemented in itself.
-This book is about writing programs in Lean.
+Lean は_依存型理論_（dependent type theory）に基づく対話型証明支援系です。もともとは Microsoft Research で開発されましたが、現在は [Lean FRO](https://lean-fro.org) で開発が進められています。依存型理論はプログラムと証明の世界を結びつけます：したがって、Lean はプログラミング言語でもあります。Lean はその両面を重視していて、汎用プログラミング言語として使用できるように設計されています。ーー Lean はそれ自身で実装されています。本書は、Lean でプログラムを書くことをテーマにしています。
 
 プログラミング言語として見た場合、Lean は依存型を持つ正格（strict）な純粋関数型言語です。Lean でのプログラミングを学ぶには、これらの特徴がそれぞれプログラムの書き方に与える影響と、関数型プログラマのように考える方法を学ぶ必要があります。_正格性_（strictness）は、Lean における関数呼び出しが、ほとんどの言語と同様に機能することを意味します：つまり、関数本体の実行が始まる前に、引数が完全に計算されます。_純粋性_（purity）は、副作用を起こしうることがプログラムの型に明記されていない限り、Lean のプログラムがメモリ内で場所を変更したり、電子メールを送信したり、ファイルを削除したりといった副作用を起こしえないことを意味します。Lean は_関数型_言語であり、これは他の値と同様に関数が第一級の値であることと、プログラムの実行モデルが数式の評価から着想を得ていることを意味します。_依存型_（dependent types）は Lean の最も珍しい特徴であり、型すらも言語の第一級の部分にすることで、型がプログラムを含むことと、プログラムが型を計算することを可能にします。
 
@@ -104,47 +100,47 @@ number := false
 htmlSplit := .never
 %%%
 
-## October, 2025
+## 2025年10月
 %%%
 tag := none
 %%%
 
-The book has been updated to the latest stable Lean release (version 4.23.0), and now describes functional induction and the {tactic}`grind` tactic.
+本書を Lean の最新の安定版リリース（バージョン4.23.0）に合わせて更新しました。新たに_関数帰納法_（functional induction）と {tactic}`grind` タクティクについて解説しています。
 
-## August, 2025
+## 2025年8月
 %%%
 tag := none
 %%%
 
-This is a maintenance release to resolve an issue with copy-pasting code from the book.
+本書からコードをコピーペーストする際の問題を解消するためのメンテナンスリリースです。
 
-## July, 2025
+## 2025年7月
 %%%
 tag := none
 %%%
 
-The book has been updated for version 4.21 of Lean.
+本書を Lean のバージョン4.21に合わせて更新しました。
 
-## June, 2025
+## 2025年6月
 %%%
 tag := none
 %%%
 
-The book has been reformatted with Verso.
+本書は Verso で再フォーマットされました。
 
-## April, 2025
+## 2025年4月
 %%%
 tag := none
 %%%
 
-The book has been extensively updated and now describes Lean version 4.18.
+本書を大幅に更新し、現在は Lean バージョン4.18について解説しています。
 
-## January, 2024
+## 2024年1月
 %%%
 tag := none
 %%%
 
-This is a minor bugfix release that fixes a regression in an example program.
+サンプルプログラムのリグレッションを修正する小規模なバグ修正リリースです。
 
 ## 2023年10月
 %%%
@@ -230,12 +226,7 @@ tag := none
 tag := "about-the-author"
 %%%
 
-David Thrane Christiansen has been using functional languages for twenty years, and dependent types for ten.
-Together with Daniel P. Friedman, he wrote [_The Little Typer_](https://thelittletyper.com/), an introduction to the key ideas of dependent type theory.
-He has a Ph.D. from the IT University of Copenhagen.
-During his studies, he was a major contributor to the first version of the Idris language.
-Since leaving academia, he has worked as a software developer at Galois in Portland, Oregon and Deon Digital in Copenhagen, Denmark, and he was the Executive Director of the Haskell Foundation.
-At the time of writing, he is employed at the [Lean Focused Research Organization](https://lean-fro.org) working full-time on Lean.
+David Thrane Christiansen は、関数型言語を20年間、依存型を10年間使い続けています。Daniel P. Friedman との共著で、依存型理論の重要な考え方を解説する入門書[『The Little Typer』](https://thelittletyper.com/)を執筆しました。コペンハーゲン IT 大学で博士号を取得しています。在学中は、Idris 言語の初期バージョンに大きく貢献しました。学界を離れた後は、オレゴン州ポートランドの Galois やデンマーク・コペンハーゲンの Deon Digital でソフトウェア開発者として働き、Haskell Foundation の Executive Director も務めました。本書の執筆時点では、[Lean Focused Research Organization](https://lean-fro.org) に所属し、フルタイムで Lean に取り組んでいます。
 
 # ライセンス
 %%%
@@ -244,6 +235,4 @@ tag := "license"
 
 {creativeCommons}
 
-The original version of the book was written by David Thrane Christiansen on contract to Microsoft Corporation, who generously released it under a Creative Commons Attribution 4.0 International License.
-The current version has been modified by the author from the original version to account for changes in newer versions of Lean.
-A detailed account of the changes can be found in the book's [source code repository](https://github.com/leanprover/fp-lean/).
+本書の元のバージョンは、Microsoft Corporation との契約により David Thrane Christiansen が執筆しました。同社の厚意により、Creative Commons Attribution 4.0 International License のもとで公開されました。現在のバージョンは、Lean の新しいバージョンでの変更に対応するため、著者によって元のバージョンから改変されています。変更の詳細は、本書の[ソースコードリポジトリ](https://github.com/leanprover/fp-lean/)で確認できます。

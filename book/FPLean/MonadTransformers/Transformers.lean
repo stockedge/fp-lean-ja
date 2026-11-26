@@ -16,13 +16,11 @@ file := "A-Monad-Construction-Kit"
 %%%
 
 {anchorName m}`ReaderT` だけが便利なモナド変換子ではありません。本節では、さらに多くの変換子について説明します。各モナド変換子は以下のように構成されています：
- 1. A definition or datatype {anchorName general}`T` that takes a monad as an argument.
-    It should have a type like {anchorTerm general}`(Type u → Type v) → Type u → Type v`, though it may accept additional arguments prior to the monad.
- 2. A {anchorName general}`Monad` instance for {anchorTerm general}`T m` that relies on an instance of {anchorTerm general}`Monad m`. This enables the transformed monad to be used as a monad.
- 3. A {anchorName general}`MonadLift` instance that translates actions of type {anchorTerm general}`m α` into actions of type {anchorTerm general}`T m α`, for arbitrary monads {anchorName general}`m`. This enables actions from the underlying monad to be used in the transformed monad.
+ 1. モナドを引数に取る定義もしくはデータ型 {anchorName general}`T` 。これは {anchorTerm general}`(Type u → Type v) → Type u → Type v` のような型を持ちますが、モナドの前に別で引数を受け取ることもできます。
+ 2. {anchorTerm general}`Monad m` のインスタンスに依存した {anchorTerm general}`T m` の {anchorName general}`Monad` インスタンス。これにより変換されたモナドをモナドとして使うことができます。
+ 3. 任意のモナド {anchorName general}`m` に対して {anchorTerm general}`m α` 型のアクションを {anchorTerm general}`T m α` 型のアクションに変換する {anchorName general}`MonadLift` インスタンス。これにより、変換後のモナドでベースとなったモナドのアクションを使用できるようになります。
 
-Furthermore, the {anchorName general}`Monad` instance for the transformer should obey the contract for {anchorName general}`Monad`, at least if the underlying {anchorName general}`Monad` instance does.
-In addition, {anchorTerm general}`monadLift (pure x : m α)` should be equivalent to {anchorTerm general}`pure x` in the transformed monad, and {anchorName general}`monadLift` should distribute over {anchorName MonadStateT}`bind` so that {anchorTerm general}`monadLift (x >>= f : m α)` is the same as {anchorTerm general}`(monadLift x : m α) >>= fun y => monadLift (f y)`.
+さらに、ベースとなった {anchorName general}`Monad` インスタンスがモナドの約定に従うのであれば、変換子の {anchorName general}`Monad` インスタンスは {anchorName general}`Monad` の約定に従わなければなりません。加えて、{anchorTerm general}`monadLift (pure x : m α)` は変換後のモナドでは {anchorTerm general}`pure x` と等価になるべき、また {anchorName general}`monadLift` は {anchorTerm general}`monadLift (x >>= f : m α)` が {anchorTerm general}`(monadLift x : m α) >>= fun y => monadLift (f y)` と同じになるように {anchorName MonadStateT}`bind` に対して分配されるべきです。
 
 多くのモナド変換子はさらに {anchorName m}`MonadReader` というスタイルでモナドで利用可能な実際の作用を記述する型クラスを定義しています。これによりコードが柔軟さを増します：インタフェースにのみ依存するプログラムを書くことができるようになり、ベースのモナドに対して特定の変換子によって実装されることが要求されません。型クラスはプログラムが要求を表現するための方法であり、モナド変換子はこれらの要求を満たすための便利なツールです。
 
@@ -77,7 +75,7 @@ def interact : IO Unit := do
     IO.println s!"Hello {name}, whose favorite beetle is {beetle}."
 ```
 
-## The Monad Instance
+## モナドインスタンス
 %%%
 tag := "OptionT-monad-instance"
 %%%
@@ -120,9 +118,7 @@ instance [Monad m] : Monad (OptionT m) where
 structure OptionT (m : Type u → Type v) (α : Type u) : Type v where
   run : m (Option α)
 ```
-This would solve the problem, because the constructor {anchorName OptionTStructuredefs}`OptionT.mk` and the field accessor {anchorName OptionTStructuredefs}`OptionT.run` would guide type class inference to the correct instances.
-The downside to doing this is that the resulting code is more complicated, and these structures can make it more difficult to read proofs.
-The best of both worlds can be achieved by defining functions that serve the same role as the constructor {anchorName OptionTStructuredefs}`OptionT.mk` and the field {anchorName OptionTStructuredefs}`OptionT.run`, but that work with the direct definition:
+これにより、コンストラクタ {anchorName OptionTStructuredefs}`OptionT.mk` とフィールドアクセサ {anchorName OptionTStructuredefs}`OptionT.run` が型クラス推論を正しいインスタンスに導くため問題は解決します。この解決策の欠点は、結果としてコードがより複雑になり、これらの構造体によって証明が読みにくくなる場合があることです。両方の長所を生かすには、コンストラクタ {anchorName OptionTStructuredefs}`OptionT.mk` とフィールド {anchorName OptionTStructuredefs}`OptionT.run` と同じ役割を果たしつつ、しかし直接の定義で動くような関数を定義することです：
 
 ```anchor FakeStructOptionT
 def OptionT.mk (x : m (Option α)) : OptionT m α := x
@@ -141,9 +137,7 @@ instance [Monad m] : Monad (OptionT m) where
 ```
 ここで、{anchorName FakeStructOptionT}`OptionT.mk` を使うことによって、その引数が {anchorName MonadOptionTFakeStruct}`m` のインタフェースを使用するコードと見做されるべきことが示され、これによってLeanは正しい {anchorName MonadOptionTFakeStruct}`Monad` インスタンスを選択することができます。
 
-After defining the monad instance, it's a good idea to check that the monad contract is satisfied.
-The first step is to show that {anchorTerm OptionTFirstLaw}`bind (pure v) f` is the same as {anchorTerm OptionTFirstLaw}`f v`.
-Here's the steps:
+モナドインスタンスを定義した後、モナドの約定が満たされていることをチェックするのは良い考えです。最初のステップは {anchorTerm OptionTFirstLaw}`bind (pure v) f` が {anchorTerm OptionTFirstLaw}`f v` と同じであることを示すことです。以下がその手順です：
 
 ```anchorEqSteps OptionTFirstLaw
 bind (pure v) f
@@ -196,8 +190,7 @@ OptionT.mk do
     | none => pure none
     | some v => pure (some v)
 ```
-In this pattern match, the result of both cases is the same as the pattern being matched, just with {anchorName OptionTSecondLaw}`pure` around it.
-In other words, it is equivalent to {anchorTerm OptionTSecondLaw}`w >>= fun y => pure y`, which is an instance of {anchorName OptionTFirstLaw}`m`'s second monad rule.
+このパターンマッチでは、どちらのケースでも、{anchorName OptionTSecondLaw}`pure` が付くだけでマッチされたパターンと同じ結果になります。つまり、これは {anchorTerm OptionTSecondLaw}`w >>= fun y => pure y` と等価であり、{anchorName OptionTFirstLaw}`m` の2番目のモナドルールのインスタンスです。
 
 最後のルールは {anchorTerm OptionTThirdLaw}`bind (bind v f) g` が {anchorTerm OptionTThirdLaw}`bind v (fun x => bind (f x) g)` と同じというものです。これも {anchorName OptionTThirdLaw}`bind` と {anchorName OptionTSecondLaw}`pure` の定義を展開し、ベースのモナド {anchorName OptionTFirstLaw}`m` に委譲することで同じようにチェックすることができます。
 
@@ -237,15 +230,13 @@ instance [Monad m] : MonadLift m (OptionT m) where
 tag := "exceptions"
 %%%
 
-The monad transformer version of {anchorName ExceptT}`Except` is very similar to the monad transformer version of {anchorName m}`Option`.
-Adding exceptions of type {anchorName ExceptT}`ε` to some monadic action of type {anchorTerm ExceptT}`m`{lit}` `{anchorTerm ExceptT}`α` can be accomplished by adding exceptions to {anchorName MonadExcept}`α`, yielding type {anchorTerm ExceptT}`m (Except ε α)`:
+モナド変換子版の {anchorName ExceptT}`Except` は同じくモナド変換子版の {anchorName m}`Option` にとてもよく似ています。型 {anchorTerm ExceptT}`m`{lit}` `{anchorTerm ExceptT}`α` の何かしらのモナドのアクションに型 {anchorName ExceptT}`ε` の例外を追加するには {anchorName MonadExcept}`α` に例外を追加して {anchorTerm ExceptT}`m (Except ε α)` 型を生成することでできます：
 
 ```anchor ExceptT
 def ExceptT (ε : Type u) (m : Type u → Type v) (α : Type u) : Type v :=
   m (Except ε α)
 ```
-{anchorName OptionTdef}`OptionT` provides {anchorName FakeStructOptionT}`OptionT.mk` and {anchorName FakeStructOptionT}`OptionT.run` functions to guide the type checker towards the correct {anchorName MonadOptionTFakeStruct}`Monad` instances.
-This trick is also useful for {anchorName ExceptTFakeStruct}`ExceptT`:
+{anchorName OptionTdef}`OptionT` では {anchorName FakeStructOptionT}`OptionT.mk` と {anchorName FakeStructOptionT}`OptionT.run` 関数を使って型チェッカに正しい {anchorName MonadOptionTFakeStruct}`Monad` インスタンスを導いていました。この技法は {anchorName ExceptTFakeStruct}`ExceptT` でも有効です：
 
 ```anchor ExceptTFakeStruct
   def ExceptT.mk {ε α : Type u} (x : m (Except ε α)) : ExceptT ε m α := x
@@ -264,10 +255,7 @@ instance {ε : Type u} {m : Type u → Type v} [Monad m] :
     | .ok x => next x
 ```
 
-The type signatures of {anchorName ExceptTFakeStruct}`ExceptT.mk` and {anchorName ExceptTFakeStruct}`ExceptT.run` contain a subtle detail: they annotate the universe levels of {anchorName ExceptTFakeStruct}`α` and {anchorName ExceptTFakeStruct}`ε` explicitly.
-If they are not explicitly annotated, then Lean generates a more general type signature in which they have distinct polymorphic universe variables.
-However, the definition of {anchorName ExceptTFakeStruct}`ExceptT` expects them to be in the same universe, because they can both be provided as arguments to {anchorName ExceptTFakeStruct}`m`.
-This can lead to a problem in the {anchorName MonadStateT}`Monad` instance where the universe level solver fails to find a working solution:
+{anchorName ExceptTFakeStruct}`ExceptT.mk` と {anchorName ExceptTFakeStruct}`ExceptT.run` の型注釈にはひっそりとですが細かい指定があります：{anchorName ExceptTFakeStruct}`α` と {anchorName ExceptTFakeStruct}`ε` の宇宙レベルが明示的にアノテーションされています。もしこれらが明示的にアノテーションされていない場合、Lean はそれらに異なる多相宇宙変数を割り当てたより一般的な型注釈を生成します。しかし、{anchorName ExceptTFakeStruct}`ExceptT` の定義ではどちらも {anchorName ExceptTFakeStruct}`m` の引数に指定できるため、同じ宇宙であることが期待されます。これにより {anchorName MonadStateT}`Monad` インスタンスにて、宇宙レベルの解決に失敗してしまう事態を引き起こす可能性があります：
 
 ```anchor ExceptTNoUnis
 def ExceptT.mk (x : m (Except ε α)) : ExceptT ε m α := x
@@ -363,8 +351,7 @@ def divFrontend [Monad m] [MonadExcept Err m] (n k : String) : m String :=
     | .notANumber s => pure s!"Not a number: \"{s}\""
 ```
 
-In addition to {anchorName m}`Except` and {anchorName ExceptT}`ExceptT`, there are useful {anchorName MonadExcept}`MonadExcept` instances for other types that may not seem like exceptions at first glance.
-For example, failure due to {anchorName m}`Option` can be seen as throwing an exception that contains no data whatsoever, so there is an instance of {anchorTerm OptionExcept}`MonadExcept Unit Option` that allows {kw}`try`{lit}` ...`{kw}`catch`{lit}` ...` syntax to be used with {anchorName m}`Option`.
+{anchorName m}`Except` と {anchorName ExceptT}`ExceptT` に加えて、 {anchorName MonadExcept}`MonadExcept` のインスタンスには一見すると例外とは思えないような型に対しての便利なインスタンスが存在します。例えば、{anchorName m}`Option` による失敗は何のデータも含まない例外を投げていると見ることができるため、{anchorName m}`Option` と一緒に {kw}`try`{lit}` ...`{kw}`catch`{lit}` ...` 構文を使うための {anchorTerm OptionExcept}`MonadExcept Unit Option` インスタンスが存在します。
 
 # 状態
 %%%
@@ -477,24 +464,15 @@ tag := "of-and-the"
 
 このような場合のために、追加の情報を出力パラメータとしない追加の型クラスがあります。これらの型クラスでは名前に {lit}`Of` という単語を使っています。例えば、{anchorName getTheType}`MonadStateOf` は {anchorName MonadState}`MonadState` に似ていますが、{anchorName MonadState}`outParam` 修飾子を持ちません：
 
-Instead of an {anchorName MonadState}`outParam`, these classes use a {anchorName various}`semiOutParam` for their respective state, environment, or exception types.
-Like an {anchorName MonadState}`outParam`, a {anchorName various}`semiOutParam` is not required be known before Lean begins the process of searching for an instance.
-However, there is an important difference: {anchorName MonadState}`outParam`s are ignored during the search for an instance, and as a result they are truly outputs.
-If an {anchorName MonadState}`outParam` is known prior to the search, then Lean merely checks that the result of the search is the same as what was known.
-On the other hand, a {anchorName various}`semiOutParam` that is known prior to the start of the search can be used to narrow down candidates, just like an input parameter.
+これらのクラスでは、それぞれの状態、環境、または例外の型に、{anchorName MonadState}`outParam` の代わりに {anchorName various}`semiOutParam` を使います。{anchorName MonadState}`outParam` と同様、{anchorName various}`semiOutParam` は、Lean がインスタンスの検索を始める前に判明している必要はありません。ただし、重要な違いがあります。インスタンスの検索中に {anchorName MonadState}`outParam` は無視されるため、結果として純粋な出力となります。検索の前に {anchorName MonadState}`outParam` が判明している場合、Lean は検索結果がそれと同じかを確認するだけです。一方、検索開始前に判明している {anchorName various}`semiOutParam` は、入力パラメータと同じように候補の絞り込みに使えます。
 
-When a state monad's state type is an {anchorName MonadState}`outParam`, then each monad can have at most one type of state.
-This is convenient, because it improves type inference: the state type can be inferred in more circumstances.
-This is also inconvenient, because a monad built from multiple uses of {anchorName countLetters}`StateT` cannot provide a useful {anchorName modify}`MonadState` instance.
-Using {anchorName modifyTheType}`MonadStateOf`, however, causes Lean to take the state type into account when it is available to select which instance to use, so one monad may provide multiple types of state.
-The downside of this is that the resulting instance may not be the one that was intended when the state type has not been specified explicitly enough, which can lead to confusing error messages.
+状態モナドの状態の型が {anchorName MonadState}`outParam` のとき、各モナドが持てる状態の型は最大1つになります。これは便利です。型推論が向上し、より多くの状況で状態の型を推論できるためです。一方で不便な点もあります。{anchorName countLetters}`StateT` を複数回使って構築したモナドでは、有用な {anchorName modify}`MonadState` インスタンスを提供できないためです。しかし {anchorName modifyTheType}`MonadStateOf` を使うと、状態の型が利用可能なとき、Lean がそれを考慮して使うインスタンスを選びます。そのため、1つのモナドが複数の状態の型を提供できます。この欠点は、状態の型を十分に明示しない場合、意図しないインスタンスが選ばれる可能性があることです。その結果、わかりにくいエラーメッセージが出ることがあります。
 
-Similarly, there are versions of the type class methods that accept the type of the extra information as an _explicit_, rather than implicit, argument.
-For {anchorName modifyTheType}`MonadStateOf`, there are {anchorTerm getTheType}`getThe` with type
+同じように、追加情報の型を暗黙の引数ではなく 明示的に 受け取る型クラスのメソッドがあります。{anchorName modifyTheType}`MonadStateOf` の場合、{anchorTerm getTheType}`getThe` があり、型は次のようになります：
 ```anchorTerm getTheType
 (σ : Type u) → {m : Type u → Type v} → [MonadStateOf σ m] → m σ
 ```
-and {anchorTerm modifyTheType}`modifyThe` with type
+また {anchorTerm modifyTheType}`modifyThe` は以下の型になります。
 ```anchorTerm modifyTheType
 (σ : Type u) → {m : Type u → Type v} → [MonadStateOf σ m] → (σ → σ) → m PUnit
 ```

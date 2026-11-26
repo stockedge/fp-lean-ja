@@ -28,16 +28,14 @@ file := "Standard-Classes"
 tag := "arithmetic-classes"
 %%%
 
-Most arithmetic operators are available in a heterogeneous form, where the arguments may have different type and an output parameter decides the type of the resulting expression.
-For each heterogeneous operator, there is a corresponding homogeneous version that can be found by removing the letter {lit}`h`, so that {moduleName}`HAdd.hAdd` becomes {moduleName}`Add.add`.
-The following arithmetic operators are overloaded:
+ほとんどの算術演算子は異なる型上の演算子として利用可能で、引数の型が異なる場合があり、また出力パラメータがその演算結果の型を決定します。各異なる型上の演算子それぞれに、型クラスとメソッドから {lit}`h` を取り除いた同じ型上の演算子が存在します。例えば {moduleName}`HAdd.hAdd` に対応するものとして、{moduleName}`Add.add` が定義されています。以下の算術演算子がオーバーロードされています：
 
 :::table +header
 
 *
- -  Expression
- -  Desugaring
- -  Class Name
+ -  式
+ -  脱糖
+ -  型クラス名
 *
  -  {anchorTerm plusDesugar}`x + y`
  -  {anchorTerm plusDesugar}`HAdd.hAdd x y`
@@ -75,16 +73,13 @@ The following arithmetic operators are overloaded:
 tag := "bitwise-classes"
 %%%
 
-Lean contains a number of standard bitwise operators that are overloaded using type classes.
-There are instances for fixed-width types such as {anchorTerm UInt8}`UInt8`, {anchorTerm UInt16}`UInt16`, {anchorTerm UInt32}`UInt32`, {anchorTerm UInt64}`UInt64`, and {anchorTerm USize}`USize`.
-The latter is the size of words on the current platform, typically 32 or 64 bits.
-The following bitwise operators are overloaded:
+Lean には型クラスを使用してオーバーロードされる標準のビット演算子がたくさんあります。例えば固定幅の型に対するインスタンスとして、{anchorTerm UInt8}`UInt8` や {anchorTerm UInt16}`UInt16` 、{anchorTerm UInt32}`UInt32` 、{anchorTerm UInt64}`UInt64` 、{anchorTerm USize}`USize` などがあります。最後のものは実行環境の1文字に対応するサイズで、通常は32ビットか64ビットです。以下のビット演算子がオーバーロードされています：
 
 :::table +header
 *
- -  Expression
- -  Desugaring
- -  Class Name
+ -  式
+ -  脱糖
+ -  型クラス名
 
 *
  -  {anchorTerm bAndDesugar}`x &&& y`
@@ -113,7 +108,7 @@ The following bitwise operators are overloaded:
 
 :::
 
-Because the names {anchorName chapterIntro}`And` and {anchorName chapterIntro}`Or` are already taken as the names of logical connectives, the homogeneous versions of {anchorName chapterIntro}`HAnd` and {anchorName chapterIntro}`HOr` are called {anchorName moreOps}`AndOp` and {anchorName moreOps}`OrOp` rather than {anchorName chapterIntro}`And` and {anchorName chapterIntro}`Or`.
+同じ型上の演算子について、{anchorName chapterIntro}`And` と {anchorName chapterIntro}`Or` という名前は論理結合子としてもうすでに取られてしまっています。そのため、同じ型上の演算子バージョンの {anchorName chapterIntro}`HAnd` と {anchorName chapterIntro}`HOr` は、{anchorName chapterIntro}`And` と {anchorName chapterIntro}`Or` ではなくそれぞれ {anchorName moreOps}`AndOp` と {anchorName moreOps}`OrOp` と名付けられています。
 
 # 同値と順序
 %%%
@@ -121,29 +116,19 @@ tag := "equality-and-ordering"
 %%%
 
 2つの値の同値性を評価するには、通常 {moduleName}`BEq` クラスを使用します。これは「Boolan equality」の省略形です。Leanは定理証明器として使用されるため、Leanには2種類の同値演算子が存在します：
- * {deftech}_Boolean equality_ is the same kind of equality that is found in other programming languages. It is a function that takes two values and returns a {anchorName CoeBoolProp}`Bool`. Boolean equality is written with two equals signs, just as in Python and C#. Because Lean is a pure functional language, there's no separate notions of reference vs value equality—pointers cannot be observed directly.
- * {deftech}_Propositional equality_ is the mathematical statement that two things are equal. Propositional equality is not a function; rather, it is a mathematical statement that admits proof. It is written with a single equals sign. A statement of propositional equality is like a type that classifies evidence of this equality.
+ * {deftech}_真偽値の同値_（Boolean equality）は他のプログラミング言語にも存在する等号と同じです。これは2つの値を取り、{anchorName CoeBoolProp}`Bool` 値を返す関数です。Python やC#と同じように、真偽値の同値は等号を2つ用いて書かれます。Lean は純粋な関数型言語であるため、参照の同値と値の同値という個別の概念はありません。ポインタの中身は直接見ることができません。
+ * {deftech}_命題の同値_（Propositional equality）は2つのものが等しいということの数学的な文です。命題の同値は関数ではありません；むしろ証明可能な数学的な文です。これは等号を1つ使って記述されます。命題の同値の文は、この等式の根拠を分類する型のようなものです。
 
-Both notions of equality are important, and used for different purposes.
-Boolean equality is useful in programs, when a decision needs to be made about whether two values are equal.
-For example, {anchorTerm boolEqTrue}`"Octopus" ==  "Cuttlefish"` evaluates to {anchorTerm boolEqTrue}`false`, and {anchorTerm boolEqFalse}`"Octopodes" ==  "Octo".append "podes"` evaluates to {anchorTerm boolEqFalse}`true`.
-Some values, such as functions, cannot be checked for equality.
-For example, {anchorTerm functionEq}`(fun (x : Nat) => 1 + x) == (Nat.succ ·)` yields the error:
+これらの等号の概念はどちらも重要であり、それぞれ異なる目的で用いられます。ある判断が2つの値が等しいかどうかということから構成される必要がある場合、そのプログラムでは真偽値の同値が有効です。例えば、{anchorTerm boolEqTrue}`"Octopus" ==  "Cuttlefish"` は {anchorTerm boolEqTrue}`false` と評価され、{anchorTerm boolEqFalse}`"Octopodes" ==  "Octo".append "podes"` は {anchorTerm boolEqFalse}`true` と評価されます。一方で関数のようないくつかの値については等しいかどうかのチェックができません。例えば {anchorTerm functionEq}`(fun (x : Nat) => 1 + x) == (Nat.succ ·)` は以下のエラーを出力します：
 ```anchorError functionEq
 failed to synthesize instance of type class
   BEq (Nat → Nat)
 
 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 ```
-As this message indicates, {lit}`==` is overloaded using a type class.
-The expression {anchorTerm beqDesugar}`x == y` is actually shorthand for {anchorTerm beqDesugar}`BEq.beq x y`.
+このメッセージが示している通り、{lit}`==` は型クラスによるオーバーロードされた演算子です。そのため、式 {anchorTerm beqDesugar}`x == y` は実際には {anchorTerm beqDesugar}`BEq.beq x y` の省略形です。
 
-Propositional equality is a mathematical statement rather than an invocation of a program.
-Because propositions are like types that describe evidence for some statement, propositional equality has more in common with types like {anchorName readFile}`String` and {anchorTerm moreOps}`Nat → List Int` than it does with Boolean equality.
-This means that it can't automatically be checked.
-However, the equality of any two expressions can be stated in Lean, so long as they have the same type.
-The statement {anchorTerm functionEqProp}`(fun (x : Nat) => 1 + x) = (Nat.succ ·)` is a perfectly reasonable statement.
-From the perspective of mathematics, two functions are equal if they map equal inputs to equal outputs, so this statement is even true, though it requires a one-line proof to convince Lean of this fact.
+命題の同値はプログラムの呼び出しではなく、数学的な文です。命題はある文の根拠を記述する型のようなものであるため、真偽値の同値よりも {anchorName readFile}`String` や {anchorTerm moreOps}`Nat → List Int` などのような型との共通点が多いです。このため、この同値は自動的にチェックすることができません。しかし、2つの式の同値性は、その2つが同じ型である限り Lean で記述することはできます。したがって {anchorTerm functionEqProp}`(fun (x : Nat) => 1 + x) = (Nat.succ ·)` は文として完全に妥当に成立しています。数学の観点において、2つの関数が同値であるとは同じ入力から同じ出力に写す場合のことであるため、先ほどの文は真となります。にもかかわらずこの事実を Lean に納得させるためには1行の証明が必要になります。
 
 一般的に、Leanを定理証明器ではなくプログラミング言語として用いる場合には命題よりも真偽値の関数に頼るほうが非常に容易です。しかし、{moduleName}`Bool` のコンストラクタに {moduleName}`true` と {moduleName}`false` という名前が付けられているため、この違いは時として曖昧です。またいくつかの命題はブール関数と同じようにチェックすることができ、これを_決定可能_（decidable）と呼びます。命題が真か偽かをチェックする関数は_決定手続き_（decision procedure）と呼ばれ、命題の真偽の_根拠_を返します。決定可能な命題の例としては、自然数か文字列の等式と不等式、そしてそれ自体が決定可能な命題同士を「かつ」と「または」で組み合わせたものなどがあります。
 
@@ -155,15 +140,10 @@ Leanでは、{kw}`if` は決定可能な命題と組み合わせることがで�
 ```anchorInfo twoLessFour
 2 < 4 : Prop
 ```
-Nonetheless, it is perfectly acceptable to write it as the condition in an {kw}`if`.
-For example, {anchorTerm ifProp}`if 2 < 4 then 1 else 2` has type {moduleName}`Nat` and evaluates to {anchorTerm ifProp}`1`.
+このように命題であるにもかかわらず、{kw}`if` の条件として用いても全く問題ありません。例えば、{anchorTerm ifProp}`if 2 < 4 then 1 else 2` は {moduleName}`Nat` 型を持ち、{anchorTerm ifProp}`1` と評価されます。
 :::
 
-Not all propositions are decidable.
-If they were, then computers would be able to prove any true proposition just by running the decision procedure, and mathematicians would be out of a job.
-More specifically, decidable propositions have an instance of the {anchorName DecLTLEPos}`Decidable` type class, which contains the decision procedure.
-Trying to use a proposition that isn't decidable as if it were a {anchorName CoeBoolProp}`Bool` results in a failure to find the {anchorName DecLTLEPos}`Decidable` instance.
-For example, {anchorTerm funEqDec}`if (fun (x : Nat) => 1 + x) = (Nat.succ ·) then "yes" else "no"` results in:
+すべての命題が決定可能ではありません。仮にそうだとすると、コンピュータは決定手続きを実行するだけでどんな真である命題でも証明できることとなり、数学者は失業してしまうでしょう。より具体的に言うと、決定可能な命題は決定手続きを含む {anchorName DecLTLEPos}`Decidable` 型クラスのインスタンスを持っています。決定可能でない命題を {anchorName CoeBoolProp}`Bool` のように使おうとすると、{anchorName DecLTLEPos}`Decidable` のインスタンスの検索に失敗してしまいます。例えば、{anchorTerm funEqDec}`if (fun (x : Nat) => 1 + x) = (Nat.succ ·) then "yes" else "no"` の結果は次のようになります：
 ```anchorError funEqDec
 failed to synthesize instance of type class
   Decidable ((fun x => 1 + x) = fun x => x.succ)
@@ -175,9 +155,9 @@ Hint: Type class instance resolution failures can be inspected with the `set_opt
 
 :::table +header
 *
- -  Expression
- -  Desugaring
- -  Class Name
+ -  式
+ -  脱糖
+ -  型クラス名
 *
  -  {anchorTerm ltDesugar}`x < y`
  -  {anchorTerm ltDesugar}`LT.lt x y`
@@ -196,9 +176,7 @@ Hint: Type class instance resolution failures can be inspected with the `set_opt
  -  {moduleName}`LE`
 :::
 
-Because defining new propositions hasn't yet been demonstrated, it may be difficult to define completely new instances of {moduleName}`LT` and {moduleName}`LE`.
-However, they can be defined in terms of existing instances.
-{moduleName}`LT` and {moduleName}`LE` instances for {anchorName LTPos}`Pos` can use the existing instances for {moduleName}`Nat`:
+新しい命題の定義の仕方についてはまだ披露していないため、{moduleName}`LT` と {moduleName}`LE` のまったく新しいインスタンスを定義するのは難しいかもしれません。しかし、既存のインスタンスを使って定義できます。{anchorName LTPos}`Pos` の {moduleName}`LT` と {moduleName}`LE` のインスタンスでは、{moduleName}`Nat` の既存のインスタンスを使えます：
 
 ```anchor LTPos
 instance : LT Pos where
@@ -209,9 +187,7 @@ instance : LT Pos where
 instance : LE Pos where
   le x y := LE.le x.toNat y.toNat
 ```
-These propositions are not decidable by default because Lean doesn't unfold the definitions of propositions while synthesizing an instance.
-This can be bridged using the {anchorName DecLTLEPos}`inferInstance` operator, which finds an instance if it exists.
-The type annotations direct {anchorName DecLTLEPos}`inferInstance` to infer instances of {anchorTerm DecLTLEPos}`Decidable (x.toNat < y.toNat)` and {anchorTerm DecLTLEPos}`Decidable (x.toNat ≤ y.toNat)`, which are the unfolded versions:
+これらの命題はデフォルトでは決定可能ではありません。Lean がインスタンスを合成する際、命題の定義を展開しないためです。このギャップは {anchorName DecLTLEPos}`inferInstance` 演算子で補えます。この演算子は、インスタンスが存在すればそれを見つけ出します。型注釈を指定すると、{anchorName DecLTLEPos}`inferInstance` は展開されたバージョンである {anchorTerm DecLTLEPos}`Decidable (x.toNat < y.toNat)` と {anchorTerm DecLTLEPos}`Decidable (x.toNat ≤ y.toNat)` のインスタンスを推論します：
 
 ```anchor DecLTLEPos
 instance {x : Pos} {y : Pos} : Decidable (x < y) :=
@@ -220,8 +196,7 @@ instance {x : Pos} {y : Pos} : Decidable (x < y) :=
 instance {x : Pos} {y : Pos} : Decidable (x ≤ y) :=
   (inferInstance : Decidable (x.toNat ≤ y.toNat))
 ```
-The type checker confirms that the definitions of the propositions match.
-Confusing them results in an error:
+型チェッカは、命題の定義が一致していることを確認します。これらを取り違えるとエラーになります：
 ```anchor LTLEMismatch
 instance {x : Pos} {y : Pos} : Decidable (x ≤ y) :=
   (inferInstance : Decidable (x.toNat < y.toNat))
@@ -236,11 +211,7 @@ but is expected to have type
 ```
 
 :::paragraph
-Comparing values using {lit}`<`, {lit}`==`, and {lit}`>` can be inefficient.
-Checking first whether one value is less than another, and then whether they are equal, can require two traversals over large data structures.
-To solve this problem, Java and C# have standard {java}`compareTo` and {CSharp}`CompareTo` methods (respectively) that can be overridden by a class in order to implement all three operations at the same time.
-These methods return a negative integer if the receiver is less than the argument, zero if they are equal, and a positive integer if the receiver is greater than the argument.
-Rather than overloading the meaning of integers, Lean has a built-in inductive type that describes these three possibilities:
+{lit}`<` と {lit}`==`、{lit}`>` を使った値の比較は効率的ではありません。ある値が別の値未満かどうかをチェックし、次にそれらが等しいかどうかのチェックをするとなると、同じデータ全体を2回走査する必要があり、大きなデータ構造では時間がかかってしまいます。この問題を解決するために、JavaとC#には標準でそれぞれ {java}`compareTo` と {CSharp}`CompareTo` メソッドがあり、これをクラスでオーバーライドすることで、3つの操作を同時に実装することができます。これらのメソッドは、受け取るオブジェクトが引数未満の場合は負の整数を返し、等しい場合は0を返し、引数より大きい場合は正の整数を返します。Lean ではこのように整数を使った手法のオーバーロードではなく、これら3つのケースを記述する組み込みの帰納型を持っています：
 ```anchor Ordering
 inductive Ordering where
   | lt
@@ -266,8 +237,7 @@ Leanにおいて、Javaでの {java}`compareTo` のアプローチが有効で�
 tag := "hashing"
 %%%
 
-Java and C# have {java}`hashCode` and {CSharp}`GetHashCode` methods, respectively, that compute a hash of a value for use in data structures such as hash tables.
-The Lean equivalent is a type class called {anchorName Hashable}`Hashable`:
+JavaとC#ではそれぞれ {java}`hashCode` と {CSharp}`GetHashCode` メソッドを有しており、ハッシュテーブルのようなデータ構造で使用する値のハッシュを計算します。Lean において {anchorName Hashable}`Hashable` 型クラスがこれに相当します：
 
 ```anchor Hashable
 class Hashable (α : Type) where
@@ -275,9 +245,7 @@ class Hashable (α : Type) where
 ```
 もし2つの値がその型の {moduleName}`BEq` インスタンスのもとで等しいとみなされるなら、それらは同じハッシュを持つべきです。言い換えると、もし {anchorTerm HashableSpec}`x == y` ならば、{anchorTerm HashableSpec}`hash x == hash y` となります。もし {anchorTerm HashableSpec}`x ≠ y` ならば、{anchorTerm HashableSpec}`hash x` と {anchorTerm HashableSpec}`hash y` は必ずしも異なるとは限りません（というのも、{moduleName}`UInt64` に属する値の数よりも {moduleName}`Nat` の方が無限に多いためです）が、ハッシュで構築されたデータ構造は等しくない値が等しくないハッシュを持つ可能性が高い方がパフォーマンスが向上します。このような期待はJavaやC#でも同様です。
 
-The standard library contains a function {anchorTerm mixHash}`mixHash` with type {anchorTerm mixHash}`UInt64 → UInt64 → UInt64` that can be used to combine hashes for different fields for a constructor.
-A reasonable hash function for an inductive datatype can be written by assigning a unique number to each constructor, and then mixing that number with the hashes of each field.
-For example, a {anchorName HashablePos}`Hashable` instance for {anchorName HashablePos}`Pos` can be written:
+標準ライブラリには {anchorTerm mixHash}`UInt64 → UInt64 → UInt64` 型の関数 {anchorTerm mixHash}`mixHash` があり、コンストラクタの異なるフィールドのハッシュを結合するために使用できます。各コンストラクタに一意な番号を割り当て、その番号と各フィールドのハッシュを融合することで、帰納的なデータ型のための合理的なハッシュ関数を書くことができます。例えば、{anchorName HashablePos}`Pos` に対する {anchorName HashablePos}`Hashable` インスタンスは次のように書けます：
 
 ```anchor HashablePos
 def hashPos : Pos → UInt64
@@ -333,15 +301,9 @@ instance [Hashable α] : Hashable (BinTree α) where
 tag := "deriving-standard-classes"
 %%%
 
-Instance of classes like {moduleName}`BEq` and {moduleName}`Hashable` are often quite tedious to implement by hand.
-Lean includes a feature called _instance deriving_ that allows the compiler to automatically construct well-behaved instances of many type classes.
-In fact, the {anchorTerm Firewood (module := Examples.Intro)}`deriving Repr` phrase in the definition of {anchorName Firewood (module:=Examples.Intro)}`Firewood` in the {ref "polymorphism"}[first section on polymorphism] is an example of instance deriving.
+{moduleName}`BEq` や {moduleName}`Hashable` のようなクラスのインスタンスを手作業で実装するのは非常に面倒です。Lean には_インスタンス導出_（instance deriving）と呼ばれる機能があります。この機能により、コンパイラが自動的に多くの型クラスに対して行儀のよい（well-behaved）インスタンスを構築することができます。実は、{ref "polymorphism"}[多相性に関する最初の節] の {anchorName Firewood (module:=Examples.Intro)}`Firewood` の定義にある {anchorTerm Firewood (module := Examples.Intro)}`deriving Repr` というフレーズはインスタンス導出の一例です。
 
-Instances can be derived in two ways.
-The first can be used when defining a structure or inductive type.
-In this case, add {kw}`deriving` to the end of the type declaration followed by the names of the classes for which instances should be derived.
-For a type that is already defined, a standalone {kw}`deriving` command can be used.
-Write {kw}`deriving instance`{lit}` C1, C2, ... `{kw}`for`{lit}` T` to derive instances of {lit}`C1, C2, ...` for the type {lit}`T` after the fact.
+インスタンスは2つの方法で導出することができます。1つ目は構造体や帰納型を定義する時です。この場合、型宣言の最後に {kw}`deriving` を追加し、その後にインスタンスを導出させるクラスの名前を追加します。すでに定義されている型の場合は、単独の {kw}`deriving` コマンドを使用することができます。{kw}`deriving instance`{lit}` C1, C2, ... `{kw}`for`{lit}` T` と書くことで、{lit}`T` 型に対して {lit}`C1, C2, ...` のインスタンスを後から導出させることができます。
 
 {anchorName BEqHashableDerive}`Pos` と {anchorName BEqHashableDerive}`NonEmptyList` に対しての {moduleName}`BEq` と {moduleName}`Hashable` のインスタンスは非常に少ないコード量で導出することができます：
 
@@ -350,7 +312,7 @@ deriving instance BEq, Hashable for Pos
 deriving instance BEq, Hashable for NonEmptyList
 ```
 
-Instances can be derived for at least the following classes:
+このほか、例えば以下のクラスに対してもインスタンスの導出が可能です：
 
  * {moduleName}`Inhabited`
  * {moduleName}`BEq`
@@ -360,8 +322,7 @@ Instances can be derived for at least the following classes:
 
 しかし場合によっては、{moduleName}`Ord` インスタンスの導出がアプリケーションで必要とされる順序とならないことがあります。このような場合では、手作業で {moduleName}`Ord` インスタンスを書いても問題はありません。インスタンスを導出させることができるクラスのコレクションの拡張はLeanに精通したユーザでないと難しいでしょう。
 
-Aside from the clear advantages in programmer productivity and code readability, deriving instances also makes code easier to maintain, because the instances are updated as the definitions of types evolve.
-When reviewing changes to code, modifications that involve updates to datatypes are much easier to read without line after line of formulaic modifications to equality tests and hash computation.
+プログラマの生産性とコードの可読性という明確な利点のほかに、インスタンスの導出はコードの保守を容易にします。なぜなら導出されたインスタンスは型の定義に付随して更新されるからです。コードの変更をレビューする際、データ型の更新を伴う修正ははるかに読みやすくなります。同値テストやハッシュ計算について各行ごとに形式的な修正をいちいちする必要がないからです。
 
 # 結合
 %%%
@@ -374,8 +335,7 @@ tag := "append-class"
 class HAppend (α : Type) (β : Type) (γ : outParam Type) where
   hAppend : α → β → γ
 ```
-The syntax {anchorTerm desugarHAppend}`xs ++ ys` desugars to {anchorTerm desugarHAppend}`HAppend.hAppend xs ys`.
-For homogeneous cases, it's enough to implement an instance of {moduleName}`Append`, which follows the usual pattern:
+構文 {anchorTerm desugarHAppend}`xs ++ ys` は {anchorTerm desugarHAppend}`HAppend.hAppend xs ys` と脱糖されます。同じ型上のケースにおいては、下記のような通常のパターンに従った {moduleName}`Append` のインスタンスを実装するだけで充分です：
 
 ```anchor AppendNEList
 instance : Append (NonEmptyList α) where
@@ -423,20 +383,17 @@ instance : HAppend (NonEmptyList α) (List α) (NonEmptyList α) where
 tag := "Functor"
 %%%
 
-A polymorphic type is a {deftech}_functor_ if it has an overload for a function named {anchorName FunctorDef}`map` that transforms every element contained in it by a function.
-While most languages use this terminology, C#'s equivalent of {anchorName FunctorDef}`map` is called {CSharp}`System.Linq.Enumerable.Select`.
-For example, mapping a function over a list constructs a new list in which each entry from the starting list has been replaced by the result of the function on that entry.
-Mapping a function {anchorName optionFMeta}`f` over an {anchorName optionFMeta}`Option` leaves {anchorName optionFMeta}`none` untouched, and replaces {anchorTerm optionFMeta}`some x` with {anchorTerm optionFMeta}`some (f x)`.
+多相型 {deftech}_関手_（functor）とは、その型に格納されているすべての要素を何かしらの関数で変換する {anchorName FunctorDef}`map` という名前の関数のオーバーロードを持ちます。ほとんどの言語でこの用語が使われており、例えばC#では {CSharp}`System.Linq.Enumerable.Select` と呼ばれるものがこの {anchorName FunctorDef}`map` に相当します。例えば、関数をリスト全体にマッピングすると、入力のリストの各要素がその関数の結果で置き換えられた新しいリストが作成されます。関数 {anchorName optionFMeta}`f` を {anchorName optionFMeta}`Option` にマッピングすると、{anchorName optionFMeta}`none` はそのままにし、{anchorTerm optionFMeta}`some x` を {anchorTerm optionFMeta}`some (f x)` に置き換えます。
 
 以下が関手の例と、{anchorName FunctorDef}`Functor` インスタンスが {anchorName FunctorDef}`map` をどのようにオーバーロードしているかの例です：
- * {anchorTerm mapList}`Functor.map (· + 5) [1, 2, 3]` evaluates to {anchorTerm mapList}`[6, 7, 8]`
- * {anchorTerm mapOption}`Functor.map toString (some (List.cons 5 List.nil))` evaluates to {anchorTerm mapOption}`some "[5]"`
- * {anchorTerm mapListList}`Functor.map List.reverse [[1, 2, 3], [4, 5, 6]]` evaluates to {anchorTerm mapListList}`[[3, 2, 1], [6, 5, 4]]`
+ * {anchorTerm mapList}`Functor.map (· + 5) [1, 2, 3]` は {anchorTerm mapList}`[6, 7, 8]` と評価されます。
+ * {anchorTerm mapOption}`Functor.map toString (some (List.cons 5 List.nil))` は {anchorTerm mapOption}`some "[5]"` と評価されます。
+ * {anchorTerm mapListList}`Functor.map List.reverse [[1, 2, 3], [4, 5, 6]]` は {anchorTerm mapListList}`[[3, 2, 1], [6, 5, 4]]` と評価されます。
 
 このような一般的な演算に対して {anchorName mapList}`Functor.map` という名前は少々長いため、Leanは関数をマッピングするための中置演算子を提供しており、 {lit}`<$>` と書かれます。これにより先ほどの例は次のように書き換えることができます：
- * {anchorTerm mapInfixList}`(· + 5) <$> [1, 2, 3]` evaluates to {anchorTerm mapInfixList}`[6, 7, 8]`
- * {anchorTerm mapInfixOption}`toString <$> (some (List.cons 5 List.nil))` evaluates to {anchorTerm mapInfixOption}`some "[5]"`
- * {anchorTerm mapInfixListList}`List.reverse <$> [[1, 2, 3], [4, 5, 6]]` evaluates to {anchorTerm mapInfixListList}`[[3, 2, 1], [6, 5, 4]]`
+ * {anchorTerm mapInfixList}`(· + 5) <$> [1, 2, 3]` は {anchorTerm mapInfixList}`[6, 7, 8]` と評価されます。
+ * {anchorTerm mapInfixOption}`toString <$> (some (List.cons 5 List.nil))` は {anchorTerm mapInfixOption}`some "[5]"` と評価されます。
+ * {anchorTerm mapInfixListList}`List.reverse <$> [[1, 2, 3], [4, 5, 6]]` は {anchorTerm mapInfixListList}`[[3, 2, 1], [6, 5, 4]]` と評価されます。
 
 {anchorTerm FunctorNonEmptyList}`NonEmptyList` に対する {anchorTerm FunctorNonEmptyList}`Functor` のインスタンスは {anchorName FunctorNonEmptyList}`map` 関数の設定を必要とします。
 
@@ -444,10 +401,7 @@ Mapping a function {anchorName optionFMeta}`f` over an {anchorName optionFMeta}`
 instance : Functor NonEmptyList where
   map f xs := { head := f xs.head, tail := f <$> xs.tail }
 ```
-Here, {anchorTerm FunctorNonEmptyList}`map` uses the {anchorTerm FunctorNonEmptyList}`Functor` instance for {moduleName}`List` to map the function over the tail.
-This instance is defined for {anchorTerm FunctorNonEmptyList}`NonEmptyList` rather than for {anchorTerm FunctorNonEmptyListA}`NonEmptyList α` because the argument type {anchorTerm FunctorNonEmptyListA}`α` plays no role in resolving the type class.
-A {anchorTerm FunctorNonEmptyList}`NonEmptyList` can have a function mapped over it _no matter what the type of entries is_.
-If {anchorTerm FunctorNonEmptyListA}`α` were a parameter to the class, then it would be possible to make versions of {anchorTerm FunctorNonEmptyList}`Functor` that only worked for {anchorTerm FunctorNonEmptyListA}`NonEmptyList Nat`, but part of being a functor is that {anchorName FunctorNonEmptyList}`map` works for any entry type.
+ここで、後続のリストに対しては {moduleName}`List` に対する {anchorTerm FunctorNonEmptyList}`Functor` インスタンスの {anchorTerm FunctorNonEmptyList}`map` を使用してマッピングしています。このインスタンスは {anchorTerm FunctorNonEmptyListA}`NonEmptyList α` ではなく {anchorTerm FunctorNonEmptyList}`NonEmptyList` に対して定義されています。というのも、引数の型として {anchorTerm FunctorNonEmptyListA}`α` はこの型クラスの構成に何の関与もないからです。{anchorTerm FunctorNonEmptyList}`NonEmptyList` は要素の型が何であろうと、関数をマッピングすることができます。もし {anchorTerm FunctorNonEmptyListA}`α` がクラスのパラメータであれば、{anchorTerm FunctorNonEmptyListA}`NonEmptyList Nat` に対してのみ動作する {anchorTerm FunctorNonEmptyList}`Functor` のバージョンを作ることは可能ですが、{anchorName FunctorNonEmptyList}`map` がどのような要素の型に対しても動作するという性質は関手であることの一部になっています。
 
 :::paragraph
 以下が {anchorTerm FunctorPPoint}`PPoint` に対する {anchorTerm FunctorPPoint}`Functor` のインスタンスです：
@@ -484,17 +438,11 @@ class Functor (f : Type → Type) where
     map (fun _ => x) coll
 ```
 
-Just as a {anchorName HashableSpec}`Hashable` instance that doesn't respect {moduleName}`BEq` is buggy, a {moduleName}`Functor` instance that moves around the data as it maps the function is also buggy.
-For example, a buggy {moduleName}`Functor` instance for {moduleName}`List` might throw away its argument and always return the empty list, or it might reverse the list.
-A bad {moduleName}`Functor` instance for {moduleName}`PPoint` might place {anchorTerm FunctorPPointBad}`f x` in both the {anchorName FunctorPPointBad}`x` and the {anchorName FunctorPPointBad}`y` fields, or swap them.
-Specifically, {anchorName FunctorDef}`Functor` instances should follow two rules:
- 1. Mapping the identity function should result in the original argument.
- 2. Mapping two composed functions should have the same effect as composing their mapping.
+{moduleName}`BEq` を考慮しない {anchorName HashableSpec}`Hashable` インスタンスがバグをはらむように、関数をマッピングする際にデータを移動する {moduleName}`Functor` インスタンスもバグを生みます。例えば、{moduleName}`List` に対するバグを含む {moduleName}`Functor` インスタンスは、引数を捨てて常にリストを返したり、リストを反転させたりするものなどです。また、{moduleName}`PPoint` のまずい {moduleName}`Functor` インスタンスは {anchorName FunctorPPointBad}`x` と {anchorName FunctorPPointBad}`y` の両方のフィールドに {anchorTerm FunctorPPointBad}`f x` を置いたり、それらを入れ替えたりするものもあるでしょう。具体的には、{anchorName FunctorDef}`Functor` インスタンスは次の2つのルールに従う必要があります：
+ 1. 恒等関数のマッピングはもともとの引数をそのまま返さなければならない。
+ 2. 2つの関数を合成した関数のマッピングはそれぞれをマッピングしたものを合成したものと同じ作用を持たなければならない。
 
-More formally, the first rule says that {anchorTerm FunctorLaws}`id <$> x` equals {anchorTerm FunctorLaws}`x`.
-The second rule says that {anchorTerm FunctorLaws}`map (fun y => f (g y)) x` equals {anchorTerm FunctorLaws}`map f (map g x)`.
-The composition {anchorTerm compDef}`f ∘ g` can also be written {anchorTerm compDef}`fun y => f (g y)`.
-These rules prevent implementations of {anchorName FunctorDef}`map` that move the data around or delete some of it.
+より正式には、最初のルールは {anchorTerm FunctorLaws}`id <$> x` が {anchorTerm FunctorLaws}`x` に等しいことを指します。2番目のルールは {anchorTerm FunctorLaws}`map (fun y => f (g y)) x` が {anchorTerm FunctorLaws}`map f (map g x)` に等しいことを述べています。合成 {anchorTerm compDef}`f ∘ g` は {anchorTerm compDef}`fun y => f (g y)` とも書くことができます。これらのルールは {anchorName FunctorDef}`map` の実装がデータを移動したり、一部を削除したりしてしまうことを防ぎます。
 
 # 見るかもしれないメッセージ
 %%%
@@ -516,5 +464,5 @@ No deriving handlers have been implemented for class `ToString`
 tag := "standard-classes-exercises"
 %%%
 
- * Write an instance of {anchorTerm moreOps}`HAppend (List α) (NonEmptyList α) (NonEmptyList α)` and test it.
- * Implement a {anchorTerm FunctorLaws}`Functor` instance for the binary tree datatype.
+ * {anchorTerm moreOps}`HAppend (List α) (NonEmptyList α) (NonEmptyList α)` のインスタンスを記述し、動作を確認してください。
+ * 二分木のデータ型に対して {anchorTerm FunctorLaws}`Functor` インスタンスを実装してください。

@@ -10,7 +10,7 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.TODO"
 
-#doc (Manual) "Acknowledgments" =>
+#doc (Manual) "謝辞" =>
 %%%
 number := false
 file := "Acknowledgments"

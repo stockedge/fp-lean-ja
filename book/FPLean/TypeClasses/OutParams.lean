@@ -29,7 +29,7 @@ def addPosNat : Pos → Nat → Pos
   | p, 0 => p
   | p, n + 1 => Pos.succ (addPosNat p n)
 ```
-These functions allow natural numbers to be added to positive numbers, but they cannot be used with the {moduleName}`Add` type class, which expects both arguments to {moduleName}`add` to have the same type.
+これらの関数は自然数と正の整数の足し算に使うことができますが、{moduleName}`add` が受け取る2つの型がどちらも同じであることを期待する {moduleName}`Add` 型クラスに用いることはできません。
 
 # 異なる型上の演算子についてのオーバーロード
 %%%
@@ -86,7 +86,7 @@ Note: Lean will not try to resolve this typeclass instance problem because the t
 
 Hint: Adding type annotations and supplying implicit arguments to functions can give Lean more information for typeclass resolution. For example, if you have a variable `x` that you intend to be a `Nat`, but Lean reports it as having an unresolved type like `?m`, replacing `x` with `(x : Nat)` can get typeclass resolution un-stuck.
 ```
-The message indicates that this happens because there is a metavariable in the type, and Lean has no way to solve it.
+このメッセージは、これが型にメタ変数があることが原因で、Lean はこれを解決することができないことを示しています。
 :::
 
 {ref "polymorphism"}[多相性についての最初の説明] で議論したように、メタ変数は推論できなかったプログラムの未知の部分を表します。{kw}`#eval` の後に式を書くと、Leanは自動で型を決定しようとします。今回のケースではこれができませんでした。{anchorName HPlusInstances}`HPlus` の3番目の型パラメータが未知であったため、Leanは型クラスのインスタンス検索を行うことができません。しかしインスタンス検索はLeanがこの式の型を決定できる唯一の方法です。つまり、{anchorTerm HPlusInstances}`HPlus Pos Nat Pos` インスタンスは式が {moduleName}`Pos` 型を持つ場合にのみ適用できますが、インスタンス自身以外に式がこの型であることを示す情報はプログラム中に存在しません。
@@ -181,8 +181,7 @@ HPlus.hPlus 5 : Nat → Nat
 
 オーバーロード可能でかつ異なる型および同じ型上での演算が定義されているような演算子においては、上記のようにデフォルトインスタンスによって異なる型上のものが期待されているコンテキストで同じ型上の演算を行うようにできます。中置演算子は異なる型上の呼び出しに置き換えられ、可能な場合は同じ型上のデフォルトインスタンスが選択されます。
 
-Similarly, simply writing {anchorTerm fiveType}`5` gives a {anchorTerm fiveType}`Nat` rather than a type with a metavariable that is waiting for more information in order to select an {moduleName}`OfNat` instance.
-This is because the {moduleName}`OfNat` instance for {moduleName}`Nat` is a default instance.
+同様に、単に {anchorTerm fiveType}`5` と書くと {moduleName}`OfNat` インスタンスを選択するために、より多くの情報を持っているメタ変数を持つ型ではなく、{anchorTerm fiveType}`Nat` が得られます。これは {moduleName}`Nat` の {moduleName}`OfNat` インスタンスがデフォルトのインスタンスであるためです。
 
 複数のインスタンスが適用できるような場合において、デフォルトインスタンスに選ばれるインスタンスをコントロールする_優先順位_を割り当てることもできます。デフォルトインスタンスの優先順位についての詳細はLeanのマニュアルを参照してください。
 
@@ -192,9 +191,7 @@ This is because the {moduleName}`OfNat` instance for {moduleName}`Nat` is a defa
 tag := "out-params-exercises"
 %%%
 
-Define an instance of {anchorTerm MulPPoint}`HMul (PPoint α) α (PPoint α)` that multiplies both projections by the scalar.
-It should work for any type {anchorName MulPPoint}`α` for which there is a {anchorTerm MulPPoint}`Mul α` instance.
-For example,
+両方の射影にスカラー値を乗じる {anchorTerm MulPPoint}`HMul (PPoint α) α (PPoint α)` のインスタンスを定義してください。これは {anchorTerm MulPPoint}`Mul α` のインスタンスが存在する任意の型 {anchorName MulPPoint}`α` に対して機能できるべきです。例えば、
 ```anchor HMulPPoint
 #eval {x := 2.5, y := 3.7 : PPoint Float} * 2.0
 ```

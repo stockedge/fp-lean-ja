@@ -17,11 +17,7 @@ tag := "starting-a-project"
 file := "Starting-a-Project"
 %%%
 
-As a program written in Lean becomes more serious, an ahead-of-time compiler-based workflow that results in an executable becomes more attractive.
-Like other languages, Lean has tools for building multiple-file packages and managing dependencies.
-The standard Lean build tool is called Lake (short for “Lean Make”).
-Lake is typically configured using a TOML file that declaratively specifies dependencies and describes what is to be built.
-For advanced use cases, Lake can also be configured in Lean itself.
+Lean で書かれたプログラムが本格的になるにつれて，Ahead-Of-Time コンパイラベースのワークフローが魅力的になってきます．ほかの言語と同様に，Lean にも複数ファイルのパッケージのビルドと依存関係の管理のためのツールがあります．Lean の標準的なビルドツールは Lake（Lean Make の略）と呼ばれます。Lake は通常、依存関係を宣言的に指定し、ビルドする内容を記述する TOML ファイルを使って設定します。高度なユースケースでは、Lake を Lean 自体で設定することもできます。
 
 # 最初のステップ
 %%%
@@ -29,13 +25,12 @@ tag := "lake-new"
 %%%
 
 
-To get started with a project that uses Lake, use the command {command lake "first-lake"}`lake new greeting` in a directory that does not already contain a file or directory called {lit}`greeting`.
-This creates a directory called {lit}`greeting` that contains the following files:
+Lake を使用するプロジェクトを開始するには、{command lake "first-lake"}`lake new greeting` コマンドを使用します。ただし、{lit}`greeting` というファイルやディレクトリがまだ存在しないディレクトリで実行してください。これにより、以下のファイルを含む {lit}`greeting` というディレクトリが作成されます：
 
- * {lit}`Main.lean` is the file in which the Lean compiler will look for the {lit}`main` action.
- * {lit}`Greeting.lean` and {lit}`Greeting/Basic.lean` are the scaffolding of a support library for the program.
- * {lit}`lakefile.toml` contains the configuration that {lit}`lake` needs to build the application.
- * {lit}`lean-toolchain` contains an identifier for the specific version of Lean that is used for the project.
+ * {lit}`Main.lean` は Lean コンパイラが {lit}`main` アクションを探すファイルです．
+ * {lit}`Greeting.lean` と {lit}`Greeting/Basic.lean` はプログラムのサポートライブラリの足場です．
+ * {lit}`lakefile.toml` には、{lit}`lake` がアプリケーションをビルドするために必要な設定が含まれています。
+ * {lit}`lean-toolchain` は プロジェクトに使用される Lean の特定のバージョンの識別子を含みます．
 
 さらに，{lit}`lake new` はプロジェクトを Git リポジトリとして初期化し，{lit}`.gitignore` ファイルを設定して中間ビルド生成物を無視します．通常，アプリケーションロジックの大部分はプログラム用のライブラリの集まりに含まれ，一方で {lit}`Main.lean` にはコマンドラインの解析や中心的なアプリケーションロジックの実行を行う小さなラッパーが含まれます．すでに存在するディレクトリにプロジェクトを作成するには，{lit}`lake init` の代わりに {lit}`lake new` を実行します．
 
@@ -51,8 +46,7 @@ def hello := "world"
 import Greeting.Basic
 ```
 
-This means that everything defined in {lit}`Greeting/Basic.lean` is also available to files that import {lit}`Greeting.lean`.
-In {kw}`import` statements, dots are interpreted as directories on disk.
+これは，{lit}`Greeting/Basic.lean` で定義された全てが {lit}`Greeting.lean` をインポートするファイルでも利用可能であることを意味します．{kw}`import` 文では，ドットはディスク上のディレクトリとして解釈されます．
 
 実行可能なソース {lit}`Main.lean` には以下の内容が含まれています：
 ```file lake "first-lake/greeting/Main.lean" "Main.lean"
@@ -62,13 +56,9 @@ def main : IO Unit :=
   IO.println s!"Hello, {hello}!"
 ```
 
-Because {lit}`Main.lean` imports {lit}`Greeting.lean` and {lit}`Greeting.lean` imports {lit}`Greeting/Basic.lean`, the definition of {lit}`hello` is available in {lit}`main`.
+{lit}`Main.lean` は {lit}`Greeting.lean` をインポートし，{lit}`Greeting.lean` は {lit}`Greeting/Basic.lean` をインポートするので，{lit}`hello` の定義は {lit}`main` で使用可能です．
 
-To build the package, run the command {command lake "first-lake/greeting"}`lake build`.
-After a number of build commands scroll by, the resulting binary has been placed in {lit}`.lake/build/bin`.
-Running {command lake "first-lake/greeting"}`./.lake/build/bin/greeting` results in {commandOut lake}`./.lake/build/bin/greeting`.
-Instead of running the binary directly, the command {lit}`lake exe` can be used to build the binary if necessary and then run it.
-Running {command lake "first-lake/greeting"}`lake exe greeting` also results in {commandOut lake}`lake exe greeting`.
+パッケージをビルドするには，{command lake "first-lake/greeting"}`lake build` を実行します．いくつかのビルドコマンドがスクロールした後，結果のバイナリは {lit}`.lake/build/bin` に置かれます． {command lake "first-lake/greeting"}`./.lake/build/bin/greeting` の実行結果は {commandOut lake}`./.lake/build/bin/greeting` です．バイナリを直接実行する代わりに、コマンド {lit}`lake exe` を使うと、必要に応じてバイナリをビルドしてから実行できます。{command lake "first-lake/greeting"}`lake exe greeting` の実行結果も {commandOut lake}`lake exe greeting` です。
 
 
 # Lakefiles
@@ -76,10 +66,7 @@ Running {command lake "first-lake/greeting"}`lake exe greeting` also results in 
 tag := "lakefiles"
 %%%
 
-A {lit}`lakefile.toml` describes a _package_, which is a coherent collection of Lean code for distribution, analogous to an {lit}`npm` or {lit}`nuget` package or a Rust crate.
-A package may contain any number of libraries or executables.
-The [documentation for Lake](https://lean-lang.org/doc/reference/latest/find/?domain=Verso.Genre.Manual.section&name=lake-config-toml) describes the available options in a Lake configuration.
-The generated {lit}`lakefile.toml` contains the following:
+{lit}`lakefile.toml` は配布用の Lean コードの首尾一貫したコレクションである_パッケージ_を記述します．これは {lit}`npm` や {lit}`nuget` パッケージ，Rust のクレートと似ています．パッケージはいくつかのライブラリや実行可能ファイルを含むことができます．[Lake のドキュメント](https://lean-lang.org/doc/reference/latest/find/?domain=Verso.Genre.Manual.section&name=lake-config-toml) では、Lake の設定で利用可能なオプションについて説明されています。生成された {lit}`lakefile.toml` には以下が含まれています：
 ```file lake "first-lake/greeting/lakefile.toml" "lakefile.toml"
 name = "greeting"
 version = "0.1.0"
@@ -94,21 +81,14 @@ root = "Main"
 ```
 
 
-This initial Lake configuration consists of three items:
- * _package_ settings, at the top of the file,
- * a _library_ declaration, named {lit}`Greeting`, and
- * an _executable_, named {lit}`greeting`.
+生成直後の Lake 設定は3つの項目を含みます：
+ * ファイルの先頭にある_パッケージ_（package）設定、
+ * {lit}`Greeting` という名前の_ライブラリ_宣言
+ * {lit}`greeting` という名前の_実行可能ファイル_
 
-Each Lake configuration file will contain exactly one package, but any number of dependencies, libraries, or executables.
-By convention, package and executable names begin with a lowercase letter, while libraries begin with an uppercase letter.
-Dependencies are declarations of other Lean packages (either locally or from remote Git repositories)
-The items in the Lake configuration file allow things like source file locations, module hierarchies, and compiler flags to be configured.
-Generally speaking, however, the defaults are reasonable.
-Lake configuration files written in the Lean format may additionally contain _external libraries_, which are libraries not written in Lean to be statically linked with the resulting executable, _custom targets_, which are build targets that don't fit naturally into the library/executable taxonomy, and _scripts_, which are essentially {moduleName}`IO` actions (similar to {moduleName}`main`), but that additionally have access to metadata about the package configuration.
+各 Lake 設定ファイルには、パッケージが1つだけ含まれます。一方で、依存関係・ライブラリ・実行可能ファイルはいくつでも含められます。慣例として、パッケージ名と実行可能ファイル名は小文字で始め、ライブラリは大文字で始めます。依存関係は、ほかの Lean パッケージ（ローカルまたはリモートの Git リポジトリ）の宣言です。Lake 設定ファイルの項目を使うと、ソースファイルの場所・モジュール階層・コンパイラフラグなどを設定できます。ただし、一般的にはデフォルトが妥当です。Lake 設定ファイルのうち Lean 形式で書かれたものには、さらに_外部ライブラリ_（external libraries）も含められます。外部ライブラリは Lean で書かれていないライブラリで、生成される実行可能ファイルに静的リンクされます。また、_カスタムターゲット_（custom targets）や_スクリプト_（scripts）も含められます。カスタムターゲットは、ライブラリ・実行可能ファイルの分類に自然に当てはまらないビルドターゲットです。スクリプトは基本的に {moduleName}`IO` アクション（{moduleName}`main` に似たもの）ですが、パッケージ設定のメタデータにもアクセスできます。
 
-Libraries, executables, and custom targets are all called _targets_.
-By default, {lit}`lake build` builds those targets that are specified in the {lit}`defaultTargets` list.
-To build a target that is not a default target, specify the target's name as an argument after {lit}`lake build`.
+ライブラリ，実行可能ファイル，カスタムターゲットはすべて_ターゲット_（target）と呼ばれます．デフォルトでは，{lit}`lake build` は {lit}`defaultTargets` リストで指定されたターゲットをビルドします．デフォルトターゲットではないターゲットをビルドするには，{lit}`lake build` の後にターゲットの名前を引数として指定します．
 
 # ライブラリとインポート
 %%%
@@ -117,9 +97,7 @@ tag := "libraries-and-imports"
 
 Lean のライブラリは名前をインポートできるソースファイルの階層的に整理されたコレクションで構成され，これを_モジュール_（moudle）と呼びます．デフォルトでは，ライブラリにはその名前と一致する1つのルートファイルがあります．今回の場合，ライブラリ {lit}`Greeting` のルートファイルは {lit}`Greeting.lean` です． {lit}`Main.lean` の最初の行 {moduleTerm}`import Greeting` は {lit}`Greeting.lean` の内容を {lit}`Main.lean` で使用可能にします．
 
-Additional module files may be added to the library by creating a directory called {lit}`Greeting` and placing them inside.
-These names can be imported by replacing the directory separator with a dot.
-For instance, creating the file {lit}`Greeting/Smile.lean` with the contents:
+追加のモジュールファイルをライブラリに追加するには，{lit}`Greeting` というディレクトリを作成し，その中にファイルを配置します．これらの名前はディレクトリの区切り文字をドットに置き換えることでインポートできます．例えば，以下の内容の {lit}`Greeting/Smile.lean` を作成するとします：
 ```file lake "second-lake/greeting/Greeting/Smile.lean" "Greeting/Smile.lean"
 def Expression.happy : String := "a big smile"
 ```
@@ -136,15 +114,6 @@ def main : IO Unit :=
 ```
 
 
-The module name hierarchy is decoupled from the namespace hierarchy.
-In Lean, modules are units of code distribution, while namespaces are units of code organization.
-That is, names defined in the module {lit}`Greeting.Smile` are not automatically in a corresponding namespace {lit}`Greeting.Smile`.
-In particular, {moduleName (module:=Greeting.Smile) (show:=happy)}`Expression.happy` is in the {lit}`Expression` namespace.
-Modules may place names into any namespace they like, and the code that imports them may {kw}`open` the namespace or not.
-{kw}`import` is used to make the contents of a source file available, while {kw}`open` makes names from a namespace available in the current context without prefixes.
+モジュール名の階層は名前空間の階層と切り離されています．Lean では，モジュールはコード配布の単位で，名前空間はコードの集まりの単位です．つまり，{lit}`Greeting.Smile` モジュールで定義された名前は，対応する名前空間 {lit}`Greeting.Smile` に自動的に含まれるわけではありません．具体的には、{moduleName (module:=Greeting.Smile) (show:=happy)}`Expression.happy` は {lit}`Expression` 名前空間にあります。モジュールは任意の名前空間に名前を配置でき，インポートするコードはその名前空間を {kw}`open` するかどうかを選べます．{kw}`import` はソースファイルの内容を使用可能にするために使用されます．{kw}`open` は名前空間から名前をプレフィックスなしで現在のコンテキストで使用可能にします．
 
-The line {moduleTerm}`open Expression` makes the name {moduleName (module:=Greeting.Smile)}`Expression.happy` accessible as {moduleName}`happy` in {moduleName}`main`.
-Namespaces may also be opened _selectively_, making only some of their names available without explicit prefixes.
-This is done by writing the desired names in parentheses.
-For example, {moduleTerm (module:=Aux)}`Nat.toFloat` converts a natural number to a {moduleTerm (module:=Aux)}`Float`.
-It can be made available as {moduleName (module:=Aux)}`toFloat` using {moduleTerm (module:=Aux)}`open Nat (toFloat)`.
+{moduleTerm}`open Expression` の行を書くと、{moduleName}`main` で {moduleName (module:=Greeting.Smile)}`Expression.happy` という名前に {moduleName}`happy` としてアクセスできます。名前空間は_選択的に_オープンすることもでき，特定の名前だけをプレフィックスなしで使用可能にすることができます．これは，必要な名前を括弧内に書くことで行います．例えば，{moduleTerm (module:=Aux)}`Nat.toFloat` は自然数を {moduleTerm (module:=Aux)}`Float` に変換します．これを {moduleName (module:=Aux)}`toFloat` として使用可能にするには {moduleTerm (module:=Aux)}`open Nat (toFloat)` と書きます．

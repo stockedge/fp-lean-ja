@@ -19,8 +19,8 @@ file := "Arrays-and-Termination"
 効率的なコードを書くためには、適切なデータ構造を選択することが重要です。連結リストには利点があります：アプリケーションによっては、リストの末尾を共有できることが非常に重要な場合もあります。しかし、可変長のシーケンシャルなデータコレクションを使用する場合、メモリのオーバーヘッドが少なく、局所性にも優れた配列の方が大体の場合において適しています。
 
 しかし、配列はリストに対して2つの欠点を持っています：
- 1. Arrays are accessed through indexing, rather than by pattern matching, which imposes {ref "props-proofs-indexing"}[proof obligations] in order to maintain safety.
- 2. A loop that processes an entire array from left to right is a tail-recursive function, but it does not have an argument that decreases on each call.
+ 1. 配列はパターンマッチではなくインデックスによってアクセスされます。これにあたっては安全性を維持するために {ref "props-proofs-indexing"}[証明の義務] が課せられます。
+ 2. 配列全体を左から右に処理するループは末尾再帰関数ですが、呼び出すたびに減少する引数を持ちません。
 
 配列を効果的に使うには、配列のインデックスが範囲内にあることをLeanに証明する方法と、配列のインデックスが配列のサイズに到達した際にプログラムが終了することの証明の方法を知る必要があります。これらはどちらも命題の等式ではなく、不等式の命題を使って表現されます。
 
@@ -33,9 +33,9 @@ tag := "inequality"
 
 :::table +header
 *
-  * Expression
-  * Desugaring
-  * Class Name
+  * 式
+  * 脱糖
+  * 型クラス名
 
 *
   * {anchorTerm ltDesugar (module := Examples.Classes)}`x < y`
@@ -82,10 +82,7 @@ instance : LE Nat where
 tag := "inductive-props"
 %%%
 
-{anchorName LENat}`Nat.le` is an _inductively-defined relation_.
-Just as {kw}`inductive` can be used to create new datatypes, it can be used to create new propositions.
-When a proposition takes an argument, it is referred to as a _predicate_ that may be true for some, but not all, potential arguments.
-Propositions that take multiple arguments are called _relations_.
+{anchorName LENat}`Nat.le` は_帰納的に定義された関係_（inductively-defined relation）です。{kw}`inductive` は新しいデータ型を作ることに使われるのと同じように、これは新しい命題を作るのに使われます。命題が引数を取る場合、これは_述語_（predicate）とよばれ、引数に対して真であるものが全てでなくいくつかだけだったりします。複数の引数を取る命題は_関係_（relation）と呼ばれます。
 
 帰納的に定義された命題の各コンストラクタは、その命題を証明するための方法です。言い換えれば、命題の宣言はそれが真であることを証明する様々な形式を記述しています。1つのコンストラクタを持つ引数のない命題の証明は非常に簡単です：
 
@@ -201,7 +198,7 @@ theorem four_is_not_three : ¬ IsThree 4 := by
 unsolved goals
 ⊢ ¬IsThree 4
 ```
-The fact that it's actually a function type can be exposed using {anchorTerm fourNotThree1}`unfold`:
+これが実際には関数型であることは {anchorTerm fourNotThree1}`unfold` を使って明らかにできます：
 ```anchor fourNotThree1
 theorem four_is_not_three : ¬ IsThree 4 := by
   unfold Not
@@ -210,8 +207,7 @@ theorem four_is_not_three : ¬ IsThree 4 := by
 unsolved goals
 ⊢ IsThree 4 → False
 ```
-Because the goal is a function type, {anchorTerm fourNotThree2}`intro` can be used to convert the argument into an assumption.
-There is no need to keep {anchorTerm fourNotThree1}`unfold`, as {anchorTerm fourNotThree2}`intro` can unfold the definition of {anchorName fourNotThree1}`Not` itself:
+ゴールは関数型であるため、{anchorTerm fourNotThree2}`intro` を使って引数を仮定に変換することができます。{anchorTerm fourNotThree2}`intro` は {anchorName fourNotThree1}`Not` の定義をのものを展開することができるため、{anchorTerm fourNotThree1}`unfold` を使う必要はありません。
 ```anchor fourNotThree2
 theorem four_is_not_three : ¬ IsThree 4 := by
   intro h
@@ -244,10 +240,7 @@ inductive Nat.le (n : Nat) : Nat → Prop
 ```
 パラメータ {anchorName NatLe}`n` は小さい方の数であり、添字は {anchorName NatLe}`n` 以上となるはずの数です。両方の数値が等しい場合は {anchorName NatLe}`refl` コンストラクタを使用し、添字が {anchorName NatLe}`n` より大きい場合は {anchorName NatLe}`step` コンストラクタを使用します。
 
-From the perspective of evidence, a proof that $`n \leq k` consists of finding some number $`d` such that $`n + d = m`.
-In Lean, the proof then consists of a {anchorName leNames}`Nat.le.refl` constructor wrapped by $`d` instances of {anchorName leNames}`Nat.le.step`.
-Each {anchorName NatLe}`step` constructor adds one to its index argument, so $`d` {anchorName NatLe}`step` constructors adds $`d` to the larger number.
-For example, evidence that four is less than or equal to seven consists of three {anchorName NatLe}`step`s around a {anchorName NatLe}`refl`:
+根拠の観点からすると、$`n \leq k` の証明は $`n + d = m` となるような $`d` である数を見つけることから構成されます。Lean では、この証明は {anchorName leNames}`Nat.le.step` の $`d` についてのインスタンスでラップされた {anchorName leNames}`Nat.le.refl` コンストラクタから構成されます。各 {anchorName NatLe}`step` コンストラクタはその添字引数に1を加えるため、$`d` 回の {anchorName NatLe}`step` コンストラクタは大きい数に $`d` を加算します。例えば、4が7以下である根拠は {anchorName NatLe}`refl` を囲む3つの {anchorName NatLe}`step` で構成されます：
 
 ```anchor four_le_seven
 theorem four_le_seven : 4 ≤ 7 :=
@@ -316,22 +309,13 @@ def arrayMapHelper (f : α → β) (arr : Array α)
     arrayMapHelper f arr (soFar.push (f arr[i])) (i + 1)
   else soFar
 ```
-Lean accepts the modified program, even though the recursive call is not made on an argument to one of the input constructors.
-In fact, both the accumulator and the index grow, rather than shrinking.
+再帰呼び出しが入力コンストラクタの1つの引数に対して行われていないにもかかわらず、Lean はこの修正されたプログラムを受け付けます。実際、アキュムレータもインデックスも縮小するのではなく、むしろ増大します。
 
-Behind the scenes, Lean's proof automation constructs a termination proof.
-Reconstructing this proof can make it easier to understand the cases that Lean cannot automatically recognize.
+内部では、Lean の自動証明機能が停止性の証明を構築します。この証明を再構築すると、Lean が自動で認識できないケースを理解しやすくなります。
 
-Why does {anchorName arrayMapHelperTermIssue}`arrayMapHelper` terminate?
-Each iteration checks whether the index {anchorName arrayMapHelperTermIssue}`i` is still in bounds for the array {anchorName arrayMapHelperTermIssue}`arr`.
-If so, {anchorName arrayMapHelperTermIssue}`i` is incremented and the loop repeats.
-If not, the program terminates.
-Because {anchorTerm arrayMapHelperTermIssue}`arr.size` is a finite number, {anchorName arrayMapHelperTermIssue}`i` can be incremented only a finite number of times.
-Even though no argument to the function decreases on each call, {anchorTerm ArrayMapHelperOk}`arr.size - i` decreases toward zero.
+なぜ {anchorName arrayMapHelperTermIssue}`arrayMapHelper` は停止するのでしょうか？各繰り返しはインデックス {anchorName arrayMapHelperTermIssue}`i` が配列 {anchorName arrayMapHelperTermIssue}`arr` の範囲内にあるかどうかをチェックします。もし真であれば、{anchorName arrayMapHelperTermIssue}`i` が加算され、ループが繰り返されます。そうでなければプログラムは終了します。{anchorTerm arrayMapHelperTermIssue}`arr.size` は有限な値であるため、{anchorName arrayMapHelperTermIssue}`i` を加算できる回数も有限回です。関数を呼び出すたびに引数が減らない場合でも、{anchorTerm ArrayMapHelperOk}`arr.size - i` は0に向かって減っていきます。
 
-The value that decreases at each recursive call is called a _measure_.
-Lean can be instructed to use a specific expression as the measure of termination by providing a {kw}`termination_by` clause at the end of a definition.
-For {anchorName ArrayMapHelperOk}`arrayMapHelper`, the explicit measure looks like this:
+再帰呼び出しのたびに減少する値は、_尺度_（measure）と呼ばれます。Lean に停止性の尺度として特定の式を使うよう指示するには、定義の末尾に {kw}`termination_by` 節を指定します。{anchorName ArrayMapHelperOk}`arrayMapHelper` の場合、明示的な尺度は次のようになります。
 
 ```anchor ArrayMapHelperOk
 def arrayMapHelper (f : α → β) (arr : Array α)
@@ -362,8 +346,7 @@ def findHelper (arr : Array α) (p : α → Bool)
   else none
 ```
 
-Adding a question mark to {kw}`termination_by` (that is, using {kw}`termination_by?`) causes Lean to explicitly suggest the measure that it chose.
-Clicking {lit}`[apply]` replaces {kw}`termination_by?` with the suggested measure:
+{kw}`termination_by` に疑問符を付ける（つまり {kw}`termination_by?` を使う）と、Lean は選んだ尺度を明示的に提案します。{lit}`[apply]` をクリックすると、{kw}`termination_by?` が提案された尺度に置き換わります。
 ```anchor ArrayFindHelperSugg
 def findHelper (arr : Array α) (p : α → Bool)
     (i : Nat) : Option (Nat × α) :=
@@ -380,9 +363,7 @@ Try this:
   [apply] termination_by arr.size - i
 ```
 
-Not all termination arguments are as quite as simple as this one.
-However, the basic structure of identifying some expression based on the function's arguments that will decrease in each call occurs in all termination proofs.
-Sometimes, creativity can be required in order to figure out just why a function terminates, and sometimes Lean requires additional proofs in order to accept that the measure in fact decreases.
+すべての停止引数がこれほど単純であるとは限りません。しかし、関数の引数に基づいで呼び出しのたびに減少する式を特定するという基本的な構造は、全ての停止証明で発生します。時には関数が停止する理由を解明するために想像力が要求されることもあります。また、尺度が実際に減少することを Lean が受け入れるために、追加の証明が必要になることもあります。
 
 
 
@@ -391,6 +372,6 @@ Sometimes, creativity can be required in order to figure out just why a function
 tag := "array-termination-exercises"
 %%%
 
- * Implement a {anchorTerm ForMArr}`ForM m (Array α)` instance on arrays using a tail-recursive accumulator-passing function and a {kw}`termination_by` clause.
- * Reimplement {anchorName ArrayMap}`Array.map`, {anchorName ArrayFind}`Array.find`, and the {anchorName ForMArr}`ForM` instance using {kw}`for`{lit}` ... `{kw}`in`{lit}` ...` loops in the identity monad and compare the resulting code.
- * Reimplement array reversal using a {kw}`for`{lit}` ... `{kw}`in`{lit}` ...` loop in the identity monad. Compare it to the tail-recursive function.
+ * 末尾再帰のアキュムレータを渡す関数と {kw}`termination_by` 節を使って配列に対して {anchorTerm ForMArr}`ForM m (Array α)` インスタンスを定義してください。
+ * 恒等モナドの {kw}`for`{lit}` ... `{kw}`in`{lit}` ...` ループを使って {anchorName ArrayMap}`Array.map` ・{anchorName ArrayFind}`Array.find` ・{anchorName ForMArr}`ForM` インスタンスを再実装し、結果のコードを比較してください。
+ * 配列の反転を恒等モナドの {kw}`for`{lit}` ... `{kw}`in`{lit}` ...` ループを使って再実装してください。またそれを末尾再帰版と比較してください。

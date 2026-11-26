@@ -75,9 +75,7 @@ Except.error (StEx.Err.notALetter '!')
 (Except.error (StEx.Err.notALetter '!'), { vowels := 2, consonants := 3 })
 ```
 
-It might be tempting to think that {anchorName SomeMonads}`M2` is superior to {anchorName SomeMonads}`M1` because it provides more information that might be useful when debugging.
-The same program might compute _different_ answers in {anchorName SomeMonads}`M1` than it does in {anchorName SomeMonads}`M2`, and there's no principled reason to say that one of these answers is necessarily better than the other.
-This can be seen by adding a step to the program that handles exceptions:
+{anchorName SomeMonads}`M2` ではデバッグ時に役立つ情報が多く得られるため、{anchorName SomeMonads}`M1` より優れていると考えたくなるかもしれません。しかし、同じプログラムでも {anchorName SomeMonads}`M1` と {anchorName SomeMonads}`M2` で_異なる_計算結果を返すかもしれず、これらの答えのうちどちらか一方が他方より必ずしも優れているという原理的な理由はありません。これは上記のプログラムに例外を処理するステップを追加するとよくわかります：
 
 ```anchor countWithFallback
 def countWithFallback
@@ -108,7 +106,7 @@ Except.ok ((), { vowels := 2, consonants := 3 })
 ```anchorInfo countWithFallbackM1Error
 Except.ok ((), { vowels := 2, consonants := 6 })
 ```
-With {anchorName countWithFallbackM2Error}`M2`, the final state contains letter counts from both {anchorTerm countWithFallbackM2Error}`"hello!"` and from {anchorTerm countWithFallback}`"Fallback"`, as one would expect in an imperative language:
+{anchorName countWithFallbackM2Error}`M2` での最終状態には {anchorTerm countWithFallbackM2Error}`"hello!"` と {anchorTerm countWithFallback}`"Fallback"` の両方の文字数が含まれます。これは命令型言語で見られるような挙動です：
 ```anchor countWithFallbackM2Error
 #eval countWithFallback (m := M2) "hello!" ⟨0, 0⟩
 ```
@@ -116,14 +114,7 @@ With {anchorName countWithFallbackM2Error}`M2`, the final state contains letter 
 (Except.ok (), { vowels := 4, consonants := 9 })
 ```
 
-In {anchorName countWithFallbackM1Error}`M1`, throwing an exception “rolls back” the state to where the exception was caught.
-In {anchorName countLettersM2Error}`M2`, modifications to the state persist across the throwing and catching of exceptions.
-This difference can be seen by unfolding the definitions of {anchorName SomeMonads}`M1` and {anchorName SomeMonads}`M2`.
-{anchorTerm M1eval}`M1 α` unfolds to {anchorTerm M1eval}`LetterCounts → Except Err (α × LetterCounts)`, and {anchorTerm M2eval}`M2 α` unfolds to {anchorTerm M2eval}`LetterCounts → Except Err α × LetterCounts`.
-That is to say, {anchorTerm M1eval}`M1 α` describes functions that take an initial letter count, returning either an error or an {anchorName M1eval}`α` paired with updated counts.
-When an exception is thrown in {anchorName M1eval}`M1`, there is no final state.
-{anchorTerm M2eval}`M2 α` describes functions that take an initial letter count and return a new letter count paired with either an error or an {anchorName M2eval}`α`.
-When an exception is thrown in {anchorName M2eval}`M2`, it is accompanied by a state.
+{anchorName countWithFallbackM1Error}`M1` では、例外を投げると例外がキャッチされた時点まで状態を「ロールバック」します。{anchorName countLettersM2Error}`M2` では、例外のスローとキャッチにまたがって状態の変更が持続します。この違いは {anchorName SomeMonads}`M1` と {anchorName SomeMonads}`M2` の定義を展開することでわかります。{anchorTerm M1eval}`M1 α` は展開すると {anchorTerm M1eval}`LetterCounts → Except Err (α × LetterCounts)` となり、{anchorTerm M2eval}`M2 α` は展開すると {anchorTerm M2eval}`LetterCounts → Except Err α × LetterCounts` となります。これはつまり、{anchorTerm M1eval}`M1 α` は文字数の初期値を受け取り、エラーか「 {anchorName M1eval}`α` と更新された文字数」のペアを返す関数を記述しています。{anchorName M1eval}`M1` で例外が投げられると、最終的な状態は無くなります。{anchorTerm M2eval}`M2 α` は文字数の初期値を受け取り、更新された文字数とエラーか {anchorName M2eval}`α` のペアを返す関数を記述しています。{anchorName M2eval}`M2` での例外送出には状態が伴います。
 
 # 可換なモナド
 %%%
@@ -132,11 +123,7 @@ tag := "commuting-monads"
 
 関数型プログラミングの専門用語では、2つのモナド変換子がプログラムの意味を変えることなく並べ替えられる場合_可換_（commute）と呼ばれます。{anchorName SomeMonads}`StateT` と {anchorName SomeMonads}`ExceptT` を並べ替えたときにプログラムの結果が異なる可能性があるということは、状態と例外が可換ではないということを意味します。一般的に、モナド変換子が可換であることを期待するべきではありません。
 
-Even though not all monad transformers commute, some do.
-For example, two uses of {anchorName SomeMonads}`StateT` can be re-ordered.
-Expanding the definitions in {anchorTerm StateTDoubleA}`StateT σ (StateT σ' Id) α` yields the type {anchorTerm StateTDoubleA}`σ → σ' → ((α × σ) × σ')`, and {anchorTerm StateTDoubleB}`StateT σ' (StateT σ Id) α` yields {anchorTerm StateTDoubleB}`σ' → σ → ((α × σ') × σ)`.
-In other words, the differences between them are that they nest the {anchorName StateTDoubleA}`σ` and {anchorName StateTDoubleA}`σ'` types in different places in the return type, and they accept their arguments in a different order.
-Any client code will still need to provide the same inputs, and it will still receive the same outputs.
+全てのモナド変換子が可換ではありませんが、可換であるものもあります。例えば、{anchorName SomeMonads}`StateT` を2つ使用した場合、これは並べ替えることができます。{anchorTerm StateTDoubleA}`StateT σ (StateT σ' Id) α` の定義を展開すると {anchorTerm StateTDoubleA}`σ → σ' → ((α × σ) × σ')` 型が得られ、{anchorTerm StateTDoubleB}`StateT σ' (StateT σ Id) α` からは {anchorTerm StateTDoubleB}`σ' → σ → ((α × σ') × σ)` が得られます。言い換えると、両者の違いは {anchorName StateTDoubleA}`σ` 型と {anchorName StateTDoubleA}`σ'` 型を戻り値内の異なる場所にてネストし、異なる順序で引数を受け取るということです。クライアントコードは同じ入力を提供する必要があり、同じ出力を受け取ることができます。
 
 可変状態と例外を持つプログラミング言語のうちほとんどは {anchorName SomeMonads}`M2` のように動作します。そのような言語では例外が投げられたときに状態をロールバック_しなければならない_ように記述するのは難しく、通常は {anchorName SomeMonads}`M1` の明示的な状態値の受け渡しによく似た方法でシミュレーションする必要があります。モナド変換子は手元の問題に対して作用の順序の解釈を選択する自由を与え、そして両者の選択は同じくらい容易にプログラム可能です。しかし、変換子の順序の選択には注意が必要です。この素晴らしい表現力を使うには表現されているものが意図通りかをチェックする責任が伴い、{anchorName countWithFallback}`countWithFallback` の型シグネチャはおそらく必要以上に多相的になります。
 
@@ -146,7 +133,7 @@ Any client code will still need to provide the same inputs, and it will still re
 tag := "monad-transformer-order-exercises"
 %%%
 
- * Check that {anchorName m}`ReaderT` and {anchorName SomeMonads}`StateT` commute by expanding their definitions and reasoning about the resulting types.
- * Do {anchorName m}`ReaderT` and {anchorName SomeMonads}`ExceptT` commute? Check your answer by expanding their definitions and reasoning about the resulting types.
- * Construct a monad transformer {lit}`ManyT` based on the definition of {anchorName Many (module:=Examples.Monads.Many)}`Many`, with a suitable {anchorName AlternativeOptionT}`Alternative` instance. Check that it satisfies the {anchorName AlternativeOptionT}`Monad` contract.
- * Does {lit}`ManyT` commute with {anchorName SomeMonads}`StateT`? If so, check your answer by expanding definitions and reasoning about the resulting types. If not, write a program in {lit}`ManyT (StateT σ Id)` and a program in {lit}`StateT σ (ManyT Id)`. Each program should be one that makes more sense for the given ordering of monad transformers.
+ * {anchorName m}`ReaderT` と {anchorName SomeMonads}`StateT` の定義を展開し、得られる型について推論することで、これらが可換になることを確認してください。
+ * {anchorName m}`ReaderT` と {anchorName SomeMonads}`ExceptT` は可換になるでしょうか？定義を展開し、結果の型を推論して答えを確認してください。
+ * モナド変換子 {lit}`ManyT` を {anchorName Many (module:=Examples.Monads.Many)}`Many` の定義に基づいて構築し、適切な {anchorName AlternativeOptionT}`Alternative` インスタンスを与えてください。また、それが {anchorName AlternativeOptionT}`Monad` の契約を満たすことを確認してください。
+ * {lit}`ManyT` は　{anchorName SomeMonads}`StateT` と可換になるでしょうか？もしそうなら、定義を展開し、結果の型を推論して答えを確認してください。もしそうでないなら、{lit}`ManyT (StateT σ Id)` と {lit}`StateT σ (ManyT Id)` のプログラムを書いてください。それぞれのプログラムはモナド変換子の順序に対してより理にかなったものにしてください。

@@ -18,10 +18,7 @@ tag := "structures"
 file := "Structures"
 %%%
 
-The first step in writing a program is usually to identify the problem domain's concepts, and then find suitable representations for them in code.
-Sometimes, a domain concept is a collection of other, simpler, concepts.
-In that case, it can be convenient to group these simpler components together into a single “package”, which can then be given a meaningful name.
-In Lean, this is done using _structures_, which are analogous to {c}`struct`s in C or Rust and {CSharp}`record`s in C#.
+プログラムを書く最初のステップは、通常、問題領域の概念を確認し、それをコードで適切に表現することです。ドメイン概念は、他のもっと単純な概念の集まりであることがあります。そういったとき、単純な構成要素をひとつの「パッケージ」にまとめ、意味のある名前をつけると便利でしょう。Lean では、それは構造体(structure)によって実現できます。これは Rust や C の {c}`struct`、C# でいう {CSharp}`record` に対応するものです。
 
 構造体を定義すると、Lean は他のどの型にも簡約できない、全く新しい型を導入します。構造体は、同じデータを含んでいても異なる概念を表している可能性があるため、他の型に簡約できない必要があります。例えば、点はデカルト座標か極座標のどちらかを使って表現しても、それぞれ浮動小数点数の組であることは同じです。別々の構造体を定義することで、APIの使用者が混同しにくくなります。
 
@@ -89,23 +86,20 @@ structure Point where
   y : Float
 ```
 
-After this declaration, {anchorName Point}`Point` is a new structure type.
-The typical way to create a value of a structure type is to provide values for all of its fields inside of curly braces.
-The origin of a Cartesian plane is where {anchorName Point}`x` and {anchorName Point}`y` are both zero:
+この宣言の後、{anchorName Point}`Point` は新しい構造体型になります。構造体型の値を作る典型的な方法は、中括弧の中にすべてのフィールドの値を指定することです。デカルト平面(Cartesian plane)の原点とは、{anchorName Point}`x` と {anchorName Point}`y` がともにゼロとなる場所です：
 
 ```anchor origin
 def origin : Point := { x := 0.0, y := 0.0 }
 ```
 
-The result of {anchorTerm originEval}`#eval origin` looks very much like the definition of {anchorName origin}`origin`.
+{anchorName origin}`origin` の定義とよく似た結果が {anchorTerm originEval}`#eval origin` から出力されます。
 
 ```anchorInfo originEval
 { x := 0.000000, y := 0.000000 }
 ```
 
 
-Because structures exist to “bundle up” a collection of data, naming it and treating it as a single unit, it is also important to be able to extract the individual fields of a structure.
-This is done using dot notation, as in C, Python, Rust, or JavaScript.
+構造体はデータの集まりを「束ね」、名前を付けて一つの単位として扱うために存在するため、構造体の個々のフィールドを抽出できることも重要です。C 言語や Python, Rust, JavaScript のようにドット記法を用いてこれを行うことができます。
 
 ```anchorTerm originx
 #eval origin.x
@@ -125,9 +119,7 @@ This is done using dot notation, as in C, Python, Rust, or JavaScript.
 ```
 
 :::paragraph
-This can be used to define functions that take structures as arguments.
-For instance, addition of points is performed by adding the underlying coordinate values.
-It should be the case that
+ドット記法は、構造体を引数に取る関数を定義するために使用できます。例えば、各座標の値を加算することによって、点の加算を行うことを考えます。次のようになるべきです:
 
 ```anchorTerm addPointsEx
 #eval addPoints { x := 1.5, y := 32 } { x := -8, y := 0.2 }
@@ -140,8 +132,7 @@ It should be the case that
 ```
 :::
 
-The function itself takes two {anchorName Point}`Point`s as arguments, called {anchorName addPoints}`p1` and {anchorName addPoints}`p2`.
-The resulting point is based on the {anchorName addPoints}`x` and {anchorName addPoints}`y` fields of both {anchorName addPoints}`p1` and {anchorName addPoints}`p2`:
+この関数は、{anchorName addPoints}`p1` と {anchorName addPoints}`p2` と呼ばれる2つの {anchorName Point}`Point` 型の項を引数に取ります。そして返される点は、{anchorName addPoints}`p1` と {anchorName addPoints}`p2` の両方の {anchorName addPoints}`x`、{anchorName addPoints}`y` 成分に依存しています:
 
 ```anchor addPoints
 def addPoints (p1 : Point) (p2 : Point) : Point :=
@@ -156,7 +147,7 @@ def distance (p1 : Point) (p2 : Point) : Float :=
   Float.sqrt (((p2.x - p1.x) ^ 2.0) + ((p2.y - p1.y) ^ 2.0))
 ```
 
-For example, the distance between $`(1, 2)` and $`(5, -1)` is $`5`:
+たとえば、$`(1, 2)` と $`(5, -1)` の距離は $`5` です。
 
 ```anchorTerm evalDistance
 #eval distance { x := 1.0, y := 2.0 } { x := 5.0, y := -1.0 }
@@ -168,8 +159,7 @@ For example, the distance between $`(1, 2)` and $`(5, -1)` is $`5`:
 
 
 
-Multiple structures may have fields with the same names.
-A three-dimensional point datatype may share the fields {anchorName Point3D}`x` and {anchorName Point3D}`y`, and be instantiated with the same field names:
+複数の構造体に同じ名前のフィールドが存在することもありえます。3次元の点のデータ型を考えます。フィールド {anchorName Point3D}`x` と {anchorName Point3D}`y` は2次元のものと同じ名前にできます。更に同じフィールド名でインスタンス化することができます：
 
 ```anchor Point3D
 structure Point3D where
@@ -182,9 +172,7 @@ structure Point3D where
 def origin3D : Point3D := { x := 0.0, y := 0.0, z := 0.0 }
 ```
 
-This means that the structure's expected type must be known in order to use the curly-brace syntax.
-If the type is not known, Lean will not be able to instantiate the structure.
-For example,
+つまり、中括弧構文を使うためには、構造体に期待される型がわかっていなければなりません。型がわからない場合、Lean は構造体をインスタンス化することができません。例として、
 
 ```anchorTerm originNoType
 #check { x := 0.0, y := 0.0 }
@@ -226,11 +214,7 @@ invalid {...} notation, expected type is not known
 tag := "updating-structures"
 %%%
 
-Imagine a function {anchorName zeroXBad}`zeroX` that replaces the {anchorName zeroXBad}`x` field of a {anchorName zeroXBad}`Point` with {anchorTerm zeroX}`0`.
-In most programming language communities, this sentence would mean that the memory location pointed to by {anchorName Point}`x` was to be overwritten with a new value.
-However, Lean is a functional programming language.
-In functional programming communities, what is almost always meant by this kind of statement is that a fresh {anchorName Point}`Point` is allocated with the {anchorName Point}`x` field pointing to the new value, and all other fields pointing to the original values from the input.
-One way to write {anchorName zeroXBad}`zeroX` is to follow this description literally, filling out the new value for {anchorName Point}`x` and manually transferring {anchorName Point}`y`:
+{anchorName zeroXBad}`Point` のフィールド {anchorName zeroXBad}`x` を {anchorTerm zeroX}`0` に置き換える関数 {anchorName zeroXBad}`zeroX` を考えてみてください。だいたいのプログラミング言語では、この操作は {anchorName Point}`x` が指すメモリロケーションを新しい値で上書きすることを意味します。しかし、Lean は関数型プログラミング言語です。関数型プログラミングの界隈では、ほとんどの場合この種の文が意味するのは、「{anchorName Point}`x` フィールドが新しい値を指し、他のすべてのフィールドが元の値を指す、新しい {anchorName Point}`Point` を割り当てる」ということです。{anchorName zeroXBad}`zeroX` の実装法のひとつは、上記の記述に忠実に、{anchorName Point}`x` に新しい値を入れて、{anchorName Point}`y` を手動で移すことです：
 
 ```anchor zeroXBad
 def zeroX (p : Point) : Point :=
@@ -239,25 +223,21 @@ def zeroX (p : Point) : Point :=
 
 しかし、この実装の仕方には欠点があります。まず、構造体に新しいフィールドを追加するとき、フィールドを更新しているすべての個所を修正しなければならず、保守が困難になります。第2に、構造体に同じ型のフィールドが複数含まれている場合、コピー&ペーストのコーディングによってフィールドの内容を重複させてしまったり、入れ替えてしまったりする現実的なリスクがあります。最後に、定型文を書かなければならないのでプログラムが長くなってしまいます。
 
-Lean provides a convenient syntax for replacing some fields in a structure while leaving the others alone.
-This is done by using the {kw}`with` keyword in a structure initialization.
-The source of unchanged fields occurs before the {kw}`with`, and the new fields occur after.
-For example, {anchorName zeroX}`zeroX` can be written with only the new {anchorName Point}`x` value:
+Lean には、構造体の一部のフィールドだけを置換し、他はそのままにするための便利な構文があります。構造体を初期化する際に {kw}`with` キーワードを付けることです。{kw}`with` の後に現れるフィールドだけが更新されます。例として、 {anchorName zeroX}`zeroX` を更新対象の {anchorName Point}`x` の値だけで書くことができます:
 
 ```anchor zeroX
 def zeroX (p : Point) : Point :=
   { p with x := 0 }
 ```
 
-Remember that this structure update syntax does not modify existing values—it creates new values that share some fields with old values.
-Given the point {anchorName fourAndThree}`fourAndThree`:
+この構造体を更新する構文は、既存の値は変更しておらず、既存の値とフィールドの一部を共有する新しい値を生成しているということに注意してください。{anchorName fourAndThree}`fourAndThree` という点を考えます:
 
 ```anchor fourAndThree
 def fourAndThree : Point :=
   { x := 4.3, y := 3.4 }
 ```
 
-evaluating it, then evaluating an update of it using {anchorName zeroX}`zeroX`, then evaluating it again yields the original value:
+それを評価し、{anchorName zeroX}`zeroX` を使って更新された値を評価し、再びそれを評価してみると、元の値が得られます:
 
 ```anchorTerm fourAndThreeEval
 #eval fourAndThree
@@ -353,20 +333,14 @@ Point.y : Point → Float
 ```
 
 
-In fact, just as the curly-braced structure construction syntax is converted to a call to the structure's constructor behind the scenes, the syntax {anchorName addPoints}`x` in the prior definition of {anchorName addPoints}`addPoints` is converted into a call to the {anchorName addPoints}`x` accessor.
-That is, {anchorTerm originx}`#eval origin.x` and {anchorTerm originx1}`#eval Point.x origin` both yield
+実際、構造体を作る中括弧による構文が舞台裏で構造体のコンストラクタを呼ぶように、 戦術の {anchorName addPoints}`addPoints` の定義における {anchorName addPoints}`x` は変換されてアクセサ {anchorName addPoints}`x` を呼び出します。つまり、{anchorTerm originx}`#eval origin.x` と {anchorTerm originx1}`#eval Point.x origin` の結果は等しく、次が得られます。
 
 ```anchorInfo originx1
 0.000000
 ```
 
 
-Accessor dot notation is usable with more than just structure fields.
-It can also be used for functions that take any number of arguments.
-More generally, accessor notation has the form {lit}`TARGET.f ARG1 ARG2 ...`.
-If {lit}`TARGET` has type {lit}`T`, the function named {lit}`T.f` is called.
-{lit}`TARGET` becomes its leftmost argument of type {lit}`T`, which is often but not always the first one, and {lit}`ARG1 ARG2 ...` are provided in order as the remaining arguments.
-For instance, {anchorName stringAppend}`String.append` can be invoked from a string with accessor notation, even though {anchorName Inline}`String` is not a structure with an {anchorName stringAppendDot}`append` field.
+アクセサドット記法は、構造体のフィールド以外にも使えます。 任意の数の引数を取る関数にも使用できます。 より一般的に、アクセサ記法は {lit}`TARGET.f ARG1 ARG2 ...` という形をしています。このとき {lit}`TARGET` の型が {lit}`T` であれば、{lit}`T.f` という関数が呼び出されます。{lit}`TARGET` は型 {lit}`T` を持つ最初の引数になります。 多くの場合これは最初の引数ですが、常にではありません。{lit}`ARG1 ARG2 ...` は順に残りの引数として与えられます。例えば {anchorName stringAppend}`String.append` は、{anchorName Inline}`String` が {anchorName stringAppendDot}`append` フィールドを持つ構造体ではないにもかかわらず、アクセサ記法を使って文字列から呼び出すことができます。
 
 ```anchorTerm stringAppendDot
 #eval "one string".append " and another"
@@ -402,7 +376,7 @@ def Point.modifyBoth (f : Float → Float) (p : Point) : Point :=
 tag := "structure-exercises"
 %%%
 
- * Define a structure named {anchorName RectangularPrism}`RectangularPrism` that contains the height, width, and depth of a rectangular prism, each as a {anchorName RectangularPrism}`Float`.
+ * {anchorName RectangularPrism}`RectangularPrism`(角柱) という名前で、高さ、幅、奥行きの3つの {anchorName RectangularPrism}`Float` 型のフィールドを持つ構造体を定義してください。
  * 角柱の体積を計算する関数 {anchorTerm RectangularPrism}`volume : RectangularPrism → Float` を定義してください。
  * 端点をフィールドとして、線分を表す構造体 {anchorName RectangularPrism}`Segment` を定義してください。そして線分の長さを計算する関数 {lit}`length : Segment → Float` を定義してください。なお {anchorName RectangularPrism}`Segment` のフィールドは2つ以下としてください。
  * {anchorName RectangularPrism}`RectangularPrism` の宣言により、どういう名前が導入されましたか?

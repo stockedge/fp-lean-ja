@@ -48,8 +48,7 @@ def simpleConst  (x : α) (_ : β) : α := x
 ```anchorInfo FunctionConstType
 Function.const.{u, v} {α : Sort u} (β : Sort v) (a : α) : β → α
 ```
-Here, the type argument {anchorName HonestFunctor}`β` is an explicit argument, so the default definition of {anchorName HonestFunctor}`mapConst` provides an {anchorTerm HonestFunctor}`_` argument that instructs Lean to find a unique type to pass to {anchorName HonestFunctor}`Function.const` that would cause the program to type check.
-{anchorTerm unfoldCompConst}`Function.comp map (Function.const _)` is equivalent to {anchorTerm unfoldCompConst}`fun (x : α) (y : f β) => map (fun _ => x) y`.
+ここでは型引数 {anchorName HonestFunctor}`β` は明示的な引数であるため、{anchorName HonestFunctor}`mapConst` のデフォルトの定義ではこの引数に {anchorTerm HonestFunctor}`_` を与えます。これにより、プログラムの型チェックが通るような {anchorName HonestFunctor}`Function.const` に渡される一意な型を見つけるように Lean に指示します。{anchorTerm unfoldCompConst}`Function.comp map (Function.const _)` は {anchorTerm unfoldCompConst}`fun (x : α) (y : f β) => map (fun _ => x) y` と等価です。
 
 {anchorName HonestFunctor}`Functor` クラスは {anchorTerm HonestFunctor}`u+1` と {anchorTerm HonestFunctor}`v` のうち大きい方の宇宙に存在します。ここで、 {anchorTerm HonestFunctor}`u` は {anchorName HonestFunctor}`f` の引数として受け入れられる宇宙レベルで、{anchorTerm HonestFunctor}`v` は {anchorName HonestFunctor}`f` が返す宇宙です。{anchorName HonestFunctor}`Functor` 型クラスを実装する構造体が何故 {anchorTerm HonestFunctor}`u` よりも大きな宇宙に存在しなければならないかということを説明するために、まず簡略化したクラス定義から始めます：
 
@@ -63,10 +62,7 @@ class Functor (f : Type u → Type v) : Type (max (u+1) v) where
 inductive Functor (f : Type u → Type v) : Type (max (u+1) v) where
   | mk : ({α β : Type u} → (α → β) → f α → f β) → Functor f
 ```
-The implementation of the {lit}`map` method that is passed as an argument to {anchorName FunctorDatatype}`mk` contains a function that takes two types in {anchorTerm FunctorDatatype}`Type u` as arguments.
-This means that the type of the function itself is in {lit}`Type (u+1)`, so {anchorName FunctorDatatype}`Functor` must also be at a level that is at least {anchorTerm FunctorDatatype}`u+1`.
-Similarly, other arguments to the function have a type built by applying {anchorName FunctorDatatype}`f`, so it must also have a level that is at least {anchorTerm FunctorDatatype}`v`.
-All the type classes in this section share this property.
+{anchorName FunctorDatatype}`mk` の引数として渡される {lit}`map` メソッドの実装には {anchorTerm FunctorDatatype}`Type u` 上の2つの型を引数に取る関数を含みます。これは関数自体の型が {lit}`Type (u+1)` 上にあることを意味するため、{anchorName FunctorDatatype}`Functor` も少なくとも {anchorTerm FunctorDatatype}`u+1` のレベルでなければなりません。同様に、関数の他の引数は {anchorName FunctorDatatype}`f` を適用して作られた型を持つことから、それも少なくとも {anchorTerm FunctorDatatype}`v` のレベルでなければなりません。本節のすべての型クラスはこの性質を共有しています。
 
 # アプリカティブ関手
 %%%
@@ -97,17 +93,9 @@ class SeqLeft (f : Type u → Type v) : Type (max (u+1) v) where
   seqLeft : {α β : Type u} → f α → (Unit → f β) → f α
 ```
 
-The {anchorName SeqRight}`seqRight` function, which was introduced in the {ref "alternative"}[section about alternatives and validation], is easiest to understand from the perspective of effects.
-{anchorTerm seqRightSugar (module := Examples.FunctorApplicativeMonad)}`E1 *> E2`, which desugars to {anchorTerm seqRightSugar (module := Examples.FunctorApplicativeMonad)}`SeqRight.seqRight E1 (fun () => E2)`, can be understood as first executing {anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E1`, and then {anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E2`, resulting only in {anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E2`'s result.
-Effects from {anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E1` may result in {anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E2` not being run, or being run multiple times.
-Indeed, if {anchorName SeqRight}`f` has a {anchorName Monad}`Monad` instance, then {anchorTerm seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E1 *> E2` is equivalent to {lit}`do let _ ← E1; E2`, but {anchorName SeqRight}`seqRight` can be used with types like {anchorName Validate (module:=Examples.FunctorApplicativeMonad)}`Validate` that are not monads.
+{ref "alternative"}[オルタナティブとバリデーションについての節] で紹介した {anchorName SeqRight}`seqRight` 関数は作用の観点から理解するのが最も簡単です。{anchorTerm seqRightSugar (module := Examples.FunctorApplicativeMonad)}`E1 *> E2` は脱糖すると {anchorTerm seqRightSugar (module := Examples.FunctorApplicativeMonad)}`SeqRight.seqRight E1 (fun () => E2)` となります。これは最初に {anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E1` 、次に {anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E2` を実行し、{anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E2` の結果のみを返却するものとして理解できます。{anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E1` から発生する作用によって {anchorName seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E2` が実行されなかったり、複数回実行されることがあり得ます。実際、{anchorName SeqRight}`f` が {anchorName Monad}`Monad` インスタンスを持つ場合、{anchorTerm seqRightSugar (module:=Examples.FunctorApplicativeMonad)}`E1 *> E2` は {lit}`do let _ ← E1; E2` と等価ですが、{anchorName SeqRight}`seqRight` は　{anchorName Validate (module:=Examples.FunctorApplicativeMonad)}`Validate` のようなモナドではない型でも使用できます。
 
-Its cousin {anchorName SeqLeft}`seqLeft` is very similar, except the leftmost expression's value is returned.
-{anchorTerm seqLeftSugar}`E1 <* E2` desugars to {anchorTerm seqLeftSugar}`SeqLeft.seqLeft E1 (fun () => E2)`.
-{anchorTerm seqLeftType}`SeqLeft.seqLeft` has type {anchorTerm seqLeftType}`f α → (Unit → f β) → f α`, which is identical to that of {anchorName SeqRight}`seqRight` except for the fact that it returns {anchorTerm SeqLeft}`f α`.
-{anchorTerm seqLeftSugar}`E1 <* E2` can be understood as a program that first executes {anchorName seqLeftSugar}`E1`, and then {anchorName seqLeftSugar}`E2`, returning the original result for {anchorName seqLeftSugar}`E1`.
-If {anchorName SeqLeft}`f` has a {anchorName Monad}`Monad` instance, then {anchorTerm seqLeftSugar}`E1 <* E2` is equivalent to {lit}`do let x ← E1; _ ← E2; pure x`.
-Generally speaking, {anchorName SeqLeft}`seqLeft` is useful for specifying extra conditions on a value in a validation or parser-like workflow without changing the value itself.
+これのいとこである {anchorName SeqLeft}`seqLeft` は一番左の式の値を返すという点を除けば非常に似ています。{anchorTerm seqLeftSugar}`E1 <* E2` は {anchorTerm seqLeftSugar}`SeqLeft.seqLeft E1 (fun () => E2)` に脱糖されます。{anchorTerm seqLeftType}`SeqLeft.seqLeft` は {anchorTerm seqLeftType}`f α → (Unit → f β) → f α` 型を持ち、これが {anchorTerm SeqLeft}`f α` を返すことを除けば {anchorName SeqRight}`seqRight` とそっくりです。{anchorTerm seqLeftSugar}`E1 <* E2` は最初に {anchorName seqLeftSugar}`E1` を、次に {anchorName seqLeftSugar}`E2` を実行し、最初の {anchorName seqLeftSugar}`E1` の結果を返すプログラムだと理解できます。もし {anchorName SeqLeft}`f` が {anchorName Monad}`Monad` インスタンスを持つ場合、{anchorTerm seqLeftSugar}`E1 <* E2` は {lit}`do let x ← E1; _ ← E2; pure x` と等価です。一般的に、{anchorName SeqLeft}`seqLeft` はバリデーションやパーサのような処理にて、値そのものを変化させずに値に対する追加の条件を指定するのに便利です。
 
 {anchorName Applicative}`Applicative` の定義は {anchorName Applicative}`Functor` に加えてこれらすべてのクラスを継承しています：
 
@@ -128,15 +116,9 @@ Seq.seq (Functor.map (Function.const _) a) b
 ```anchorTerm unfoldMapConstSeqLeft
 fun a b => Seq.seq ((fun x _ => x) <$> a) b
 ```
-How should {anchorTerm unfoldMapConstSeqLeft}`(fun x _ => x) <$> a` be understood?
-Here, {anchorName unfoldMapConstSeqLeft}`a` has type {anchorTerm unfoldMapConstSeqLeft}`f α`, and {anchorName unfoldMapConstSeqLeft}`f` is a functor.
-If {anchorName unfoldMapConstSeqLeft}`f` is {anchorName extras}`List`, then {anchorTerm mapConstList}`(fun x _ => x) <$> [1, 2, 3]` evaluates to {anchorTerm mapConstList}`[fun _ => 1, fun _ => 2, fun _ => 3`.
-If {anchorName unfoldMapConstSeqLeft}`f` is {anchorName mapConstOption}`Option`, then {anchorTerm mapConstOption}`(fun x _ => x) <$> some "hello"` evaluates to {anchorTerm mapConstOption}`some (fun _ => "hello")`.
-In each case, the values in the functor are replaced by functions that return the original value, ignoring their argument.
-When combined with {anchorName Seq}`seq`, this function discards the values from {anchorName Seq}`seq`'s second argument.
+{anchorTerm unfoldMapConstSeqLeft}`(fun x _ => x) <$> a` はどう解釈したらよいでしょうか？ここで、{anchorName unfoldMapConstSeqLeft}`a` は {anchorTerm unfoldMapConstSeqLeft}`f α` 型で、{anchorName unfoldMapConstSeqLeft}`f` は関手です。もし {anchorName unfoldMapConstSeqLeft}`f` が {anchorName extras}`List` の場合、{anchorTerm mapConstList}`(fun x _ => x) <$> [1, 2, 3]` は {anchorTerm mapConstList}`[fun _ => 1, fun _ => 2, fun _ => 3` に評価されます。もし {anchorName unfoldMapConstSeqLeft}`f` が {anchorName mapConstOption}`Option` の場合、{anchorTerm mapConstOption}`(fun x _ => x) <$> some "hello"` は {anchorTerm mapConstOption}`some (fun _ => "hello")` に評価されます。どちらの場合も、関手の中の値は引数を無視してもとの値を返す関数に置き換えられます。これを {anchorName Seq}`seq` と組み合わせると、この関数は {anchorName Seq}`seq` の第2引数を破棄します。
 
-The default implementation for {anchorName SeqRight}`seqRight` is very similar, except {anchorName FunctionConstType}`Function.const` has an additional argument {anchorName Applicative}`id`.
-This definition can be understood similarly, by first introducing some standard syntactic sugar and then replacing some names with their definitions:
+{anchorName SeqRight}`seqRight` のデフォルト実装は、{anchorName FunctionConstType}`Function.const` に追加の引数 {anchorName Applicative}`id` があることを除けば非常によく似ています。この定義も、最初に標準的な糖衣構文を導入し、次にいくつかの名前をその定義に置き換えることで同じように理解できます：
 ```anchorEvalSteps unfoldMapConstSeqRight
 fun a b => Seq.seq (Functor.map (Function.const _ id) a) b
 ===>
@@ -146,11 +128,7 @@ fun a b => Seq.seq ((fun _ => fun x => x) <$> a) b
 ===>
 fun a b => Seq.seq ((fun _ x => x) <$> a) b
 ```
-How should {anchorTerm unfoldMapConstSeqRight}`(fun _ x => x) <$> a` be understood?
-Once again, examples are useful.
-{anchorTerm mapConstIdList}`fun _ x => x) <$> [1, 2, 3]` is equivalent to {anchorTerm mapConstIdList}`[fun x => x, fun x => x, fun x => x]`, and {anchorTerm mapConstIdOption}`(fun _ x => x) <$> some "hello"` is equivalent to {anchorTerm mapConstIdOption}`some (fun x => x)`.
-In other words, {anchorTerm unfoldMapConstSeqRight}`(fun _ x => x) <$> a` preserves the overall shape of {anchorName unfoldMapConstSeqRight}`a`, but each value is replaced by the identity function.
-From the perspective of effects, the side effects of {anchorName unfoldMapConstSeqRight}`a` occur, but the values are thrown out when it is used with {anchorName Seq}`seq`.
+{anchorTerm unfoldMapConstSeqRight}`(fun _ x => x) <$> a` はどう解釈したらよいでしょうか？ここでも例が役に立ちます。{anchorTerm mapConstIdList}`fun _ x => x) <$> [1, 2, 3]` は {anchorTerm mapConstIdList}`[fun x => x, fun x => x, fun x => x]` に評価され、{anchorTerm mapConstIdOption}`(fun _ x => x) <$> some "hello"` は {anchorTerm mapConstIdOption}`some (fun x => x)` に評価されます。言い換えると、{anchorTerm unfoldMapConstSeqRight}`(fun _ x => x) <$> a` は {anchorName unfoldMapConstSeqRight}`a` の全体的な形を保ちつつ、しかし各値を恒等関数に置き換えます。作用の観点からは、{anchorName unfoldMapConstSeqRight}`a` の副作用は発生しますが、{anchorName Seq}`seq` と一緒に使われることで、値が捨てられます。
 
 # モナド
 %%%
@@ -181,5 +159,5 @@ class Monad (m : Type u → Type v) : Type (max (u+1) v)
 tag := "complete-functor-applicative-monad-exercises"
 %%%
 
- 1. Understand the default implementations of {anchorName HonestFunctor}`map`, {anchorName Seq}`seq`, {anchorName SeqLeft}`seqLeft`, and {anchorName SeqRight}`seqRight` in {anchorName Monad}`Monad` by working through examples such as {anchorName mapConstOption}`Option` and {anchorName ApplicativeExcept (module:=Examples.FunctorApplicativeMonad)}`Except`. In other words, substitute their definitions for {anchorName Bind}`bind` and {anchorName Pure}`pure` into the default definitions, and simplify them to recover the versions {anchorName HonestFunctor}`map`, {anchorName Seq}`seq`, {anchorName SeqLeft}`seqLeft`, and {anchorName SeqRight}`seqRight` that would be written by hand.
- 2. On paper or in a text file, prove to yourself that the default implementations of {anchorName HonestFunctor}`map` and {anchorName Seq}`seq` satisfy the contracts for {anchorName Applicative}`Functor` and {anchorName Applicative}`Applicative`. In this argument, you're allowed to use the rules from the {anchorName Monad}`Monad` contract as well as ordinary expression evaluation.
+ 1. {anchorName mapConstOption}`Option` や {anchorName ApplicativeExcept (module:=Examples.FunctorApplicativeMonad)}`Except` などを例にして、{anchorName Monad}`Monad` の {anchorName HonestFunctor}`map` ・{anchorName Seq}`seq` ・{anchorName SeqLeft}`seqLeft` ・{anchorName SeqRight}`seqRight` のデフォルト実装を解釈してください。つまり、 {anchorName Bind}`bind` と {anchorName Pure}`pure` の定義をデフォルトの定義に置き換えて、{anchorName HonestFunctor}`map` ・{anchorName Seq}`seq` ・{anchorName SeqLeft}`seqLeft` ・{anchorName SeqRight}`seqRight` を手で書けるように単純化してください。
+ 2. {anchorName HonestFunctor}`map` と {anchorName Seq}`seq` のデフォルト実装が {anchorName Applicative}`Functor` と {anchorName Applicative}`Applicative` の約定を満たすことを手書き、もしくはテキストファイルで証明してください。この際には、通常の式の評価と同様に {anchorName Monad}`Monad` の約定のルールを使用しても構いません。

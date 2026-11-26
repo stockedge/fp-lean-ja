@@ -23,8 +23,7 @@ tag := "pipe-operators"
 
 関数は通常、引数の前に書かれます。これはプログラムを左から右に読む際に、関数の_出力_が最重要だという見方を助長します。つまり、関数は達成すべきゴール（つまり計算すべき値）を持っており、そのプロセスをサポートするために引数を受け取るという視点です。しかし、プログラムの中には出力の生成のために入力が逐次的に改良されていく、という観点のほうが理解しやすいものも存在します。このような状況に対して、LeanはF#にあるものと似た_パイプライン_演算子を提供しています。パイプライン演算子はClojureのスレッディングマクロと同じ状況化で有用です。
 
-The pipeline {anchorTerm pipelineShort}`E₁ |> E₂` is short for {anchorTerm pipelineShort}`E₂ E₁`.
-For example, evaluating:
+パイプライン {anchorTerm pipelineShort}`E₁ |> E₂` は {anchorTerm pipelineShort}`E₂ E₁` の省略形です。例えば、以下を評価すると：
 ```anchor some5
 #eval some 5 |> toString
 ```
@@ -47,7 +46,7 @@ def times3 (n : Nat) : Nat := n * 3
 ```anchorInfo itIsFive
 "It is 15"
 ```
-More generally, a series of pipelines {anchorTerm pipeline}`E₁ |> E₂ |> E₃ |> E₄` is short for nested function applications {anchorTerm pipeline}`E₄ (E₃ (E₂ E₁))`.
+より一般的には、パイプラインの列 {anchorTerm pipeline}`E₁ |> E₂ |> E₃ |> E₄` は関数適用のネスト {anchorTerm pipeline}`E₄ (E₃ (E₂ E₁))` の省略形です。
 
 パイプラインは反対向きに書くこともできます。この場合、変換する対象のデータを先に持ってきません；しかし、入れ子になった括弧が多くて読者が困るような場合にはパイプラインによって適用のステップを明確にすることができます。先ほどの例は以下の記述と等価です：
 ```anchor itIsAlsoFive
@@ -58,14 +57,7 @@ More generally, a series of pipelines {anchorTerm pipeline}`E₁ |> E₂ |> E₃
 #eval ("It is " ++ ·) (toString (times3 5))
 ```
 
-Lean's method dot notation that uses the name of the type before the dot to resolve the namespace of the operator after the dot serves a similar purpose to pipelines.
-Even without the pipeline operator, it is possible to write {anchorTerm listReverse}`[1, 2, 3].reverse` instead of {anchorTerm listReverse}`List.reverse [1, 2, 3]`.
-However, the pipeline operator is also useful for dotted functions when using many of them.
-{anchorTerm listReverseDropReverse}`([1, 2, 3].reverse.drop 1).reverse` can also be written as {anchorTerm listReverseDropReverse}`[1, 2, 3] |> List.reverse |> List.drop 1 |> List.reverse`.
-This version avoids having to parenthesize expressions simply because they accept arguments, and it recovers the convenience of a chain of method calls in languages like Kotlin or C#.
-However, it still requires the namespace to be provided by hand.
-As a final convenience, Lean provides the “pipeline dot” operator, which groups functions like the pipeline but uses the name of the type to resolve namespaces.
-With “pipeline dot”, the example can be rewritten to {anchorTerm listReverseDropReversePipe}`[1, 2, 3] |>.reverse |>.drop 1 |>.reverse`.
+Lean のメソッドのドット記法は、ドットの前の型名を使ってドットの後ろの演算子の名前空間を解決するもので、パイプラインと似た目的を提供しています。仮にパイプライン演算子が無くとも、{anchorTerm listReverse}`[1, 2, 3].reverse` の代わりに {anchorTerm listReverse}`List.reverse [1, 2, 3]` と書くことは可能です。しかし、パイプライン演算子はドットを付けた関数をたくさん使う場合でも便利です。{anchorTerm listReverseDropReverse}`([1, 2, 3].reverse.drop 1).reverse` は {anchorTerm listReverseDropReverse}`[1, 2, 3] |> List.reverse |> List.drop 1 |> List.reverse` と書くこともできます。この書き方では、ただ引数を受け取るという理由だけで式を括弧で囲む必要がなく、KotlinやC#のような言語での便利なメソッドチェーンを再現しています。ただし、この場合は名前空間を手動で指定する必要があります。そこで究極的な便利機能として、Lean は「パイプラインドット」演算子を提供しています。これは関数をパイプラインのようにグループ化しますが、名前空間を解決するために型名を使用します。「パイプラインドット」を使用すると、上記の例は {anchorTerm listReverseDropReversePipe}`[1, 2, 3] |>.reverse |>.drop 1 |>.reverse` と書き換えることができます。
 
 # 無限ループ
 %%%

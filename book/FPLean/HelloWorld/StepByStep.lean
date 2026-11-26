@@ -40,7 +40,7 @@ tag := "stdio"
 %%%
 
 :::paragraph
-The first line is {anchor line1}`let stdin ← IO.getStdin`, while the remainder is:
+最初の行は {anchor line1}`let stdin ← IO.getStdin` で残りの部分は以下の通りです：
 ```anchor block2
   let stdout ← IO.getStdout
   stdout.putStrLn "How would you like to be addressed?"
@@ -50,16 +50,9 @@ The first line is {anchor line1}`let stdin ← IO.getStdin`, while the remainder
 ```
 :::
 
-To execute a {kw}`let` statement that uses a {anchorTerm block2}`←`, start by evaluating the expression to the right of the arrow (in this case, {moduleTerm}`IO.getStdin`).
-Because this expression is just a variable, its value is looked up.
-The resulting value is a built-in primitive {moduleTerm}`IO` action.
-The next step is to execute this {moduleTerm}`IO` action, resulting in a value that represents the standard input stream, which has type {moduleTerm}`IO.FS.Stream`.
-Standard input is then associated with the name to the left of the arrow (here {anchorTerm line1}`stdin`) for the remainder of the {moduleTerm}`do` block.
+{anchorTerm block2}`←` を使った {kw}`let` 文を実行するには、まず矢印の右側にある式（この場合は {moduleTerm}`IO.getStdin`）を評価します。この式は単なる変数なので、その値が参照されます。結果として得られる値は組み込みのプリミティブな {moduleTerm}`IO` アクションです。次のステップはこの {moduleTerm}`IO` アクションを実行し、標準入力ストリームを表す値を得ることです。この値は {moduleTerm}`IO.FS.Stream` 型です。標準入力はその後、矢印の左側の名前（ここでは {anchorTerm line1}`stdin`）に関連付けられ、{moduleTerm}`do` ブロックの残りの部分で使用されます。
 
-Executing the second line, {anchor line2}`let stdout ← IO.getStdout`, proceeds similarly.
-First, the expression {moduleTerm}`IO.getStdout` is evaluated, yielding an {moduleTerm}`IO` action that will return the standard output.
-Next, this action is executed, actually returning the standard output.
-Finally, this value is associated with the name {anchorTerm line2}`stdout` for the remainder of the {moduleTerm}`do` block.
+2行目の {anchor line2}`let stdout ← IO.getStdout` の実行も同様に進みます。まず、{moduleTerm}`IO.getStdout` という式が評価され、標準出力を返す {moduleTerm}`IO` アクションが得られます。次に、このアクションが実行され、実際に標準出力が返されます。最後に、この値が {anchorTerm line2}`stdout` という名前に関連付けられ、{moduleTerm}`do` ブロックの残りの部分で使用されます。
 
 # 質問をする
 %%%
@@ -76,22 +69,9 @@ tag := "asking-a-question"
 ```
 :::
 
-The first statement in the block, {anchor line3}`stdout.putStrLn "How would you like to be addressed?"`, consists of an expression.
-To execute an expression, it is first evaluated.
-In this case, {moduleTerm}`IO.FS.Stream.putStrLn` has type {moduleTerm}`IO.FS.Stream → String → IO Unit`.
-This means that it is a function that accepts a stream and a string, returning an {moduleTerm}`IO` action.
-The expression uses {ref "behind-the-scenes"}[accessor notation] for a function call.
-This function is applied to two arguments: the standard output stream and a string.
-The value of the expression is an {moduleTerm}`IO` action that will write the string and a newline character to the output stream.
-Having found this value, the next step is to execute it, which causes the string and newline to actually be written to {anchorTerm setup}`stdout`.
-Statements that consist only of expressions do not introduce any new variables.
+ブロックの最初の文である {anchor line3}`stdout.putStrLn "How would you like to be addressed?"` は式から成り立っています。式を実行するにはまず評価します。今回の場合、{moduleTerm}`IO.FS.Stream.putStrLn` は {moduleTerm}`IO.FS.Stream → String → IO Unit` 型を持ちます。これはストリームと文字列を受け取り、{moduleTerm}`IO` アクションを返す関数であることを意味します。この式は関数呼び出しのために {ref "behind-the-scenes"}[アクセサ記法]を使用しています。呼び出された関数には標準出力ストリームと文字列の2つの引数が適用されます。よってこの式の値は文字列と改行文字を出力ストリームに書き込む {moduleTerm}`IO` アクションです。値が決まった後、次のステップでそれを実行することにより、実際に文字列と改行文字が {anchorTerm setup}`stdout` に書き込まれます。式だけで構成される文は新しい変数を導入しません。
 
-The next statement in the block is {anchor line4}`let input ← stdin.getLine`.
-{moduleTerm}`IO.FS.Stream.getLine` has type {moduleTerm}`IO.FS.Stream → IO String`, which means that it is a function from a stream to an {moduleTerm}`IO` action that will return a string.
-Once again, this is an example of accessor notation.
-This {moduleTerm}`IO` action is executed, and the program waits until the user has typed a complete line of input.
-Assume the user writes “{lit}`David`”.
-The resulting line ({lit}`"David\n"`) is associated with {anchorTerm block5}`input`, where the escape sequence {lit}`\n` denotes the newline character.
+次の文は {anchor line4}`let input ← stdin.getLine` です。{moduleTerm}`IO.FS.Stream.getLine` は {moduleTerm}`IO.FS.Stream → IO String` 型を持ちます。これはストリームを受け取り、文字列を返す {moduleTerm}`IO` アクションであることを意味します。これもアクセサ記法の一例です。この {moduleTerm}`IO` アクションが実行されると、プログラムはユーザが入力を完了するまで待機します。ユーザが「{lit}`David`」と入力したとすると、結果として得られる文字列（{lit}`"David\n"`）は {anchorTerm block5}`input` に関連付けられます（{lit}`\n` はエスケープシーケンスでここでは改行文字を表します）。
 
 ```anchor block5
   let name := input.dropEndWhile Char.isWhitespace
@@ -99,11 +79,7 @@ The resulting line ({lit}`"David\n"`) is associated with {anchorTerm block5}`inp
 ```
 
 :::paragraph
-The next line, {anchor line5}`let name := input.dropEndWhile Char.isWhitespace`, is a {kw}`let` statement.
-Unlike the other {kw}`let` statements in this program, it uses {anchorTerm block5}`:=` instead of {anchorTerm line4}`←`.
-This means that the expression will be evaluated, but the resulting value need not be an {moduleTerm}`IO` action and will not be executed.
-In this case, {moduleName}`String.dropEndWhile` takes a string and a {ref "string-matching"}[pattern] and returns a {tech}[string slice] from which all substrings at the end of the string that match the pattern have been removed.
-For example,
+次の行 {anchor line5}`let name := input.dropEndWhile Char.isWhitespace` は {kw}`let` 文です。このプログラムの他の {kw}`let` 文とは異なり、{anchorTerm line4}`←` ではなく {anchorTerm block5}`:=` を使用しています。これは、式が評価されるものの、その結果の値は {moduleTerm}`IO` アクションである必要はなく、実行もされないことを意味します。今回の場合、{moduleName}`String.dropEndWhile` は文字列と {ref "string-matching"}[パターン] を受け取り、パターンに一致する部分文字列を末尾から全て削除した {tech}[文字列スライス] を返します。例えば、
 
 ```anchorTerm dropBang (module := Examples.HelloWorld)
 #eval "Hello!!!".dropEndWhile (· == '!')
@@ -127,8 +103,7 @@ Hello
 Hello
 ```
 
-in which all non-alphanumeric characters have been removed from the right side of the string.
-In the current line of the program, whitespace characters (including the newline) are removed from the right side of the input string, resulting in {lit}`David`, which is associated with {anchorTerm block5}`name` for the remainder of the block.
+このように文字列の右側から英数字ではない文字を全て削除します。現在のプログラムの行では、空白文字（空白文字として改行文字も含まれる）が入力文字列の右側から削除され、その結果得られる {lit}`David` がこのブロックの残りの部分で {anchorTerm block5}`name` に関連付けられます。
 :::
 
 # ユーザへの挨拶
@@ -156,7 +131,7 @@ tag := "actions-as-values"
 答えは2つあります。まず、評価と実行を分離することで、プログラムはどの関数が副作用を持つか明示的に示す必要があります。副作用を持たないプログラムの部分は数学的な推論がしやすいため、プログラマが頭の中で考える場合でも Lean の形式証明の機能を使う場合でも、この分離はバグを回避しやすくします。次に、すべての {moduleTerm}`IO` アクションが生成された時点で実行される必要はありません。アクションを実行せずに記述できる機能により、通常の関数を制御構造として使用できるようになります。
 
 :::paragraph
-For example, the function {anchorName twice (module:=Examples.HelloWorld)}`twice` takes an {moduleTerm}`IO` action as its argument, returning a new action that will execute the argument action twice.
+例えば、{anchorName twice (module:=Examples.HelloWorld)}`twice` 関数は {moduleTerm}`IO` アクションを引数にとり、引数のアクションを2回実行する新しいアクションを返します。
 
 ```anchor twice (module := Examples.HelloWorld)
 def twice (action : IO Unit) : IO Unit := do
@@ -164,7 +139,7 @@ def twice (action : IO Unit) : IO Unit := do
   action
 ```
 
-Executing
+実行
 
 ```anchorTerm twiceShy (module := Examples.HelloWorld)
 twice (IO.println "shy")
@@ -189,11 +164,7 @@ def nTimes (action : IO Unit) : Nat → IO Unit
 :::
 
 :::paragraph
-In the base case for {moduleTerm (module := Examples.HelloWorld)}`Nat.zero`, the result is {moduleTerm (module := Examples.HelloWorld)}`pure ()`.
-The function {moduleTerm (module := Examples.HelloWorld)}`pure` creates an {moduleTerm (module := Examples.HelloWorld)}`IO` action that has no side effects, but returns {moduleTerm (module := Examples.HelloWorld)}`pure`'s argument, which in this case is the constructor for {moduleTerm (module := Examples.HelloWorld)}`Unit`.
-As an action that does nothing and returns nothing interesting, {moduleTerm (module := Examples.HelloWorld)}`pure ()` is at the same time utterly boring and very useful.
-In the recursive step, a {moduleTerm (module := Examples.HelloWorld)}`do` block is used to create an action that first executes {moduleTerm (module := Examples.HelloWorld)}`action` and then executes the result of the recursive call.
-Executing {anchor nTimes3 (module := Examples.HelloWorld)}`#eval nTimes (IO.println "Hello") 3` causes the following output:
+基底ケースである {moduleTerm (module := Examples.HelloWorld)}`Nat.zero` では、結果は {moduleTerm (module := Examples.HelloWorld)}`pure ()` です。{moduleTerm (module := Examples.HelloWorld)}`pure` 関数は副作用のない {moduleTerm (module := Examples.HelloWorld)}`IO` アクションを作成し、{moduleTerm (module := Examples.HelloWorld)}`pure` の引数（この場合 {moduleTerm (module := Examples.HelloWorld)}`Unit` のコンストラクタ）を返します。何もせず何の興味深いものも返さないアクションである {moduleTerm (module := Examples.HelloWorld)}`pure ()` はとても退屈であると同時に非常に便利です。再帰的なステップでは、{moduleTerm (module := Examples.HelloWorld)}`do` ブロックを使って、最初に {moduleTerm (module := Examples.HelloWorld)}`action` を実行した後にその再帰呼び出しの結果を実行するアクションを作成します。{anchor nTimes3 (module := Examples.HelloWorld)}`#eval nTimes (IO.println "Hello") 3` を実行すると次の出力が得られます：
 
 ```anchorInfo nTimes3 (module := Examples.HelloWorld)
 Hello
@@ -288,9 +259,7 @@ do IO.println "5"
    pure ()
 ```
 
-The resulting {moduleTerm (module := Examples.HelloWorld)}`IO` action is a {moduleTerm (module := Examples.HelloWorld)}`do` block.
-Each step of the {moduleTerm (module := Examples.HelloWorld)}`do` block is then executed, one at a time, yielding the expected output.
-The final step, {moduleTerm (module := Examples.HelloWorld)}`pure ()`, does not have any effects, and it is only present because the definition of {moduleTerm (module := Examples.HelloWorld)}`runActions` needs a base case.
+{moduleTerm (module := Examples.HelloWorld)}`IO` アクションの結果は {moduleTerm (module := Examples.HelloWorld)}`do` ブロックです。{moduleTerm (module := Examples.HelloWorld)}`do` ブロックの各ステップが1つずつ実行され、期待する出力が得られます。最後のステップである {moduleTerm (module := Examples.HelloWorld)}`pure ()` は何の作用もなく、{moduleTerm (module := Examples.HelloWorld)}`runActions` の定義として基底ケースが必要なため存在しています。
 :::
 
 # 演習問題

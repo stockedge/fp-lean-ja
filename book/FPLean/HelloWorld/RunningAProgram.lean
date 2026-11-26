@@ -21,7 +21,7 @@ file := "Running-a-Program"
 %%%
 
 :::paragraph
-Lean プログラムを実行する最も簡単な方法は、Lean の実行ファイルに {lit}`--run` オプションを使用することです。{lit}`Hello.lean` という名前のファイルを作成し、以下の内容を入力してみましょう。
+Lean プログラムを実行する最も簡単な方法は、Lean の実行可能ファイルに {lit}`--run` オプションを使用することです。{lit}`Hello.lean` という名前のファイルを作成し、以下の内容を入力してみましょう。
 
 ```module (module:=Hello)
 def main : IO Unit := IO.println "Hello, world!"
@@ -33,7 +33,7 @@ def main : IO Unit := IO.println "Hello, world!"
 
 {command hello "simple-hello" "lean --run Hello.lean"}
 
-The program displays {commandOut hello}`lean --run Hello.lean` and exits.
+このプログラムは {commandOut hello}`lean --run Hello.lean` を表示して終了します。
 :::
 
 
@@ -45,19 +45,9 @@ tag := "hello-world-parts"
 
 Lean を {lit}`--run` オプション付きで実行すると、プログラムの {lit}`main` 定義が呼び出されます。コマンドライン引数を取らないプログラムの場合、{moduleName (module := Hello)}`main` の型は {moduleTerm}`IO Unit` であるべきです。この型には矢印（{lit}`→`）が含まれていません。これは {moduleName (module := Hello)}`main` が関数でないことを意味します。つまり、{moduleTerm}`main` は副作用を持つ関数ではなく、実行される作用の説明から成り立っています。
 
-As discussed in {ref "polymorphism"}[the preceding chapter], {moduleTerm}`Unit` is the simplest inductive type.
-It has a single constructor called {moduleTerm}`unit` that takes no arguments.
-Languages in the C tradition have a notion of a {CSharp}`void` function that does not return any value at all.
-In Lean, all functions take an argument and return a value, and the lack of interesting arguments or return values can be signaled by using the {moduleTerm}`Unit` type instead.
-If {moduleTerm}`Bool` represents a single bit of information, {moduleTerm}`Unit` represents zero bits of information.
+{ref "polymorphism"}[前の章]で議論したように、{moduleTerm}`Unit` は最も単純な帰納型です。この型のコンストラクタは一つだけで、{moduleTerm}`unit` という引数を取らない関数です。C言語系のプログラミング言語には、何の値も返さない {CSharp}`void` 関数の概念があります。一方 Lean では、すべての関数が引数を取り、値を返します。引数や返り値がないことは、代わりに {moduleTerm}`Unit` 型を使用して示すことができます。{moduleTerm}`Bool` が1ビットの情報を表すなら、{moduleTerm}`Unit` が表すのは0ビットの情報です。
 
-{moduleTerm}`IO α` is the type of a program that, when executed, will either throw an exception or return a value of type {moduleTerm}`α`.
-During execution, this program may have side effects.
-These programs are referred to as {moduleTerm}`IO` _actions_.
-Lean distinguishes between _evaluation_ of expressions, which strictly adheres to the mathematical model of substitution of values for variables and reduction of sub-expressions without side effects, and _execution_ of {anchorTerm sig}`IO` actions, which rely on an external system to interact with the world.
-{moduleTerm}`IO.println` is a function from strings to {moduleTerm}`IO` actions that, when executed, write the given string to standard output.
-Because this action doesn't read any interesting information from the environment in the process of emitting the string, {moduleTerm}`IO.println` has type {moduleTerm}`String → IO Unit`.
-If it did return something interesting, then that would be indicated by the {moduleTerm}`IO` action having a type other than {moduleTerm}`Unit`.
+{moduleTerm}`IO α` は、「実行されると型 {moduleTerm}`α` の値を返すか、または例外をスローするようなプログラム」の型です。このプログラムは、実行中に副作用を発生させる可能性があり、_{moduleTerm}`IO` アクション_と呼ばれます。Lean は、変数への値の代入と副作用のない部分式の簡約という数学的モデルに厳密に従う「式の_評価_」と、外部システムに依存して世界と相互作用する「{anchorTerm sig}`IO` アクションの_実行_」を区別します。{moduleTerm}`IO.println` は文字列から {moduleTerm}`IO` アクションへの関数で、実行すると指定された文字列を標準出力に書き込みます。このアクションは文字列を出力する過程で環境から情報を読み取らないため、{moduleTerm}`IO.println` の型は {moduleTerm}`String → IO Unit` です。もし何か値を返すなら、{moduleTerm}`IO` アクションの型は {moduleTerm}`Unit` ではなくなります。
 
 
 
@@ -74,12 +64,7 @@ Lean の計算モデルは数学的な式の評価に基づいています。変
 
 これは例え話で、コックは Lean 言語を表しています。注文が入ると、コックは一貫して注文されたものを忠実に提供します。カウンターの従業員は、世界と相互作用する周囲のランタイムシステムです。支払いを受け取り、食事を運び、お客さんと話をします。2人の従業員は協力して、レストランのすべての機能を提供しますが、彼らの責任は分かれており、それぞれが得意なタスクを実行します。客を遠ざけることでコックが本当においしいコーヒーやサンドイッチを作ることに集中できるのと同じように、Lean は副作用を隔離することで、プログラムを正式な数学的証明の一部として使うことができます。副作用がないことには、プログラムが理解しやすくなるという利点もあります。コンポーネント間の微妙な結合を生み出す隠れた状態変化がないため、プログラムを互いに切り離された部分の集まりとして理解できるからです。コックのメモは、Lean 式を評価して生成される {moduleTerm}`IO` アクションを表し、カウンターの従業員の返事は、実行結果から渡される値です。
 
-This model of side effects is quite similar to how the overall aggregate of the Lean language, its compiler, and its run-time system (RTS) work.
-Primitives in the run-time system, written in C, implement all the basic effects.
-When running a program, the RTS invokes the {moduleTerm}`main` action, which returns new {moduleTerm}`IO` actions to the RTS for execution.
-The RTS executes these actions, delegating to the user's Lean code to carry out computations.
-From the internal perspective of Lean, programs are free of side effects, and {moduleTerm}`IO` actions are just descriptions of tasks to be carried out.
-From the external perspective of the program's user, there is a layer of side effects that create an interface to the program's core logic.
+この副作用のモデルは、Lean 言語全体、コンパイラ、およびランタイムシステム（RTS）の総合的な動作方法とかなり類似しています。ランタイムシステム内のプリミティブな部分はCで書かれており、すべての基本的な作用を実装しています。プログラムを実行する際、RTS は {moduleTerm}`main` アクションを呼び出します。呼び出されたアクションは、実行されるべき新しい {moduleTerm}`IO` アクションを RTS に返します。RTS はこれらのアクションを実行し、ユーザの Lean コードに計算を実行させます。Lean という内部の視点からは、プログラムに副作用はなく、{moduleTerm}`IO` アクションは実行されるべきタスクの説明にすぎません。プログラムのユーザという外部の視点からは、副作用のレイヤが存在していて、プログラムのコアロジックへのインターフェースを形成しているように見えます。
 
 
 # 現実世界の関数型プログラミング
@@ -88,12 +73,7 @@ tag := "fp-world-passing"
 %%%
 
 
-The other useful way to think about side effects in Lean is by considering {moduleTerm}`IO` actions to be functions that take the entire world as an argument and return a value paired with a new world.
-In this case, reading a line of text from standard input _is_ a pure function, because a different world is provided as an argument each time.
-Writing a line of text to standard output is a pure function, because the world that the function returns is different from the one that it began with.
-Programs do need to be careful to never re-use the world, nor to fail to return a new world—this would amount to time travel or the end of the world, after all.
-Careful abstraction boundaries can make this style of programming safe.
-If every primitive {moduleTerm}`IO` action accepts one world and returns a new one, and they can only be combined with tools that preserve this invariant, then the problem cannot occur.
+Lean における副作用について考えるもう一つの有用な方法は、{moduleTerm}`IO` アクションを、世界全体を引数として受け取り、値と新しい世界の組を返す関数と考えることです。この場合、標準入力からテキストを読み取ることは純粋な関数です。なぜなら、異なる世界が引数として都度渡されるからです。標準出力にテキストを書き込むことも純粋な関数です。なぜなら、関数が返す世界は実行開始時のものと異なるからです。プログラムは世界を再利用しないように、新しい世界を返し損ねないように、よくよく注意する必要があります。それは結局、タイムトラベルまたは世界の終了を意味するからです。注意深い抽象化で副作用を隔離することにより、安全なプログラミングスタイルを実現しています。世界が与えられたら常に新しい世界を返すようなプリミティブ {moduleTerm}`IO` アクションを、その条件を保つツールとだけ組み合わせている限り、問題は発生しないのです。
 
 このモデルは実装できません。結局のところ、宇宙全体を Lean の値に変えてメモリに配置することはできません。ただし、このモデルのバリエーションを、世界を表す抽象トークンを使用して実装することは可能です。プログラムが開始するとき、世界のトークンが渡されます。その後、このトークンは IO プリミティブに渡され、返されたトークンも同様に次のステップに渡されます。プログラムの終了時には、トークンは OS に返されます。
 
@@ -143,8 +123,7 @@ def main : IO Unit := do
 ```module (anchor:=sig)
 def main : IO Unit := do
 ```
-The only difference is that it ends with the keyword {moduleTerm}`do`, which initiates a sequence of commands.
-Each indented line following the keyword {kw}`do` is part of the same sequence of commands.
+唯一の違いは、キーワード {moduleTerm}`do` で終わることです。このキーワードはコマンドのシーケンスを開始します。キーワード {kw}`do` に続くインデントされた各行は、同じ一連のコマンドの一部です。
 
 最初の2行は、次のように記載されています。
 ```module (anchor:=setup)
@@ -152,15 +131,7 @@ Each indented line following the keyword {kw}`do` is part of the same sequence o
   let stdout ← IO.getStdout
 ```
 
-retrieve the {moduleTerm (anchor := setup)}`stdin` and {moduleTerm (anchor := setup)}`stdout` handles by executing the library actions {moduleTerm (anchor := setup)}`IO.getStdin` and {moduleTerm (anchor := setup)}`IO.getStdout`, respectively.
-In a {moduleTerm}`do` block, {moduleTerm}`let` has a slightly different meaning than in an ordinary expression.
-Ordinarily, the local definition in a {moduleTerm}`let` can be used in just one expression, which immediately follows the local definition.
-In a {moduleTerm}`do` block, local bindings introduced by {moduleTerm}`let` are available in all statements in the remainder of the {moduleTerm}`do` block, rather than just the next one.
-Additionally, {moduleTerm}`let` typically connects the name being defined to its definition using {lit}`:=`, while some {moduleTerm}`let` bindings in {moduleTerm}`do` use a left arrow ({lit}`←` or {lit}`<-`) instead.
-Using an arrow means that the value of the expression is an {moduleTerm}`IO` action that should be executed, with the result of the action saved in the local variable.
-In other words, if the expression to the right of the arrow has type {moduleTerm}`IO α`, then the variable has type {moduleTerm}`α` in the remainder of the {moduleTerm}`do` block.
-{moduleTerm (anchor := setup)}`IO.getStdin` and {moduleTerm (anchor := setup)}`IO.getStdout` are {moduleTerm (anchor := sig)}`IO` actions in order to allow {moduleTerm (anchor := setup)}`stdin` and {moduleTerm (anchor := setup)}`stdout` to be locally overridden in a program, which can be convenient.
-If they were global variables as in C, then there would be no meaningful way to override them, but {moduleName}`IO` actions can return different values each time they are executed.
+これらの行は、ライブラリアクション {moduleTerm (anchor := setup)}`IO.getStdin` および {moduleTerm (anchor := setup)}`IO.getStdout` を実行して {moduleTerm (anchor := setup)}`stdin` と {moduleTerm (anchor := setup)}`stdout` のハンドルを取得します。{moduleTerm}`do` ブロックの中の {moduleTerm}`let` は、通常の式とはやや異なる意味を持ちます。通常、{moduleTerm}`let` で導入されたローカル定義は、すぐにそのローカル定義に続く式でしか使用できません。{moduleTerm}`do` ブロックでは、{moduleTerm}`let` によって導入されたローカル束縛は、次の式だけでなく、{moduleTerm}`do` ブロックの残りのすべての文で使用できます。さらに、通常 {moduleTerm}`let` は {lit}`:=` を使って定義される名前とその定義を結びつけますが、{moduleTerm}`do` 内部の {moduleTerm}`let` 束縛においては、代わりに左矢印（{lit}`←` または {lit}`<-`）を使うことがあります。矢印を使用するということは、式の値が {moduleTerm}`IO` アクションであり、そのアクションの実行結果をローカル変数に保存するということを意味します。言い換えれば、矢印の右側の式が型 {moduleTerm}`IO α` を持つ場合、その変数は {moduleTerm}`do` ブロックの残りの部分で型 {moduleTerm}`α` を持ちます。{moduleTerm (anchor := setup)}`IO.getStdin` および {moduleTerm (anchor := setup)}`IO.getStdout` は {moduleTerm (anchor := setup)}`stdin` と {moduleTerm (anchor := setup)}`stdout` をプログラム内でローカルに上書きできるようにするための便利な {moduleTerm (anchor := sig)}`IO` アクションです。C 言語のようにそれらがグローバル変数であったら、これを上書きすることはできませんが、{moduleName}`IO` アクションなら実行ごとに異なる値を返すことができます。
 
 {moduleTerm}`do` ブロックの次の部分は、ユーザに名前を尋ねます。
 
@@ -170,8 +141,7 @@ If they were global variables as in C, then there would be no meaningful way to 
   let name := input.dropEndWhile Char.isWhitespace
 ```
 
-The first line writes the question to {moduleTerm (anchor := setup)}`stdout`, the second line requests input from {moduleTerm (anchor := setup)}`stdin`, and the third line removes the trailing newline (plus any other trailing whitespace) from the input line.
-The definition of {moduleTerm (anchor := question)}`name` uses {lit}`:=`, rather than {lit}`←`, because {moduleTerm}`String.dropEndWhile` is an ordinary function on strings, rather than an {moduleTerm (anchor := sig)}`IO` action.
+最初の行は質問を {moduleTerm (anchor := setup)}`stdout` に書き込み、2番目の行は {moduleTerm (anchor := setup)}`stdin` から入力をリクエストし、3番目の行は入力行から末尾の改行（および末尾の空白）を削除します。{moduleTerm (anchor := question)}`name` の定義では、{moduleTerm}`String.dropEndWhile` は {moduleTerm (anchor := sig)}`IO` アクションではなく、通常の文字列関数であるため、{lit}`←` ではなく {lit}`:=` を使用しています。
 
 最後に、プログラムの最終行は以下のようなものです。
 ```module (anchor:=answer)
