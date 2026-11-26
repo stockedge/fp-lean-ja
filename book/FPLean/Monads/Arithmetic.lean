@@ -10,26 +10,25 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.Monads.Class"
 
-#doc (Manual) "Example: Arithmetic in Monads" =>
+#doc (Manual) "例：モナドにおける算術" =>
 %%%
 tag := "monads-arithmetic-example"
+file := "Example___-Arithmetic-in-Monads"
 %%%
 
-Monads are a way of encoding programs with side effects into a language that does not have them.
-It would be easy to read this as a sort of admission that pure functional programs are missing something important, requiring programmers to jump through hoops just to write a normal program.
-However, while using the {moduleName}`Monad` API does impose a syntactic cost on a program, it brings two important benefits:
+モナドは副作用のない言語で副作用のあるプログラムをエンコードする手段です。この事実を以って、純粋関数型言語で普通のプログラムを書くために大変面倒な手続きを踏まなければならないために、純粋関数型プログラムには重要なものが欠けていると認めているようなものだと考えるのは容易でしょう。しかし、{moduleName}`Monad` のAPIを使うことはプログラムに構文上のコストを課すことになる一方で2つの重要な利点をもたらします：
  1. Programs must be honest about which effects they use in their types. A quick glance at a type signature describes _everything_ that the program can do, rather than just what it accepts and what it returns.
  2. Not every language provides the same effects. For example, only some languages have exceptions. Other languages have unique, exotic effects, such as [Icon's searching over multiple values](https://www2.cs.arizona.edu/icon/) and Scheme or Ruby's continuations. Because monads can encode _any_ effect, programmers can choose which ones are the best fit for a given application, rather than being stuck with what the language developers provided.
 
-One example of a program that can make sense in a variety of monads is an evaluator for arithmetic expressions.
+さまざまなモナドで意味をもつプログラムの一例として、算術式の評価器があります。
 
-# Arithmetic Expressions
+# 算術式
 %%%
 tag := "monads-arithmetic-example-expr"
 %%%
 
 :::paragraph
-An arithmetic expression is either a literal integer or a primitive binary operator applied to two expressions. The operators are addition, subtraction, multiplication, and division:
+算術式は整数値のリテラルか2つの式に適用されるプリミティブな二項演算子です。演算子は加算、減算、乗算、除算からなります：
 
 ```anchor ExprArith
 inductive Expr (op : Type) where
@@ -46,7 +45,7 @@ inductive Arith where
 :::
 
 :::paragraph
-The expression {lit}`2 + 3` is represented:
+{lit}`2 + 3` という式は以下のように表現されます：
 
 ```anchor twoPlusThree
 open Expr in
@@ -54,7 +53,7 @@ open Arith in
 def twoPlusThree : Expr Arith :=
   prim plus (const 2) (const 3)
 ```
-and {lit}`14 / (45 - 5 * 9)` is represented:
+また、{lit}`14 / (45 - 5 * 9)` は以下のように表現されます：
 ```anchor exampleArithExpr
 open Expr in
 open Arith in
@@ -66,14 +65,13 @@ def fourteenDivided : Expr Arith :=
 ```
 :::
 
-# Evaluating Expressions
+# 式の評価
 %%%
 tag := "monads-arithmetic-example-eval"
 %%%
 
 :::paragraph
-Because expressions include division, and division by zero is undefined, evaluation might fail.
-One way to represent failure is to use {anchorName evaluateOptionCommingled}`Option`:
+式の中に除算が含まれ、かつ0による除算は未定義であるため、評価には失敗の可能性があります。失敗の表現の手段の1つとして、{anchorName evaluateOptionCommingled}`Option` を使うことができます：
 
 ```anchor evaluateOptionCommingled
 def evaluateOption : Expr Arith → Option Int
@@ -90,9 +88,7 @@ def evaluateOption : Expr Arith → Option Int
 :::
 
 :::paragraph
-This definition uses the {anchorTerm MonadOptionExcept}`Monad Option` instance to propagate failures from evaluating both branches of a binary operator.
-However, the function mixes two concerns: evaluating subexpressions and applying a binary operator to the results.
-It can be improved by splitting it into two functions:
+この定義では {anchorTerm MonadOptionExcept}`Monad Option` のインスタンスを使用して、二項演算子の2つの分岐それぞれの評価による失敗を伝播します。しかし、この関数は部分式の評価と結果への二項演算子の適用という2つの関心事を混在させています。この状況は、この関数を2つの関数に分割することで改善することができます：
 
 ```anchor evaluateOptionSplit
 def applyPrim : Arith → Int → Int → Option Int
@@ -171,7 +167,7 @@ Using it with {anchorName evaluateMOption}`applyPrimOption` works just like the 
 ```anchorInfo evaluateMOption
 none
 ```
-Similarly, using it with {anchorName evaluateMExcept}`applyPrimExcept` works just like the version with error messages:
+同様に、{anchorName evaluateMExcept}`applyPrimExcept` を用いるとエラーメッセージのバージョンと同じように動作します：
 ```anchor evaluateMExcept
 #eval evaluateM applyPrimExcept fourteenDivided
 ```
@@ -180,8 +176,7 @@ Except.error "Tried to divide 14 by zero"
 ```
 
 :::paragraph
-The code can still be improved.
-The functions {anchorName evaluateMOption}`applyPrimOption` and {anchorName evaluateMExcept}`applyPrimExcept` differ only in their treatment of division, which can be extracted into another parameter to the evaluator:
+このコードはさらに改善できます。関数 {anchorName evaluateMOption}`applyPrimOption` と {anchorName evaluateMExcept}`applyPrimExcept` の違いは除算の扱いだけであるため、除算を評価器の別のパラメータとして抽出することができます：
 
 ```anchor evaluateMRefactored
 def applyDivOption (x : Int) (y : Int) : Option Int :=
@@ -212,18 +207,17 @@ def evaluateM [Monad m]
     applyPrim applyDiv p v1 v2
 ```
 
-In this refactored code, the fact that the two code paths differ only in their treatment of failure has been made fully apparent.
+このリファクタリングされたコードによって、2つのコードの実行の流れは失敗の扱いが異なるだけであるという事実がはっきりしました。
 :::
 
-# Further Effects
+# さらなる作用
 %%%
 tag := "monads-arithmetic-example-effects"
 %%%
 
-Failure and exceptions are not the only kinds of effects that can be interesting when working with an evaluator.
-While division's only side effect is failure, adding other primitive operators to the expressions make it possible to express other effects.
+評価器を扱うにあたって興味深いことは、失敗と例外だけにとどまりません。除算の唯一の副作用は失敗ですが、ほかのプリミティブな演算子を式に追加することで、ほかの作用を表現することが可能になります。
 
-The first step is an additional refactoring, extracting division from the datatype of primitives:
+追加のリファクタリングの最初のステップとして、プリミティブのデータ型から除算を抜き出します：
 
 ```anchor PrimCanFail
 inductive Prim (special : Type) where
@@ -235,9 +229,9 @@ inductive Prim (special : Type) where
 inductive CanFail where
   | div
 ```
-The name {anchorName PrimCanFail}`CanFail` suggests that the effect introduced by division is potential failure.
+{anchorName PrimCanFail}`CanFail` という名前で、除算で導入される作用が潜在的な失敗であることを示唆します。
 
-The second step is to broaden the scope of the division handler argument to {anchorName evaluateMMorePoly}`evaluateM` so that it can process any special operator:
+第二のステップは、{anchorName evaluateMMorePoly}`evaluateM` に対する除算のハンドラの引数の範囲を広げて、どんな特殊演算子でも処理できるようにすることです：
 
 ```anchor evaluateMMorePoly
 def divOption : CanFail → Int → Int → Option Int
@@ -267,7 +261,7 @@ def evaluateM [Monad m]
     applyPrim applySpecial p v1 v2
 ```
 
-## No Effects
+## 作用なし
 %%%
 tag := "monads-arithmetic-example-no-effects"
 %%%
@@ -286,7 +280,7 @@ Thus, it can be used in _any_ monad:
 def applyEmpty [Monad m] (op : Empty) (_ : Int) (_ : Int) : m Int :=
   nomatch op
 ```
-This can be used together with {anchorName evalId}`Id`, the identity monad, to evaluate expressions that have no effects whatsoever:
+恒等モナドである {anchorName evalId}`Id` と一緒に使うことで、何の作用も持たない式を評価することができます：
 ```anchor evalId
 open Expr Prim in
 #eval evaluateM (m := Id) applyEmpty (prim plus (const 5) (const (-14)))
@@ -295,18 +289,14 @@ open Expr Prim in
 -9
 ```
 
-## Nondeterministic Search
+## 非決定論探索
 %%%
 tag := "nondeterministic-search"
 %%%
 
-Instead of simply failing when encountering division by zero, it would also be sensible to backtrack and try a different input.
-Given the right monad, the very same {anchorName evalId}`evaluateM` can perform a nondeterministic search for a _set_ of answers that do not result in failure.
-This requires, in addition to division, some means of specifying a choice of results.
-One way to do this is to add a function {lit}`choose` to the language of expressions that instructs the evaluator to pick either of its arguments while searching for non-failing results.
+0による除算に遭遇した際に単純に失敗させる代わりに、その計算を諦めて別の入力を試すのも賢い選択でしょう。適切なモナドがあれば、同じ {anchorName evalId}`evaluateM` を使って失敗しない答えの_集合_を非決定論的に探索することができます。これには除算に加えて、結果の選択肢を指定する手段が必要になります。これを行う1つの方法は、失敗しない結果を探索している間に、評価者に引数のどちらかを選ぶように指示する関数 {lit}`choose` を式の言語に追加することです。
 
-The result of the evaluator is now a multiset of values, rather than a single value.
-The rules for evaluation into a multiset are:
+これで評価器の結果は単一の値ではなく値の多重集合になります。多重集合への評価のルールは以下の通りです：
  * Constants $`n` evaluate to singleton sets $`\{n\}`.
  * Arithmetic operators other than division are called on each pair from the Cartesian product of the operators, so $`X + Y` evaluates to $`\{ x + y \mid x ∈ X, y ∈ Y \}`.
  * Division $`X / Y` evaluates to $`\{ x / y \mid x ∈ X, y ∈ Y, y ≠ 0\}`. In other words, all $`0` values in $`Y`  are thrown out.
@@ -316,7 +306,7 @@ For example, $`1 + \mathrm{choose}(2, 5)` evaluates to $`\{ 3, 6 \}`, $`1 + 2 / 
 Using multisets instead of true sets simplifies the code by removing the need to check for uniqueness of elements.
 
 :::paragraph
-A monad that represents this non-deterministic effect must be able to represent a situation in which there are no answers, and a situation in which there is at least one answer together with any remaining answers:
+この非決定論的な作用を表現するモナドは答えが無い状況と、少なくとも1つの答えとそれ以外の答えがある状況を表現できなければなりません：
 
 ```anchor Many (module := Examples.Monads.Many)
 inductive Many (α : Type) where
@@ -329,7 +319,7 @@ This means that a consumer of {anchorName Many (module:=Examples.Monads.Many)}`M
 :::
 
 :::paragraph
-A single result is represented by a {anchorName Many (module:=Examples.Monads.Many)}`more` constructor that returns no further results:
+単一の結果はそれ以上の結果を返さない {anchorName Many (module:=Examples.Monads.Many)}`more` コンストラクタで表されます：
 
 ```anchor one (module := Examples.Monads.Many)
 def Many.one (x : α) : Many α := Many.more x (fun () => Many.none)
@@ -337,9 +327,7 @@ def Many.one (x : α) : Many α := Many.more x (fun () => Many.none)
 :::
 
 :::paragraph
-The union of two multisets of results can be computed by checking whether the first multiset is empty.
-If so, the second multiset is the union.
-If not, the union consists of the first element of the first multiset followed by the union of the rest of the first multiset with the second multiset:
+計算結果の2つの多重集合の和は1つ目の多重集合が空かどうかをチェックすることによって計算できます。もし空であれば、2番目の多重集合が和の結果になります。そうでない場合、和は1つ目の多重集合の最初の要素に、1つ目の残りと2つ目の多重集合の和を続けたもので構成されます：
 
 ```anchor union (module := Examples.Monads.Many)
 def Many.union : Many α → Many α → Many α
@@ -349,8 +337,7 @@ def Many.union : Many α → Many α → Many α
 :::
 
 :::paragraph
-It can be convenient to start a search process with a list of values.
-{anchorName fromList (module:=Examples.Monads.Many)}`Many.fromList` converts a list into a multiset of results:
+探索プロセスをリストから始めると便利です。{anchorName fromList (module:=Examples.Monads.Many)}`Many.fromList` はリストを結果の多重集合に変換します：
 
 ```anchor fromList (module := Examples.Monads.Many)
 def Many.fromList : List α → Many α
@@ -358,7 +345,7 @@ def Many.fromList : List α → Many α
   | x :: xs => Many.more x (fun () => fromList xs)
 ```
 
-Similarly, once a search has been specified, it can be convenient to extract either a number of values, or all the values:
+同様に、検索の実行結果に対して、そこから何個かの値の抽出、もしくはすべて抽出できると便利です：
 
 ```anchor take (module := Examples.Monads.Many)
 def Many.take : Nat → Many α → List α
@@ -372,10 +359,7 @@ def Many.takeAll : Many α → List α
 ```
 :::
 
-A {anchorTerm MonadMany (module:=Examples.Monads.Many)}`Monad Many` instance requires a {anchorName MonadContract}`bind` operator.
-In a nondeterministic search, sequencing two operations consists of taking all possibilities from the first step and running the rest of the program on each of them, taking the union of the results.
-In other words, if the first step returns three possible answers, the second step needs to be tried for all three.
-Because the second step can return any number of answers for each input, taking their union represents the entire search space.
+{anchorTerm MonadMany (module:=Examples.Monads.Many)}`Monad Many` インスタンスは {anchorName MonadContract}`bind` 演算子を必要とします。非決定論的検索において、2つの演算の紐づけは、まず1つ目のステップからすべての可能性を取り出し、それらすべてについて後続のプログラムを走らせて、得られた結果の和を取ることで構成されます。言い換えると、例えば1つ目のステップで3つの可能性が返された場合、2つ目のステップではそれらすべてを試す必要があります。2つ目のステップでは各入力について任意の数の答えが返されるため、それらの和を取ることで探索空間全体を表現することになります。
 
 ```anchor bind (module := Examples.Monads.Many)
 def Many.bind : Many α → (α → Many β) → Many β
@@ -385,8 +369,7 @@ def Many.bind : Many α → (α → Many β) → Many β
     (f x).union (bind (xs ()) f)
 ```
 
-{anchorName MonadMany (module:=Examples.Monads.Many)}`Many.one` and {anchorName MonadMany (module:=Examples.Monads.Many)}`Many.bind` obey the monad contract.
-To check that {anchorTerm bindLeft (module:=Examples.Monads.Many)}`Many.bind (Many.one v) f` is the same as {anchorTerm bindLeft (module:=Examples.Monads.Many)}`f v`, start by evaluating the expression as far as possible:
+{anchorName MonadMany (module:=Examples.Monads.Many)}`Many.one` と {anchorName MonadMany (module:=Examples.Monads.Many)}`Many.bind` はモナドの約定に従います。{anchorTerm bindLeft (module:=Examples.Monads.Many)}`Many.bind (Many.one v) f` が {anchorTerm bindLeft (module:=Examples.Monads.Many)}`f v` と同じであることをチェックするには、式として取りうるものを可能な限り評価することから始めます：
 ```anchorEvalSteps bindLeft (module := Examples.Monads.Many)
 Many.bind (Many.one v) f
 ===>
@@ -407,7 +390,7 @@ Many.bind v f
 ===>
 f v₁ ∪ f v₂ ∪ f v₃ ∪ … ∪ f vₙ
 ```
-which means that
+これから以下が導かれ、
 ```anchorEvalSteps bindBindLeft (module := Examples.Monads.Many)
 Many.bind (Many.bind v f) g
 ===>
@@ -417,7 +400,7 @@ Many.bind (f v₃) g ∪
 … ∪
 Many.bind (f vₙ) g
 ```
-Similarly,
+また、同様に、
 ```anchorEvalSteps bindBindRight (module := Examples.Monads.Many)
 Many.bind v (fun x => Many.bind (f x) g)
 ===>
@@ -433,16 +416,16 @@ Many.bind (f v₃) g ∪
 … ∪
 Many.bind (f vₙ) g
 ```
-Thus, both sides are equal, so {anchorName bindAssoc (module:=Examples.Monads.Many)}`Many.bind` is associative.
+したがって、両辺は等しくなるため、{anchorName bindAssoc (module:=Examples.Monads.Many)}`Many.bind` は結合的となります。
 
-The resulting monad instance is:
+結果としてモナドのインスタンスは次のようになります：
 
 ```anchor MonadMany (module := Examples.Monads.Many)
 instance : Monad Many where
   pure := Many.one
   bind := Many.bind
 ```
-An example search using this monad finds all the combinations of numbers in a list that add to 15:
+このモナドを使って、試しにリスト中の足し合わせたら15になるすべての組み合わせを計算してみます：
 
 ```anchor addsTo (module := Examples.Monads.Many)
 def addsTo (goal : Nat) : List Nat → Many (List Nat)
@@ -459,12 +442,7 @@ def addsTo (goal : Nat) : List Nat → Many (List Nat)
         (addsTo (goal - x) xs >>= fun answer =>
          pure (x :: answer))
 ```
-The search process is recursive over the list.
-The empty list is a successful search when the goal is {anchorTerm addsTo (module:=Examples.Monads.Many)}`0`; otherwise, it fails.
-When the list is non-empty, there are two possibilities: either the head of the list is greater than the goal, in which case it cannot participate in any successful searches, or it is not, in which case it can.
-If the head of the list is _not_ a candidate, then the search proceeds to the tail of the list.
-If the head is a candidate, then there are two possibilities to be combined with {anchorName union (module:=Examples.Monads.Many)}`Many.union`: either the solutions found contain the head, or they do not.
-The solutions that do not contain the head are found with a recursive call on the tail, while the solutions that do contain it result from subtracting the head from the goal, and then attaching the head to the solutions that result from the recursive call.
+探索プロセスはリストに対して再帰的に行われます。空のリストに対しては、ゴールが {anchorTerm addsTo (module:=Examples.Monads.Many)}`0` であれば探索を成功とし、そうでなければ失敗とします。リストが空でない場合、2つの可能性があります：リストの先頭がゴールより大きい場合とそうでない場合であり、前者の場合はどんな成功した探索にも寄与することができず、対して後者は可能性があります。もしリストの先頭が候補_ではない_場合、探索は後続のリストに対して実行されます。もし先頭要素が候補である場合、{anchorName union (module:=Examples.Monads.Many)}`Many.union` で組み合わされる2つの可能性があります：すなわち解が先頭要素を含む場合とそうでない場合です。先頭を含まない解は後続のリストに対して再帰することで得られ、先頭を含む解はゴールから先頭の値を引き、それと後続のリストに対する再帰呼び出し結果にもとの先頭要素を付け加えることで得られます。
 
 The helper {anchorName printList (module:=Examples.Monads.Many)}`printList` ensures that one result is displayed per line:
 
@@ -520,7 +498,7 @@ def applySearch : NeedsSearch → Int → Int → Many Int
 :::
 
 :::paragraph
-Using these operators, the earlier examples can be evaluated:
+これらの演算子を用いて、先ほどの例を評価することができます：
 
 ```anchor opening
 open Expr Prim NeedsSearch
@@ -557,21 +535,16 @@ open Expr Prim NeedsSearch
 ```
 :::
 
-## Custom Environments
+## カスタムの環境
 %%%
 tag := "custom-environments"
 %%%
 
-The evaluator can be made user-extensible by allowing strings to be used as operators, and then providing a mapping from strings to a function that implements them.
-For example, users could extend the evaluator with a remainder operator or with one that returns the maximum of its two arguments.
-The mapping from function names to function implementations is called an _environment_.
+評価器は文字列を演算子として使えるようにし、文字列から演算子の実処理へのマッピングを提供することで、評価器をユーザが拡張できるようにすることができます。例えば、ユーザは剰余演算子や2つの引数に対して大きい方を返すものなどを評価器に拡張することができます。関数名から関数の実装へのマッピングは_環境_（environment）と呼ばれます。
 
-The environments needs to be passed in each recursive call.
-Initially, it might seem that {anchorName evaluateM}`evaluateM` needs an extra argument to hold the environment, and that this argument should be passed to each recursive invocation.
-However, passing an argument like this is another form of monad, so an appropriate {anchorName evaluateM}`Monad` instance allows the evaluator to be used unchanged.
+環境は各再帰呼び出しで渡される必要があります。知らない人からすると、{anchorName evaluateM}`evaluateM` は環境を保持するために余分な引数を必要とし、この引数は呼び出しのたびに渡される必要があると思われるかもしれません。しかし、このように引数を渡すこともモナドの一種であるため、適切な {anchorName evaluateM}`Monad` インスタンスを使用することで、評価器を変更せずに使用することができます。
 
-Using functions as a monad is typically called a _reader_ monad.
-When evaluating expressions in the reader monad, the following rules are used:
+関数をモナドとして使用することは一般的に_リーダ_（reader）モナドと呼ばれます。リーダモナドで式を評価する場合、以下のルールが用いられます：
  * Constants $`n` evaluate to constant functions $`λ e . n`,
  * Arithmetic operators evaluate to functions that pass their arguments on, so $`f + g` evaluates to $`λ e . f(e) + g(e)`, and
  * Custom operators evaluate to the result of applying the custom operator to the arguments, so $`f \ \mathrm{OP}\ g` evaluates to
@@ -585,18 +558,18 @@ When evaluating expressions in the reader monad, the following rules are used:
    with $`0` serving as a fallback in case an unknown operator is applied.
 
 :::paragraph
-To define the reader monad in Lean, the first step is to define the {anchorName Reader}`Reader` type and the effect that allows users to get ahold of the environment:
+Leanでリーダモナドを定義するには、まず {anchorName Reader}`Reader` 型クラスとユーザが環境を把握するための作用を定義します：
 
 ```anchor Reader
 def Reader (ρ : Type) (α : Type) : Type := ρ → α
 
 def read : Reader ρ ρ := fun env => env
 ```
-By convention, the Greek letter {anchorName Reader}`ρ`, which is pronounced “rho”, is used for environments.
+慣例として、環境はギリシャ文字 {anchorName Reader}`ρ` （発音は「rho」）が用いられます。
 :::
 
 :::paragraph
-The fact that constants in arithmetic expressions evaluate to constant functions suggests that the appropriate definition of {anchorName IdMonad}`pure` for {anchorName Reader}`Reader` is a a constant function:
+算術式の定数が定数関数に評価されるという事実から {anchorName Reader}`Reader` に対する {anchorName IdMonad}`pure` の適切な定義が定数関数であることが示唆されます：
 
 ```anchor ReaderPure
 def Reader.pure (x : α) : Reader ρ α := fun _ => x
@@ -610,8 +583,7 @@ This type can be easier to understand by unfolding the definition of {anchorName
 It should take an environment-accepting function as its first argument, while the second argument should transform the result of the environment-accepting function into yet another environment-accepting function.
 The result of combining these is itself a function, waiting for an environment.
 
-It's possible to use Lean interactively to get help writing this function.
-The first step is to write down the arguments and return type, being very explicit in order to get as much help as possible, with an underscore for the definition's body:
+Leanを対話的に使うことで、この関数を書く手助けを得ることができます。最初のステップは、できるだけ多くのヒントを得るために、引数と戻り値の型をアンダースコア付きで明示的に書くことです：
 ```anchor readerbind0
 def Reader.bind {ρ : Type} {α : Type} {β : Type}
   (result : ρ → α) (next : α → ρ → β) : ρ → β :=
@@ -628,13 +600,13 @@ next : α → ρ → β
 ⊢ ρ → β
 ```
 
-Because the return type is a function, a good first step is to wrap a {kw}`fun` around the underscore:
+戻り値の型が関数であるため、最初のステップとしてアンダースコアの前に {kw}`fun` を付けるのが良いでしょう：
 ```anchor readerbind1
 def Reader.bind {ρ : Type} {α : Type} {β : Type}
   (result : ρ → α) (next : α → ρ → β) : ρ → β :=
   fun env => _
 ```
-The resulting message now shows the function's argument as a local variable:
+この結果で得られるメッセージには、関数の引数がローカル変数として表示されるようになります：
 ```anchorError readerbind1
 don't know how to synthesize placeholder
 context:
@@ -645,14 +617,13 @@ env : ρ
 ⊢ β
 ```
 
-The only thing in the context that can produce a {anchorName readerbind2a}`β` is {anchorName readerbind2a}`next`, and it will require two arguments to do so.
-Each argument can itself be an underscore:
+コンテキスト内で {anchorName readerbind2a}`β` を生成できるのは {anchorName readerbind2a}`next` のみですが、これを得るには引数が2つ必要です。それぞれの引数にもアンダースコアを設定してみます：
 ```anchor readerbind2a
 def Reader.bind {ρ : Type} {α : Type} {β : Type}
   (result : ρ → α) (next : α → ρ → β) : ρ → β :=
   fun env => next _ _
 ```
-The two underscores have the following respective messages associated with them:
+2つのアンダースコアは以下に示している、それぞれに関連したメッセージを持ちます：
 ```anchorError readerbind2a
 don't know how to synthesize placeholder
 context:
@@ -673,7 +644,7 @@ env : ρ
 ```
 
 :::paragraph
-Attacking the first underscore, only one thing in the context can produce an {anchorName readerbind3}`α`, namely {anchorName readerbind3}`result`:
+1つ目のアンダースコアに取り掛かると、コンテキストで {anchorName readerbind3}`α` を生み出すことができるのはただ1つだけ、すなわち {anchorName readerbind3}`result` だけです：
 ```anchor readerbind3
 def Reader.bind {ρ : Type} {α : Type} {β : Type}
   (result : ρ → α) (next : α → ρ → β) : ρ → β :=
@@ -692,7 +663,7 @@ env : ρ
 :::
 
 :::paragraph
-Happily, both underscores can be replaced by {anchorName readerbind4}`env`, yielding:
+嬉しいことに、どちらのアンダースコアも {anchorName readerbind4}`env` で置き換えることができ、以下を得ます：
 
 ```anchor readerbind4
 def Reader.bind {ρ : Type} {α : Type} {β : Type}
@@ -710,12 +681,9 @@ def Reader.bind
   fun env => next (result env) env
 ```
 
-It's not always possible to write correct functions by simply “following the types”, and it carries the risk of not understanding the resulting program.
-However, it can also be easier to understand a program that has been written than one that has not, and the process of filling in the underscores can bring insights.
-In this case, {anchorName Readerbind}`Reader.bind` works just like {anchorName IdMonad}`bind` for {anchorName IdMonad}`Id`, except it accepts an additional argument that it then passes down to its arguments, and this intuition can help in understanding how it works.
+このような「型に従う」だけで正しい関数が書けるとは限らず、出来上がったプログラムを理解できないリスクもあります。しかし、書いていないプログラムよりも出来上がったプログラムの方が理解しやすいこともあり得ますし、アンダースコアを埋めていく過程で気づきを得ることもあります。今回の場合、{anchorName Readerbind}`Reader.bind` は {anchorName IdMonad}`Id` に対する {anchorName IdMonad}`bind` と同じように動作しますが、追加の引数を受け取り、それを引数に渡すという点が異なり、この直観はこれがどう動くかということへの理解を助けます。
 
-{anchorName ReaderPure}`Reader.pure` (which generates constant functions) and {anchorName Readerbind}`Reader.bind` obey the monad contract.
-To check that {anchorTerm ReaderMonad1}`Reader.bind (Reader.pure v) f` is the same as {anchorTerm ReaderMonad1}`f v`, it's enough to replace definitions until the last step:
+定数関数を生成する {anchorName ReaderPure}`Reader.pure` と {anchorName Readerbind}`Reader.bind` はモナドの約定に従います。{anchorTerm ReaderMonad1}`Reader.bind (Reader.pure v) f` が {anchorTerm ReaderMonad1}`f v` に等しいことを確認するには、最後のステップまで定義を置き換えれば十分です：
 ```anchorEvalSteps ReaderMonad1
 Reader.bind (Reader.pure v) f
 ===>
@@ -727,8 +695,7 @@ fun env => f v env
 ===>
 f v
 ```
-For every function {anchorName eta}`f`, {anchorTerm eta}`fun x => f x` is the same as {anchorName eta}`f`, so the first part of the contract is satisfied.
-To check that {anchorTerm ReaderMonad2}`Reader.bind r Reader.pure` is the same as {anchorName ReaderMonad2}`r`, a similar technique works:
+すべての関数 {anchorName eta}`f` について、{anchorTerm eta}`fun x => f x` は {anchorName eta}`f` と同じであるため、約定の最初の部分が満たされます。{anchorTerm ReaderMonad2}`Reader.bind r Reader.pure` が {anchorName ReaderMonad2}`r` と同じであることを確認する場合にも同じテクニックが有効です：
 ```anchorEvalSteps ReaderMonad2
 Reader.bind r Reader.pure
 ===>
@@ -763,7 +730,7 @@ fun env => (fun env' => g (f (r env) env') env') env
 fun env => g (f (r env) env) env
 ```
 
-Thus, a {anchorTerm MonadReaderInst}`Monad (Reader ρ)` instance is justified:
+以上より、{anchorTerm MonadReaderInst}`Monad (Reader ρ)` インスタンスが成立します：
 
 ```anchor MonadReaderInst
 instance : Monad (Reader ρ) where
@@ -771,18 +738,18 @@ instance : Monad (Reader ρ) where
   bind x f := fun env => f (x env) env
 ```
 
-The custom environments that will be passed to the expression evaluator can be represented as lists of pairs:
+式評価器に渡されるカスタム環境はペアのリストとして表すことができます：
 
 ```anchor Env
 abbrev Env : Type := List (String × (Int → Int → Int))
 ```
-For instance, {anchorName exampleEnv}`exampleEnv` contains maximum and modulus functions:
+例えば、{anchorName exampleEnv}`exampleEnv` は最大値と剰余関数を保持します：
 
 ```anchor exampleEnv
 def exampleEnv : Env := [("max", max), ("mod", (· % ·))]
 ```
 
-Lean already has a function {anchorName etc}`List.lookup` that finds the value associated with a key in a list of pairs, so {anchorName applyPrimReader}`applyPrimReader` needs only check whether the custom function is present in the environment. It returns {anchorTerm applyPrimReader}`0` if the function is unknown:
+Leanには、ペアのリストのキーに関連付けられた値を見つける関数 {anchorName etc}`List.lookup` がすでに存在するため、{anchorName applyPrimReader}`applyPrimReader` はカスタム関数が環境に存在するかどうかをチェックするだけでよくなります。関数が不明な場合は {anchorTerm applyPrimReader}`0` を返します：
 
 ```anchor applyPrimReader
 def applyPrimReader (op : String) (x : Int) (y : Int) : Reader Env Int :=
@@ -792,8 +759,7 @@ def applyPrimReader (op : String) (x : Int) (y : Int) : Reader Env Int :=
   | some f => pure (f x y)
 ```
 
-Using {anchorName readerEval}`evaluateM` with {anchorName readerEval}`applyPrimReader` and an expression results in a function that expects an environment.
-Luckily, {anchorName readerEval}`exampleEnv` is available:
+{anchorName readerEval}`applyPrimReader` と式と一緒に {anchorName readerEval}`evaluateM` を使うと、環境が必要な関数になります。幸運なことに、{anchorName readerEval}`exampleEnv` が利用できます：
 ```anchor readerEval
 open Expr Prim in
 #eval
@@ -807,62 +773,56 @@ open Expr Prim in
 9
 ```
 
-Like {anchorName Many (module:=Examples.Monads.Many)}`Many`, {anchorName Reader}`Reader` is an example of an effect that is difficult to encode in most languages, but type classes and monads make it just as convenient as any other effect.
-The dynamic or special variables found in Common Lisp, Clojure, and Emacs Lisp can be used like {anchorName Reader}`Reader`.
-Similarly, Scheme and Racket's parameter objects are an effect that exactly correspond to {anchorName Reader}`Reader`.
-The Kotlin idiom of context objects can solve a similar problem, but they are fundamentally a means of passing function arguments automatically, so this idiom is more like the encoding as a reader monad than it is an effect in the language.
+{anchorName Many (module:=Examples.Monads.Many)}`Many` と同様に、{anchorName Reader}`Reader` はほとんどの言語でエンコードすることが難しい作用の例ですが、型クラスとモナドによって他の作用と同じような利便性が提供されます。Common LispやClojure、Emacs Lispにある動的変数や特殊変数は {anchorName Reader}`Reader` のように使うことができます。同様に、SchemeやRacketのパラメータオブジェクトは {anchorName Reader}`Reader` に対応する作用です。Kotlinのイディオムであるコンテキストオブジェクトは似たような問題を解決することができますが、基本的には関数の引数を自動的に渡すための手段であるため、このイディオムは言語内の作用というよりはリーダモナドとしてエンコードされたものです。
 
-## Exercises
+## 演習問題
 %%%
 tag := "monads-arithmetic-example-exercises"
 %%%
 
-### Checking Contracts
+### 約定のチェック
 %%%
 tag := none
 %%%
 
-Check the monad contract for {anchorTerm StateMonad}`State σ` and {anchorTerm MonadOptionExcept}`Except ε`.
+{anchorTerm StateMonad}`State σ` と {anchorTerm MonadOptionExcept}`Except ε` のモナドの約定をチェックしてください。
 
 
-### Readers with Failure
+### 失敗付きのリーダ
 %%%
 tag := none
 %%%
-Adapt the reader monad example so that it can also indicate failure when the custom operator is not defined, rather than just returning zero.
-In other words, given these definitions:
+リーダモナドの例を修正して、カスタム演算子が定義されていない場合に単に0を返すのではなく、失敗を示すことができるようにしてください。つまり、以下の定義に対して：
 
 ```anchor ReaderFail
 def ReaderOption (ρ : Type) (α : Type) : Type := ρ → Option α
 
 def ReaderExcept (ε : Type) (ρ : Type) (α : Type) : Type := ρ → Except ε α
 ```
-do the following:
+以下を行ってください：
  1. Write suitable {lit}`pure` and {lit}`bind` functions
  2. Check that these functions satisfy the {anchorName evaluateM}`Monad` contract
  3. Write {anchorName evaluateM}`Monad` instances for {anchorName ReaderFail}`ReaderOption` and {anchorName ReaderFail}`ReaderExcept`
  4. Define suitable {anchorName evaluateM}`applyPrim` operators and test them with {anchorName evaluateM}`evaluateM` on some example expressions
 
-### A Tracing Evaluator
+### 評価器の追跡
 %%%
 tag := "monads-arithmetic-example-exercise-trace"
 %%%
 
-The {anchorName MonadWriter}`WithLog` type can be used with the evaluator to add optional tracing of some operations.
-In particular, the type {anchorName ToTrace}`ToTrace` can serve as a signal to trace a given operator:
+{anchorName MonadWriter}`WithLog` 型を評価器と一緒に用いることで、いくつかの演算の追跡をオプションで追加することができます。特に、{anchorName ToTrace}`ToTrace` 型は与えられた演算子を追跡するためのシグナルを提供します：
 
 ```anchor ToTrace
 inductive ToTrace (α : Type) : Type where
   | trace : α → ToTrace α
 ```
-For the tracing evaluator, expressions should have type {anchorTerm ToTraceExpr}`Expr (Prim (ToTrace (Prim Empty)))`.
-This says that the operators in the expression consist of addition, subtraction, and multiplication, augmented with traced versions of each. The innermost argument is {anchorName ToTraceExpr}`Empty` to signal that there are no further special operators inside of {anchorName ToTrace}`trace`, only the three basic ones.
+追跡付きの評価器では、式は {anchorTerm ToTraceExpr}`Expr (Prim (ToTrace (Prim Empty)))` 型でなければなりません。これは、式の演算子が加算と減算、乗算で構成され、それぞれを追跡したもので補強していることを示します。一番内側の {anchorName ToTraceExpr}`Empty` によって、{anchorName ToTrace}`trace` の内部には特別な演算子は無く、基本的な3つの演算子だけであることを示しています。
 
-Do the following:
+以下を行ってください：
  1. Implement a {anchorTerm MonadWriter}`Monad (WithLog logged)` instance
  2. Write an {anchorName applyTracedType}`applyTraced` function to apply traced operators to their arguments, logging both the operator and the arguments, with type {anchorTerm applyTracedType}`ToTrace (Prim Empty) → Int → Int → WithLog (Prim Empty × Int × Int) Int`
 
-If the exercise has been completed correctly, then
+もし演習問題を正しく解けたのなら、
 ```anchor evalTraced
 open Expr Prim ToTrace in
 #eval
@@ -873,12 +833,12 @@ open Expr Prim ToTrace in
       (prim (other (trace minus)) (const 3)
         (const 4)))
 ```
-should result in
+は以下の結果になるはずです。
 ```anchorInfo evalTraced
 { log := [(Prim.plus, 1, 2), (Prim.minus, 3, 4), (Prim.times, 3, -1)], val := -3 }
 ```
 
- Hint: values of type {anchorTerm ToTraceExpr}`Prim Empty` will appear in the resulting log. In order to display them as a result of {kw}`#eval`, the following instances are required:
+ ヒント：{anchorTerm ToTraceExpr}`Prim Empty` 型の値は結果のログに表示されます。それらを {kw}`#eval` の結果として表示するには、以下のインスタンスが必要です：
 
 ```anchor ReprInstances
 deriving instance Repr for WithLog

@@ -10,15 +10,15 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.MonadTransformers.Defs"
 
-#doc (Manual) "Ordering Monad Transformers" =>
+#doc (Manual) "モナド変換子の順序" =>
 %%%
 tag := "monad-transformer-order"
+file := "Ordering-Monad-Transformers"
 %%%
 
-When composing a monad from a stack of monad transformers, it's important to be aware that the order in which the monad transformers are layered matters.
-Different orderings of the same set of transformers result in different monads.
+モナド変換子のスタックからモナドを構成する場合、モナド変換子を重ねる順番に注意が必要です。同じ変換子のあつまりでも異なる順番で並べると異なるモナドになります。
 
-This version of {anchorName countLettersClassy}`countLetters` is just like the previous version, except it uses type classes to describe the set of available effects instead of providing a concrete monad:
+以下の {anchorName countLettersClassy}`countLetters` は前節のものとほぼ同じですが、具体的なモナドを提示する代わりに利用可能な作用の組を記述するために型クラスを使用する点が異なります：
 
 ```anchor countLettersClassy
 def countLetters [Monad m] [MonadState LetterCounts m] [MonadExcept Err m]
@@ -38,14 +38,14 @@ def countLetters [Monad m] [MonadState LetterCounts m] [MonadExcept Err m]
       loop cs
   loop str.toList
 ```
-The state and exception monad transformers can be combined in two different orders, each resulting in a monad that has instances of both type classes:
+状態と例外についてのモナド変換子の組み合わせ方には2通りあり、それぞれ両方の型クラスのインスタンスを持つモナドになります：
 
 ```anchor SomeMonads
 abbrev M1 := StateT LetterCounts (ExceptT Err Id)
 abbrev M2 := ExceptT Err (StateT LetterCounts Id)
 ```
 
-When run on input for which the program does not throw an exception, both monads yield similar results:
+例外が発生しない入力に対してプログラムを実行した場合、どちらのモナドも似たような結果を出力します：
 ```anchor countLettersM1Ok
 #eval countLetters (m := M1) "hello" ⟨0, 0⟩
 ```
@@ -58,21 +58,16 @@ Except.ok ((), { vowels := 2, consonants := 3 })
 ```anchorInfo countLettersM2Ok
 (Except.ok (), { vowels := 2, consonants := 3 })
 ```
-However, there is a subtle difference between these return values.
-In the case of {anchorName M1eval}`M1`, the outermost constructor is {anchorName MonadExceptT}`Except.ok`, and it contains a pair of the unit constructor with the final state.
-In the case of {anchorName M2eval}`M2`, the outermost constructor is the pair, which contains {anchorName MonadExceptT}`Except.ok` applied only to the unit constructor.
-The final state is outside of {anchorName MonadExceptT}`Except.ok`.
-In both cases, the program returns the counts of vowels and consonants.
+しかし、これらの戻り値には微妙な違いがあります。{anchorName M1eval}`M1` の場合、外側のコンストラクタは {anchorName MonadExceptT}`Except.ok` で、ユニットのコンストラクタと最終状態のペアを含んでいます。{anchorName M2eval}`M2` の場合、外側のコンストラクタはペアで、その中にはユニットのコンストラクタを適用した {anchorName MonadExceptT}`Except.ok` が含まれています。最終状態は {anchorName MonadExceptT}`Except.ok` の外側になっています。どちらの場合もプログラムは母音と子音の数を返します。
 
-On the other hand, only one monad yields a count of vowels and consonants when the string causes an exception to be thrown.
-Using {anchorName M1eval}`M1`, only an exception value is returned:
+一方、例外が出る文字列を入力にした場合、母音と子音のカウントを返すモナドは1つだけです。{anchorName M1eval}`M1` を使うと例外の値だけが返されます：
 ```anchor countLettersM1Error
 #eval countLetters (m := M1) "hello!" ⟨0, 0⟩
 ```
 ```anchorInfo countLettersM1Error
 Except.error (StEx.Err.notALetter '!')
 ```
-Using {anchorName SomeMonads}`M2`, the exception value is paired with the state as it was at the time that the exception was thrown:
+{anchorName SomeMonads}`M2` を使うと、例外の値は例外が投げられた時の状態とのペアからなります：
 ```anchor countLettersM2Error
 #eval countLetters (m := M2) "hello!" ⟨0, 0⟩
 ```
@@ -93,8 +88,7 @@ def countWithFallback
   catch _ =>
     countLetters "Fallback"
 ```
-This program always succeeds, but it might succeed with different results.
-If no exception is thrown, then the results are the same as {anchorName countWithFallback}`countLetters`:
+このプログラムは常に成功しますが、実際の入力に対して異なる結果で成功することもあります。例外が投げられなければ出力は {anchorName countWithFallback}`countLetters` と同じです：
 ```anchor countWithFallbackM1Ok
 #eval countWithFallback (m := M1) "hello" ⟨0, 0⟩
 ```
@@ -107,8 +101,7 @@ Except.ok ((), { vowels := 2, consonants := 3 })
 ```anchorInfo countWithFallbackM2Ok
 (Except.ok (), { vowels := 2, consonants := 3 })
 ```
-However, if the exception is thrown and caught, then the final states are very different.
-With {anchorName countWithFallbackM1Error}`M1`, the final state contains only the letter counts from {anchorTerm countWithFallback}`"Fallback"`:
+しかし、例外が投げられキャッチされた場合、最終結果は大きく異なります。{anchorName countWithFallbackM1Error}`M1` の場合、最終状態には {anchorTerm countWithFallback}`"Fallback"` の文字数だけが含まれます：
 ```anchor countWithFallbackM1Error
 #eval countWithFallback (m := M1) "hello!" ⟨0, 0⟩
 ```
@@ -132,14 +125,12 @@ When an exception is thrown in {anchorName M1eval}`M1`, there is no final state.
 {anchorTerm M2eval}`M2 α` describes functions that take an initial letter count and return a new letter count paired with either an error or an {anchorName M2eval}`α`.
 When an exception is thrown in {anchorName M2eval}`M2`, it is accompanied by a state.
 
-# Commuting Monads
+# 可換なモナド
 %%%
 tag := "commuting-monads"
 %%%
 
-In the jargon of functional programming, two monad transformers are said to _commute_ if they can be re-ordered without the meaning of the program changing.
-The fact that the result of the program can differ when {anchorName SomeMonads}`StateT` and {anchorName SomeMonads}`ExceptT` are reordered means that state and exceptions do not commute.
-In general, monad transformers should not be expected to commute.
+関数型プログラミングの専門用語では、2つのモナド変換子がプログラムの意味を変えることなく並べ替えられる場合_可換_（commute）と呼ばれます。{anchorName SomeMonads}`StateT` と {anchorName SomeMonads}`ExceptT` を並べ替えたときにプログラムの結果が異なる可能性があるということは、状態と例外が可換ではないということを意味します。一般的に、モナド変換子が可換であることを期待するべきではありません。
 
 Even though not all monad transformers commute, some do.
 For example, two uses of {anchorName SomeMonads}`StateT` can be re-ordered.
@@ -147,14 +138,10 @@ Expanding the definitions in {anchorTerm StateTDoubleA}`StateT σ (StateT σ' Id
 In other words, the differences between them are that they nest the {anchorName StateTDoubleA}`σ` and {anchorName StateTDoubleA}`σ'` types in different places in the return type, and they accept their arguments in a different order.
 Any client code will still need to provide the same inputs, and it will still receive the same outputs.
 
-Most programming languages that have both mutable state and exceptions work like {anchorName SomeMonads}`M2`.
-In those languages, state that _should_ be rolled back when an exception is thrown is difficult to express, and it usually needs to be simulated in a manner that looks much like the passing of explicit state values in {anchorName SomeMonads}`M1`.
-Monad transformers grant the freedom to choose an interpretation of effect ordering that works for the problem at hand, with both choices being equally easy to program with.
-However, they also require care to be taken in the choice of ordering of transformers.
-With great expressive power comes the responsibility to check that what's being expressed is what is intended, and the type signature of {anchorName countWithFallback}`countWithFallback` is probably more polymorphic than it should be.
+可変状態と例外を持つプログラミング言語のうちほとんどは {anchorName SomeMonads}`M2` のように動作します。そのような言語では例外が投げられたときに状態をロールバック_しなければならない_ように記述するのは難しく、通常は {anchorName SomeMonads}`M1` の明示的な状態値の受け渡しによく似た方法でシミュレーションする必要があります。モナド変換子は手元の問題に対して作用の順序の解釈を選択する自由を与え、そして両者の選択は同じくらい容易にプログラム可能です。しかし、変換子の順序の選択には注意が必要です。この素晴らしい表現力を使うには表現されているものが意図通りかをチェックする責任が伴い、{anchorName countWithFallback}`countWithFallback` の型シグネチャはおそらく必要以上に多相的になります。
 
 
-# Exercises
+# 演習問題
 %%%
 tag := "monad-transformer-order-exercises"
 %%%

@@ -12,14 +12,13 @@ set_option verso.exampleModule "Examples.Classes"
 
 set_option pp.rawOnError true
 
-#doc (Manual) "Positive Numbers" =>
+#doc (Manual) "正の整数" =>
 %%%
 tag := "positive-numbers"
+file := "Positive-Numbers"
 %%%
 
-In some applications, only positive numbers make sense.
-For example, compilers and interpreters typically use one-indexed line and column numbers for source positions, and a datatype that represents only non-empty lists will never report a length of zero.
-Rather than relying on natural numbers, and littering the code with assertions that the number is not zero, it can be useful to design a datatype that represents only positive numbers.
+数値を扱うプログラムの中には、正の整数だけが意味を持つものもあります。例えば、コンパイラとインタプリタは通常、ソースコードの位置に対して1つの行番号と列番号によるインデックスを使用します。また、空でないリストのみを表すデータ型では、長さが0であると言ってくることはありません。このようなケースに対して自然数に依存して数値が0でないことをいちいちチェックしてコードを汚くしてしまうよりも、正の数だけを表すデータ型を設計する方が便利です。
 
 One way to represent positive numbers is very similar to {anchorTerm chapterIntro}`Nat`, except with {anchorTerm Pos}`one` as the base case instead of {anchorTerm Nat.zero}`zero`:
 
@@ -28,8 +27,7 @@ inductive Pos : Type where
   | one : Pos
   | succ : Pos → Pos
 ```
-This datatype represents exactly the intended set of values, but it is not very convenient to use.
-For example, numeric literals are rejected:
+このデータ型で意図した値の集合を正しく表すことができますが、使い勝手はあまりよくありません。例えば、数値リテラルを使おうとするとエラーになります：
 ```anchor sevenOops
 def seven : Pos := 7
 ```
@@ -42,13 +40,13 @@ due to the absence of the instance above
 
 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 ```
-Instead, the constructors must be used directly:
+上記の代わりにコンストラクタを直接使わなければなりません：
 ```anchor seven
 def seven : Pos :=
   Pos.succ (Pos.succ (Pos.succ (Pos.succ (Pos.succ (Pos.succ Pos.one)))))
 ```
 
-Similarly, addition and multiplication are not easy to use:
+同じように、足し算と掛け算も簡単には使えません：
 ```anchor fourteenOops
 def fourteen : Pos := seven + seven
 ```
@@ -71,7 +69,7 @@ Hint: Type class instance resolution failures can be inspected with the `set_opt
 Each of these error messages begins with {lit}`failed to synthesize`.
 This indicates that the error is due to an overloaded operation that has not been implemented, and it describes the type class that must be implemented.
 
-# Classes and Instances
+# クラスとインスタンス
 %%%
 tag := "classes-and-instances"
 %%%
@@ -83,15 +81,14 @@ In object-oriented programming, a method is essentially a function that is conne
 Objects are interacted with via their methods.
 In Lean, the term “method” refers to an operation that has been declared to be overloadable, with no special connection to objects or values or private fields.
 
-One way to overload addition is to define a type class named {anchorName Plus}`Plus`, with an addition method named {anchorName Plus}`plus`.
-Once an instance of {anchorTerm Plus}`Plus` for {anchorTerm chapterIntro}`Nat` has been defined, it becomes possible to add two {anchorTerm chapterIntro}`Nat`s using {anchorName plusNatFiveThree}`Plus.plus`:
+足し算をオーバーロードする1つの方法は、足し算メソッド {anchorName Plus}`plus` を備えた {anchorName Plus}`Plus` という型クラスを定義することです。ひとたび {anchorTerm chapterIntro}`Nat` に対する {anchorTerm Plus}`Plus` のインスタンスが定義されると、 {anchorName plusNatFiveThree}`Plus.plus` を使って2つの {anchorTerm chapterIntro}`Nat` を足すことができるようになります：
 ```anchor plusNatFiveThree
 #eval Plus.plus 5 3
 ```
 ```anchorInfo plusNatFiveThree
 8
 ```
-Adding more instances allows {anchorName plusNatFiveThree}`Plus.plus` to take more types of arguments.
+他の型についてもインスタンスを追加していくことたびに、{anchorName plusNatFiveThree}`Plus.plus` の引数に取れる型が増えていきます。
 
 In the following type class declaration, {anchorName Plus}`Plus` is the name of the class, {anchorTerm Plus}`α : Type` is the only argument, and {anchorTerm Plus}`plus : α → α → α` is the only method:
 
@@ -99,27 +96,22 @@ In the following type class declaration, {anchorName Plus}`Plus` is the name of 
 class Plus (α : Type) where
   plus : α → α → α
 ```
-This declaration says that there is a type class {anchorName Plus}`Plus` that overloads operations with respect to a type {anchorName Plus}`α`.
-In particular, there is one overloaded operation called {anchorName Plus}`plus` that takes two {anchorName Plus}`α`s and returns an {anchorName Plus}`α`.
+この宣言は、型クラス {anchorName Plus}`Plus` が存在し、型 {anchorName Plus}`α` に対して演算をオーバーロードすることを意味しています。特に、2つの {anchorName Plus}`α` を受け取って {anchorName Plus}`α` を返す {anchorName Plus}`plus` という演算が1つだけ存在します。
 
 Type classes are first class, just as types are first class.
 In particular, a type class is another kind of type.
 The type of {anchorTerm PlusType}`Plus` is {anchorTerm PlusType}`Type → Type`, because it takes a type as an argument ({anchorName Plus}`α`) and results in a new type that describes the overloading of {anchorName Plus}`Plus`'s operation for {anchorName Plus}`α`.
 
 
-To overload {anchorName PlusNat}`plus` for a particular type, write an instance:
+{anchorName PlusNat}`plus` を特定の型にオーバーロードするには以下のようにインスタンスを書く必要があります：
 
 ```anchor PlusNat
 instance : Plus Nat where
   plus := Nat.add
 ```
-The colon after {anchorTerm PlusNat}`instance` indicates that {anchorTerm PlusNat}`Plus Nat` is indeed a type.
-Each method of class {anchorName Plus}`Plus` should be assigned a value using {anchorTerm PlusNat}`:=`.
-In this case, there is only one method: {anchorName PlusNat}`plus`.
+{anchorTerm PlusNat}`instance` の後のコロンは、{anchorTerm PlusNat}`Plus Nat` が実際に型であることを示しています。クラス {anchorName Plus}`Plus` の各メソッドには {anchorTerm PlusNat}`:=` を使って値を代入します。今回の場合、メソッドは {anchorName PlusNat}`plus` だけです。
 
-By default, type class methods are defined in a namespace with the same name as the type class.
-It can be convenient to {anchorTerm openPlus}`open` the namespace so that users don't need to type the name of the class first.
-Parentheses in an {kw}`open` command indicate that only the indicated names from the namespace are to be made accessible:
+デフォルトでは、各クラスのメソッドは型クラスと同じ名前の名前空間に定義されます。名前空間を {anchorTerm openPlus}`open` することで、利用者がメソッドの前にクラス名を入力する必要がなくなるため便利です。{kw}`open` コマンドの中で使われている括弧は、名前空間から指定された名前にのみアクセスできるようにすることを示します：
 
 ```anchor openPlus
 open Plus (plus)
@@ -131,7 +123,7 @@ open Plus (plus)
 8
 ```
 
-Defining an addition function for {anchorName PlusPos}`Pos` and an instance of {anchorTerm PlusPos}`Plus Pos` allows {anchorName PlusPos}`plus` to be used to add both {anchorName PlusPos}`Pos` and {anchorTerm chapterIntro}`Nat` values:
+{anchorName PlusPos}`Pos` の足し算の関数と {anchorTerm PlusPos}`Plus Pos` のインスタンスを定義することで、 {anchorName PlusPos}`plus` を使って {anchorTerm chapterIntro}`Nat` の値に対してだけでなく、{anchorName PlusPos}`Pos` の値に対しても足し算をすることができます：
 
 ```anchor PlusPos
 def Pos.plus : Pos → Pos → Pos
@@ -154,9 +146,9 @@ failed to synthesize instance of type class
 
 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 ```
-These errors mean that Lean was unable to find an instance for a given type class.
+これらのエラーはLeanが指定された型クラスのインスタンスを見つけられなかったことを意味します。
 
-# Overloaded Addition
+# オーバーロードされた足し算
 %%%
 tag := "overloaded-addition"
 %%%
@@ -166,10 +158,9 @@ Lean's built-in addition operator is syntactic sugar for a type class called {an
 For example, an {anchorName chapterIntro}`HAdd` instance can be written to allow a {anchorName chapterIntro}`Nat` to be added to a {anchorName fiveZeros}`Float`, resulting in a new {anchorName fiveZeros}`Float`.
 When a programmer writes {anchorTerm plusDesugar}`x + y`, it is interpreted as meaning {anchorTerm plusDesugar}`HAdd.hAdd x y`.
 
-While an understanding of the full generality of {anchorName chapterIntro}`HAdd` relies on features that are discussed in {ref "out-params"}[another section in this chapter], there is a simpler type class called {anchorName AddPos}`Add` that does not allow the types of the arguments to be mixed.
-The Lean libraries are set up so that an instance of {anchorName AddPos}`Add` will be found when searching for an instance of {anchorName chapterIntro}`HAdd` in which both arguments have the same type.
+{anchorName chapterIntro}`HAdd` の汎用性の全貌の理解は {ref "out-params"}[この章の別の節] で説明する機能を学んでからになりますが、そこまで要求せずに、引数の型を混在させない {anchorName AddPos}`Add` というより単純な型クラスも存在します。Leanのライブラリは両方の引数が同じ型である {anchorName chapterIntro}`HAdd` のインスタンスを検索した時に {anchorName AddPos}`Add` のインスタンスが選ばれるように設定されています。
 
-Defining an instance of {anchorTerm AddPos}`Add Pos` allows {anchorTerm AddPos}`Pos` values to use ordinary addition syntax:
+{anchorTerm AddPos}`Add Pos` のインスタンスを定義することで、{anchorTerm AddPos}`Pos` の値を通常の足し算の記法で使うことができるようになります：
 
 ```anchor AddPos
 instance : Add Pos where
@@ -179,14 +170,12 @@ instance : Add Pos where
 def fourteen : Pos := seven + seven
 ```
 
-# Conversion to Strings
+# 文字列への変換
 %%%
 tag := "conversion-to-strings"
 %%%
 
-Another useful built-in class is called {anchorName UglyToStringPos}`ToString`.
-Instances of {anchorName UglyToStringPos}`ToString` provide a standard way of converting values from a given type into strings.
-For example, a {anchorName UglyToStringPos}`ToString` instance is used when a value occurs in an interpolated string, and it determines how the {anchorName printlnType}`IO.println` function used at the {ref "running-a-program"}[beginning of the description of {anchorName readFile}`IO`] will display a value.
+便利な組み込みのクラスとして他には {anchorName UglyToStringPos}`ToString` というものがあります。{anchorName UglyToStringPos}`ToString` のインスタンスは、与えられた型の値を文字列に変換する標準的な方法を提供します。例えば、{anchorName UglyToStringPos}`ToString` のインスタンスは文字列中に値を内挿する場合に使用され、 {ref "running-a-program"}[{anchorName readFile}`IO` の説明の最初] で使用されている {anchorName printlnType}`IO.println` 関数が値をどのように表示するかを決定します。
 
 For example, one way to convert a {anchorName Pos}`Pos` into a {anchorName readFile}`String` is to reveal its inner structure.
 The function {anchorName posToStringStructure}`posToString` takes a {anchorName posToStringStructure}`Bool` that determines whether to parenthesize uses of {anchorName posToStringStructure}`Pos.succ`, which should be {anchorName CoeBoolProp}`true` in the initial call to the function and {anchorName posToStringStructure}`false` in all recursive calls.
@@ -198,13 +187,13 @@ def posToString (atTop : Bool) (p : Pos) : String :=
   | Pos.one => "Pos.one"
   | Pos.succ n => paren s!"Pos.succ {posToString false n}"
 ```
-Using this function for a {anchorName UglyToStringPos}`ToString` instance:
+この関数を {anchorName UglyToStringPos}`ToString` のインスタンスに使うと以下のようになります：
 
 ```anchor UglyToStringPos
 instance : ToString Pos where
   toString := posToString true
 ```
-results in informative, yet overwhelming, output:
+こうすることでいささか過剰ですが、有益な出力が得られます：
 ```anchor sevenLong
 #eval s!"There are {seven}"
 ```
@@ -233,7 +222,7 @@ instance : ToString Pos where
 When more than one instance is defined, the most recent takes precedence.
 Additionally, if a type has a {anchorName UglyToStringPos}`ToString` instance, then it can be used to display the result of {kw}`#eval` so {anchorTerm sevenEvalStr}`#eval seven` outputs {anchorInfo sevenEvalStr}`7`.
 
-# Overloaded Multiplication
+# オーバーロードされた掛け算
 %%%
 tag := "overloaded-multiplication"
 %%%
@@ -242,7 +231,7 @@ For multiplication, there is a type class called {anchorName MulPPoint}`HMul` th
 Just as {anchorTerm plusDesugar}`x + y` is interpreted as {anchorTerm plusDesugar}[`HAdd.hAdd x y`], {anchorTerm timesDesugar}`x * y` is interpreted as {anchorTerm timesDesugar}`HMul.hMul x y`.
 For the common case of multiplication of two arguments with the same type, a {anchorName PosMul}`Mul` instance suffices.
 
-An instance of {anchorTerm PosMul}`Mul` allows ordinary multiplication syntax to be used with {anchorName PosMul}`Pos`:
+{anchorTerm PosMul}`Mul` のインスタンスを定義することで通常の掛け算の構文を {anchorName PosMul}`Pos` に対して使うことができます：
 
 ```anchor PosMul
 def Pos.mul : Pos → Pos → Pos
@@ -252,7 +241,7 @@ def Pos.mul : Pos → Pos → Pos
 instance : Mul Pos where
   mul := Pos.mul
 ```
-With this instance, multiplication works as expected:
+インスタンスのおかげで、掛け算は意図通りに実行されます：
 ```anchor muls
 #eval [seven * Pos.one,
        seven * seven,
@@ -262,7 +251,7 @@ With this instance, multiplication works as expected:
 [7, 49, 14]
 ```
 
-# Literal Numbers
+# 数値リテラル
 %%%
 tag := "literal-numbers"
 %%%
@@ -304,15 +293,13 @@ With this instance, {anchorTerm onePos}`1` can be used for {anchorTerm OnePos}`P
 1
 ```
 
-In Lean, natural number literals are interpreted using a type class called {anchorName OfNat}`OfNat`:
+Leanでは、自然数のリテラルは {anchorName OfNat}`OfNat` という型クラスを使って解釈されます：
 
 ```anchor OfNat
 class OfNat (α : Type) (_ : Nat) where
   ofNat : α
 ```
-This type class takes two arguments: {anchorTerm OfNat}`α` is the type for which a natural number is overloaded, and the unnamed {anchorTerm chapterIntro}`Nat` argument is the actual literal number that was encountered in the program.
-The method {anchorName OfNat}`ofNat` is then used as the value of the numeric literal.
-Because the class contains the {anchorTerm chapterIntro}`Nat` argument, it becomes possible to define only instances for those values where the number makes sense.
+この型クラスは2つの引数を取ります： {anchorTerm OfNat}`α` は自然数をオーバーロードする型であり、無名の {anchorTerm chapterIntro}`Nat` 引数は実際にプログラムで利用する際に遭遇する数値リテラルです。そして {anchorName OfNat}`ofNat` メソッドが数値リテラルの値として使用されます。このクラスには {anchorTerm chapterIntro}`Nat` 引数が含まれるため、その数値が対象の型において意味を持つものに対してのインスタンスのみを定義することが可能になります。
 
 {anchorTerm OfNat}`OfNat` demonstrates that the arguments to type classes do not need to be types.
 Because types in Lean are first-class participants in the language that can be passed as arguments to functions and given definitions with {kw}`def` and {kw}`abbrev`, there is no barrier that prevents non-type arguments in positions where a less-flexible language could not permit them.
@@ -329,7 +316,7 @@ inductive LT4 where
   | two
   | three
 ```
-While it would not make sense to allow _any_ literal number to be used for this type, numbers less than four clearly make sense:
+この型に対して_どんな_数値リテラルでも使えるようにするのは意味がありませんが、4未満の数に限れば明らかに意味があります：
 
 ```anchor LT4ofNat
 instance : OfNat LT4 0 where
@@ -344,7 +331,7 @@ instance : OfNat LT4 2 where
 instance : OfNat LT4 3 where
   ofNat := LT4.three
 ```
-With these instances, the following examples work:
+このインスタンスによって、以下の例が機能します：
 ```anchor LT4three
 #eval (3 : LT4)
 ```
@@ -357,7 +344,7 @@ LT4.three
 ```anchorInfo LT4zero
 LT4.zero
 ```
-On the other hand, out-of-bounds literals are still not allowed:
+一方で範囲外のリテラルはちゃんと不許可となります：
 ```anchor LT4four
 #eval (4 : LT4)
 ```
@@ -371,10 +358,7 @@ due to the absence of the instance above
 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 ```
 
-For {anchorName PosMul}`Pos`, the {anchorTerm OfNat}`OfNat` instance should work for _any_ {anchorTerm chapterIntro}`Nat` other than {anchorName PosStuff}`Nat.zero`.
-Another way to phrase this is to say that for all natural numbers {anchorTerm posrec}`n`, the instance should work for {anchorTerm posrec}`n + 1`.
-Just as names like {anchorTerm posrec}`α` automatically become implicit arguments to functions that Lean fills out on its own, instances can take automatic implicit arguments.
-In this instance, the argument {anchorTerm OfNatPos}`n` stands for any {anchorTerm chapterIntro}`Nat`, and the instance is defined for a {anchorTerm chapterIntro}`Nat` that's one greater:
+{anchorName PosMul}`Pos` の場合、{anchorTerm OfNat}`OfNat`インスタンスは {anchorName PosStuff}`Nat.zero` 以外の_すべての_ {anchorTerm chapterIntro}`Nat` に対して動作する必要があります。別の言い方をすると、すべての自然数 {anchorTerm posrec}`n` に対して、インスタンスは {anchorTerm posrec}`n + 1` に対して動作する必要があります。{anchorTerm posrec}`α` のような名前が自動的に関数の暗黙の引数になり、Leanがそれを埋めてくれるように、インスタンスも自動的に暗黙の引数を取ることができます。このインスタンスでは、引数 {anchorTerm OfNatPos}`n` は任意の {anchorTerm chapterIntro}`Nat` を表し、インスタンスは1つ大きい {anchorTerm chapterIntro}`Nat` に対して定義されます：
 
 ```anchor OfNatPos
 instance : OfNat Pos (n + 1) where
@@ -403,40 +387,35 @@ due to the absence of the instance above
 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 ```
 
-# Exercises
+# 演習問題
 %%%
 tag := "positive-numbers-exercises"
 %%%
 
-## Another Representation
+## 別の表現
 %%%
 tag := "positive-numbers-another-representation"
 %%%
 
-An alternative way to represent a positive number is as the successor of some {anchorTerm chapterIntro}`Nat`.
-Replace the definition of {anchorName PosStuff}`Pos` with a structure whose constructor is named {anchorName AltPos}`succ` that contains a {anchorTerm chapterIntro}`Nat`:
+正の整数を表す別の方法として、{anchorTerm chapterIntro}`Nat` の対応する値の次の値を表すというものもあります。{anchorName PosStuff}`Pos` の定義を {anchorTerm chapterIntro}`Nat` を含む {anchorName AltPos}`succ` という名前のコンストラクタを持つ構造体に置き換えると以下のようになります：
 
 ```anchor AltPos
 structure Pos where
   succ ::
   pred : Nat
 ```
-Define instances of {moduleName}`Add`, {moduleName}`Mul`, {anchorName UglyToStringPos}`ToString`, and {moduleName}`OfNat` that allow this version of {anchorName AltPos}`Pos` to be used conveniently.
+このバージョンの {anchorName AltPos}`Pos` を便利にするために {moduleName}`Add` ・{moduleName}`Mul` ・{anchorName UglyToStringPos}`ToString` ・{moduleName}`OfNat` を定義してください。
 
-## Even Numbers
+## 偶数
 %%%
 tag := "even-numbers-ex"
 %%%
 
-Define a datatype that represents only even numbers. Define instances of {moduleName}`Add`, {moduleName}`Mul`, and {anchorName UglyToStringPos}`ToString` that allow it to be used conveniently.
-{moduleName}`OfNat` requires a feature that is introduced in {ref "tc-polymorphism"}[the next section].
+偶数のみを表すデータ型を定義してください。またそれを便利に使えるように {moduleName}`Add` ・{moduleName}`Mul` ・{anchorName UglyToStringPos}`ToString` を定義してください。{moduleName}`OfNat` は{ref "tc-polymorphism"}[次の節]で紹介する機能を必要とします。
 
-## HTTP Requests
+## HTTPリクエスト
 %%%
 tag := "http-request-ex"
 %%%
 
-An HTTP request begins with an identification of a HTTP method, such as {lit}`GET` or {lit}`POST`, along with a URI and an HTTP version.
-Define an inductive type that represents an interesting subset of the HTTP methods, and a structure that represents HTTP responses.
-Responses should have a {anchorName UglyToStringPos}`ToString` instance that makes it possible to debug them.
-Use a type class to associate different {moduleName}`IO` actions with each HTTP method, and write a test harness as an {moduleName}`IO` action that calls each method and prints the result.
+HTTPリクエストはURIとHTTPバージョンとともに、{lit}`GET` や {lit}`POST` などのHTTPメソッドの識別子から始まります。HTTPメソッドのうち興味深いサブセットについてそれを表す帰納型と、HTTPレスポンスを表す構造体を定義してください。レスポンスには {anchorName UglyToStringPos}`ToString` インスタンスを持たせ、デバッグできるようにしてください。型クラスを使用して各HTTPメソッドに異なる {moduleName}`IO` アクションを関連付け、{moduleName}`IO` アクションで各メソッドを呼び出して結果を表示するテストハーネスを書いてください。

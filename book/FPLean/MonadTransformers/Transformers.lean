@@ -10,11 +10,12 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.MonadTransformers.Defs"
 
-#doc (Manual) "A Monad Construction Kit" =>
+#doc (Manual) "モナド組み立てキット" =>
+%%%
+file := "A-Monad-Construction-Kit"
+%%%
 
-{anchorName m}`ReaderT` is far from the only useful monad transformer.
-This section describes a number of additional transformers.
-Each monad transformer consists of the following:
+{anchorName m}`ReaderT` だけが便利なモナド変換子ではありません。本節では、さらに多くの変換子について説明します。各モナド変換子は以下のように構成されています：
  1. A definition or datatype {anchorName general}`T` that takes a monad as an argument.
     It should have a type like {anchorTerm general}`(Type u → Type v) → Type u → Type v`, though it may accept additional arguments prior to the monad.
  2. A {anchorName general}`Monad` instance for {anchorTerm general}`T m` that relies on an instance of {anchorTerm general}`Monad m`. This enables the transformed monad to be used as a monad.
@@ -23,29 +24,22 @@ Each monad transformer consists of the following:
 Furthermore, the {anchorName general}`Monad` instance for the transformer should obey the contract for {anchorName general}`Monad`, at least if the underlying {anchorName general}`Monad` instance does.
 In addition, {anchorTerm general}`monadLift (pure x : m α)` should be equivalent to {anchorTerm general}`pure x` in the transformed monad, and {anchorName general}`monadLift` should distribute over {anchorName MonadStateT}`bind` so that {anchorTerm general}`monadLift (x >>= f : m α)` is the same as {anchorTerm general}`(monadLift x : m α) >>= fun y => monadLift (f y)`.
 
-Many monad transformers additionally define type classes in the style of {anchorName m}`MonadReader` that describe the actual effects available in the monad.
-This can provide more flexibility: it allows programs to be written that rely only on an interface, and don't constrain the underlying monad to be implemented by a given transformer.
-The type classes are a way for programs to express their requirements, and monad transformers are a convenient way to meet these requirements.
+多くのモナド変換子はさらに {anchorName m}`MonadReader` というスタイルでモナドで利用可能な実際の作用を記述する型クラスを定義しています。これによりコードが柔軟さを増します：インタフェースにのみ依存するプログラムを書くことができるようになり、ベースのモナドに対して特定の変換子によって実装されることが要求されません。型クラスはプログラムが要求を表現するための方法であり、モナド変換子はこれらの要求を満たすための便利なツールです。
 
 
-# Failure with {lit}`OptionT`
+# {lit}`OptionT` による失敗
 %%%
 tag := "OptionT"
 %%%
 
-Failure, represented by the {anchorName OptionExcept}`Option` monad, and exceptions, represented by the {anchorName M1eval}`Except` monad, both have corresponding transformers.
-In the case of {anchorName OptionTdef}`Option`, failure can be added to a monad by having it contain values of type {anchorTerm OptionTdef}`Option α` where it would otherwise contain values of type {anchorName OptionTdef}`α`.
-For example, {anchorTerm m}`IO (Option α)` represents {anchorName m}`IO` actions that don't always return a value of type {anchorName m}`α`.
-This suggests the definition of the monad transformer {anchorName OptionTdef}`OptionT`:
+{anchorName OptionExcept}`Option` モナドで表現される失敗と {anchorName M1eval}`Except` モナドで表現される例外はどちらもそれぞれ対応する変換子があります。{anchorName OptionTdef}`Option` の場合、別のモナドに失敗を追加するには、そのモナドが通常なら含んでいる {anchorName OptionTdef}`α` 型ではなく {anchorTerm OptionTdef}`Option α` 型を保持するようにすることで可能です。例えば、{anchorTerm m}`IO (Option α)` はいつも {anchorName m}`α` 型を返すとは限らないような {anchorName m}`IO` アクションを表します。これよりモナド変換子 {anchorName OptionTdef}`OptionT` の定義が導かれます：
 
 ```anchor OptionTdef
 def OptionT (m : Type u → Type v) (α : Type u) : Type v :=
   m (Option α)
 ```
 
-As an example of {anchorName OptionTdef}`OptionT` in action, consider a program that asks the user questions.
-The function {anchorName getSomeInput}`getSomeInput` asks for a line of input and removes whitespace from both ends.
-If the resulting trimmed input is non-empty, then it is returned, but the function fails if there are no non-whitespace characters:
+実際の {anchorName OptionTdef}`OptionT` の例として、ユーザに質問するプログラムを考えてみましょう。関数 {anchorName getSomeInput}`getSomeInput` は一行の入力を受け取り、その両端から空白を取り除きます。切り取られた入力が空でなければそれを返しますが、空白以外の文字がなければ関数は失敗します：
 
 ```anchor getSomeInput
 def getSomeInput : OptionT IO String := do
@@ -55,14 +49,14 @@ def getSomeInput : OptionT IO String := do
     failure
   else pure trimmed.copy
 ```
-This particular application tracks users with their name and their favorite species of beetle:
+この関数を用いたアプリケーションとして、ユーザの名前と好きなカブトムシの種類を確認するものを作れます：
 
 ```anchor UserInfo
 structure UserInfo where
   name : String
   favoriteBeetle : String
 ```
-Asking the user for input is no more verbose than a function that uses only {anchorName m}`IO` would be:
+ユーザに入力を求めても、{anchorName m}`IO` だけを使う関数のような冗長さはありません：
 
 ```anchor getUserInfo
 def getUserInfo : OptionT IO UserInfo := do
@@ -72,8 +66,7 @@ def getUserInfo : OptionT IO UserInfo := do
   let beetle ← getSomeInput
   pure ⟨name, beetle⟩
 ```
-However, because the function runs in an {anchorTerm getSomeInput}`OptionT IO` context rather than just in {anchorName m}`IO`, failure in the first call to {anchorName getSomeInput}`getSomeInput` causes the whole {anchorName getUserInfo}`getUserInfo` to fail, with control never reaching the question about beetles.
-The main function, {anchorName interact}`interact`, invokes {anchorName interact}`getUserInfo` in a purely {anchorName m}`IO` context, which allows it to check whether the call succeeded or failed by matching on the inner {anchorName m}`Option`:
+しかし、この関数は単なる {anchorName m}`IO` ではなく {anchorTerm getSomeInput}`OptionT IO` コンテキストで実行されるため、最初の {anchorName getSomeInput}`getSomeInput` の呼び出しに失敗すると、制御がカブトムシに関する質問に到達せずに {anchorName getUserInfo}`getUserInfo` 全体も失敗します。メインの関数である {anchorName interact}`interact` は純粋な {anchorName m}`IO` のコンテキストで {anchorName interact}`getUserInfo` を呼び出し、これによってその中の {anchorName m}`Option` をパターンマッチすることで呼び出しが成功したか失敗したかチェックすることができます。
 
 ```anchor interact
 def interact : IO Unit := do
@@ -89,10 +82,7 @@ def interact : IO Unit := do
 tag := "OptionT-monad-instance"
 %%%
 
-Writing the monad instance reveals a difficulty.
-Based on the types, {anchorName MonadExceptT}`pure` should use {anchorName MonadMissingUni}`pure` from the underlying monad {anchorName firstMonadOptionT}`m` together with {anchorName firstMonadOptionT}`some`.
-Just as {anchorName firstMonadOptionT}`bind` for {anchorName m}`Option` branches on the first argument, propagating {anchorName firstMonadOptionT}`none`, {anchorName firstMonadOptionT}`bind` for {anchorName firstMonadOptionT}`OptionT` should run the monadic action that makes up the first argument, branch on the result, and then propagate {anchorName firstMonadOptionT}`none`.
-Following this sketch yields the following definition, which Lean does not accept:
+モナドインスタンスを書いてみると難点が明らかになります。型に基づくと、{anchorName MonadExceptT}`pure` はベースとなるモナド {anchorName firstMonadOptionT}`m` の {anchorName MonadMissingUni}`pure` を {anchorName firstMonadOptionT}`some` と共に使用する必要があります。ちょうど {anchorName m}`Option` の {anchorName firstMonadOptionT}`bind` が最初の引数で分岐し、{anchorName firstMonadOptionT}`none` を伝播するように、{anchorName firstMonadOptionT}`OptionT` の {anchorName firstMonadOptionT}`bind` は最初の引数を構成するモナドアクションを実行し、その結果で分岐して {anchorName firstMonadOptionT}`none` を伝播しなければなりません。この構想に従うと以下の定義が得られますが、Leanはこれを受け入れません：
 ```anchor firstMonadOptionT
 instance [Monad m] : Monad (OptionT m) where
   pure x := pure (some x)
@@ -101,7 +91,7 @@ instance [Monad m] : Monad (OptionT m) where
     | none => pure none
     | some v => next v
 ```
-The error message shows a cryptic type mismatch:
+エラーメッセージには不可解な型の不一致が示されます：
 ```anchorError firstMonadOptionT
 Application type mismatch: The argument
   some x
@@ -112,9 +102,7 @@ but is expected to have type
 in the application
   pure (some x)
 ```
-The problem here is that Lean is selecting the wrong {anchorName firstMonadOptionT}`Monad` instance for the surrounding use of {anchorName firstMonadOptionT}`pure`.
-Similar errors occur for the definition of {anchorName firstMonadOptionT}`bind`.
-One solution is to use type annotations to guide Lean to the correct {anchorName MonadOptionTAnnots}`Monad` instance:
+問題はLeanが {anchorName firstMonadOptionT}`pure` を使用するにあたって間違った {anchorName firstMonadOptionT}`Monad` インスタンスを選択していることです。同様のエラーは {anchorName firstMonadOptionT}`bind` の定義でも発生します。これに対する1つの解決策は、型注釈を使ってLeanに正しい {anchorName MonadOptionTAnnots}`Monad` インスタンスを教えてあげることです：
 
 ```anchor MonadOptionTAnnots
 instance [Monad m] : Monad (OptionT m) where
@@ -124,10 +112,9 @@ instance [Monad m] : Monad (OptionT m) where
     | none => pure none
     | some v => next v : m (Option _))
 ```
-While this solution works, it is inelegant and the code becomes a bit noisy.
+この解決策は機能しますが、エレガントではないですし、コードも少々煩雑になります。
 
-An alternative solution is to define functions whose type signatures guide Lean to the correct instances.
-In fact, {anchorName OptionTStructure}`OptionT` could have been defined as a structure:
+別の解決策は、型注釈がLeanを正しいインスタンスに導く関数を定義することです。実は {anchorName OptionTStructure}`OptionT` は構造体として定義することもできます：
 
 ```anchor OptionTStructure
 structure OptionT (m : Type u → Type v) (α : Type u) : Type v where
@@ -142,8 +129,7 @@ def OptionT.mk (x : m (Option α)) : OptionT m α := x
 
 def OptionT.run (x : OptionT m α) : m (Option α) := x
 ```
-Both functions return their inputs unchanged, but they indicate the boundary between code that is intended to present the interface of {anchorName FakeStructOptionT}`OptionT` and code that is intended to present the interface of the underlying monad {anchorName FakeStructOptionT}`m`.
-Using these helpers, the {anchorName MonadOptionTFakeStruct}`Monad` instance becomes more readable:
+どちらの関数も入力を変更せずに返しますが、{anchorName FakeStructOptionT}`OptionT` のインタフェースを提示するつもりのコードと、ベースのモナド {anchorName FakeStructOptionT}`m` のインタフェースを提示するつもりのコードとの境界をはっきりさせます。これらの補助関数を使うことで、{anchorName MonadOptionTFakeStruct}`Monad` インスタンスはより読みやすくなります：
 
 ```anchor MonadOptionTFakeStruct
 instance [Monad m] : Monad (OptionT m) where
@@ -153,7 +139,7 @@ instance [Monad m] : Monad (OptionT m) where
     | none => pure none
     | some v => next v
 ```
-Here, the use of {anchorName FakeStructOptionT}`OptionT.mk` indicates that its arguments should be considered as code that uses the interface of {anchorName MonadOptionTFakeStruct}`m`, which allows Lean to select the correct {anchorName MonadOptionTFakeStruct}`Monad` instances.
+ここで、{anchorName FakeStructOptionT}`OptionT.mk` を使うことによって、その引数が {anchorName MonadOptionTFakeStruct}`m` のインタフェースを使用するコードと見做されるべきことが示され、これによってLeanは正しい {anchorName MonadOptionTFakeStruct}`Monad` インスタンスを選択することができます。
 
 After defining the monad instance, it's a good idea to check that the monad contract is satisfied.
 The first step is to show that {anchorTerm OptionTFirstLaw}`bind (pure v) f` is the same as {anchorTerm OptionTFirstLaw}`f v`.
@@ -203,8 +189,7 @@ OptionT.mk (f v)
 f v
 ```
 
-The second rule states that {anchorTerm OptionTSecondLaw}`bind w pure` is the same as {anchorName OptionTSecondLaw}`w`.
-To demonstrate this, unfold the definitions of {anchorName OptionTSecondLaw}`bind` and {anchorName OptionTSecondLaw}`pure`, yielding:
+2つ目のルールは {anchorTerm OptionTSecondLaw}`bind w pure` が {anchorName OptionTSecondLaw}`w` に等しいというものです。これを示すために、{anchorName OptionTSecondLaw}`bind` と {anchorName OptionTSecondLaw}`pure` の定義を展開してみましょう：
 ```anchorTerm OptionTSecondLaw
 OptionT.mk do
     match ← w with
@@ -214,16 +199,14 @@ OptionT.mk do
 In this pattern match, the result of both cases is the same as the pattern being matched, just with {anchorName OptionTSecondLaw}`pure` around it.
 In other words, it is equivalent to {anchorTerm OptionTSecondLaw}`w >>= fun y => pure y`, which is an instance of {anchorName OptionTFirstLaw}`m`'s second monad rule.
 
-The final rule states that {anchorTerm OptionTThirdLaw}`bind (bind v f) g`  is the same as {anchorTerm OptionTThirdLaw}`bind v (fun x => bind (f x) g)`.
-It can be checked in the same way, by expanding the definitions of {anchorName OptionTThirdLaw}`bind` and {anchorName OptionTSecondLaw}`pure` and then delegating to the underlying monad {anchorName OptionTFirstLaw}`m`.
+最後のルールは {anchorTerm OptionTThirdLaw}`bind (bind v f) g` が {anchorTerm OptionTThirdLaw}`bind v (fun x => bind (f x) g)` と同じというものです。これも {anchorName OptionTThirdLaw}`bind` と {anchorName OptionTSecondLaw}`pure` の定義を展開し、ベースのモナド {anchorName OptionTFirstLaw}`m` に委譲することで同じようにチェックすることができます。
 
-## An {lit}`Alternative` Instance
+## {lit}`Alternative` インスタンス
 %%%
 tag := "OptionT-Alternative-instance"
 %%%
 
-One convenient way to use {anchorName OptionTdef}`OptionT` is through the {anchorName AlternativeOptionT}`Alternative` type class.
-Successful return is already indicated by {anchorName AlternativeOptionT}`pure`, and the {anchorName AlternativeOptionT}`failure` and {anchorName AlternativeOptionT}`orElse` methods of {anchorName AlternativeOptionT}`Alternative` provide a way to write a program that returns the first successful result from a number of subprograms:
+{anchorName OptionTdef}`OptionT` の便利な使用例として、{anchorName AlternativeOptionT}`Alternative` 型クラスを使用するというものがあります。成功した結果は {anchorName AlternativeOptionT}`pure` によって既に示されており、{anchorName AlternativeOptionT}`Alternative` の {anchorName AlternativeOptionT}`failure` メソッドと {anchorName AlternativeOptionT}`orElse` メソッドによって複数のサブプログラムから最初に成功した結果を返すプログラムを書くことができます：
 
 ```anchor AlternativeOptionT
 instance [Monad m] : Alternative (OptionT m) where
@@ -235,12 +218,12 @@ instance [Monad m] : Alternative (OptionT m) where
 ```
 
 
-## Lifting
+## 持ち上げ
 %%%
 tag := "OptionT-lifting"
 %%%
 
-Lifting an action from {anchorName LiftOptionT}`m` to {anchorTerm LiftOptionT}`OptionT m` only requires wrapping {anchorName LiftOptionT}`some` around the result of the computation:
+アクションを {anchorName LiftOptionT}`m` から {anchorTerm LiftOptionT}`OptionT m` に持ち上げるには計算結果を {anchorName LiftOptionT}`some` で囲むだけで良いです：
 
 ```anchor LiftOptionT
 instance [Monad m] : MonadLift m (OptionT m) where
@@ -249,7 +232,7 @@ instance [Monad m] : MonadLift m (OptionT m) where
 ```
 
 
-# Exceptions
+# 例外
 %%%
 tag := "exceptions"
 %%%
@@ -269,8 +252,7 @@ This trick is also useful for {anchorName ExceptTFakeStruct}`ExceptT`:
 
   def ExceptT.run {ε α : Type u} (x : ExceptT ε m α) : m (Except ε α) := x
 ```
-The {anchorName MonadExceptT}`Monad` instance for {anchorName MonadExceptT}`ExceptT` is also very similar to the instance for {anchorName MonadOptionTFakeStruct}`OptionT`.
-The only difference is that it propagates a specific error value, rather than {anchorName MonadOptionTFakeStruct}`none`:
+{anchorName MonadExceptT}`ExceptT` の {anchorName MonadExceptT}`Monad` インスタンスも {anchorName MonadOptionTFakeStruct}`OptionT` 版のインスタンスにそっくりです。唯一の違いは {anchorName MonadOptionTFakeStruct}`none` の代わりに特定のエラー値を伝播することです：
 
 ```anchor MonadExceptT
 instance {ε : Type u} {m : Type u → Type v} [Monad m] :
@@ -307,39 +289,29 @@ while trying to unify
 with
   ExceptT.{max ?u.10440 ?u.10439, v} ε m β✝ : Type v
 ```
-This kind of error message is typically caused by underconstrained universe variables.
-Diagnosing it can be tricky, but a good first step is to look for reused universe variables in some definitions that are not reused in others.
+この手のエラーメッセージは通常、制約不足の宇宙変数が原因です。これを診断するのは難しいですが、解析の最初の一歩としてある定義で再利用され、ほかの定義では再利用されていない宇宙変数を探すと良いでしょう。
 
-Unlike {anchorName m}`Option`, the {anchorName m}`Except` datatype is typically not used as a data structure.
-It is always used as a control structure with its {anchorName MonadExceptT}`Monad` instance.
-This means that it is reasonable to lift {anchorTerm ExceptTLiftExcept}`Except ε` actions into {anchorTerm ExceptTLiftExcept}`ExceptT ε m`, as well as actions from the underlying monad {anchorName ExceptTLiftExcept}`m`.
-Lifting {anchorName ExceptTLiftExcept}`Except` actions into {anchorName ExceptTLiftExcept}`ExceptT` actions is done by wrapping them in {anchorName ExceptTLiftExcept}`m`'s {anchorName ExceptTLiftExcept}`pure`, because an action that only has exception effects cannot have any effects from the monad {anchorName ExceptTLiftExcept}`m`:
+{anchorName m}`Option` とは異なり、{anchorName m}`Except` データ型は通常、データ構造として使用されることはありません。いつも {anchorName MonadExceptT}`Monad` インスタンスを持った制御構造として使用されます。このことから、{anchorTerm ExceptTLiftExcept}`Except ε` のアクションを {anchorTerm ExceptTLiftExcept}`ExceptT ε m` に持ち上げてベースのモナド {anchorName ExceptTLiftExcept}`m` のアクションのようにすることは合理的でしょう。例外の作用しか持たないアクションはモナド {anchorName ExceptTLiftExcept}`m` からの作用を持つことができないため、{anchorName ExceptTLiftExcept}`Except` のアクションを {anchorName ExceptTLiftExcept}`ExceptT` のアクションに持ち上げるには {anchorName ExceptTLiftExcept}`m` の {anchorName ExceptTLiftExcept}`pure` で包みます：
 
 ```anchor ExceptTLiftExcept
 instance [Monad m] : MonadLift (Except ε) (ExceptT ε m) where
   monadLift action := ExceptT.mk (pure action)
 ```
-Because actions from {anchorName ExceptTLiftExcept}`m` do not have any exceptions in them, their value should be wrapped in {anchorName MonadExceptT}`Except.ok`.
-This can be accomplished using the fact that {anchorName various}`Functor` is a superclass of {anchorName various}`Monad`, so applying a function to the result of any monadic computation can be accomplished using {anchorName various}`Functor.map`:
+{anchorName ExceptTLiftExcept}`m` のアクションはその中に例外を持たないため、その値を {anchorName MonadExceptT}`Except.ok` で包む必要があります。これは {anchorName various}`Functor` が {anchorName various}`Monad` のスーパークラスであることを利用して実現できます。つまり、関数を任意のモナドの計算結果に適用するために {anchorName various}`Functor.map` を利用します：
 
 ```anchor ExceptTLiftM
 instance [Monad m] : MonadLift m (ExceptT ε m) where
   monadLift action := ExceptT.mk (.ok <$> action)
 ```
 
-## Type Classes for Exceptions
+## 例外の型クラス
 %%%
 tag := "exceptions-type-classes"
 %%%
 
-Exception handling fundamentally consists of two operations: the ability to throw exceptions, and the ability to recover from them.
-Thus far, this has been accomplished using the constructors of {anchorName m}`Except` and pattern matching, respectively.
-However, this ties a program that uses exceptions to one specific encoding of the exception handling effect.
-Using a type class to capture these operations allows a program that uses exceptions to be used in _any_ monad that supports throwing and catching.
+例外処理は基本的に2つの操作から成り立ちます：例外を投げる機能と例外から回復する機能です。これまでは、この2つの機能はそれぞれ {anchorName m}`Except` のコンストラクタとパターンマッチを使って実現してきました。しかし、これでは例外を使用するプログラムを例外処理作用に限定した実装になってしまいます。型クラスを使用してこれらの操作をキャプチャすることで、例外を使用するプログラムで例外のスローとキャッチをサポートする_任意の_モナドを使うことができるようになります。
 
-Throwing an exception should take an exception as an argument, and it should be allowed in any context where a monadic action is requested.
-The “any context” part of the specification can be written as a type by writing {anchorTerm MonadExcept}`m α`—because there's no way to produce a value of any arbitrary type, the {anchorName MonadExcept}`throw` operation must be doing something that causes control to leave that part of the program.
-Catching an exception should accept any monadic action together with a handler, and the handler should explain how to get back to the action's type from an exception:
+例外を投げるには例外を引数として取り、モナドのアクションが要求される任意のコンテキストで可能であるべきです。ここで言う「任意のコンテキスト」は {anchorTerm MonadExcept}`m α` と書くことで型として記述できます。なぜなら任意の型を生成することはできないため、{anchorName MonadExcept}`throw` 操作はプログラム中のその部分から制御を離脱させるようなことをしなければならないからです。例外のキャッチは任意のモナドのアクションと一緒にハンドラを受け入れるべきです。このハンドラは例外からアクションの型に戻る方法を説明するべきです：
 
 ```anchor MonadExcept
 class MonadExcept (ε : outParam (Type u)) (m : Type v → Type w) where
@@ -347,23 +319,16 @@ class MonadExcept (ε : outParam (Type u)) (m : Type v → Type w) where
   tryCatch : m α → (ε → m α) → m α
 ```
 
-The universe levels on {anchorName MonadExcept}`MonadExcept` differ from those of {anchorName ExceptT}`ExceptT`.
-In {anchorName ExceptT}`ExceptT`, both {anchorName ExceptT}`ε` and {anchorName ExceptT}`α` have the same level, while {anchorName MonadExcept}`MonadExcept` imposes no such limitation.
-This is because {anchorName MonadExcept}`MonadExcept` never places an exception value inside of {anchorName MonadExcept}`m`.
-The most general universe signature recognizes the fact that {anchorName MonadExcept}`ε` and {anchorName MonadExcept}`α` are completely independent in this definition.
-Being more general means that the type class can be instantiated for a wider variety of types.
+{anchorName MonadExcept}`MonadExcept` の宇宙レベルは {anchorName ExceptT}`ExceptT` のそれとは異なります。{anchorName ExceptT}`ExceptT` では {anchorName ExceptT}`ε` と {anchorName ExceptT}`α` は同じレベルでしたが、{anchorName MonadExcept}`MonadExcept` ではそのような制限は課しません。これは {anchorName MonadExcept}`MonadExcept` では例外の値を {anchorName MonadExcept}`m` の中に置くことがないからです。この最大限に一般的な宇宙シグネチャから、この定義において {anchorName MonadExcept}`ε` と {anchorName MonadExcept}`α` が完全に独立しているということが認識されます。より一般的であるということは、型クラスがより多様な型に対してインスタンス化できるということです。
 
-An example program that uses {anchorName MonadExcept}`MonadExcept` is a simple division service.
-The program is divided into two parts: a frontend that supplies a user interface based on strings that handles errors, and a backend that actually does the division.
-Both the frontend and the backend can throw exceptions, the former for ill-formed input and the latter for division by zero errors.
-The exceptions are an inductive type:
+{anchorName MonadExcept}`MonadExcept` を使ったプログラムの例として簡単な割り算サービスを考えてみましょう。プログラムは2つのパーツに分けられます：ユーザにエラーハンドリング付きで文字列ベースのフロントエンドと、実際に割り算を行うバックエンドです。フロントエンドとバックエンドはどちらも例外を投げます。前者は不正な入力に対して、後者はゼロ除算エラーに対してです。これらの例外は以下の帰納型で表されます：
 
 ```anchor ErrEx
 inductive Err where
   | divByZero
   | notANumber : String → Err
 ```
-The backend checks for zero, and divides if it can:
+バックエンドはゼロであるかをチェックし、可能な場合は割り算を実行します：
 
 ```anchor divBackend
 def divBackend [Monad m] [MonadExcept Err m] (n k : Int) : m Int :=
@@ -371,8 +336,7 @@ def divBackend [Monad m] [MonadExcept Err m] (n k : Int) : m Int :=
     throw .divByZero
   else pure (n / k)
 ```
-The frontend's helper {anchorName asNumber}`asNumber` throws an exception if the string it is passed is not a number.
-The overall frontend converts its inputs to {anchorName asNumber}`Int`s and calls the backend, handling exceptions by returning a friendly string error:
+フロントエンドの補助関数 {anchorName asNumber}`asNumber` は渡された文字列が数値でない場合に例外を発生させます。フロントエンド全体は入力を {anchorName asNumber}`Int` に変換し、バックエンドを呼びつつ例外が発生した際には読みやすい文字列のエラーを返します：
 
 ```anchor asNumber
 def asNumber [Monad m] [MonadExcept Err m] (s : String) : m Int :=
@@ -388,8 +352,7 @@ def divFrontend [Monad m] [MonadExcept Err m] (n k : String) : m String :=
       | .divByZero => pure "Division by zero!"
       | .notANumber s => pure s!"Not a number: \"{s}\""
 ```
-Throwing and catching exceptions is common enough that Lean provides a special syntax for using {anchorName divFrontendSugary}`MonadExcept`.
-Just as {lit}`+` is short for {anchorName various}`HAdd.hAdd`, {kw}`try` and {kw}`catch` can be used as shorthand for the {anchorName MonadExcept}`tryCatch` method:
+例外のスローとキャッチはよく使われる機能であるため、Leanでは {anchorName divFrontendSugary}`MonadExcept` を使った特別な記法を用意しています。{lit}`+` が {anchorName various}`HAdd.hAdd` の省略形だったように、{kw}`try` と {kw}`catch` は {anchorName MonadExcept}`tryCatch` メソッドの省略形として使用できます：
 
 ```anchor divFrontendSugary
 def divFrontend [Monad m] [MonadExcept Err m] (n k : String) : m String :=
@@ -403,14 +366,12 @@ def divFrontend [Monad m] [MonadExcept Err m] (n k : String) : m String :=
 In addition to {anchorName m}`Except` and {anchorName ExceptT}`ExceptT`, there are useful {anchorName MonadExcept}`MonadExcept` instances for other types that may not seem like exceptions at first glance.
 For example, failure due to {anchorName m}`Option` can be seen as throwing an exception that contains no data whatsoever, so there is an instance of {anchorTerm OptionExcept}`MonadExcept Unit Option` that allows {kw}`try`{lit}` ...`{kw}`catch`{lit}` ...` syntax to be used with {anchorName m}`Option`.
 
-# State
+# 状態
 %%%
 tag := "state-monad"
 %%%
 
-A simulation of mutable state is added to a monad by having monadic actions accept a starting state as an argument and return a final state together with their result.
-The bind operator for a state monad provides the final state of one action as an argument to the next action, threading the state through the program.
-This pattern can also be expressed as a monad transformer:
+あるモナドにて可変状態のシミュレーションを行えるようにするには、そのモナドのアクションが引数として開始状態を受け取り、その結果と一緒に最終状態を返すことでできます。状態モナドの束縛演算子はあるアクションの最終状態を次のアクションへ引数として渡し、プログラム中の状態を縫い合わせます。このパターンはモナド変換子でも表現されます：
 
 ```anchor DefStateT
 def StateT (σ : Type u)
@@ -419,8 +380,7 @@ def StateT (σ : Type u)
 ```
 
 
-Once again, the monad instance is very similar to that for {anchorName State (module := Examples.Monads)}`State`.
-The only difference is that the input and output states are passed around and returned in the underlying monad, rather than with pure code:
+ここでもまた、このモナドのインスタンスは {anchorName State (module := Examples.Monads)}`State` のインスタンスに非常に似ています。唯一の違いは、入力と出力の状態が純粋なコードではなく、ベースのモナドの中で受け渡され、返される点です：
 
 ```anchor MonadStateT
 instance [Monad m] : Monad (StateT σ m) where
@@ -430,10 +390,7 @@ instance [Monad m] : Monad (StateT σ m) where
     next v s'
 ```
 
-The corresponding type class has {anchorName MonadState}`get` and {anchorName MonadState}`set` methods.
-One downside of {anchorName MonadState}`get` and {anchorName MonadState}`set` is that it becomes too easy to {anchorName MonadState}`set` the wrong state when updating it.
-This is because retrieving the state, updating it, and saving the updated state is a natural way to write some programs.
-For example, the following program counts the number of diacritic-free English vowels and consonants in a string of letters:
+これに対応する型クラスは {anchorName MonadState}`get` と {anchorName MonadState}`set` メソッドを持ちます。{anchorName MonadState}`get` と {anchorName MonadState}`set` の欠点の一つに、状態を更新する際に間違った状態をあまりにも容易に {anchorName MonadState}`set` できるようにしてしまうというものがあります。これは状態を取得・更新し、更新された状態を保存するという流れがプログラムによっては自然な書き方だからです。例えば、以下のプログラムは文字列中の発音区別のない英語の母音と子音の数をかぞえます：
 
 ```anchor countLetters
 structure LetterCounts where
@@ -472,14 +429,9 @@ def countLetters (str : String) : StateT LetterCounts (Except Err) Unit :=
       loop cs
   loop str.toList
 ```
-It would be very easy to write {lit}`set st` instead of {anchorTerm countLetters}`set st'`.
-In a large program, this kind of mistake can lead to difficult-to-diagnose bugs.
+ここで {anchorTerm countLetters}`set st'` の代わりに {lit}`set st` といとも簡単に書き間違えうるのです。大きなプログラムでは、このようなミスは解析の難しいバグにつながる可能性があります。
 
-While using a nested action for the call to {anchorName countLetters}`get` would solve this problem, it can't solve all such problems.
-For example, a function might update a field on a structure based on the values of two other fields.
-This would require two separate nested-action calls to {anchorName countLetters}`get`.
-Because the Lean compiler contains optimizations that are only effective when there is a single reference to a value, duplicating the references to the state might lead to code that is significantly slower.
-Both the potential performance problem and the potential bug can be worked around by using {anchorName countLettersModify}`modify`, which transforms the state using a function:
+{anchorName countLetters}`get` の呼び出しにネストしたアクションを使えばこの問題は解決しますが、いつでもこのやり方が通用するわけではありません。例えば、構造体のあるフィールドを別の2つのフィールドをもとに更新する関数を考えます。この場合、{anchorName countLetters}`get` に対するネストされたアクションを別々に2度呼び出す必要があります。Leanのコンパイラは値の参照が1つの場合にのみ有効な最適化を含むため、状態への参照が重複するとコードが著しく遅くなる可能性があります。潜在的なパフォーマンスの問題と潜在的なバグの両方を回避するには、状態の変換に関数を用いる {anchorName countLettersModify}`modify` を使用することで対処できます：
 
 ```anchor countLettersModify
 def countLetters (str : String) : StateT LetterCounts (Except Err) Unit :=
@@ -498,15 +450,14 @@ def countLetters (str : String) : StateT LetterCounts (Except Err) Unit :=
       loop cs
   loop str.toList
 ```
-The type class contains a function akin to {anchorName modify}`modify` called {anchorName modify}`modifyGet`, which allows the function to both compute a return value and transform an old state in a single step.
-The function returns a pair in which the first element is the return value, and the second element is the new state; {anchorName modify}`modify` just adds the constructor of {anchorName modify}`Unit` to the pair used in {anchorName modify}`modifyGet`:
+この型クラスは {anchorName modify}`modify` に似た {anchorName modify}`modifyGet` という関数を持っており、これは戻り値の計算と古い状態の変換の両方を一度に行うことができます。この関数は最初の要素が戻り値で2番目の要素が新しい状態であるペアを返します；{anchorName modify}`modify` は {anchorName modify}`Unit` のコンストラクタを {anchorName modify}`modifyGet` で使われているこのペアにただ追加しただけの関数です：
 
 ```anchor modify
 def modify [MonadState σ m] (f : σ → σ) : m Unit :=
   modifyGet fun s => ((), f s)
 ```
 
-The definition of {anchorName MonadState}`MonadState` is as follows:
+{anchorName MonadState}`MonadState` の定義は以下の通りです：
 
 ```anchor MonadState
 class MonadState (σ : outParam (Type u)) (m : Type u → Type v) :
@@ -515,22 +466,16 @@ class MonadState (σ : outParam (Type u)) (m : Type u → Type v) :
   set : σ → m PUnit
   modifyGet : (σ → α × σ) → m α
 ```
-{anchorName MonadState}`PUnit` is a version of the {anchorName modify}`Unit` type that is universe-polymorphic to allow it to be in {anchorTerm MonadState}`Type u` instead of {anchorTerm MonadState}`Type`.
-While it would be possible to provide a default implementation of {anchorName MonadState}`modifyGet` in terms of {anchorName MonadState}`get` and {anchorName MonadState}`set`, it would not admit the optimizations that make {anchorName MonadState}`modifyGet` useful in the first place, rendering the method useless.
+{anchorName MonadState}`PUnit` は {anchorName modify}`Unit` 型を宇宙多相にして {anchorTerm MonadState}`Type` の代わりに {anchorTerm MonadState}`Type u` にできるようにしたものです。{anchorName MonadState}`modifyGet` には {anchorName MonadState}`get` と {anchorName MonadState}`set` を用いたデフォルト実装を利用することも可能ですが、その場合はそもそも {anchorName MonadState}`modifyGet` を便利にするための最適化が働かないためデフォルト実装は役に立ちません。
 
-# {lit}`Of` Classes and {lit}`The` Functions
+# {lit}`Of` クラスと {lit}`The` 関数
 %%%
 tag := "of-and-the"
 %%%
 
-Thus far, each monad type class that takes extra information, like the type of exceptions for {anchorName MonadExcept}`MonadExcept` or the type of the state for {anchorName MonadState}`MonadState`, has this type of extra information as an output parameter.
-For simple programs, this is generally convenient, because a monad that combines one use each of {anchorName MonadStateT}`StateT`, {anchorName m}`ReaderT`, and {anchorName ExceptT}`ExceptT` has only a single state type, environment type, and exception type.
-As monads grow in complexity, however, they may involve multiple states or errors types.
-In this case, the use of an output parameter makes it impossible to target both states in the same {kw}`do`-block.
+ここまで見てきた、{anchorName MonadExcept}`MonadExcept` の例外の型や、{anchorName MonadState}`MonadState` の状態の型のように追加の情報を受け取るモナドの型クラスはすべてこの追加情報の型を出力パラメータとして保持していました。単純なプログラムであれば、{anchorName MonadStateT}`StateT` ・{anchorName m}`ReaderT` ・{anchorName ExceptT}`ExceptT` からどれか1つを組み合わせたモナドは状態の型、環境の型、例外の型のうちどれか1つしか持たないため一般的に利用しやすいです。しかし、モナドが複雑になってくると複数の状態やエラーの型を含むようになります。この場合、出力パラメータを用いると同じ {kw}`do` ブロックで両方の状態をターゲットにすることができなくなります。
 
-For these cases, there are additional type classes in which the extra information is not an output parameter.
-These versions of the type classes use the word {lit}`Of` in the name.
-For example, {anchorName getTheType}`MonadStateOf` is like {anchorName MonadState}`MonadState`, but without an {anchorName MonadState}`outParam` modifier.
+このような場合のために、追加の情報を出力パラメータとしない追加の型クラスがあります。これらの型クラスでは名前に {lit}`Of` という単語を使っています。例えば、{anchorName getTheType}`MonadStateOf` は {anchorName MonadState}`MonadState` に似ていますが、{anchorName MonadState}`outParam` 修飾子を持ちません：
 
 Instead of an {anchorName MonadState}`outParam`, these classes use a {anchorName various}`semiOutParam` for their respective state, environment, or exception types.
 Like an {anchorName MonadState}`outParam`, a {anchorName various}`semiOutParam` is not required be known before Lean begins the process of searching for an instance.
@@ -553,49 +498,43 @@ and {anchorTerm modifyTheType}`modifyThe` with type
 ```anchorTerm modifyTheType
 (σ : Type u) → {m : Type u → Type v} → [MonadStateOf σ m] → (σ → σ) → m PUnit
 ```
-There is no {lit}`setThe` because the type of the new state is enough to decide which surrounding state monad transformer to use.
+{lit}`setThe` が無いのは、新しい状態の型だけでそれを包む状態のモナド変換として何を使うかを決定できるからです。
 
-In the Lean standard library, there are instances of the non-{lit}`Of` versions of the classes defined in terms of the instances of the versions with {lit}`Of`.
-In other words, implementing the {lit}`Of` version yields implementations of both.
-It's generally a good idea to implement the {lit}`Of` version, and then start writing programs using the non-{lit}`Of` versions of the class, transitioning to the {lit}`Of` version if the output parameter becomes inconvenient.
+Leanの標準ライブラリには {lit}`Of` バージョンのインスタンスで定義された {lit}`Of` なしバージョンのインスタンスが存在します。言い換えると {lit}`Of` バージョンを実装すると、両方の実装が得られます。一般的には、{lit}`Of` バージョンを実装し、それからそのクラスの {lit}`Of` なしバージョンを使ってプログラムをまず書き、出力パラメータが煩わしくなってきたところで {lit}`Of` バージョンに移行すると良いでしょう。
 
-# Transformers and {lit}`Id`
+# 変換子と {lit}`Id`
 %%%
 tag := "transformers-and-Id"
 %%%
 
-The identity monad {anchorName various}`Id` is the monad that has no effects whatsoever, to be used in contexts that expect a monad for some reason but where none is actually necessary.
-Another use of {anchorName various}`Id` is to serve as the bottom of a stack of monad transformers.
-For instance, {anchorTerm StateTDoubleB}`StateT σ Id` works just like {anchorTerm set (module:=Examples.Monads)}`State σ`.
+恒等モナド {anchorName various}`Id` は何の作用も持たないモナドで、何らかの理由でモナドが要求されるものの実際にはモナドとしての性質が不要な場合に用いられます。{anchorName various}`Id` のもう一つの使い方は、モナド変換子のスタックの一番下に置くことです。例えば、{anchorTerm StateTDoubleB}`StateT σ Id` は {anchorTerm set (module:=Examples.Monads)}`State σ` と同じように動作します。
 
 
-# Exercises
+# 演習問題
 %%%
 tag := "monad-transformer-exercises"
 %%%
 
-## Monad Contract
+## モナドの約定
 %%%
 tag := none
 %%%
 
-Using pencil and paper, check that the rules of the monad transformer contract are satisfied for each monad transformer in this section.
+紙と鉛筆を使って、本節の各モナド変換子についてモナド変換子のルールが満たされていることをチェックしてください。
 
-## Logging Transformer
+## ロギング変換子
 %%%
 tag := none
 %%%
 
-Define a monad transformer version of {anchorName WithLog (module:=Examples.Monads)}`WithLog`.
-Also define the corresponding type class {lit}`MonadWithLog`, and write a program that combines logging and exceptions.
+{anchorName WithLog (module:=Examples.Monads)}`WithLog` のモナド変換子を定義してください。また対応する型クラス {lit}`MonadWithLog` を定義し、ロギングと例外を組み合わせたプログラムを書いてください。
 
-## Counting Files
+## ファイル数のカウント
 %%%
 tag := none
 %%%
 
-Modify {lit}`doug`'s monad with {anchorName MonadStateT}`StateT` such that it counts the number of directories and files seen.
-At the end of execution, it should display a report like:
+{lit}`doug` のモナドを {anchorName MonadStateT}`StateT` に変更して、確認したディレクトリとファイルの数をカウントするようにしてください。実行の最後には以下のようなレポートを表示してください：
 ```
   Viewed 38 files in 5 directories.
 ```

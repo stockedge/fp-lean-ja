@@ -10,28 +10,25 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.FunctorApplicativeMonad"
 
-#doc (Manual) "The Applicative Contract" =>
+#doc (Manual) "アプリカティブ関手の約定" =>
 %%%
 tag := "applicative-laws"
+file := "The-Applicative-Contract"
 %%%
 
-Just like {anchorName ApplicativeLaws}`Functor`, {anchorName ApplicativeLaws}`Monad`, and types that implement {anchorName SizedCreature}`BEq` and {anchorName MonstrousAssistantMore}`Hashable`, {anchorName ApplicativeLaws}`Applicative` has a set of rules that all instances should adhere to.
+{anchorName ApplicativeLaws}`Functor` や {anchorName ApplicativeLaws}`Monad` 、{anchorName SizedCreature}`BEq` と {anchorName MonstrousAssistantMore}`Hashable` を実装した型と同じように、{anchorName ApplicativeLaws}`Applicative` にはすべてのインスタンスで順守すべきルールがあります。
 
-There are four rules that an applicative functor should follow:
+アプリカティブ関手は以下の4つのルールに従わなければなりません：
 1. It should respect identity, so {anchorTerm ApplicativeLaws}`pure id <*> v = v`
 2. It should respect function composition, so {anchorTerm ApplicativeLaws}`pure (· ∘ ·) <*> u <*> v <*> w = u <*> (v <*> w)`
 3. Sequencing pure operations should be a no-op, so {anchorTerm ApplicativeLaws}`pure f <*> pure x`{lit}` = `{anchorTerm ApplicativeLaws}`pure (f x)`
 4. The ordering of pure operations doesn't matter, so {anchorTerm ApplicativeLaws}`u <*> pure x = pure (fun f => f x) <*> u`
 
-To check these for the {anchorTerm ApplicativeOption}`Applicative Option` instance, start by expanding {anchorName ApplicativeLaws}`pure` into {anchorName ApplicativeOption}`some`.
+これらを {anchorTerm ApplicativeOption}`Applicative Option` のインスタンスでチェックするには、まず {anchorName ApplicativeLaws}`pure` を {anchorName ApplicativeOption}`some` に展開します。
 
-The first rule states that {anchorTerm ApplicativeOptionLaws1}`some id <*> v = v`.
-The definition of {anchorName fakeSeq}`seq` for {anchorName ApplicativeOption}`Option` states that this is the same as {anchorTerm ApplicativeOptionLaws1}`id <$> v = v`, which is one of the {anchorName ApplicativeLaws}`Functor` rules that have already been checked.
+最初のルールは {anchorTerm ApplicativeOptionLaws1}`some id <*> v = v` です。{anchorName ApplicativeOption}`Option` の {anchorName fakeSeq}`seq` の定義によると、これは {anchorTerm ApplicativeOptionLaws1}`id <$> v = v` と同じであり、この式はすでにチェック済みの {anchorName ApplicativeLaws}`Functor` についてのルールのひとつです。
 
-The second rule states that {anchorTerm ApplicativeOptionLaws2}`some (· ∘ ·) <*> u <*> v <*> w = u <*> (v <*> w)`.
-If any of {anchorName ApplicativeOptionLaws2}`u`, {anchorName ApplicativeOptionLaws2}`v`, or {anchorName ApplicativeOptionLaws2}`w` is {anchorName ApplicativeOption}`none`, then both sides are {anchorName ApplicativeOption}`none`, so the property holds.
-Assuming that {anchorName ApplicativeOptionLaws2}`u` is {anchorTerm OptionHomomorphism1}`some f`, that {anchorName ApplicativeOptionLaws2}`v` is {anchorTerm OptionHomomorphism1}`some g`, and that {anchorName ApplicativeOptionLaws2}`w` is {anchorTerm OptionHomomorphism1}`some x`, then this is equivalent to saying that {anchorTerm OptionHomomorphism}`some (· ∘ ·) <*> some f <*> some g <*> some x = some f <*> (some g <*> some x)`.
-Evaluating the two sides yields the same result:
+2つ目のルールは {anchorTerm ApplicativeOptionLaws2}`some (· ∘ ·) <*> u <*> v <*> w = u <*> (v <*> w)` です。もし {anchorName ApplicativeOptionLaws2}`u` 、{anchorName ApplicativeOptionLaws2}`v` 、{anchorName ApplicativeOptionLaws2}`w` のいずれかが {anchorName ApplicativeOption}`none` であれば、両辺は {anchorName ApplicativeOption}`none` になり、式が成り立ちます。そこで {anchorName ApplicativeOptionLaws2}`u` は {anchorTerm OptionHomomorphism1}`some f` 、{anchorName ApplicativeOptionLaws2}`v` は {anchorTerm OptionHomomorphism1}`some g` 、{anchorName ApplicativeOptionLaws2}`w` は {anchorTerm OptionHomomorphism1}`some x` であることを仮定すると、この式は {anchorTerm OptionHomomorphism}`some (· ∘ ·) <*> some f <*> some g <*> some x = some f <*> (some g <*> some x)` であることと等しくなります。両辺を評価すると、同じ結果が得られます：
 ```anchorEvalSteps OptionHomomorphism1
 some (· ∘ ·) <*> some f <*> some g <*> some x
 ===>
@@ -51,7 +48,7 @@ some f <*> (some (g x))
 some (f (g x))
 ```
 
-The third rule follows directly from the definition of {anchorName fakeSeq}`seq`:
+3つ目のルールは、{anchorName fakeSeq}`seq` の定義から直接導かれます：
 ```anchorEvalSteps OptionPureSeq
 some f <*> some x
 ===>
@@ -60,30 +57,24 @@ f <$> some x
 some (f x)
 ```
 
-In the fourth case, assume that {anchorName ApplicativeLaws}`u` is {anchorTerm OptionPureSeq}`some f`, because if it's {anchorName AlternativeOption}`none`, both sides of the equation are {anchorName AlternativeOption}`none`.
-{anchorTerm OptionPureSeq}`some f <*> some x` evaluates directly to {anchorTerm OptionPureSeq}`some (f x)`, as does {anchorTerm OptionPureSeq2}`some (fun g => g x) <*> some f`.
+4つ目のケースでは {anchorName ApplicativeLaws}`u` を {anchorTerm OptionPureSeq}`some f` と仮定します。というのも、もし {anchorName AlternativeOption}`none` であれば、等式の両辺は {anchorName AlternativeOption}`none` になるからです。{anchorTerm OptionPureSeq}`some f <*> some x` は {anchorTerm OptionPureSeq}`some (f x)` へ直接評価され、{anchorTerm OptionPureSeq2}`some (fun g => g x) <*> some f` も同じ式へ評価されます。
 
 
-# All Applicatives are Functors
+# すべてのアプリカティブ関手は関手
 %%%
 tag := "applicatives-are-functors"
 %%%
 
-The two operators for {anchorName ApplicativeMap}`Applicative` are enough to define {anchorName ApplicativeMap}`map`:
+{anchorName ApplicativeMap}`map` を定義するには、{anchorName ApplicativeMap}`Applicative` の2つの演算子で事足ります：
 
 ```anchor ApplicativeMap
 def map [Applicative f] (g : α → β) (x : f α) : f β :=
   pure g <*> x
 ```
 
-This can only be used to implement {anchorName ApplicativeLaws}`Functor` if the contract for {anchorName ApplicativeLaws}`Applicative` guarantees the contract for {anchorName ApplicativeLaws}`Functor`, however.
-The first rule of {anchorName ApplicativeLaws}`Functor` is that {anchorTerm AppToFunTerms}`id <$> x = x`, which follows directly from the first rule for {anchorName ApplicativeLaws}`Applicative`.
-The second rule of {anchorName ApplicativeLaws}`Functor` is that {anchorTerm AppToFunTerms}`map (f ∘ g) x = map f (map g x)`.
-Unfolding the definition of {anchorName AppToFunTerms}`map` here results in {anchorTerm AppToFunTerms}`pure (f ∘ g) <*> x = pure f <*> (pure g <*> x)`.
-Using the rule that sequencing pure operations is a no-op, the left side can be rewritten to {anchorTerm AppToFunTerms}`pure (· ∘ ·) <*> pure f <*> pure g <*> x`.
-This is an instance of the rule that states that applicative functors respect function composition.
+ただし、これは {anchorName ApplicativeLaws}`Applicative` の約定が {anchorName ApplicativeLaws}`Functor` の約定を保証している場合にのみ {anchorName ApplicativeLaws}`Functor` の実装に使うことができます。{anchorName ApplicativeLaws}`Functor` の最初のルールは {anchorTerm AppToFunTerms}`id <$> x = x` で、これは {anchorName ApplicativeLaws}`Applicative` の最初のルールから直接導かれます。{anchorName ApplicativeLaws}`Functor` の2番目のルールは {anchorTerm AppToFunTerms}`map (f ∘ g) x = map f (map g x)` です。ここで {anchorName AppToFunTerms}`map` の定義を展開すると {anchorTerm AppToFunTerms}`pure (f ∘ g) <*> x = pure f <*> (pure g <*> x)` となります。pure演算の連続は何も起こらないというルールを使えば、左辺は {anchorTerm AppToFunTerms}`pure (· ∘ ·) <*> pure f <*> pure g <*> x` と書き換えることができます。これはアプリカティブ関手が関数の合成に配慮するというルールの一例です。
 
-This justifies a definition of {anchorName ApplicativeMap}`Applicative` that extends {anchorName ApplicativeLaws}`Functor`, with a default definition of {anchorTerm ApplicativeExtendsFunctorOne}`map` given in terms of {anchorName ApplicativeExtendsFunctorOne}`pure` and {anchorName ApplicativeExtendsFunctorOne}`seq`:
+以上から {anchorName ApplicativeMap}`Applicative` の定義が {anchorName ApplicativeLaws}`Functor` を継承したものであることが正当化され、{anchorName ApplicativeExtendsFunctorOne}`pure` と {anchorName ApplicativeExtendsFunctorOne}`seq` の観点から {anchorTerm ApplicativeExtendsFunctorOne}`map` のデフォルト定義が与えられます：
 
 ```anchor ApplicativeExtendsFunctorOne
 class Applicative (f : Type → Type) extends Functor f where
@@ -92,13 +83,12 @@ class Applicative (f : Type → Type) extends Functor f where
   map g x := seq (pure g) (fun () => x)
 ```
 
-# All Monads are Applicative Functors
+# すべてのモナドはアプリカティブ関手
 %%%
 tag :="monads-are-applicative"
 %%%
 
-An instance of {anchorName MonadExtends}`Monad` already requires an implementation of {anchorName MonadSeq}`pure`.
-Together with {anchorName MonadExtends}`bind`, this is enough to define {anchorName MonadSeq}`seq`:
+{anchorName MonadExtends}`Monad` のインスタンスにはもうすでに {anchorName MonadSeq}`pure` の実装が必須でした。これに {anchorName MonadExtends}`bind` を用いれば、{anchorName MonadSeq}`seq` の定義には十分足ります：
 
 ```anchor MonadSeq
 def seq [Monad m] (f : m (α → β)) (x : Unit → m α) : m β := do
@@ -106,13 +96,11 @@ def seq [Monad m] (f : m (α → β)) (x : Unit → m α) : m β := do
   let y ← x ()
   pure (g y)
 ```
-Once again, checking that the {anchorName MonadSeq}`Monad` contract implies the {anchorName MonadExtends}`Applicative` contract will allow this to be used as a default definition for {anchorTerm MonadExtends}`seq` if {anchorName MonadSeq}`Monad` extends {anchorName MonadExtends}`Applicative`.
+繰り返しになりますが、{anchorName MonadSeq}`Monad` の約定から {anchorName MonadExtends}`Applicative` の約定が導かれることをチェックすることで、{anchorName MonadSeq}`Monad` が {anchorName MonadExtends}`Applicative` を継承していれば上記を {anchorTerm MonadExtends}`seq` のデフォルト定義として使うことができます。
 
-The rest of this section consists of an argument that this implementation of {anchorTerm MonadExtends}`seq` based on {anchorName MonadExtends}`bind` in fact satisfies the {anchorName MonadExtends}`Applicative` contract.
-One of the beautiful things about functional programming is that this kind of argument can be worked out on a piece of paper with a pencil, using the kinds of evaluation rules from {ref "evaluating"}[the initial section on evaluating expressions].
-Thinking about the meanings of the operations while reading these arguments can sometimes help with understanding.
+この節の残りは、この {anchorName MonadExtends}`bind` に基づく {anchorTerm MonadExtends}`seq` の実装が実際に {anchorName MonadExtends}`Applicative` の約定を満たすという議論からなります。関数型プログラミングの素晴らしい点の1つは、このような論証が {ref "evaluating"}[式の評価に関する最初の節]　にある評価ルールなどを使って、鉛筆で紙の上に書くことができることです。こうした議論を読みながら操作の意味を考えることは理解の助けになり得ます。
 
-Replacing {kw}`do`-notation with explicit uses of {lit}`>>=` makes it easier to apply the {anchorName MonadSeqDesugar}`Monad` rules:
+{kw}`do` 記法の代わりに、{lit}`>>=` を明示的に使うことで {anchorName MonadSeqDesugar}`Monad` ルールを適用しやすくなります：
 
 ```anchor MonadSeqDesugar
 def seq [Monad m] (f : m (α → β)) (x : Unit → m α) : m β :=
@@ -122,11 +110,7 @@ def seq [Monad m] (f : m (α → β)) (x : Unit → m α) : m β :=
 ```
 
 
-To check that this definition respects identity, check that {anchorTerm mSeqRespIdInit}`seq (pure id) (fun () => v) = v`.
-The left hand side is equivalent to {anchorTerm mSeqRespIdInit}`pure id >>= fun g => (fun () => v) () >>= fun y => pure (g y)`.
-The unit function in the middle can be eliminated immediately, yielding {anchorTerm mSeqRespIdInit}`pure id >>= fun g => v >>= fun y => pure (g y)`.
-Using the fact that {anchorName mSeqRespIdInit}`pure` is a left identity of {anchorTerm mSeqRespIdInit}`>>=`, this is the same as {anchorTerm mSeqRespIdInit}`v >>= fun y => pure (id y)`, which is {anchorTerm mSeqRespIdInit}`v >>= fun y => pure y`.
-Because {anchorTerm mSeqRespIdInit}`fun x => f x` is the same as {anchorName mSeqRespIdInit}`f`, this is the same as {anchorTerm mSeqRespIdInit}`v >>= pure`, and the fact that {anchorName mSeqRespIdInit}`pure` is a right identity of {anchorTerm mSeqRespIdInit}`>>=` can be used to get {anchorName mSeqRespIdInit}`v`.
+この定義が恒等性に配慮していることを確認するには {anchorTerm mSeqRespIdInit}`seq (pure id) (fun () => v) = v` をチェックします。左辺は {anchorTerm mSeqRespIdInit}`pure id >>= fun g => (fun () => v) () >>= fun y => pure (g y)` と等価です。真ん中の単位関数はすぐに取り除くことができ、{anchorTerm mSeqRespIdInit}`pure id >>= fun g => v >>= fun y => pure (g y)` となります。{anchorName mSeqRespIdInit}`pure` が {anchorTerm mSeqRespIdInit}`>>=` の左単位であることを利用すると、これは {anchorTerm mSeqRespIdInit}`v >>= fun y => pure (id y)` と同じであり、{anchorTerm mSeqRespIdInit}`v >>= fun y => pure y` となります。{anchorTerm mSeqRespIdInit}`fun x => f x` は {anchorName mSeqRespIdInit}`f` と同じであるため、これは {anchorTerm mSeqRespIdInit}`v >>= pure` と等しく、{anchorName mSeqRespIdInit}`pure` が {anchorTerm mSeqRespIdInit}`>>=` の右単位であることを利用して {anchorName mSeqRespIdInit}`v` を得ることができます。
 
 This kind of informal reasoning can be made easier to read with a bit of reformatting.
 In the following chart, read “{lit}`EXPR1 ={ REASON }= EXPR2`” as “{lit}`EXPR1` is the same as {lit}`EXPR2` because {lit}`REASON`”:
@@ -336,7 +320,7 @@ seq (pure (fun f => f x)) (fun () => u)
 ```
 
 
-This justifies a definition of {anchorName ApplicativeLaws}`Monad` that extends {anchorName ApplicativeLaws}`Applicative`, with a default definition of {anchorTerm MonadExtends}`seq`:
+以上から {anchorName ApplicativeLaws}`Monad` の定義が {anchorName ApplicativeLaws}`Applicative` を継承していることが正当化され、{anchorTerm MonadExtends}`seq` のデフォルト定義を持ちます：
 
 ```anchor MonadExtends
 class Monad (m : Type → Type) extends Applicative m where
@@ -346,23 +330,16 @@ class Monad (m : Type → Type) extends Applicative m where
     bind (x ()) fun y =>
     pure (g y)
 ```
-{anchorName MonadExtends}`Applicative`'s own default definition of {anchorTerm ApplicativeExtendsFunctorOne}`map` means that every {anchorName MonadExtends}`Monad` instance automatically generates {anchorName MonadExtends}`Applicative` and {anchorName ApplicativeExtendsFunctorOne}`Functor` instances as well.
+{anchorName MonadExtends}`Applicative` の固有のデフォルト定義の {anchorTerm ApplicativeExtendsFunctorOne}`map` はすべての {anchorName MonadExtends}`Monad` インスタンスが自動的に {anchorName MonadExtends}`Applicative` と {anchorName ApplicativeExtendsFunctorOne}`Functor` のインスタンスを生成することを意味します。
 
-# Additional Stipulations
+# 追加の条項
 %%%
 tag := "additional-stipulations"
 %%%
 
-In addition to adhering to the individual contracts associated with each type class, combined implementations {anchorName ApplicativeLaws}`Functor`, {anchorName ApplicativeLaws}`Applicative` and {anchorName ApplicativeLaws}`Monad` should work equivalently to these default implementations.
-In other words, a type that provides both {anchorName ApplicativeLaws}`Applicative` and {anchorName ApplicativeLaws}`Monad` instances should not have an implementation of {anchorTerm MonadExtends}`seq` that works differently from the version that the {anchorName MonadSeq}`Monad` instance generates as a default implementation.
-This is important because polymorphic functions may be refactored to replace a use of {lit}`>>=` with an equivalent use of {lit}`<*>`, or a use of {lit}`<*>` with an equivalent use of {lit}`>>=`.
-This refactoring should not change the meaning of programs that use this code.
+それぞれの型クラスに関連付けられた個々の約定を順守することに加えて、{anchorName ApplicativeLaws}`Functor` と {anchorName ApplicativeLaws}`Applicative` 、{anchorName ApplicativeLaws}`Monad` を組み合わせた実装はこれらのデフォルトの実装と同等に動作する必要があります。言い換えると、{anchorName ApplicativeLaws}`Applicative` と {anchorName ApplicativeLaws}`Monad` インスタンスの両方を提供する型は、{anchorName MonadSeq}`Monad` インスタンスがデフォルトの実装として生成するバージョンと異なる動作をする {anchorTerm MonadExtends}`seq` の実装を持つべきではありません。これは多相関数をリファクタリングして {lit}`>>=` を等価な {lit}`<*>` に置き換えたり、{lit}`<*>` を等価な {lit}`>>=` に置き換えたりする場合があるため重要です。このリファクタリングによって、このコードを使用するプログラムの意味が変わることはあってはなりません。
 
-This rule explains why {anchorName ValidateAndThen}`Validate.andThen` should not be used to implement {anchorName MonadExtends}`bind` in a {anchorName ApplicativeLaws}`Monad` instance.
-On its own, it obeys the monad contract.
-However, when it is used to implement {anchorTerm MonadExtends}`seq`, the behavior is not equivalent to {anchorTerm MonadExtends}`seq` itself.
-To see where they differ, take the example of two computations, both of which return errors.
-Start with an example of a case where two errors should be returned, one from validating a function (which could have just as well resulted from a prior argument to the function), and one from validating an argument:
+このルールは、前節においてなぜ {anchorName ValidateAndThen}`Validate.andThen` を {anchorName ApplicativeLaws}`Monad` インスタンスの {anchorName MonadExtends}`bind` の実装に使ってはいけないのかを説明します。この関数自体はモナドの約定に従います。しかし、{anchorTerm MonadExtends}`seq` を実装するために使用した場合、その動作は {anchorTerm MonadExtends}`seq` 自体と同等になりません。両者の違いを見るために、エラーを返す2つの計算を例にとってみましょう。2つのエラーを返すべきケースの例から始めると、1つは関数をバリデーションした結果（これは関数に先に渡された引数によるものでも同様に発生します）、もう1つは引数のバリデーションによるものです：
 
 ```anchor counterexample
 def notFun : Validate String (Nat → String) :=
@@ -372,7 +349,7 @@ def notArg : Validate String Nat :=
   .errors { head := "Second error", tail := [] }
 ```
 
-Combining them with the version of {lit}`<*>` from {anchorName Validate}`Validate`'s {anchorName ApplicativeValidate}`Applicative` instance results in both errors being reported to the user:
+これらを {anchorName Validate}`Validate` の {anchorName ApplicativeValidate}`Applicative` インスタンスの {lit}`<*>` のバージョンと組み合わせると、両方のエラーがユーザに報告されます：
 ```anchorEvalSteps realSeq
 notFun <*> notArg
 ===>
@@ -399,7 +376,7 @@ match notArg with
 }
 ```
 
-Using the version of {anchorName MonadSeqDesugar}`seq` that was implemented with {lit}`>>=`, here rewritten to {anchorName fakeSeq}`andThen`, results in only the first error being available:
+一方で {lit}`>>=` で実装されていた {anchorName MonadSeqDesugar}`seq` のバージョンを、ここでは {anchorName fakeSeq}`andThen` に書き換えて使用すると、最初のエラーしか利用できません：
 ```anchorEvalSteps fakeSeq
 seq notFun (fun () => notArg)
 ===>

@@ -10,17 +10,13 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.Universes"
 
-#doc (Manual) "Universes" =>
+#doc (Manual) "宇宙" =>
 %%%
 tag := "universe-levels"
+file := "Universes"
 %%%
 
-In the interests of simplicity, this book has thus far papered over an important feature of Lean: _universes_.
-A universe is a type that classifies other types.
-Two of them are familiar: {anchorTerm TypeType}`Type` and {anchorTerm PropType}`Prop`.
-{anchorTerm SomeTypes}`Type` classifies ordinary types, such as {anchorName SomeTypes}`Nat`, {anchorTerm SomeTypes}`String`, {anchorTerm SomeTypes}`Int → String × Char`, and {anchorTerm SomeTypes}`IO Unit`.
-{anchorTerm PropType}`Prop` classifies propositions that may be true or false, such as {anchorTerm SomeTypes}`"nisse" = "elf"` or {anchorTerm SomeTypes}`3 > 2`.
-The type of {anchorTerm PropType}`Prop` is {anchorTerm SomeTypes}`Type`:
+議論をシンプルにするために、本書ではこれまでLeanの重要な特徴である_宇宙_（universe）について触れてきませんでした。宇宙とは型を分類する型のことです。宇宙の例としては {anchorTerm TypeType}`Type` と {anchorTerm PropType}`Prop` の2つが良く知られています。{anchorTerm SomeTypes}`Type` は通常の型、例えば {anchorName SomeTypes}`Nat` ・{anchorTerm SomeTypes}`String` ・{anchorTerm SomeTypes}`Int → String × Char` ・{anchorTerm SomeTypes}`IO Unit` などを分類します。{anchorTerm PropType}`Prop` は {anchorTerm SomeTypes}`"nisse" = "elf"` や {anchorTerm SomeTypes}`3 > 2` のような真偽を表す命題を分類します。{anchorTerm PropType}`Prop` の型は {anchorTerm SomeTypes}`Type` です：
 ```anchor PropType
 #check Prop
 ```
@@ -28,9 +24,7 @@ The type of {anchorTerm PropType}`Prop` is {anchorTerm SomeTypes}`Type`:
 Prop : Type
 ```
 
-For technical reasons, more universes than these two are needed.
-In particular, {anchorTerm SomeTypes}`Type` cannot itself be a {anchorTerm SomeTypes}`Type`.
-This would allow a logical paradox to be constructed and undermine Lean's usefulness as a theorem prover.
+技術的な理由から、これら2つより上の宇宙が必要です。というのも {anchorTerm SomeTypes}`Type` はそれ自身を {anchorTerm SomeTypes}`Type` とすることができないからです。仮に出来てしまうと、論理的なパラドックスが構築できてしまい、Leanの定理証明器としての有用性を損なうことになります。
 
 The formal argument for this is known as _Girard's Paradox_.
 It is related to a better-known paradox known as _Russell's Paradox_, which was used to show that early versions of set theory were inconsistent.
@@ -40,20 +34,11 @@ Given a set, one can ask whether a given element is contained in it.
 For instance, a bluebird is not contained in the set of all red things, but the set of all red things is contained in the set of all sets.
 Indeed, the set of all sets even contains itself.
 
-What about the set of all sets that do not contain themselves?
-It contains the set of all red things, as the set of all red things is not itself red.
-It does not contain the set of all sets, because the set of all sets contains itself.
-But does it contain itself?
-If it does contain itself, then it cannot contain itself.
-But if it does not, then it must.
+では「全ての『自分自身を含まない集合』の集合」は何を含むでしょうか？「全ての赤いものの集合」はそれ自身は赤くないため、先ほどの集合に含まれます。「全ての集合の集合」はそれ自身を含むので、先ほどの集合に含まれません。しかし、「全ての『自分自身を含まない集合』の集合」はそれ自身を含むでしょうか？もし自分自身を含んでいるのなら、「全ての『自分自身を含まない集合』の集合」には含まれないことになります。しかし、もし自分自身を含んでいないのなら、「全ての『自分自身を含まない集合』の集合」に含まれなければなりません。
 
-This is a contradiction, which demonstrates that something was wrong with the initial assumptions.
-In particular, allowing sets to be constructed by providing an arbitrary property is too powerful.
-Later versions of set theory restrict the formation of sets to remove the paradox.
+これは矛盾であるため、最初の仮定のうち何かがが間違っていたことを示しています。特に、任意の性質を与えることで集合を構成できるようにするのは強力すぎます。これ以降の集合論では、このパラドックスを取り除くために集合の形成を制限しています。
 
-A related paradox can be constructed in versions of dependent type theory that assign the type {anchorTerm SomeTypes}`Type` to {anchorTerm SomeTypes}`Type`.
-To ensure that Lean has consistent logical foundations and can be used as a tool for mathematics, {anchorTerm SomeTypes}`Type` needs to have some other type.
-This type is called {anchorTerm SomeTypes}`Type 1`:
+依存型理論において {anchorTerm SomeTypes}`Type` に {anchorTerm SomeTypes}`Type` を割り当てるようにすると、関連したパラドックスを構築することができます。Leanが一貫した論理的基礎を持ち、数学の道具として使えることを保証するためには、{anchorTerm SomeTypes}`Type` はほかの型を持つ必要があります。この型を {anchorTerm SomeTypes}`Type 1` と呼びます：
 ```anchor TypeType
 #check Type
 ```
@@ -74,7 +59,7 @@ For example, the type {anchorTerm FunPropType}`(n : Nat) → n = n + 0` represen
 Even though {anchorTerm SomeTypes}`Nat` is in {anchorTerm SomeTypes}`Type`, this function type is in {anchorTerm FunPropType}`Prop` due to this rule.
 Similarly, even though {anchorTerm SomeTypes}`Type` is in {anchorTerm SomeTypes}`Type 1`, the function type {anchorTerm FunTypePropType}`Type → 2 + 2 = 4` is still in {anchorTerm FunTypePropType}`Prop`.
 
-# User Defined Types
+# ユーザ定義型
 %%%
 tag := "inductive-type-universes"
 %%%
@@ -105,7 +90,7 @@ of sort `Type 1` in the application
   MyList Type
 ```
 
-Updating {anchorName MyList2}`MyList` so that its argument is a {anchorTerm MyList2}`Type 1` results in a definition rejected by Lean:
+{anchorName MyList2}`MyList` を更新して、その引数を {anchorTerm MyList2}`Type 1` にすると、今度はLeanによって定義が拒否されます：
 ```anchor MyList2
 inductive MyList (α : Type 1) : Type where
   | nil : MyList α
@@ -119,30 +104,20 @@ at universe level
 which is not less than or equal to the inductive type's resulting universe level
   1
 ```
-This error occurs because the argument to {anchorTerm MyList2}`cons` with type {anchorName MyList2}`α` is from a larger universe than {anchorName MyList2}`MyList`.
-Placing {anchorName MyList2}`MyList` itself in {anchorTerm SomeTypes}`Type 1` solves this issue, but at the cost of {anchorName MyList2}`MyList` now being itself inconvenient to use in contexts that expect a {anchorTerm SomeTypes}`Type`.
+このエラーは {anchorName MyList2}`α` 型を持つ {anchorTerm MyList2}`cons` の引数が {anchorName MyList2}`MyList` よりも大きな宇宙であるために発生します。{anchorName MyList2}`MyList` 自身を {anchorTerm SomeTypes}`Type 1` に配置することでこの問題は解決されますが、その代償として {anchorName MyList2}`MyList` 自身が {anchorTerm SomeTypes}`Type` であることを期待するコンテキストで使用する場合には不便になります。
 
-The specific rules that govern whether a datatype is allowed are somewhat complicated.
-Generally speaking, it's easiest to start with the datatype in the same universe as the largest of its arguments.
-Then, if Lean rejects the definition, increase its level by one, which will usually go through.
+あるデータ型が許容されるかどうかを規定する具体的な少々複雑です。一般的に言えば、データ型を引数の中で最大の宇宙と同じところから始めることが最も簡単です。もしLeanがその定義を拒否したら、宇宙のレベルを1つあげます。これで大体はうまくいきます。
 
-# Universe Polymorphism
+# 宇宙多相
 %%%
 tag := "universe-polymorphism"
 %%%
 
-Defining a datatype in a specific universe can lead to code duplication.
-Placing {anchorName MyList1}`MyList` in {anchorTerm MyList1Type}`Type → Type` means that it can't be used for an actual list of types.
-Placing it in {anchorTerm MyList15Type}`Type 1 → Type 1` means that it can't be used for a list of lists of types.
-Rather than copy-pasting the datatype to create versions in {anchorTerm SomeTypes}`Type`, {anchorTerm SomeTypes}`Type 1`, {anchorTerm Type2Type}`Type 2`, and so on, a feature called _universe polymorphism_ can be used to write a single definition that can be instantiated in any of these universes.
+データ型を特定の宇宙で定義すると、コードが重複する可能性があります。{anchorName MyList1}`MyList` を {anchorTerm MyList1Type}`Type → Type` と定めることは、型自体のリストには使えないことを意味します。一方で {anchorTerm MyList15Type}`Type 1 → Type 1` と定めることは型のリストのリストには使えないことを意味します。この調子でデータ型をコピペして {anchorTerm SomeTypes}`Type` ・{anchorTerm SomeTypes}`Type 1` ・{anchorTerm Type2Type}`Type 2` ……のそれぞれの定義を作成するのではなく、_宇宙多相_（universe polymorphism）と呼ばれる機能を使用することで、これらの宇宙のいずれにでもインスタンス化できる単一の定義を記述することができます。
 
-Ordinary polymorphic types use variables to stand for types in a definition.
-This allows Lean to fill in the variables differently, which enables these definitions to be used with a variety of types.
-Similarly, universe polymorphism allows variables to stand for universes in a definition, enabling Lean to fill them in differently so that they can be used with a variety of universes.
-Just as type arguments are conventionally named with Greek letters, universe arguments are conventionally named {lit}`u`, {lit}`v`, and {lit}`w`.
+通常の多相型は、定義中の型を表すために変数を使用します。これによって、Leanはこの変数に異なる値を埋め込めるようになり、これらの定義が様々な型で使用できるようになります。同様に、宇宙多相は定義内の宇宙を変数で表すことができ、Leanはこの変数に異なる宇宙を埋め込めるようになり、様々な宇宙で使用できるようにします。型の変数が慣例的にギリシャ文字で命名されるのに対して、宇宙の引数は {lit}`u` ・{lit}`v` ・{lit}`w` と命名されます。
 
-This definition of {anchorName MyList3}`MyList` doesn't specify a particular universe level, but instead uses a variable {anchorTerm MyList3}`u` to stand for any level.
-If the resulting datatype is used with {anchorTerm SomeTypes}`Type`, then {anchorTerm MyList3}`u` is {lit}`0`, and if it's used with {anchorTerm Fun12Type}`Type 3`, then {anchorTerm MyList3}`u` is {lit}`3`:
+この {anchorName MyList3}`MyList` の定義では、特定の宇宙レベルを指定するのではなく、任意のレベルを表す変数 {anchorTerm MyList3}`u` を使用します。{anchorTerm SomeTypes}`Type` を使用したデータ型の場合、{anchorTerm MyList3}`u` は {lit}`0` となり、 {anchorTerm Fun12Type}`Type 3` を使用した場合、{anchorTerm MyList3}`u` は {lit}`3` となります：
 
 ```anchor MyList3
 inductive MyList (α : Type u) : Type u where
@@ -150,7 +125,7 @@ inductive MyList (α : Type u) : Type u where
   | cons : α → MyList α → MyList α
 ```
 
-With this definition, the same definition of {anchorName MyList3}`MyList` can be used to contain both actual natural numbers and the natural number type itself:
+この定義により、{anchorName MyList3}`MyList` の同じ定義を使って、実際の自然数と自然数型そのもののの両方をそれぞれ格納できます：
 
 ```anchor myListOfNat3
 def myListOfNumbers : MyList Nat :=
@@ -172,7 +147,7 @@ Behind the scenes, however, each occurrence of {anchorName MyList3}`MyList` is p
 In essence, the universe-polymorphic definition of {anchorName MyList3}`MyList` created a _copy_ of the datatype at each level, and the level argument selects which copy is to be used.
 These level arguments are written with a dot and curly braces, so {anchorTerm MyListDotZero}`MyList.{0} : Type → Type`, {anchorTerm MyListDotOne}`MyList.{1} : Type 1 → Type 1`, and {anchorTerm MyListDotTwo}`MyList.{2} : Type 2 → Type 2`.
 
-Writing the levels explicitly, the prior example becomes:
+レベルの明示的に書くと、先ほどの例は以下のようになります：
 
 ```anchor myListOfList3Expl
 def myListOfNumbers : MyList.{0} Nat :=
@@ -185,22 +160,21 @@ def myListOfList : MyList.{1} (Type → Type) :=
   .cons MyList.{0} .nil
 ```
 
-When a universe-polymorphic definition takes multiple types as arguments, it's a good idea to give each argument its own level variable for maximum flexibility.
-For example, a version of {anchorName SumNoMax}`Sum` with a single level argument can be written as follows:
+宇宙多相の定義が引数として複数の型を取る場合、最大限に柔軟性を上げるために各引数に独自のレベル変数を与えると良いでしょう。例えば、1つのレベル引数を持つバージョンの {anchorName SumNoMax}`Sum` は次のように書くことができます：
 
 ```anchor SumNoMax
 inductive Sum (α : Type u) (β : Type u) : Type u where
   | inl : α → Sum α β
   | inr : β → Sum α β
 ```
-This definition can be used at multiple levels:
+この定義は複数のレベルで使うことができます：
 
 ```anchor SumPoly
 def stringOrNat : Sum String Nat := .inl "hello"
 
 def typeOrType : Sum Type Type := .inr Nat
 ```
-However, it requires that both arguments be in the same universe:
+しかし、この場合両方の引数が同じ宇宙に存在している必要があります：
 ```anchor stringOrTypeLevels
 def stringOrType : Sum String Type := .inr Nat
 ```
@@ -215,56 +189,43 @@ of sort `Type 1` in the application
   Sum String Type
 ```
 
-This datatype can be made more flexible by using different variables for the two type arguments' universe levels, and then declaring that the resulting datatype is in the largest of the two:
+このデータ型は、2つの型引数の宇宙レベルに異なる変数を割り当て、出来上がるデータ型がこの2つの型引数のうち大きいほうのものになるように宣言することで、より柔軟なものにすることができます：
 
 ```anchor SumMax
 inductive Sum (α : Type u) (β : Type v) : Type (max u v) where
   | inl : α → Sum α β
   | inr : β → Sum α β
 ```
-This allows {anchorName SumMax}`Sum` to be used with arguments from different universes:
+これにより、{anchorName SumMax}`Sum` を異なる宇宙からの引数で使うことができます：
 
 ```anchor stringOrTypeSum
 def stringOrType : Sum String Type := .inr Nat
 ```
 
-In positions where Lean expects a universe level, any of the following are allowed:
+Leanにおいて、宇宙レベルが期待される位置では以下すべての指定が認められています：
  * A concrete level, like {lit}`0` or {lit}`1`
  * A variable that stands for a level, such as {anchorTerm SumMax}`u` or {anchorTerm SumMax}`v`
  * The maximum of two levels, written as {anchorTerm SumMax}`max` applied to the levels
  * A level increase, written with {anchorTerm someTrueProps}`+ 1`
 
-## Writing Universe-Polymorphic Definitions
+## 宇宙多相的な定義の記述
 %%%
 tag := none
 %%%
 
-Until now, every datatype defined in this book has been in {anchorTerm SomeTypes}`Type`, the smallest universe of data.
-When presenting polymorphic datatypes from the Lean standard library, such as {anchorName SomeTypes}`List` and {anchorName SumMax}`Sum`, this book created non-universe-polymorphic versions of them.
-The real versions use universe polymorphism to enable code re-use between type-level and non-type-level programs.
+ここまで本書で定義されたデータ型はすべて {anchorTerm SomeTypes}`Type` であり、データとして最小の宇宙でした。{anchorName SomeTypes}`List` や {anchorName SumMax}`Sum` などのLeanの標準ライブラリの多相データ型を紹介する場合も、本書ではそれらの宇宙多相ではないバージョンを作成しました。実際には型レベルと型レベルでないプログラムの間でコードを再利用できるように宇宙多相を使用しています。
 
-There are a few general guidelines to follow when writing universe-polymorphic types.
-First off, independent type arguments should have different universe variables, which enables the polymorphic definition to be used with a wider variety of arguments, increasing the potential for code reuse.
-Secondly, the whole type is itself typically either in the maximum of all the universe variables, or one greater than this maximum.
-Try the smaller of the two first.
-Finally, it's a good idea to put the new type in as small of a universe as possible, which allows it to be used more flexibly in other contexts.
-Non-polymorphic types, such as {anchorTerm SomeTypes}`Nat` and {anchorName SomeTypes}`String`, can be placed directly in {anchorTerm Type0Type}`Type 0`.
+宇宙多相型を書く際には一般的なガイドラインがあります。まず、独立した型の引数は異なる宇宙変数を持つべきです。これにより多相定義をより多様な引数で使用できるようになり、コードの再利用の可能性が高まります。第二に、型全体は通常すべての宇宙変数の最大値以上になります。まずは小さい方から試してみてください。最後に、新しい型をできるだけ小さな宇宙に置くことでコンテキストによってはより柔軟に使用できるようになります。{anchorTerm SomeTypes}`Nat` や {anchorName SomeTypes}`String` のような多相でない型は {anchorTerm Type0Type}`Type 0` に直接置くと良いでしょう。
 
-## {anchorTerm PropType}`Prop` and Polymorphism
+## {anchorTerm PropType}`Prop` と多相
 %%%
 tag := none
 %%%
 
 
-Just as {anchorTerm SomeTypes}`Type`, {anchorTerm SomeTypes}`Type 1`, and so on describe types that classify programs and data, {anchorTerm PropType}`Prop` classifies logical propositions.
-A type in {anchorTerm PropType}`Prop` describes what counts as convincing evidence for the truth of a statement.
-Propositions are like ordinary types in many ways: they can be declared inductively, they can have constructors, and functions can take propositions as arguments.
-However, unlike datatypes, it typically doesn't matter _which_ evidence is provided for the truth of a statement, only _that_ evidence is provided.
-On the other hand, it is very important that a program not only return a {anchorTerm SomeTypes}`Nat`, but that it's the _correct_ {anchorTerm SomeTypes}`Nat`.
+{anchorTerm SomeTypes}`Type` や {anchorTerm SomeTypes}`Type 1` などがプログラムやデータを分類する型を記述しているように、{anchorTerm PropType}`Prop` は論理命題を分類します。{anchorTerm PropType}`Prop` の型はある文が真であることの説得力のある根拠となるものを記述します。命題は多くの点で通常の型と似ています：どちらも帰納的に宣言でき、コンストラクタを持つことができ、関数を引数として取ることができます。しかし、データ型とは異なり、文が真であることを証明するためには_どの_根拠が提供されるかは一般的には重要ではなく、根拠が提供されているという_こと_だけが重要です。一方でプログラムにおいては、例えばそれが {anchorTerm SomeTypes}`Nat` を返すという事実だけでなく、それが_正しい_ {anchorTerm SomeTypes}`Nat` であることが非常に重要です。
 
-{anchorTerm PropType}`Prop` is at the bottom of the universe hierarchy, and the type of {anchorTerm PropType}`Prop` is {anchorTerm SomeTypes}`Type`.
-This means that {anchorTerm PropType}`Prop` is a suitable argument to provide to {anchorName SomeTypes}`List`, for the same reason that {anchorTerm SomeTypes}`Nat` is.
-Lists of propositions have type {anchorTerm SomeTypes}`List Prop`:
+{anchorTerm PropType}`Prop` は宇宙の階層の一番下にあり、{anchorTerm PropType}`Prop` の型は {anchorTerm SomeTypes}`Type` です。これは {anchorTerm PropType}`Prop` が {anchorTerm SomeTypes}`Nat` と同じ理由で {anchorName SomeTypes}`List` に引数として与えられることを意味します。命題のリストは {anchorTerm SomeTypes}`List Prop` 型を持ちます：
 
 ```anchor someTrueProps
 def someTruePropositions : List Prop := [
@@ -272,7 +233,7 @@ def someTruePropositions : List Prop := [
   "Hello, " ++ "world!" = "Hello, world!"
 ]
 ```
-Filling out the universe argument explicitly demonstrates that {anchorTerm PropType}`Prop` is a {anchorTerm SomeTypes}`Type`:
+宇宙の引数を埋めることで、{anchorTerm PropType}`Prop` が {anchorTerm SomeTypes}`Type` であることが明示的に示されます：
 
 ```anchor someTruePropsExp
 def someTruePropositions : List.{0} Prop := [
@@ -281,18 +242,11 @@ def someTruePropositions : List.{0} Prop := [
 ]
 ```
 
-Behind the scenes, {anchorTerm PropType}`Prop` and {anchorTerm SomeTypes}`Type` are united into a single hierarchy called {anchorTerm SomeTypes}`Sort`.
-{anchorTerm PropType}`Prop` is the same as {anchorTerm sorts}`Sort 0`, {anchorTerm Type0Type}`Type 0` is {anchorTerm sorts}`Sort 1`, {anchorTerm SomeTypes}`Type 1` is {anchorTerm sorts}`Sort 2`, and so forth.
-In fact, {anchorTerm sorts}`Type u` is the same as {anchorTerm sorts}`Sort (u+1)`.
-When writing programs with Lean, this is typically not relevant, but it may occur in error messages from time to time, and it explains the name of the {anchorName sorts}`CoeSort` class.
-Additionally, having {anchorTerm PropType}`Prop` as {anchorTerm sorts}`Sort 0` allows one more universe operator to become useful.
-The universe level {lit}`imax u v` is {lit}`0` when {anchorTerm sorts}`v` is {lit}`0`, or the larger of {anchorTerm sorts}`u` or {anchorTerm sorts}`v` otherwise.
-Together with {anchorTerm sorts}`Sort`, this allows the special rule for functions that return {anchorTerm PropType}`Prop`s to be used when writing code that should be as portable as possible between {anchorTerm PropType}`Prop` and {anchorTerm SomeTypes}`Type` universes.
+裏側では、{anchorTerm PropType}`Prop` と {anchorTerm SomeTypes}`Type` は {anchorTerm SomeTypes}`Sort` という1つの階層に統合されています。{anchorTerm PropType}`Prop` は {anchorTerm sorts}`Sort 0` と同じであり、{anchorTerm Type0Type}`Type 0` は {anchorTerm sorts}`Sort 1` 、{anchorTerm SomeTypes}`Type 1` は {anchorTerm sorts}`Sort 2` です。実は、{anchorTerm sorts}`Type u` は {anchorTerm sorts}`Sort (u+1)` と同じです。通常Leanでプログラムを書く際には関係ありませんが、ときどきエラーメッセージで出てくることがあります。そしてこれが {anchorName sorts}`CoeSort` クラスの名前を説明します。さらに、{anchorTerm PropType}`Prop` を {anchorTerm sorts}`Sort 0` とすることで、新たな宇宙演算子が使えるようになります。{lit}`imax u v` と書かれる宇宙レベルは、{anchorTerm sorts}`v` が {lit}`0` の場合は {lit}`0` となり、それ以外では {anchorTerm sorts}`u` と {anchorTerm sorts}`v` の大きい方となります。これは {anchorTerm sorts}`Sort` と合わせることで、{anchorTerm PropType}`Prop` を返す関数の特別なルールを、{anchorTerm PropType}`Prop` と {anchorTerm SomeTypes}`Type` の宇宙間で可能な限り取りまわせるコードを書くときに使用することができます。
 
-# Polymorphism in Practice
+# 多相の実践
 %%%
 tag := none
 %%%
 
-In the remainder of the book, definitions of polymorphic datatypes, structures, and classes will use universe polymorphism in order to be consistent with the Lean standard library.
-This will enable the complete presentation of the {moduleName}`Functor`, {anchorName next}`Applicative`, and {anchorName next}`Monad` classes to be completely consistent with their actual definitions.
+本書の残りの部分では、多相データ型、構造体、クラスの定義はLeanの標準ライブラリと整合性をとるために、宇宙多相を使用します。これにより、{moduleName}`Functor` と {anchorName next}`Applicative` 、{anchorName next}`Monad` の各クラスは実際の定義と完全に一致するようになります。

@@ -15,14 +15,14 @@ example_module Examples.HelloWorld
 
 
 
-#doc (Manual) "Step By Step" =>
+#doc (Manual) "ステップ・バイ・ステップ" =>
 %%%
 tag := "step-by-step"
+file := "Step-By-Step"
 %%%
 
 :::paragraph
-A {moduleTerm}`do` block can be executed one line at a time.
-Start with the program from the prior section:
+{moduleTerm}`do` ブロックは一行ずつ実行できます。前の節のプログラムから始めましょう：
 
 ```anchor block1
   let stdin ← IO.getStdin
@@ -34,7 +34,7 @@ Start with the program from the prior section:
 ```
 :::
 
-# Standard IO
+# 標準入出力
 %%%
 tag := "stdio"
 %%%
@@ -61,13 +61,13 @@ First, the expression {moduleTerm}`IO.getStdout` is evaluated, yielding an {modu
 Next, this action is executed, actually returning the standard output.
 Finally, this value is associated with the name {anchorTerm line2}`stdout` for the remainder of the {moduleTerm}`do` block.
 
-# Asking a Question
+# 質問をする
 %%%
 tag := "asking-a-question"
 %%%
 
 :::paragraph
-Now that {anchorTerm line1}`stdin` and {anchorTerm line2}`stdout` have been found, the remainder of the block consists of a question and an answer:
+{anchorTerm line1}`stdin` と {anchorTerm line2}`stdout` が定まったので、ブロックの残りの部分は質問と答えから構成されます：
 ```anchor block3
   stdout.putStrLn "How would you like to be addressed?"
   let input ← stdin.getLine
@@ -109,19 +109,19 @@ For example,
 #eval "Hello!!!".dropEndWhile (· == '!')
 ```
 
-yields
+は次の文字列を返します。
 
 ```anchorInfo dropBang (module := Examples.HelloWorld)
 Hello
 ```
 
-and
+また、
 
 ```anchorTerm dropNonLetter (module := Examples.HelloWorld)
 #eval "Hello...   ".dropEndWhile (fun c => not (c.isAlphanum))
 ```
 
-yields
+は次の文字列を返し、
 
 ```anchorInfo dropNonLetter (module := Examples.HelloWorld)
 Hello
@@ -131,37 +131,29 @@ in which all non-alphanumeric characters have been removed from the right side o
 In the current line of the program, whitespace characters (including the newline) are removed from the right side of the input string, resulting in {lit}`David`, which is associated with {anchorTerm block5}`name` for the remainder of the block.
 :::
 
-# Greeting the User
+# ユーザへの挨拶
 %%%
 tag := "greeting"
 %%%
 
 :::paragraph
-All that remains to be executed in the {moduleTerm}`do` block is a single statement:
+{moduleTerm}`do` ブロック内で実行される残りの文は以下の1行です：
 ```anchor line6
   stdout.putStrLn s!"Hello, {name}!"
 ```
 :::
 
-The string argument to {anchorTerm line6}`putStrLn` is constructed via string interpolation, yielding the string {moduleTerm (module := Examples.HelloWorld)}`"Hello, David!"`.
-Because this statement is an expression, it is evaluated to yield an {moduleTerm}`IO` action that will print this string with a newline to standard output.
-Once the expression has been evaluated, the resulting {moduleTerm}`IO` action is executed, resulting in the greeting.
+{anchorTerm line6}`putStrLn` への文字列引数は文字列補完によって構築され、{moduleTerm (module := Examples.HelloWorld)}`"Hello, David!"` という文字列になります。この文は式なので、評価されると、文字列を改行とともに標準出力に表示する {moduleTerm}`IO` アクションが得られます。この式が評価されると、結果として得られる {moduleTerm}`IO` アクションが実行され、挨拶が表示されます。
 
-# {lit}`IO` Actions as Values
+# 値としての {lit}`IO` アクション
 %%%
 tag := "actions-as-values"
 %%%
 
 
-In the above description, it can be difficult to see why the distinction between evaluating expressions and executing {moduleTerm}`IO` actions is necessary.
-After all, each action is executed immediately after it is produced.
-Why not simply carry out the effects during evaluation, as is done in other languages?
+上記の説明では、式の評価と {moduleTerm}`IO` アクションの実行の区別がなぜ必要なのかわかりにくいかもしれません。結局のところ、各アクションは生成された直後に実行されます。他の言語のように、評価中に作用を実行しないのはなぜでしょうか？
 
-The answer is twofold.
-First off, separating evaluation from execution means that programs must be explicit about which functions can have side effects.
-Because the parts of the program that do not have effects are much more amenable to mathematical reasoning, whether in the heads of programmers or using Lean's facilities for formal proof, this separation can make it easier to avoid bugs.
-Secondly, not all {moduleTerm}`IO` actions need be executed at the time that they come into existence.
-The ability to mention an action without carrying it out allows ordinary functions to be used as control structures.
+答えは2つあります。まず、評価と実行を分離することで、プログラムはどの関数が副作用を持つか明示的に示す必要があります。副作用を持たないプログラムの部分は数学的な推論がしやすいため、プログラマが頭の中で考える場合でも Lean の形式証明の機能を使う場合でも、この分離はバグを回避しやすくします。次に、すべての {moduleTerm}`IO` アクションが生成された時点で実行される必要はありません。アクションを実行せずに記述できる機能により、通常の関数を制御構造として使用できるようになります。
 
 :::paragraph
 For example, the function {anchorName twice (module:=Examples.HelloWorld)}`twice` takes an {moduleTerm}`IO` action as its argument, returning a new action that will execute the argument action twice.
@@ -178,15 +170,14 @@ Executing
 twice (IO.println "shy")
 ```
 
-results in
+結果は、
 
 ```anchorInfo twiceShy (module := Examples.HelloWorld)
 shy
 shy
 ```
 
-being printed.
-This can be generalized to a version that runs the underlying action any number of times:
+のように出力されます。これは、基礎となるアクションを任意の回数実行するバージョンに一般化できます：
 
 ```anchor nTimes (module := Examples.HelloWorld)
 def nTimes (action : IO Unit) : Nat → IO Unit
@@ -213,8 +204,7 @@ Hello
 :::
 
 :::paragraph
-In addition to using functions as control structures, the fact that {moduleTerm (module := Examples.HelloWorld)}`IO` actions are first-class values means that they can be saved in data structures for later execution.
-For instance, the function {moduleName (module := Examples.HelloWorld)}`countdown` takes a {moduleTerm (module := Examples.HelloWorld)}`Nat` and returns a list of unexecuted {moduleTerm (module := Examples.HelloWorld)}`IO` actions, one for each {moduleTerm (module := Examples.HelloWorld)}`Nat`:
+制御構造として関数を使うことに加えて、{moduleTerm (module := Examples.HelloWorld)}`IO` アクションが第一級の値であるということは、後で実行するためにその値をデータ構造として保存できることを意味します。例えば、{moduleName (module := Examples.HelloWorld)}`countdown` 関数は {moduleTerm (module := Examples.HelloWorld)}`Nat` を引数にとり、未実行の {moduleTerm (module := Examples.HelloWorld)}`Nat` ごとの {moduleTerm (module := Examples.HelloWorld)}`IO` アクションのリストを返します：
 
 ```anchor countdown (module := Examples.HelloWorld)
 def countdown : Nat → List (IO Unit)
@@ -222,14 +212,13 @@ def countdown : Nat → List (IO Unit)
   | n + 1 => IO.println s!"{n + 1}" :: countdown n
 ```
 
-This function has no side effects, and does not print anything.
-For example, it can be applied to an argument, and the length of the resulting list of actions can be checked:
+この関数は副作用がなく、何も出力しません。例えば、引数にこの関数を適用して、結果として得られるアクションのリストの長さを確認することができます：
 
 ```anchor from5  (module := Examples.HelloWorld)
 def from5 : List (IO Unit) := countdown 5
 ```
 
-This list contains six elements (one for each number, plus a {moduleTerm (module := Examples.HelloWorld)}`"Blast off!"` action for zero):
+このリストは6つの要素を含みます（各数値ごとのアクションに加えて、ゼロのときの {moduleTerm (module := Examples.HelloWorld)}`"Blast off!"`）：
 
 ```anchorTerm from5length (module := Examples.HelloWorld)
 #eval from5.length
@@ -242,7 +231,7 @@ This list contains six elements (one for each number, plus a {moduleTerm (module
 :::
 
 :::paragraph
-The function {moduleTerm (module := Examples.HelloWorld)}`runActions` takes a list of actions and constructs a single action that runs them all in order:
+{moduleTerm (module := Examples.HelloWorld)}`runActions` 関数はアクションのリストを受け取り、それらを順番に実行する一つのアクションを構築します：
 
 ```anchor runActions (module := Examples.HelloWorld)
 def runActions : List (IO Unit) → IO Unit
@@ -252,15 +241,13 @@ def runActions : List (IO Unit) → IO Unit
     runActions actions
 ```
 
-Its structure is essentially the same as that of {moduleName (module := Examples.HelloWorld)}`nTimes`, except instead of having one action that is executed for each {moduleName (module := Examples.HelloWorld)}`Nat.succ`, the action under each {moduleName (module := Examples.HelloWorld)}`List.cons` is to be executed.
-Similarly, {moduleName (module := Examples.HelloWorld)}`runActions` does not itself run the actions.
-It creates a new action that will run them, and that action must be placed in a position where it will be executed as a part of {moduleName (module := Examples.HelloWorld)}`main`:
+これは {moduleName (module := Examples.HelloWorld)}`nTimes` と同じ構造ですが、{moduleName (module := Examples.HelloWorld)}`Nat.succ` ごとに実行されるアクションが1つずつあるのではなく、{moduleName (module := Examples.HelloWorld)}`List.cons` ごとに実行されるアクションがあります。同様に、{moduleName (module := Examples.HelloWorld)}`runActions` はそれ自体ではアクションを実行しません。アクションを実行する新しいアクションを作成し、そのアクションは {moduleName (module := Examples.HelloWorld)}`main` の一部として実行される位置に置かなければいけません：
 
 ```anchor main (module := Examples.HelloWorld)
 def main : IO Unit := runActions from5
 ```
 
-Running this program results in the following output:
+このプログラムを実行すると、以下のような出力が得られます：
 
 ```commands countdownFromFive ""
 $ countdown
@@ -275,8 +262,7 @@ Blast off!
 :::
 
 :::paragraph
-What happens when this program is run?
-The first step is to evaluate {moduleName (module := Examples.HelloWorld)}`main`. That occurs as follows:
+プログラムを実行したときに何が起こっているのでしょうか？最初のステップは {moduleName (module := Examples.HelloWorld)}`main` の評価です。以下のように実行されます：
 
 ```anchorEvalSteps evalMain  (module := Examples.HelloWorld)
 main
@@ -307,13 +293,13 @@ Each step of the {moduleTerm (module := Examples.HelloWorld)}`do` block is then 
 The final step, {moduleTerm (module := Examples.HelloWorld)}`pure ()`, does not have any effects, and it is only present because the definition of {moduleTerm (module := Examples.HelloWorld)}`runActions` needs a base case.
 :::
 
-# Exercise
+# 演習問題
 %%%
 tag := "step-by-step-exercise"
 %%%
 
 :::paragraph
-Step through the execution of the following program on a piece of paper:
+次のプログラムの実行を、紙の上でステップ実行してください：
 
 ```anchor ExMain (module := Examples.HelloWorld)
 def main : IO Unit := do
@@ -322,7 +308,5 @@ def main : IO Unit := do
   englishGreeting
 ```
 
-While stepping through the program's execution, identify when an expression is being evaluated and when an {moduleTerm (module := Examples.HelloWorld)}`IO` action is being executed.
-When executing an {moduleTerm (module := Examples.HelloWorld)}`IO` action results in a side effect, write it down.
-After doing this, run the program with Lean and double-check that your predictions about the side effects were correct.
+プログラムをステップ実行しながら、いつ式が評価されて、いつ {moduleTerm (module := Examples.HelloWorld)}`IO` アクションが実行されるかを確認してください。{moduleTerm (module := Examples.HelloWorld)}`IO` アクションを実行した結果、副作用が発生したときは、それを書き留めます。紙の上での実行が終わった後、Lean を使ってプログラムを実行し、副作用に関するあなたの予想が正しかったかを再確認してください。
 :::

@@ -12,19 +12,19 @@ set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "FelineLib"
 
 
-#doc (Manual) "Additional Conveniences" =>
+#doc (Manual) "その他の便利機能" =>
 %%%
 tag := "hello-world-conveniences"
+file := "Additional-Conveniences"
 %%%
 
-# Nested Actions
+# ネストされたアクション
 %%%
 tag := "nested-actions"
 %%%
 
 :::paragraph
-Many of the functions in {lit}`feline` exhibit a repetitive pattern in which an {anchorName dump}`IO` action's result is given a name, and then used immediately and only once.
-For instance, in {moduleName}`dump`:
+{lit}`feline` の関数の多くは {anchorName dump}`IO` アクションの結果に名前を付けてすぐ一度だけ使うというパターンを繰り返していました。例えば、{moduleName}`dump` の場合：
 ```anchor dump
 partial def dump (stream : IO.FS.Stream) : IO Unit := do
   let buf ← stream.read bufsize
@@ -36,13 +36,13 @@ partial def dump (stream : IO.FS.Stream) : IO Unit := do
     dump stream
 ```
 
-the pattern occurs for {moduleName (anchor:=stdoutBind)}`stdout`:
+{moduleName (anchor:=stdoutBind)}`stdout` のところでこのパターンが発生しています：
 ```anchor stdoutBind
     let stdout ← IO.getStdout
     stdout.write buf
 ```
 
-Similarly, {moduleName}`fileStream` contains the following snippet:
+同様に、{moduleName}`fileStream` も以下のコード片を含みます：
 ```anchor fileExistsBind
   let fileExists ← filename.pathExists
   if not fileExists then
@@ -50,9 +50,7 @@ Similarly, {moduleName}`fileStream` contains the following snippet:
 :::
 
 :::paragraph
-When Lean is compiling a {moduleTerm}`do` block, expressions that consist of a left arrow immediately under parentheses are lifted to the nearest enclosing {moduleTerm}`do`, and their results are bound to a unique name.
-This unique name replaces the origin of the expression.
-This means that {moduleName (module := Examples.Cat)}`dump` can also be written as follows:
+Leanが {moduleTerm}`do` ブロックをコンパイルする時、括弧のすぐ下にある左矢印からなる式は、それを包含する最も近い {moduleTerm}`do` に持ち上げられ、その式の結果が一意な名前に束縛されます。この一意名でもともとの式が置き換えられます。つまり、{moduleName (module := Examples.Cat)}`dump` は次のように書くこともできます：
 
 ```anchor dump (module:=Examples.Cat)
 partial def dump (stream : IO.FS.Stream) : IO Unit := do
@@ -64,12 +62,11 @@ partial def dump (stream : IO.FS.Stream) : IO Unit := do
     dump stream
 ```
 
-This version of {anchorName dump (module := Examples.Cat)}`dump` avoids introducing names that are used only once, which can greatly simplify a program.
-{moduleName (module := Examples.Cat)}`IO` actions that Lean lifts from a nested expression context are called _nested actions_.
+このバージョンの {anchorName dump (module := Examples.Cat)}`dump` では、一度しか使わない名前の導入を避けることができるため、プログラムを大幅に簡略にすることができます。ネストされた式のコンテキストからLeanが持ち上げた {moduleName (module := Examples.Cat)}`IO` アクションは_ネストされたアクション_と呼ばれます。
 :::
 
 :::paragraph
-{moduleName (module := Examples.Cat)}`fileStream` can be simplified using the same technique:
+{moduleName (module := Examples.Cat)}`fileStream` も同じテクニックを使って簡略にできます：
 
 ```anchor fileStream (module := Examples.Cat)
 def fileStream (filename : System.FilePath) : IO (Option IO.FS.Stream) := do
@@ -81,8 +78,7 @@ def fileStream (filename : System.FilePath) : IO (Option IO.FS.Stream) := do
     pure (some (IO.FS.Stream.ofHandle handle))
 ```
 
-In this case, the local name of {anchorName fileStream (module := Examples.Cat)}`handle` could also have been eliminated using nested actions, but the resulting expression would have been long and complicated.
-Even though it's often good style to use nested actions, it can still sometimes be helpful to name intermediate results.
+ここでは、{anchorName fileStream (module := Examples.Cat)}`handle` というローカル名をネストされたアクションを使って削除することもできますが、その場合は式が長く複雑になってしまいます。ネストされたアクションを使うことが良い場合が多いとはいえ、中間的な結果に名前を付けておくと便利なこともあります。
 :::
 
 It is important to remember, however, that nested actions are only a shorter notation for {moduleName (module := Examples.Cat)}`IO` actions that occur in a surrounding {moduleTerm (module := Examples.Cat)}`do` block.
@@ -103,7 +99,7 @@ def getNumB : IO Nat := do
   pure 7
 ```
 
-These definitions are intended to stand in for more complicated {anchorName getNumB (module:=Examples.Cat)}`IO` code that might validate user input, read a database, or open a file.
+これらの定義はユーザ入力を検証したり、データベースを読み込んだり、ファイルを開いたりするようなより複雑な {anchorName getNumB (module:=Examples.Cat)}`IO` コードの代用を意図しています。
 
 A program that prints {moduleTerm (module := Examples.Cat)}`0` when number A is five, or number B otherwise, might be written as follows:
 
@@ -131,18 +127,14 @@ Nested action `← getNumB` must be nested inside a `do` expression.
 ```
 
 
-# Flexible Layouts for {lit}`do`
+# {lit}`do` の柔軟なレイアウト
 %%%
 tag := "do-layout-syntax"
 %%%
 
-In Lean, {moduleTerm (module := Examples.Cat)}`do` expressions are whitespace-sensitive.
-Each {moduleName (module := Examples.Cat)}`IO` action or local binding in the {moduleTerm (module := Examples.Cat)}`do` is expected to start on its own line, and they should all have the same indentation.
-Almost all uses of {moduleTerm (module := Examples.Cat)}`do` should be written this way.
-In some rare contexts, however, manual control over whitespace and indentation may be necessary, or it may be convenient to have multiple small actions on a single line.
-In these cases, newlines can be replaced with a semicolon and indentation can be replaced with curly braces.
+Leanにおいて、{moduleTerm (module := Examples.Cat)}`do` 式は空白に対して敏感です。{moduleTerm (module := Examples.Cat)}`do` の各 {moduleName (module := Examples.Cat)}`IO` アクションや局所的な束縛はそれぞれ独立した行で始まり、インデントも同じでなければなりません。ほとんどすべての {moduleTerm (module := Examples.Cat)}`do` はこのように書くべきです。しかしまれに空白やインデントを手動で制御する必要や、複数の小さなアクションを1行に書くと便利な場合があります。このような場合、改行はセミコロンに、インデントは波括弧に置き換えることができます。
 
-For instance, all of the following programs are equivalent:
+例えば、以下のプログラムはすべての等価です：
 
 ```anchor helloOne (module := Examples.Cat)
 -- This version uses only whitespace-sensitive layout
@@ -178,26 +170,23 @@ def main : IO Unit := do
 ```
 
 
-Idiomatic Lean code uses curly braces with {moduleTerm (module := Examples.Cat)}`do` very rarely.
+慣用的なLeanの {moduleTerm (module := Examples.Cat)}`do` のコードでは波括弧を使うことはほとんどありません。
 
-# Running {lit}`IO` Actions With {kw}`#eval`
+# {kw}`#eval` による {lit}`IO` アクションの実行
 %%%
 tag := "eval-io"
 %%%
 
-Lean's {moduleTerm (module := Examples.Cat)}`#eval` command can be used to execute {moduleName (module := Examples.Cat)}`IO` actions, rather than just evaluating them.
-Normally, adding a {moduleTerm (module := Examples.Cat)}`#eval` command to a Lean file causes Lean to evaluate the provided expression, convert the resulting value to a string, and provide that string as a tooltip and in the info window.
-Rather than failing because {moduleName (module := Examples.Cat)}`IO` actions can't be converted to strings, {moduleTerm (module := Examples.Cat)}`#eval` executes them, carrying out their side effects.
-If the result of execution is the {moduleName (module := Examples.Cat)}`Unit` value {moduleTerm (module := Examples.Cat)}`()`, then no result string is shown, but if it is a type that can be converted to a string, then Lean displays the resulting value.
+Leanの {moduleTerm (module := Examples.Cat)}`#eval` コマンドは単に式の評価だけでなく、{moduleName (module := Examples.Cat)}`IO` アクションを実行するために使用することができます。通常、{moduleTerm (module := Examples.Cat)}`#eval` コマンドをLeanファイルに追加すると、Leanは指定された式を評価し、結果の値を文字列に変換して、その文字列をツールチップやinfoウィンドウに表示します。{moduleName (module := Examples.Cat)}`IO` アクションは文字列に変換できないからといって失敗させるのではなく、{moduleTerm (module := Examples.Cat)}`#eval` はそのアクションを実行し、その副作用を執り行います。実行結果が {moduleName (module := Examples.Cat)}`Unit` 型の値 {moduleTerm (module := Examples.Cat)}`()` の場合、結果の文字列は表示されませんが、文字列に変換できる型であればLeanは結果の値を表示します。
 
 :::paragraph
-This means that, given the prior definitions of {moduleName (module := Examples.HelloWorld)}`countdown` and {moduleName (module := Examples.HelloWorld)}`runActions`,
+つまり、{moduleName (module := Examples.HelloWorld)}`countdown` と {moduleName (module := Examples.HelloWorld)}`runActions` の定義があらかじめ与えられているとした時：
 
 ```anchor evalDoesIO (module := Examples.HelloWorld)
 #eval runActions (countdown 3)
 ```
 
-displays
+は以下を出力します。
 
 ```anchorInfo evalDoesIO (module := Examples.HelloWorld)
 3
@@ -207,8 +196,7 @@ Blast off!
 ```
 :::
 
-This is the output produced by running the {moduleName (module := Examples.HelloWorld)}`IO` action, rather than some opaque representation of the action itself.
-In other words, for {moduleName (module := Examples.HelloWorld)}`IO` actions, {moduleTerm (module := Examples.HelloWorld)}`#eval` both _evaluates_ the provided expression and _executes_ the resulting action value.
+これは {moduleName (module := Examples.HelloWorld)}`IO` アクションを実行することによって生成される出力であり、アクション自体の不透明な表現ではありません。言い換えれば、{moduleName (module := Examples.HelloWorld)}`IO` アクションに対して {moduleTerm (module := Examples.HelloWorld)}`#eval` は指定された式の_評価_と、結果のアクションの値の_実行_をどちらも行います。
 
 Quickly testing {moduleName (module := Examples.HelloWorld)}`IO` actions with {moduleTerm (module := Examples.HelloWorld)}`#eval` can be much more convenient that compiling and running whole programs.
 However, there are some limitations.

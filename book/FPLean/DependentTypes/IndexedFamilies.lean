@@ -10,18 +10,15 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.DependentTypes"
 
-#doc (Manual) "Indexed Families" =>
+#doc (Manual) "添字族" =>
 %%%
 tag := "indexed-families"
+file := "Indexed-Families"
 %%%
 
-Polymorphic inductive types take type arguments.
-For instance, {moduleName}`List` takes an argument that determines the type of the entries in the list, and {moduleName}`Except` takes arguments that determine the types of the exceptions or values.
-These type arguments, which are the same in every constructor of the datatype, are referred to as _parameters_.
+多相的な帰納型は型引数を取ります。例えば、{moduleName}`List` はリストの要素の型を、{moduleName}`Except` は例外や値の型をそれぞれ決定する引数を取ります。これらの型引数は対象のデータ型のすべてのコンストラクタで共有され、_パラメータ_と呼ばれます。
 
-Arguments to inductive types need not be the same in every constructor, however.
-Inductive types in which the arguments to the type vary based on the choice of constructor are called _indexed families_, and the arguments that vary are referred to as _indices_.
-The “hello world” of indexed families is a type of lists that contains the length of the list in addition to the type of entries, conventionally referred to as “vectors”:
+しかし、帰納型の引数はすべてのコンストラクタで同じである必要はありません。コンストラクタの選択によって型への引数が変化するような帰納型は_添字族_（indexed family）と呼ばれ、変化する引数は_添字_（index）と呼ばれます。添字族における「hello world」的教材は、要素の型に加えてリストの長さを含むリスト型であり、慣習的に「ベクトル」と呼ばれています：
 
 ```anchor Vect
 inductive Vect (α : Type u) : Nat → Type u where
@@ -37,14 +34,11 @@ example : Vect String 3 :=
 ```
 
 
-Function declarations may take some arguments before the colon, indicating that they are available in the entire definition, and some arguments after, indicating a desire to pattern-match on them and define the function case by case.
-Inductive datatypes have a similar principle: the argument {anchorName Vect}`α` is named at the top of the datatype declaration, prior to the colon, which indicates that it is a parameter that must be provided as the first argument in all occurrences of {anchorName Vect}`Vect` in the definition, while the {anchorName Vect}`Nat` argument occurs after the colon, indicating that it is an index that may vary.
-Indeed, the three occurrences of {anchorName Vect}`Vect` in the {anchorName Vect}`nil` and {anchorName Vect}`cons` constructor declarations consistently provide {anchorName Vect}`α` as the first argument, while the second argument is different in each case.
+関数宣言ではコロンの前にいくつかの引数を取り、定義全体で使用可能であることを示します。そしていくつかの引数はコロンの後ろに置き、この引数をパターンマッチの利用や関数ごとに定義できるようにしていることを示します。帰納的データ型でも同じ原理が働きます：引数 {anchorName Vect}`α` がデータ型宣言の先頭かつコロンより前に来ている場合、これはパラメータで {anchorName Vect}`Vect` 中のすべての定義の第一引数として提供されなければならないことを意味します。一方で、{anchorName Vect}`Nat` 引数はコロンの後ろにあり、これは変化する可能性のあるインデックスであることを示します。実際、{anchorName Vect}`nil` と {anchorName Vect}`cons` コンストラクタの宣言の中で {anchorName Vect}`Vect` が3回出現すると、それらすべてに一貫して {anchorName Vect}`α` が第一引数として指定されますが、第二引数はそれぞれ異なります。
 
 
 
-The declaration of {anchorName Vect}`nil` states that it is a constructor of type {anchorTerm Vect}`Vect α 0`.
-This means that using {anchorName nilNotLengthThree}`Vect.nil` in a context expecting a {anchorTerm nilNotLengthThree}`Vect String 3` is a type error, just as {anchorTerm otherEx}`[1, 2, 3]` is a type error in a context that expects a {anchorTerm otherEx}`List String`:
+{anchorName Vect}`nil` の宣言では、これが {anchorTerm Vect}`Vect α 0` 型のコンストラクタであることが示されています。これは、ちょうど {anchorTerm otherEx}`List String` が期待されているコンテキストにおいて {anchorTerm otherEx}`[1, 2, 3]` がエラーになるように、{anchorTerm nilNotLengthThree}`Vect String 3` 型が期待されているコンテキストで {anchorName nilNotLengthThree}`Vect.nil` を使うと型エラーになるということです。
 ```anchor nilNotLengthThree
 example : Vect String 3 := Vect.nil
 ```
@@ -63,8 +57,7 @@ Indexed families are called _families_ of types because different index values c
 In some sense, an indexed family is not a type; rather, it is a collection of related types, and the choice of index values also chooses a type from the collection.
 Choosing the index {anchorTerm otherEx}`5` for {anchorName Vect}`Vect` means that only the constructor {anchorName Vect}`cons` is available, and choosing the index {anchorTerm Vect}`0` means that only {anchorName Vect}`nil` is available.
 
-If the index is not yet known (e.g. because it is a variable), then no constructor can be used until it becomes known.
-Using {anchorName nilNotLengthN}`n` for the length allows neither {anchorName otherEx}`Vect.nil` nor {anchorName consNotLengthN}`Vect.cons`, because there's no way to know whether the variable {anchorName nilNotLengthN}`n` should stand for a {anchorName Vect}`Nat` that matches {anchorTerm Vect}`0` or {anchorTerm Vect}`n + 1`:
+添字が不明である場合（例えば変数である等）、それが明らかになるまではどのコンストラクタも利用できません。長さとして {anchorName nilNotLengthN}`n` を用いると {anchorName otherEx}`Vect.nil` と {anchorName consNotLengthN}`Vect.cons` のどちらも使用できません。というのも {anchorName nilNotLengthN}`n` が {anchorTerm Vect}`0` と {anchorTerm Vect}`n + 1` のどちらにマッチする {anchorName Vect}`Nat` を表すのかを知るすべがないからです：
 ```anchor nilNotLengthN
 example : Vect String n := Vect.nil
 ```
@@ -88,14 +81,11 @@ but is expected to have type
   Vect String n
 ```
 
-Having the length of the list as part of its type means that the type becomes more informative.
-For example, {anchorName replicateStart}`Vect.replicate` is a function that creates a {anchorName replicateStart}`Vect` with a number of copies of a given value.
-The type that says this precisely is:
+型の一部でリストの長さを保持することはその型がより有益になることを意味します。例えば、{anchorName replicateStart}`Vect.replicate` は与えられた値のコピー回数をもとに {anchorName replicateStart}`Vect` を作る関数です。これを正確に表す型は以下のようになります：
 ```anchor replicateStart
 def Vect.replicate (n : Nat) (x : α) : Vect α n := _
 ```
-The argument {anchorName replicateStart}`n` appears as the length of the result.
-The message associated with the underscore placeholder describes the task at hand:
+引数 {anchorName replicateStart}`n` が結果の長さとして現れています。アンダースコアによるプレースホルダに紐づいたメッセージでは現在のタスクが説明されています：
 ```anchorError replicateStart
 don't know how to synthesize placeholder
 context:
@@ -105,18 +95,14 @@ x : α
 ⊢ Vect α n
 ```
 
-When working with indexed families, constructors can only be applied when Lean can see that the constructor's index matches the index in the expected type.
-However, neither constructor has an index that matches {anchorName replicateStart}`n`—{anchorName Vect}`nil` matches {anchorName otherEx}`Nat.zero`, and {anchorName Vect}`cons` matches {anchorName otherEx}`Nat.succ`.
-Just as in the example type errors, the variable {anchorName Vect}`n` could stand for either, depending on which {anchorName Vect}`Nat` is provided to the function as an argument.
-The solution is to use pattern matching to consider both of the possible cases:
+添字族を扱う際に、コンストラクタはLeanがそのコンストラクタの添字が期待される型の添字と一致することを確認できた場合にのみ適用可能です。しかし、どちらのコンストラクタも {anchorName replicateStart}`n` にマッチする添字を持っていません。{anchorName Vect}`nil` は {anchorName otherEx}`Nat.zero` に、{anchorName Vect}`cons` は {anchorName otherEx}`Nat.succ` にマッチします。型エラーの例のように、変数 {anchorName Vect}`n` は関数に引数として渡される {anchorName Vect}`Nat` によってこのどちらかを表す可能性があります。そこで解決策としてパターンマッチを使用してありうる両方のケースを考慮することができます：
 ```anchor replicateMatchOne
 def Vect.replicate (n : Nat) (x : α) : Vect α n :=
   match n with
   | 0 => _
   | k + 1 => _
 ```
-Because {anchorName replicateStart}`n` occurs in the expected type, pattern matching on {anchorName replicateStart}`n` _refines_ the expected type in the two cases of the match.
-In the first underscore, the expected type has become {lit}`Vect α 0`:
+{anchorName replicateStart}`n` は期待される型に含まれるため、{anchorName replicateStart}`n` のパターンマッチによってマッチする2つのケースでの期待される型が_絞り込まれます_。1つ目のアンダースコアでは、期待される型は {lit}`Vect α 0` になります：
 ```anchorError replicateMatchOne
 don't know how to synthesize placeholder
 context:
@@ -125,7 +111,7 @@ n : Nat
 x : α
 ⊢ Vect α 0
 ```
-In the second underscore, it has become {lit}`Vect α (k + 1)`:
+2つ目のアンダースコアでは {lit}`Vect α (k + 1)` になります：
 ```anchorError replicateMatchTwo
 don't know how to synthesize placeholder
 context:
@@ -135,18 +121,16 @@ x : α
 k : Nat
 ⊢ Vect α (k + 1)
 ```
-When pattern matching refines the type of a program in addition to discovering the structure of a value, it is called _dependent pattern matching_.
+パターンマッチが値の構造を解明することに加えてプログラムの型を絞り込む場合、これは_依存パターンマッチ_（dependent pattern matching）と呼ばれます。
 
-The refined type makes it possible to apply the constructors.
-The first underscore matches {anchorName otherEx}`Vect.nil`, and the second matches {anchorName consNotLengthN}`Vect.cons`:
+精練された型ではコンストラクタを適用することができます。1つ目のアンダースコアでは {anchorName otherEx}`Vect.nil` が、2つ目では {anchorName consNotLengthN}`Vect.cons` がそれぞれマッチします：
 ```anchor replicateMatchFour
 def Vect.replicate (n : Nat) (x : α) : Vect α n :=
   match n with
   | 0 => .nil
   | k + 1 => .cons _ _
 ```
-The first underscore under the {anchorName replicateMatchFour}`.cons` should have type {anchorName replicateMatchFour}`α`.
-There is an {anchorName replicateMatchFour}`α` available, namely {anchorName replicateMatchFour}`x`:
+{anchorName replicateMatchFour}`.cons` の中にある1つ目のアンダースコアは {anchorName replicateMatchFour}`α` 型でなければなりません。ここで利用可能な {anchorName replicateMatchFour}`α` は存在しており、まさに {anchorName replicateMatchFour}`x` のことです：
 ```anchorError replicateMatchFour
 don't know how to synthesize placeholder
 context:
@@ -156,7 +140,7 @@ x : α
 k : Nat
 ⊢ α
 ```
-The second underscore should be a {lit}`Vect α k`, which can be produced by a recursive call to {anchorName replicate}`replicate`:
+2つ目のアンダースコアは {lit}`Vect α k` であるべきであり、これは {anchorName replicate}`replicate` を再帰的に呼び出すことで生成できます：
 ```anchorError replicateMatchFive
 don't know how to synthesize placeholder
 context:
@@ -166,7 +150,7 @@ x : α
 k : Nat
 ⊢ Vect α k
 ```
-Here is the final definition of {anchorName replicate}`replicate`:
+以下が {anchorName replicate}`replicate` の最終的な定義です：
 
 ```anchor replicate
 def Vect.replicate (n : Nat) (x : α) : Vect α n :=
@@ -175,8 +159,7 @@ def Vect.replicate (n : Nat) (x : α) : Vect α n :=
   | k + 1 => .cons x (replicate k x)
 ```
 
-In addition to providing assistance while writing the function, the informative type of {anchorName replicate}`Vect.replicate` also allows client code to rule out a number of unexpected functions without having to read the source code.
-A version of {anchorName listReplicate}`replicate` for lists could produce a list of the wrong length:
+関数を書く間の支援に加えて、{anchorName replicate}`Vect.replicate` の情報に富んだ型によってクライアントコードはソースコードを読まなくても多くの予期しない関数である可能性を除外することができます。リスト用にした {anchorName listReplicate}`replicate` では、間違った長さのリストを生成する可能性があります：
 
 ```anchor listReplicate
 def List.replicate (n : Nat) (x : α) : List α :=
@@ -184,7 +167,7 @@ def List.replicate (n : Nat) (x : α) : List α :=
   | 0 => []
   | k + 1 => x :: x :: replicate k x
 ```
-However, making this mistake with {anchorName replicateOops}`Vect.replicate` is a type error:
+しかし、このミスは {anchorName replicateOops}`Vect.replicate` では型エラーになります：
 ```anchor replicateOops
 def Vect.replicate (n : Nat) (x : α) : Vect α n :=
   match n with
@@ -203,33 +186,28 @@ in the application
 ```
 
 
-The function {anchorName otherEx}`List.zip` combines two lists by pairing the first entry in the first list with the first entry in the second list, the second entry in the first list with the second entry in the second list, and so forth.
-{anchorName otherEx}`List.zip` can be used to pair the three highest peaks in the US state of Oregon with the three highest peaks in Denmark:
+{anchorName otherEx}`List.zip` は2つのリストに対して、1つ目のリストの最初の要素と2つ目のリストの最初の要素をペアに、1つ目のリストの2番目の要素と2つ目のリストの2番目の要素をペアに、という具合に結合していく関数です。{anchorName otherEx}`List.zip` はオレゴン州の3つの最高峰とデンマークの3つの最高峰をペアにすることができます：
 ```anchorTerm zip1
 ["Mount Hood",
  "Mount Jefferson",
  "South Sister"].zip ["Møllehøj", "Yding Skovhøj", "Ejer Bavnehøj"]
 ```
-The result is a list of three pairs:
+結果は3つのペアを含むリストです：
 ```anchorTerm zip1
 [("Mount Hood", "Møllehøj"),
  ("Mount Jefferson", "Yding Skovhøj"),
  ("South Sister", "Ejer Bavnehøj")]
 ```
-It's somewhat unclear what should happen when the lists have different lengths.
-Like many languages, Lean chooses to ignore the extra entries in one of the lists.
-For instance, combining the heights of the five highest peaks in Oregon with those of the three highest peaks in Denmark yields three pairs.
-In particular,
+リストの長さが異なる場合にどうすればいいかはやや不明確です。多くの言語のように、Leanは長い方のリストの余分な要素を無視する実装を選んでいます。例えば、オレゴン州の5つの最高峰の高度とデンマークの3つの最高峰の高度を組み合わせると3つのペアができます。具体的には：
 ```anchorTerm zip2
 [3428.8, 3201, 3158.5, 3075, 3064].zip [170.86, 170.77, 170.35]
 ```
-evaluates to
+は以下に評価されます。
 ```anchorTerm zip2
 [(3428.8, 170.86), (3201, 170.77), (3158.5, 170.35)]
 ```
 
-While this approach is convenient because it always returns an answer, it runs the risk of throwing away data when the lists unintentionally have different lengths.
-F# takes a different approach: its version of {fsharp}`List.zip` throws an exception when the lengths don't match, as can be seen in this {lit}`fsi` session:
+このアプローチでは必ず答えが得られる点が便利である一方、意図せず長さの異なるリストを渡した際に情報が捨てられてしまう危険性があります。F#は別のアプローチをとっています：以下の {lit}`fsi` セッションで見られるように、F#での {fsharp}`List.zip` では長さが異なる場合は例外を投げます：
 ```fsharp
 > List.zip [3428.8; 3201.0; 3158.5; 3075.0; 3064.0] [170.86; 170.77; 170.35];;
 ```
@@ -243,11 +221,10 @@ list2 is 2 elements shorter than list1 (Parameter 'list2')
    at <StartupCode$FSI_0006>.$FSI_0006.main@()
 Stopped due to error
 ```
-This avoids accidentally discarding information, but crashing a program comes with its own difficulties.
-The Lean equivalent, which would use the {anchorName otherEx}`Option` or {anchorName otherEx}`Except` monads, would introduce a burden that may not be worth the safety.
+これによって誤って情報が破棄される事態を避けられますが、その代わりにプログラムをクラッシュさせてしまうことにはそれなりの困難が伴います。Leanにおいて {anchorName otherEx}`Option` や {anchorName otherEx}`Except` モナドを使うような同じアプローチをすると安全性に見合わない負担が発生します。
 
 :::paragraph
-Using {anchorName Vect}`Vect`, however, it is possible to write a version of {anchorName VectZip}`zip` with a type that requires that both arguments have the same length:
+しかし {anchorName Vect}`Vect` を使えば、両方の引数が同じ長さであることを要求する型を持つバージョンの {anchorName VectZip}`zip` を書くことができます：
 
 ```anchor VectZip
 def Vect.zip : Vect α n → Vect β n → Vect (α × β) n
@@ -286,7 +263,7 @@ has type
 but is expected to have type
   Vect β 0
 ```
-The refinement of the length can be observed by making {anchorName VectZipLen}`n` into an explicit argument:
+{anchorName VectZipLen}`n` を明示的な引数にすることで、長さについての詳細化をより見やすくすることができます：
 
 ```anchor VectZipLen
 def Vect.zip : (n : Nat) → Vect α n → Vect β n → Vect (α × β) n
@@ -294,31 +271,27 @@ def Vect.zip : (n : Nat) → Vect α n → Vect β n → Vect (α × β) n
   | k + 1, .cons x xs, .cons y ys => .cons (x, y) (zip k xs ys)
 ```
 
-# Exercises
+# 演習問題
 %%%
 tag := "indexed-families-exercises"
 %%%
 
 
-Getting a feel for programming with dependent types requires experience, and the exercises in this section are very important.
-For each exercise, try to see which mistakes the type checker can catch, and which ones it can't, by experimenting with the code as you go.
-This is also a good way to develop a feel for the error messages.
+依存型を使ったプログラミングの感覚をつかむには、この節の演習問題は非常に重要です。各演習問題において、コードを試しながら、型チェッカがどのミスを捉え、どのミスを捉えられないかを試行錯誤してみてください。これはエラーメッセージに対する感覚を養う良い方法でもあります。
 
- * Double-check that {anchorName VectZip}`Vect.zip` gives the right answer when combining the three highest peaks in Oregon with the three highest peaks in Denmark.
-   Because {anchorName Vect}`Vect` doesn't have the syntactic sugar that {anchorName otherEx}`List` has, it can be helpful to begin by defining {anchorTerm exerciseDefs}`oregonianPeaks : Vect String 3` and {anchorTerm exerciseDefs}`danishPeaks : Vect String 3`.
+ * オレゴン州の3つの最高峰とデンマークの3つの最高峰を組み合わせたときに {anchorName VectZip}`Vect.zip` が正しい答えを出すかダブルチェックしてください。{anchorName Vect}`Vect` には {anchorName otherEx}`List` のような糖衣構文がないので、まず {anchorTerm exerciseDefs}`oregonianPeaks : Vect String 3` と {anchorTerm exerciseDefs}`danishPeaks : Vect String 3` を定義しておくと便利でしょう。
 
- * Define a function {anchorName exerciseDefs}`Vect.map` with type {anchorTerm exerciseDefs}`(α → β) → Vect α n → Vect β n`.
+ * {anchorTerm exerciseDefs}`(α → β) → Vect α n → Vect β n` 型を持つ {anchorName exerciseDefs}`Vect.map` 関数を定義してください。
 
- * Define a function {anchorName exerciseDefs}`Vect.zipWith` that combines the entries in a {anchorName Vect}`Vect` one at a time with a function.
-   It should have the type {anchorTerm exerciseDefs}`(α → β → γ) → Vect α n → Vect β n → Vect γ n`.
+ * {anchorName Vect}`Vect` の各要素を結合する際に関数を適用する関数 {anchorName exerciseDefs}`Vect.zipWith` を定義してください。これは {anchorTerm exerciseDefs}`(α → β → γ) → Vect α n → Vect β n → Vect γ n` 型になるべきです。
 
- * Define a function {anchorName exerciseDefs}`Vect.unzip` that splits a {anchorName Vect}`Vect` of pairs into a pair of {anchorName Vect}`Vect`s. It should have the type {anchorTerm exerciseDefs}`Vect (α × β) n → Vect α n × Vect β n`.
+ * 要素がペアである {anchorName Vect}`Vect` を {anchorName Vect}`Vect` のペアに分割する関数 {anchorName exerciseDefs}`Vect.unzip` を定義してください。これは {anchorTerm exerciseDefs}`Vect (α × β) n → Vect α n × Vect β n` 型になるべきです。
 
  * Define a function {anchorName exerciseDefs}`Vect.push` that adds an entry to the _end_ of a {anchorName Vect}`Vect`. Its type should be {anchorTerm exerciseDefs}`Vect α n → α → Vect α (n + 1)` and {anchorTerm snocSnowy}`#eval Vect.push (.cons "snowy" .nil) "peaks"` should yield {anchorInfo snocSnowy}`Vect.cons "snowy" (Vect.cons "peaks" (Vect.nil))`.
 
- * Define a function {anchorName exerciseDefs}`Vect.reverse` that reverses the order of a {anchorName Vect}`Vect`.
+ * {anchorName Vect}`Vect` の順序を逆にする関数 {anchorName exerciseDefs}`Vect.reverse` を書いてください。
 
  * Define a function {anchorName exerciseDefs}`Vect.drop` with the following type: {anchorTerm exerciseDefs}`(n : Nat) → Vect α (k + n) → Vect α k`.
    Verify that it works by checking that {anchorTerm ejerBavnehoej}`#eval danishPeaks.drop 2` yields {anchorInfo ejerBavnehoej}`Vect.cons "Ejer Bavnehøj" (Vect.nil)`.
 
- * Define a function {anchorName take}`Vect.take` with type {anchorTerm take}`(n : Nat) → Vect α (k + n) → Vect α n` that returns the first {anchorName take}`n` entries in the {anchorName Vect}`Vect`. Check that it works on an example.
+ * 型 {anchorTerm take}`(n : Nat) → Vect α (k + n) → Vect α n` で {anchorName Vect}`Vect` の先頭から {anchorName take}`n` 個の要素を返すの関数 {anchorName take}`Vect.take` を定義してください。例をあげて動作することを確認もしてください。

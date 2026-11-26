@@ -10,29 +10,26 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.ProgramsProofs.Arrays"
 
-#doc (Manual) "Arrays and Termination" =>
+#doc (Manual) "配列と関数の停止" =>
 %%%
 tag := "array-termination"
+file := "Arrays-and-Termination"
 %%%
 
-To write efficient code, it is important to select appropriate data structures.
-Linked lists have their place: in some applications, the ability to share the tails of lists is very important.
-However, most use cases for a variable-length sequential collection of data are better served by arrays, which have both less memory overhead and better locality.
+効率的なコードを書くためには、適切なデータ構造を選択することが重要です。連結リストには利点があります：アプリケーションによっては、リストの末尾を共有できることが非常に重要な場合もあります。しかし、可変長のシーケンシャルなデータコレクションを使用する場合、メモリのオーバーヘッドが少なく、局所性にも優れた配列の方が大体の場合において適しています。
 
-Arrays, however, have two drawbacks relative to lists:
+しかし、配列はリストに対して2つの欠点を持っています：
  1. Arrays are accessed through indexing, rather than by pattern matching, which imposes {ref "props-proofs-indexing"}[proof obligations] in order to maintain safety.
  2. A loop that processes an entire array from left to right is a tail-recursive function, but it does not have an argument that decreases on each call.
 
-Making effective use of arrays requires knowing how to prove to Lean that an array index is in bounds, and how to prove that an array index that approaches the size of the array also causes the program to terminate.
-Both of these are expressed using an inequality proposition, rather than propositional equality.
+配列を効果的に使うには、配列のインデックスが範囲内にあることをLeanに証明する方法と、配列のインデックスが配列のサイズに到達した際にプログラムが終了することの証明の方法を知る必要があります。これらはどちらも命題の等式ではなく、不等式の命題を使って表現されます。
 
-# Inequality
+# 不等式
 %%%
 tag := "inequality"
 %%%
 
-Because different types have different notions of ordering, inequality is governed by two type classes, called {anchorName ordSugarClasses (module := Examples.Classes)}`LE` and {anchorName ordSugarClasses (module := Examples.Classes)}`LT`.
-The table in the section on {ref "equality-and-ordering"}[standard type classes] describes how these classes relate to the syntax:
+型によって順序の概念が異なるため、不等式は {anchorName ordSugarClasses (module := Examples.Classes)}`LE` と {anchorName ordSugarClasses (module := Examples.Classes)}`LT` と呼ばれる2つの型クラスによって管理されています。{ref "equality-and-ordering"}[標準型クラス] の節での表は、これらのクラスが以下の構文とどのように関係しているかを説明します：
 
 :::table +header
 *
@@ -62,8 +59,7 @@ The table in the section on {ref "equality-and-ordering"}[standard type classes]
 
 :::
 
-In other words, a type may customize the meaning of the {anchorTerm ltDesugar (module:=Examples.Classes)}`<` and {anchorTerm leDesugar (module:=Examples.Classes)}`≤` operators, while {anchorTerm gtDesugar (module:=Examples.Classes)}`>` and {anchorTerm geDesugar (module:=Examples.Classes)}`≥` derive their meanings from {anchorTerm ltDesugar (module:=Examples.Classes)}`<` and {anchorTerm leDesugar (module:=Examples.Classes)}`≤`.
-The classes {anchorName ordSugarClasses (module := Examples.Classes)}`LT` and {anchorName ordSugarClasses (module := Examples.Classes)}`LE` have methods that return propositions rather than {anchorName CoeBoolProp (module:=Examples.Classes)}`Bool`s:
+言い換えると、ある型において {anchorTerm ltDesugar (module:=Examples.Classes)}`<` と {anchorTerm leDesugar (module:=Examples.Classes)}`≤` 演算子の意味をカスタマイズすることができ、{anchorTerm gtDesugar (module:=Examples.Classes)}`>` と {anchorTerm geDesugar (module:=Examples.Classes)}`≥` は {anchorTerm ltDesugar (module:=Examples.Classes)}`<` と {anchorTerm leDesugar (module:=Examples.Classes)}`≤` から意味を派生させることができます。クラス {anchorName ordSugarClasses (module := Examples.Classes)}`LT` と {anchorName ordSugarClasses (module := Examples.Classes)}`LE` は {anchorName CoeBoolProp (module:=Examples.Classes)}`Bool` 値ではなく命題を返すメソッドを持ちます：
 
 ```anchor less
 class LE (α : Type u) where
@@ -73,15 +69,15 @@ class LT (α : Type u) where
   lt : α → α → Prop
 ```
 
-The instance of {anchorName LENat}`LE` for {anchorName LENat}`Nat` delegates to {anchorName LENat}`Nat.le`:
+{anchorName LENat}`LE` の {anchorName LENat}`Nat` についてのインスタンスは {anchorName LENat}`Nat.le` に委譲されています：
 
 ```anchor LENat
 instance : LE Nat where
   le := Nat.le
 ```
-Defining {anchorName LENat}`Nat.le` requires a feature of Lean that has not yet been presented: it is an inductively-defined relation.
+{anchorName LENat}`Nat.le` を定義するにはまだ紹介していないLeanの特徴が必要です：帰納的に定義された関係です。
 
-## Inductively-Defined Propositions, Predicates, and Relations
+## 帰納的に定義された命題・述語・関係
 %%%
 tag := "inductive-props"
 %%%
@@ -91,68 +87,62 @@ Just as {kw}`inductive` can be used to create new datatypes, it can be used to c
 When a proposition takes an argument, it is referred to as a _predicate_ that may be true for some, but not all, potential arguments.
 Propositions that take multiple arguments are called _relations_.
 
-Each constructor of an inductively defined proposition is a way to prove it.
-In other words, the declaration of the proposition describes the different forms of evidence that it is true.
-A proposition with no arguments that has a single constructor can be quite easy to prove:
+帰納的に定義された命題の各コンストラクタは、その命題を証明するための方法です。言い換えれば、命題の宣言はそれが真であることを証明する様々な形式を記述しています。1つのコンストラクタを持つ引数のない命題の証明は非常に簡単です：
 
 ```anchor EasyToProve
 inductive EasyToProve : Prop where
   | heresTheProof : EasyToProve
 ```
-The proof consists of using its constructor:
+この証明は以下のコンストラクタから構成されます：
 
 ```anchor fairlyEasy
 theorem fairlyEasy : EasyToProve := by
   constructor
 ```
-In fact, the proposition {anchorName True}`True`, which should always be easy to prove, is defined just like {anchorName EasyToProve}`EasyToProve`:
+命題 {anchorName True}`True` もまた簡単に証明できますが、実は {anchorName EasyToProve}`EasyToProve` と同じように定義されています：
 
 ```anchor True
 inductive True : Prop where
   | intro : True
 ```
 
-Inductively-defined propositions that don't take arguments are not nearly as interesting as inductively-defined datatypes.
-This is because data is interesting in its own right—the natural number {anchorTerm IsThree}`3` is different from the number {lit}`35`, and someone who has ordered 3 pizzas will be upset if 35 arrive at their door 30 minutes later.
-The constructors of a proposition describe ways in which the proposition can be true, but once a proposition has been proved, there is no need to know _which_ underlying constructors were used.
-This is why most interesting inductively-defined types in the {anchorTerm IsThree}`Prop` universe take arguments.
+引数を取らない帰納的に定義された命題は帰納的に定義されたデータ型よりは面白みに欠けます。というのもデータはそれ自体の正しさに興味があるからです。例えば自然数 {anchorTerm IsThree}`3` と {lit}`35` は異なりますし、ピザを3枚注文して、30分後に35枚届いたら腹が立つでしょう。命題のコンストラクタはその命題が真になりうる方法を記述していますが、命題が証明されてしまえば、_どの_コンストラクタが使われたかを知る必要はありません。これが {anchorTerm IsThree}`Prop` の宇宙で興味深い帰納的に定義される型のほとんどが引数を取る理由です。
 
 :::paragraph
-The inductively-defined predicate {anchorName IsThree}`IsThree` states that its argument is three:
+帰納的に定義された述語 {anchorName IsThree}`IsThree` はその引数が3であることを示します：
 
 ```anchor IsThree
 inductive IsThree : Nat → Prop where
   | isThree : IsThree 3
 ```
-The mechanism used here is just like {ref "column-pointers"}[indexed families such as {moduleName (module := Examples.DependentTypes.DB)}`HasCol`], except the resulting type is a proposition that can be proved rather than data that can be used.
+ここで使用されるメカニズムは {ref "column-pointers"}[{moduleName (module := Examples.DependentTypes.DB)}`HasCol` のような添字族] と同様ですが、結果として得られる型は利用可能なデータではなく証明可能な命題です。
 :::
 
-Using this predicate, it is possible to prove that three is indeed three:
+この述語を使って、3が本当に3であることを証明できます：
 
 ```anchor threeIsThree
 theorem three_is_three : IsThree 3 := by
   constructor
 ```
-Similarly, {anchorName IsFive}`IsFive` is a predicate that states that its argument is {anchorTerm IsFive}`5`:
+同様に、{anchorName IsFive}`IsFive` は引数が {anchorTerm IsFive}`5` であることを示す述語です：
 
 ```anchor IsFive
 inductive IsFive : Nat → Prop where
   | isFive : IsFive 5
 ```
 
-If a number is three, then the result of adding two to it should be five.
-This can be expressed as a theorem statement:
+もしある数値が3であるなら、これに2を加えると結果は5になるはずです。これは定理の文として表すことができます：
 ```anchor threePlusTwoFive0
 theorem three_plus_two_five : IsThree n → IsFive (n + 2) := by
   skip
 ```
-The resulting goal has a function type:
+結果のゴールは関数型を持ちます：
 ```anchorError threePlusTwoFive0
 unsolved goals
 n : Nat
 ⊢ IsThree n → IsFive (n + 2)
 ```
-Thus, the {anchorTerm threePlusTwoFive1}`intro` tactic can be used to convert the argument into an assumption:
+そのため、{anchorTerm threePlusTwoFive1}`intro` タクティクによって引数を仮定に変換できます：
 ```anchor threePlusTwoFive1
 theorem three_plus_two_five : IsThree n → IsFive (n + 2) := by
   intro three
@@ -163,13 +153,13 @@ n : Nat
 three : IsThree n
 ⊢ IsFive (n + 2)
 ```
-Given the assumption that {anchorName threePlusTwoFive1a}`n` is three, it should be possible to use the constructor of {anchorName threePlusTwoFive1a}`IsFive` to complete the proof:
+{anchorName threePlusTwoFive1a}`n` が3であるという仮定を使って、{anchorName threePlusTwoFive1a}`IsFive` のコンストラクタを使って証明を完成させることができるはずです：
 ```anchor threePlusTwoFive1a
 theorem three_plus_two_five : IsThree n → IsFive (n + 2) := by
   intro three
   constructor
 ```
-However, this results in an error:
+しかし、これはエラーになります：
 ```anchorError threePlusTwoFive1a
 Tactic `constructor` failed: no applicable constructor found
 
@@ -177,22 +167,20 @@ n : Nat
 three : IsThree n
 ⊢ IsFive (n + 2)
 ```
-This error occurs because {anchorTerm threePlusTwoFive2}`n + 2` is not definitionally equal to {anchorTerm IsFive}`5`.
-In an ordinary function definition, dependent pattern matching on the assumption {anchorName threePlusTwoFive2}`three` could be used to refine {anchorName threePlusTwoFive2}`n` to {anchorTerm threeIsThree}`3`.
-The tactic equivalent of dependent pattern matching is {anchorTerm threePlusTwoFive2}`cases`, which has a syntax similar to that of {kw}`induction`:
+このエラーは {anchorTerm threePlusTwoFive2}`n + 2` が {anchorTerm IsFive}`5` と定義上等しくないために起こります。通常の関数定義では、仮定 {anchorName threePlusTwoFive2}`three` への依存パターンマッチによって {anchorName threePlusTwoFive2}`n` を {anchorTerm threeIsThree}`3` に絞り込むことができます。依存パターンマッチに相当するタクティクは {anchorTerm threePlusTwoFive2}`cases` で、これは {kw}`induction` と似た構文を持っています：
 ```anchor threePlusTwoFive2
 theorem three_plus_two_five : IsThree n → IsFive (n + 2) := by
   intro three
   cases three with
   | isThree => skip
 ```
-In the remaining case, {anchorName threePlusTwoFive2}`n` has been refined to {anchorTerm IsThree}`3`:
+これによって得られるケースにおいて {anchorName threePlusTwoFive2}`n` は {anchorTerm IsThree}`3` に絞り込まれます：
 ```anchorError threePlusTwoFive2
 unsolved goals
 case isThree
 ⊢ IsFive (3 + 2)
 ```
-Because {anchorTerm various}`3 + 2` is definitionally equal to {anchorTerm IsFive}`5`, the constructor is now applicable:
+{anchorTerm various}`3 + 2` は {anchorTerm IsFive}`5` に定義上等しいため、これでこのコンストラクタを適用可能です：
 
 ```anchor threePlusTwoFive3
 theorem three_plus_two_five : IsThree n → IsFive (n + 2) := by
@@ -201,17 +189,14 @@ theorem three_plus_two_five : IsThree n → IsFive (n + 2) := by
   | isThree => constructor
 ```
 
-The standard false proposition {anchorName various}`False` has no constructors, making it impossible to provide direct evidence for.
-The only way to provide evidence for {anchorName various}`False` is if an assumption is itself impossible, similarly to how {kw}`nomatch` can be used to mark code that the type system can see is unreachable.
-As described in {ref "connectives"}[the initial Interlude on proofs], the negation {anchorTerm various}`Not A` is short for {anchorTerm various}`A → False`.
-{anchorTerm various}`Not A` can also be written {anchorTerm various}`¬A`.
+標準的な偽についての命題 {anchorName various}`False` はコンストラクタを持ちません。これによって偽を証明するために直接根拠を提供することは不可能になっています。{anchorName various}`False` の根拠を提供する唯一の方法は、仮定自体が不可能である場合です。これは {kw}`nomatch` を使って、到達不可能であることが型システムによってわかっているコードをマークすることができることと同様です。{ref "connectives"}[証明に関する最初の幕間] で説明したように、否定 {anchorTerm various}`Not A` は {anchorTerm various}`A → False` の略です。{anchorTerm various}`Not A` は {anchorTerm various}`¬A` と書くこともできます。
 
-It is not the case that four is three:
+4は3ではありません：
 ```anchor fourNotThree0
 theorem four_is_not_three : ¬ IsThree 4 := by
   skip
 ```
-The initial proof goal contains {anchorName fourNotThree1}`Not`:
+証明の初期のゴールは {anchorName fourNotThree1}`Not` を含みます：
 ```anchorError fourNotThree0
 unsolved goals
 ⊢ ¬IsThree 4
@@ -236,29 +221,28 @@ unsolved goals
 h : IsThree 4
 ⊢ False
 ```
-In this proof, the {anchorTerm fourNotThreeDone}`cases` tactic solves the goal immediately:
+この証明では、{anchorTerm fourNotThreeDone}`cases` タクティクによってゴールが即座に解決されます：
 
 ```anchor fourNotThreeDone
 theorem four_is_not_three : ¬ IsThree 4 := by
   intro h
   cases h
 ```
-Just as a pattern match on a {anchorTerm otherEx (module:=Examples.DependentTypes)}`Vect String 2` doesn't need to include a case for {anchorName otherEx (module:=Examples.DependentTypes)}`Vect.nil`, a proof by cases over {anchorTerm fourNotThreeDone}`IsThree 4` doesn't need to include a case for {anchorName IsThree}`isThree`.
+{anchorTerm otherEx (module:=Examples.DependentTypes)}`Vect String 2` のパターンマッチに {anchorName otherEx (module:=Examples.DependentTypes)}`Vect.nil` のケースを含める必要がないように、{anchorTerm fourNotThreeDone}`IsThree 4` のケースによる証明に {anchorName IsThree}`isThree` のケースを含める必要はありません。
 
-## Inequality of Natural Numbers
+## 整数の不等式
 %%%
 tag := "inequality-of-natural-numbers"
 %%%
 
-The definition of {anchorName NatLe}`Nat.le` has a parameter and an index:
+{anchorName NatLe}`Nat.le` の定義にはパラメータと添字が含まれます：
 
 ```anchor NatLe
 inductive Nat.le (n : Nat) : Nat → Prop
   | refl : Nat.le n n
   | step : Nat.le n m → Nat.le n (m + 1)
 ```
-The parameter {anchorName NatLe}`n` is the number that should be smaller, while the index is the number that should be greater than or equal to {anchorName NatLe}`n`.
-The {anchorName NatLe}`refl` constructor is used when both numbers are equal, while the {anchorName NatLe}`step` constructor is used when the index is greater than {anchorName NatLe}`n`.
+パラメータ {anchorName NatLe}`n` は小さい方の数であり、添字は {anchorName NatLe}`n` 以上となるはずの数です。両方の数値が等しい場合は {anchorName NatLe}`refl` コンストラクタを使用し、添字が {anchorName NatLe}`n` より大きい場合は {anchorName NatLe}`step` コンストラクタを使用します。
 
 From the perspective of evidence, a proof that $`n \leq k` consists of finding some number $`d` such that $`n + d = m`.
 In Lean, the proof then consists of a {anchorName leNames}`Nat.le.refl` constructor wrapped by $`d` instances of {anchorName leNames}`Nat.le.step`.
@@ -271,7 +255,7 @@ theorem four_le_seven : 4 ≤ 7 :=
   step (step (step refl))
 ```
 
-The strict less-than relation is defined by adding one to the number on the left:
+未満関係は左の数字に1を足すことで定義されます：
 
 ```anchor NatLt
 def Nat.lt (n m : Nat) : Prop :=
@@ -280,34 +264,28 @@ def Nat.lt (n m : Nat) : Prop :=
 instance : LT Nat where
   lt := Nat.lt
 ```
-Evidence that four is strictly less than seven consists of two {anchorName four_lt_seven}`step`'s around a {anchorName four_lt_seven}`refl`:
+4が7未満であるという根拠は {anchorName four_lt_seven}`refl` の周りにある2つの {anchorName four_lt_seven}`step` で構成されます：
 
 ```anchor four_lt_seven
 theorem four_lt_seven : 4 < 7 :=
   open Nat.le in
   step (step refl)
 ```
-This is because {anchorTerm four_lt_seven}`4 < 7` is equivalent to {anchorTerm four_lt_seven_alt}`5 ≤ 7`.
+これは {anchorTerm four_lt_seven}`4 < 7` が {anchorTerm four_lt_seven_alt}`5 ≤ 7` と等しい訳です。
 
-# Proving Termination
+# 停止性の証明
 %%%
 tag := "proving-termination"
 %%%
 
-The function {anchorName ArrayMap}`Array.map` transforms an array with a function, returning a new array that contains the result of applying the function to each element of the input array.
-Writing it as a tail-recursive function follows the usual pattern of delegating to a function that passes the output array in an accumulator.
-The accumulator is initialized with an empty array.
-The accumulator-passing helper function also takes an argument that tracks the current index into the array, which starts at {anchorTerm ArrayMap}`0`:
+関数 {anchorName ArrayMap}`Array.map` は配列を関数で変換し、入力配列の各要素に関数を適用した結果を含んだ新しい配列を返します。これを末尾再帰関数として書くと、出力配列をアキュムレータに渡すような関数に委譲するといういつものパターンになります。アキュムレータは空の配列で初期化されます。アキュムレータを渡す補助関数は配列の現在のインデックスを追跡する引数を取り、これは {anchorTerm ArrayMap}`0` から始まります：
 
 ```anchor ArrayMap
 def Array.map (f : α → β) (arr : Array α) : Array β :=
   arrayMapHelper f arr Array.empty 0
 ```
 
-The helper should, at each iteration, check whether the index is still in bounds.
-If so, it should loop again with the transformed element added to the end of the accumulator and the index incremented by {anchorTerm mapHelperIndexIssue}`1`.
-If not, then it should terminate and return the accumulator.
-An initial implementation of this code fails because Lean is unable to prove that the array index is valid:
+補助関数は各繰り返しにて、インデックスがまだ範囲内にあるかどうかをチェックする必要があります。もし範囲内であれば、変換された要素をアキュムレータの最後に追加し、インデックスを {anchorTerm mapHelperIndexIssue}`1` だけ加算して再度ループする必要があります。そうでない場合は終了してアキュムレータを返します。このコードの初期実装ではLeanが配列のインデックスが有効であることを証明できないため失敗します：
 ```anchor mapHelperIndexIssue
 def arrayMapHelper (f : α → β) (arr : Array α)
     (soFar : Array β) (i : Nat) : Array β :=
@@ -329,8 +307,7 @@ soFar : Array β
 i : Nat
 ⊢ i < arr.size
 ```
-However, the conditional expression already checks the precise condition that the array index's validity demands (namely, {anchorTerm arrayMapHelperTermIssue}`i < arr.size`).
-Adding a name to the {kw}`if` resolves the issue, because it adds an assumption that the array indexing tactic can use:
+しかし、この条件式ではすでに配列のインデックスの有効性が要求する正確な条件（すなわち {anchorTerm arrayMapHelperTermIssue}`i < arr.size` ）をチェックしています。{kw}`if` に名前を追加することで、配列のインデックスのタクティクが使用できる仮定が追加されるため、問題は解決します：
 
 ```anchor arrayMapHelperTermIssue
 def arrayMapHelper (f : α → β) (arr : Array α)
@@ -365,14 +342,14 @@ def arrayMapHelper (f : α → β) (arr : Array α)
 termination_by arr.size - i
 ```
 
-A similar termination proof can be used to write {anchorName ArrayFind}`Array.find`, a function that finds the first element in an array that satisfies a Boolean function and returns both the element and its index:
+同様の停止証明を使って、ある真偽値関数を満たす配列の最初の要素を見つけ、その要素をインデックスの両方を返す関数 {anchorName ArrayFind}`Array.find` を書くことができます：
 
 ```anchor ArrayFind
 def Array.find (arr : Array α) (p : α → Bool) :
     Option (Nat × α) :=
   findHelper arr p 0
 ```
-Once again, the helper function terminates because {lit}`arr.size - i` decreases as {lit}`i` increases:
+ここでもまた、{lit}`i` が増加すると {lit}`arr.size - i` が減少するのでここでも補助関数は終了します：
 
 ```anchor ArrayFindHelper
 def findHelper (arr : Array α) (p : α → Bool)
@@ -409,7 +386,7 @@ Sometimes, creativity can be required in order to figure out just why a function
 
 
 
-# Exercises
+# 演習問題
 %%%
 tag := "array-termination-exercises"
 %%%

@@ -14,17 +14,16 @@ set_option verso.exampleModule "Examples.Classes"
 
 set_option pp.rawOnError true
 
-#doc (Manual) "Standard Classes" =>
+#doc (Manual) "標準クラス" =>
 %%%
 tag := "standard-classes"
+file := "Standard-Classes"
 %%%
 
 
-This section presents a variety of operators and functions that can be overloaded using type classes in Lean.
-Each operator or function corresponds to a method of a type class.
-Unlike C++, infix operators in Lean are defined as abbreviations for named functions; this means that overloading them for new types is not done using the operator itself, but rather using the underlying name (such as {moduleName}`HAdd.hAdd`).
+この節では、Leanの型クラスを使ってオーバーロードできるさまざまな演算子や関数を紹介します。各演算子や関数は型クラスのメソッドに対応します。C++とは異なり、Leanの中置演算子は名前のある関数の省略形として定義されています：これの意味するところは、新しい型に対する演算子のオーバーロードは演算子そのものによる処理ではなく、その裏側にある名前（例えば {moduleName}`HAdd.hAdd` ）を使って行っているということです。
 
-# Arithmetic
+# 算術演算
 %%%
 tag := "arithmetic-classes"
 %%%
@@ -71,7 +70,7 @@ The following arithmetic operators are overloaded:
 
 :::
 
-# Bitwise Operators
+# ビット演算子
 %%%
 tag := "bitwise-classes"
 %%%
@@ -116,13 +115,12 @@ The following bitwise operators are overloaded:
 
 Because the names {anchorName chapterIntro}`And` and {anchorName chapterIntro}`Or` are already taken as the names of logical connectives, the homogeneous versions of {anchorName chapterIntro}`HAnd` and {anchorName chapterIntro}`HOr` are called {anchorName moreOps}`AndOp` and {anchorName moreOps}`OrOp` rather than {anchorName chapterIntro}`And` and {anchorName chapterIntro}`Or`.
 
-# Equality and Ordering
+# 同値と順序
 %%%
 tag := "equality-and-ordering"
 %%%
 
-Testing equality of two values typically uses the {moduleName}`BEq` class, which is short for “Boolean equality”.
-Due to Lean's use as a theorem prover, there are really two kinds of equality operators in Lean:
+2つの値の同値性を評価するには、通常 {moduleName}`BEq` クラスを使用します。これは「Boolan equality」の省略形です。Leanは定理証明器として使用されるため、Leanには2種類の同値演算子が存在します：
  * {deftech}_Boolean equality_ is the same kind of equality that is found in other programming languages. It is a function that takes two values and returns a {anchorName CoeBoolProp}`Bool`. Boolean equality is written with two equals signs, just as in Python and C#. Because Lean is a pure functional language, there's no separate notions of reference vs value equality—pointers cannot be observed directly.
  * {deftech}_Propositional equality_ is the mathematical statement that two things are equal. Propositional equality is not a function; rather, it is a mathematical statement that admits proof. It is written with a single equals sign. A statement of propositional equality is like a type that classifies evidence of this equality.
 
@@ -147,15 +145,10 @@ However, the equality of any two expressions can be stated in Lean, so long as t
 The statement {anchorTerm functionEqProp}`(fun (x : Nat) => 1 + x) = (Nat.succ ·)` is a perfectly reasonable statement.
 From the perspective of mathematics, two functions are equal if they map equal inputs to equal outputs, so this statement is even true, though it requires a one-line proof to convince Lean of this fact.
 
-Generally speaking, when using Lean as a programming language, it's easiest to stick to Boolean functions rather than propositions.
-However, as the names {moduleName}`true` and {moduleName}`false` for {moduleName}`Bool`'s constructors suggest, this difference is sometimes blurred.
-Some propositions are _decidable_, which means that they can be checked just like a Boolean function.
-The function that checks whether the proposition is true or false is called a _decision procedure_, and it returns _evidence_ of the truth or falsity of the proposition.
-Some examples of decidable propositions include equality and inequality of natural numbers, equality of strings, and “ands” and “ors” of propositions that are themselves decidable.
+一般的に、Leanを定理証明器ではなくプログラミング言語として用いる場合には命題よりも真偽値の関数に頼るほうが非常に容易です。しかし、{moduleName}`Bool` のコンストラクタに {moduleName}`true` と {moduleName}`false` という名前が付けられているため、この違いは時として曖昧です。またいくつかの命題はブール関数と同じようにチェックすることができ、これを_決定可能_（decidable）と呼びます。命題が真か偽かをチェックする関数は_決定手続き_（decision procedure）と呼ばれ、命題の真偽の_根拠_を返します。決定可能な命題の例としては、自然数か文字列の等式と不等式、そしてそれ自体が決定可能な命題同士を「かつ」と「または」で組み合わせたものなどがあります。
 
 :::paragraph
-In Lean, {kw}`if` works with decidable propositions.
-For example, {anchorTerm twoLessFour}`2 < 4` is a proposition:
+Leanでは、{kw}`if` は決定可能な命題と組み合わせることができます。例えば、{anchorTerm twoLessFour}`2 < 4` は以下のように命題になります：
 ```anchor twoLessFour
 #check 2 < 4
 ```
@@ -178,7 +171,7 @@ failed to synthesize instance of type class
 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 ```
 
-The following propositions, that are usually decidable, are overloaded with type classes:
+以下の命題（通常は決定可能である）はそれぞれ下記の型クラスでオーバーロードされています：
 
 :::table +header
 *
@@ -254,8 +247,7 @@ inductive Ordering where
   | eq
   | gt
 ```
-The {anchorName OrdPos}`Ord` type class can be overloaded to produce these comparisons.
-For {anchorName OrdPos}`Pos`, an implementation can be:
+{anchorName OrdPos}`Ord` 型クラスをオーバーロードすることでこれらの比較を実現できます。{anchorName OrdPos}`Pos` に対して、インスタンスの実装は以下のように書けます：
 ```anchor OrdPos
 def Pos.comp : Pos → Pos → Ordering
   | Pos.one, Pos.one => Ordering.eq
@@ -266,10 +258,10 @@ def Pos.comp : Pos → Pos → Ordering
 instance : Ord Pos where
   compare := Pos.comp
 ```
-In situations where {java}`compareTo` would be the right approach in Java, use {moduleName}`Ord.compare` in Lean.
+Leanにおいて、Javaでの {java}`compareTo` のアプローチが有効であるようなシチュエーションでは、{moduleName}`Ord.compare` を使いましょう。
 :::
 
-# Hashing
+# ハッシュ化
 %%%
 tag := "hashing"
 %%%
@@ -281,10 +273,7 @@ The Lean equivalent is a type class called {anchorName Hashable}`Hashable`:
 class Hashable (α : Type) where
   hash : α → UInt64
 ```
-If two values are considered equal according to a {moduleName}`BEq` instance for their type, then they should have the same hashes.
-In other words, if {anchorTerm HashableSpec}`x == y` then {anchorTerm HashableSpec}`hash x == hash y`.
-If {anchorTerm HashableSpec}`x ≠ y`, then {anchorTerm HashableSpec}`hash x` won't necessarily differ from {anchorTerm HashableSpec}`hash y` (after all, there are infinitely more {moduleName}`Nat` values than there are {moduleName}`UInt64` values), but data structures built on hashing will have better performance if unequal values are likely to have unequal hashes.
-This is the same expectation as in Java and C#.
+もし2つの値がその型の {moduleName}`BEq` インスタンスのもとで等しいとみなされるなら、それらは同じハッシュを持つべきです。言い換えると、もし {anchorTerm HashableSpec}`x == y` ならば、{anchorTerm HashableSpec}`hash x == hash y` となります。もし {anchorTerm HashableSpec}`x ≠ y` ならば、{anchorTerm HashableSpec}`hash x` と {anchorTerm HashableSpec}`hash y` は必ずしも異なるとは限りません（というのも、{moduleName}`UInt64` に属する値の数よりも {moduleName}`Nat` の方が無限に多いためです）が、ハッシュで構築されたデータ構造は等しくない値が等しくないハッシュを持つ可能性が高い方がパフォーマンスが向上します。このような期待はJavaやC#でも同様です。
 
 The standard library contains a function {anchorTerm mixHash}`mixHash` with type {anchorTerm mixHash}`UInt64 → UInt64 → UInt64` that can be used to combine hashes for different fields for a constructor.
 A reasonable hash function for an inductive datatype can be written by assigning a unique number to each constructor, and then mixing that number with the hashes of each field.
@@ -300,15 +289,14 @@ instance : Hashable Pos where
 ```
 
 :::paragraph
-{anchorTerm HashableNonEmptyList}`Hashable` instances for polymorphic types can use recursive instance search.
-Hashing a {anchorTerm HashableNonEmptyList}`NonEmptyList α` is only possible when {anchorName HashableNonEmptyList}`α` can be hashed:
+多相型に対する {anchorTerm HashableNonEmptyList}`Hashable` インスタンスは再帰的なインスタンス検索が可能です。{anchorTerm HashableNonEmptyList}`NonEmptyList α` のハッシュ化は {anchorName HashableNonEmptyList}`α` がハッシュ化できる場合にのみ可能です：
 ```anchor HashableNonEmptyList
 instance [Hashable α] : Hashable (NonEmptyList α) where
   hash xs := mixHash (hash xs.head) (hash xs.tail)
 ```
 :::
 :::paragraph
-Binary trees use both recursion and recursive instance search in the implementations of {anchorName TreeHash}`BEq` and {anchorName TreeHash}`Hashable`:
+二分木は再帰と {anchorName TreeHash}`BEq` と {anchorName TreeHash}`Hashable` の実装に対するインスタンスの再帰的な検索の両方を利用します：
 
 ```anchor TreeHash
 inductive BinTree (α : Type) where
@@ -340,7 +328,7 @@ instance [Hashable α] : Hashable (BinTree α) where
 ```
 :::
 
-# Deriving Standard Classes
+# 標準の型クラスの自動的な導出
 %%%
 tag := "deriving-standard-classes"
 %%%
@@ -355,7 +343,7 @@ In this case, add {kw}`deriving` to the end of the type declaration followed by 
 For a type that is already defined, a standalone {kw}`deriving` command can be used.
 Write {kw}`deriving instance`{lit}` C1, C2, ... `{kw}`for`{lit}` T` to derive instances of {lit}`C1, C2, ...` for the type {lit}`T` after the fact.
 
-{moduleName}`BEq` and {moduleName}`Hashable` instances can be derived for {anchorName BEqHashableDerive}`Pos` and {anchorName BEqHashableDerive}`NonEmptyList` using a very small amount of code:
+{anchorName BEqHashableDerive}`Pos` と {anchorName BEqHashableDerive}`NonEmptyList` に対しての {moduleName}`BEq` と {moduleName}`Hashable` のインスタンスは非常に少ないコード量で導出することができます：
 
 ```anchor BEqHashableDerive
 deriving instance BEq, Hashable for Pos
@@ -370,20 +358,17 @@ Instances can be derived for at least the following classes:
  * {moduleName}`Hashable`
  * {moduleName}`Ord`
 
-In some cases, however, the derived {moduleName}`Ord` instance may not produce precisely the ordering desired in an application.
-When this is the case, it's fine to write an {moduleName}`Ord` instance by hand.
-The collection of classes for which instances can be derived can be extended by advanced users of Lean.
+しかし場合によっては、{moduleName}`Ord` インスタンスの導出がアプリケーションで必要とされる順序とならないことがあります。このような場合では、手作業で {moduleName}`Ord` インスタンスを書いても問題はありません。インスタンスを導出させることができるクラスのコレクションの拡張はLeanに精通したユーザでないと難しいでしょう。
 
 Aside from the clear advantages in programmer productivity and code readability, deriving instances also makes code easier to maintain, because the instances are updated as the definitions of types evolve.
 When reviewing changes to code, modifications that involve updates to datatypes are much easier to read without line after line of formulaic modifications to equality tests and hash computation.
 
-# Appending
+# 結合
 %%%
 tag := "append-class"
 %%%
 
-Many datatypes have some sort of append operator.
-In Lean, appending two values is overloaded with the type class {anchorName HAppend}`HAppend`, which is a heterogeneous operation like that used for arithmetic operations:
+多くのデータ型には、ある種のデータの結合のための演算子があります。Leanにおいて2つの値の結合は {anchorName HAppend}`HAppend` という型クラスでオーバーロードされます。これは算術演算に使われるような異なる型上の演算です：
 
 ```anchor HAppend
 class HAppend (α : Type) (β : Type) (γ : outParam Type) where
@@ -398,11 +383,11 @@ instance : Append (NonEmptyList α) where
     { head := xs.head, tail := xs.tail ++ ys.head :: ys.tail }
 ```
 
-After defining the above instance,
+上記のインスタンスを定義することで：
 ```anchor appendSpiders
 #eval idahoSpiders ++ idahoSpiders
 ```
-has the following output:
+は以下の出力になります：
 ```anchorInfo appendSpiders
 { head := "Banded Garden Spider",
   tail := ["Long-legged Sac Spider",
@@ -416,24 +401,24 @@ has the following output:
            "Cat-faced Spider"] }
 ```
 
-Similarly, a definition of {moduleName}`HAppend` allows non-empty lists to be appended to ordinary lists:
+同様に、{moduleName}`HAppend` の定義によって、空でないリストを普通にリストに追加することができます：
 
 ```anchor AppendNEListList
 instance : HAppend (NonEmptyList α) (List α) (NonEmptyList α) where
   hAppend xs ys :=
     { head := xs.head, tail := xs.tail ++ ys }
 ```
-With this instance available,
+このインスタンスによって以下が可能になり、
 ```anchor appendSpidersList
 #eval idahoSpiders ++ ["Trapdoor Spider"]
 ```
-results in
+以下の出力になります。
 ```anchorInfo appendSpidersList
 { head := "Banded Garden Spider",
   tail := ["Long-legged Sac Spider", "Wolf Spider", "Hobo Spider", "Cat-faced Spider", "Trapdoor Spider"] }
 ```
 
-# Functors
+# 関手
 %%%
 tag := "Functor"
 %%%
@@ -443,18 +428,17 @@ While most languages use this terminology, C#'s equivalent of {anchorName Functo
 For example, mapping a function over a list constructs a new list in which each entry from the starting list has been replaced by the result of the function on that entry.
 Mapping a function {anchorName optionFMeta}`f` over an {anchorName optionFMeta}`Option` leaves {anchorName optionFMeta}`none` untouched, and replaces {anchorTerm optionFMeta}`some x` with {anchorTerm optionFMeta}`some (f x)`.
 
-Here are some examples of functors and how their {anchorName FunctorDef}`Functor` instances overload {anchorName FunctorDef}`map`:
+以下が関手の例と、{anchorName FunctorDef}`Functor` インスタンスが {anchorName FunctorDef}`map` をどのようにオーバーロードしているかの例です：
  * {anchorTerm mapList}`Functor.map (· + 5) [1, 2, 3]` evaluates to {anchorTerm mapList}`[6, 7, 8]`
  * {anchorTerm mapOption}`Functor.map toString (some (List.cons 5 List.nil))` evaluates to {anchorTerm mapOption}`some "[5]"`
  * {anchorTerm mapListList}`Functor.map List.reverse [[1, 2, 3], [4, 5, 6]]` evaluates to {anchorTerm mapListList}`[[3, 2, 1], [6, 5, 4]]`
 
-Because {anchorName mapList}`Functor.map` is a bit of a long name for this common operation, Lean also provides an infix operator for mapping a function, namely {lit}`<$>`.
-The prior examples can be rewritten as follows:
+このような一般的な演算に対して {anchorName mapList}`Functor.map` という名前は少々長いため、Leanは関数をマッピングするための中置演算子を提供しており、 {lit}`<$>` と書かれます。これにより先ほどの例は次のように書き換えることができます：
  * {anchorTerm mapInfixList}`(· + 5) <$> [1, 2, 3]` evaluates to {anchorTerm mapInfixList}`[6, 7, 8]`
  * {anchorTerm mapInfixOption}`toString <$> (some (List.cons 5 List.nil))` evaluates to {anchorTerm mapInfixOption}`some "[5]"`
  * {anchorTerm mapInfixListList}`List.reverse <$> [[1, 2, 3], [4, 5, 6]]` evaluates to {anchorTerm mapInfixListList}`[[3, 2, 1], [6, 5, 4]]`
 
-An instance of {anchorTerm FunctorNonEmptyList}`Functor` for {anchorTerm FunctorNonEmptyList}`NonEmptyList` requires specifying the {anchorName FunctorNonEmptyList}`map` function.
+{anchorTerm FunctorNonEmptyList}`NonEmptyList` に対する {anchorTerm FunctorNonEmptyList}`Functor` のインスタンスは {anchorName FunctorNonEmptyList}`map` 関数の設定を必要とします。
 
 ```anchor FunctorNonEmptyList
 instance : Functor NonEmptyList where
@@ -466,21 +450,18 @@ A {anchorTerm FunctorNonEmptyList}`NonEmptyList` can have a function mapped over
 If {anchorTerm FunctorNonEmptyListA}`α` were a parameter to the class, then it would be possible to make versions of {anchorTerm FunctorNonEmptyList}`Functor` that only worked for {anchorTerm FunctorNonEmptyListA}`NonEmptyList Nat`, but part of being a functor is that {anchorName FunctorNonEmptyList}`map` works for any entry type.
 
 :::paragraph
-Here is an instance of {anchorTerm FunctorPPoint}`Functor` for {anchorTerm FunctorPPoint}`PPoint`:
+以下が {anchorTerm FunctorPPoint}`PPoint` に対する {anchorTerm FunctorPPoint}`Functor` のインスタンスです：
 
 ```anchor FunctorPPoint
 instance : Functor PPoint where
   map f p := { x := f p.x, y := f p.y }
 ```
-In this case, {anchorName FunctorPPoint}`f` has been applied to both {anchorName FunctorPPoint}`x` and {anchorName FunctorPPoint}`y`.
+このケースにおいて、{anchorName FunctorPPoint}`f` は {anchorName FunctorPPoint}`x` と {anchorName FunctorPPoint}`y` の両方に適用されます。
 :::
 
-Even when the type contained in a functor is itself a functor, mapping a function only goes down one layer.
-That is, when using  {anchorName FunctorPPoint}`map` on a {anchorTerm NEPP}`NonEmptyList (PPoint Nat)`, the function being mapped should take {anchorTerm NEPP}`PPoint Nat` as its argument rather than {moduleName}`Nat`.
+関手に含まれる型自体が関手である場合でも、関数のマッピングは1つ下の階層にしか行きません。つまり、{anchorTerm NEPP}`NonEmptyList (PPoint Nat)` に対して {anchorName FunctorPPoint}`map` を使用する場合、マッピングされる関数は {moduleName}`Nat` ではなく {anchorTerm NEPP}`PPoint Nat` を引数に取る必要があります。
 
-The definition of the {anchorName FunctorLaws}`Functor` class uses one more language feature that has not yet been discussed: default method definitions.
-Normally, a class will specify some minimal set of overloadable operations that make sense together, and then use polymorphic functions with instance implicit arguments that build on the overloaded operations to provide a larger library of features.
-For example, the function {anchorName concat}`concat` can concatenate any non-empty list whose entries are appendable:
+{anchorName FunctorLaws}`Functor` クラスの定義では、まだ紹介していないもう一つの言語機能である、デフォルトのメソッド定義を使用しています。通常、クラスは相互に関連するようなオーバーロード可能な演算の最小セットを指定し、より大きな機能のライブラリを提供するために、インスタンスの暗黙引数を持つ多相関数を使用します。例えば、関数 {anchorName concat}`concat` は要素が追加可能な空でないリストを連結することができます：
 
 ```anchor concat
 def concat [Append α] (xs : NonEmptyList α) : α :=
@@ -489,16 +470,11 @@ def concat [Append α] (xs : NonEmptyList α) : α :=
     | (z :: zs) => catList (start ++ z) zs
   catList xs.head xs.tail
 ```
-However, for some classes, there are operations that can be more efficiently implemented with knowledge of the internals of a datatype.
+しかし、クラスによってはデータ型の内部を知っていた方が効率的に実装できるような演算も存在します。
 
-In these cases, a default method definition can be provided.
-A default method definition provides a default implementation of a method in terms of the other methods.
-However, instance implementors may choose to override this default with something more efficient.
-Default method definitions contain {lit}`:=` in a {kw}`class` definition.
+このような場合、デフォルトのメソッド定義を提供することができます。デフォルトのメソッド定義は、ほかのメソッドから見たメソッドのデフォルトの実装を提供します。しかし、インスタンスを実装する際には、このデフォルト実装より効率的なものがあれば、それを用いてオーバーライドすることもできます。デフォルトのメソッド定義は {kw}`class` 定義の中で {lit}`:=` を用いて行われます。
 
-In the case of {anchorName FunctorDef}`Functor`, some types have a more efficient way of implementing {anchorName FunctorDef}`map` when the function being mapped ignores its argument.
-Functions that ignore their arguments are called _constant functions_ because they always return the same value.
-Here is the definition of {anchorName FunctorDef}`Functor`, in which {anchorName FunctorDef}`mapConst` has a default implementation:
+{anchorName FunctorDef}`Functor` の場合、マッピングされる関数が引数を無視する時、より効率的な {anchorName FunctorDef}`map` の実装方法を持つ型があります。引数を無視する関数は常に同じ値を返すので、_定数関数_（constant function）と呼ばれます。以下は {anchorName FunctorDef}`mapConst` がデフォルトで実装されている {anchorName FunctorDef}`Functor` の定義です：
 
 ```anchor FunctorDef
 class Functor (f : Type → Type) where
@@ -520,25 +496,22 @@ The second rule says that {anchorTerm FunctorLaws}`map (fun y => f (g y)) x` equ
 The composition {anchorTerm compDef}`f ∘ g` can also be written {anchorTerm compDef}`fun y => f (g y)`.
 These rules prevent implementations of {anchorName FunctorDef}`map` that move the data around or delete some of it.
 
-# Messages You May Meet
+# 見るかもしれないメッセージ
 %%%
 tag := "standard-classes-messages"
 %%%
 
-Lean is not able to derive instances for all classes.
-For example, the code
+Leanはすべてのクラスのインスタンスを導出させることはできません。例えば、次のコードは
 ```anchor derivingNotFound
 deriving instance ToString for NonEmptyList
 ```
-results in the following error:
+以下のエラーを引き起こします：
 ```anchorError derivingNotFound
 No deriving handlers have been implemented for class `ToString`
 ```
-Invoking {anchorTerm derivingNotFound}`deriving instance` causes Lean to consult an internal table of code generators for type class instances.
-If the code generator is found, then it is invoked on the provided type to create the instance.
-This message, however, means that no code generator was found for {anchorName derivingNotFound}`ToString`.
+{anchorTerm derivingNotFound}`deriving instance` を呼び出すと、Leanは型クラスのインスタンスに対するコードジェネレータの内部テーブルを参照します。もし対応するコードジェネレータが見つかれば、インスタンスを生成するために指定された型に対してそのコードジェネレータが呼び出されます。しかし、このメッセージは {anchorName derivingNotFound}`ToString` のコードジェネレータが見つからなかったことを意味します。
 
-# Exercises
+# 演習問題
 %%%
 tag := "standard-classes-exercises"
 %%%

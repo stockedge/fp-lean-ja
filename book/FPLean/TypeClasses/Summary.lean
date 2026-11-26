@@ -13,22 +13,18 @@ set_option verso.exampleModule "Examples.Classes"
 
 set_option pp.rawOnError true
 
-#doc (Manual) "Summary" =>
+#doc (Manual) "まとめ" =>
 %%%
 tag :="type-classes-summary"
+file := "Summary"
 %%%
 
-# Type Classes and Overloading
+# 型クラスとオーバーロード
 %%%
 tag := none
 %%%
 
-Type classes are Lean's mechanism for overloading functions and operators.
-A polymorphic function can be used with multiple types, but it behaves in the same manner no matter which type it is used with.
-For example, a polymorphic function that appends two lists can be used no matter the type of the entries in the list, but it is unable to have different behavior depending on which particular type is found.
-An operation that is overloaded with type classes, on the other hand, can also be used with multiple types.
-However, each type requires its own implementation of the overloaded operation.
-This means that the behavior can vary based on which type is provided.
+型クラスは、関数や演算子をオーバーロードするための機構です。多相関数は複数の型で使用できますが、どの型で使用しても同じように動作します。例えば、2つのリストを結合する多相関数は、リスト内の要素の型に関係なく使用できますが、どの型が見つかったかによって異なる動作をすることはできません。一方で、型クラスでオーバーロードされる演算もまた複数の型で使用することができます。しかし、それぞれの型はオーバーロードされた演算の独自の実装を必要とします。つまり、与えられた型によって動作が異なる可能性があります。
 
 A _type class_ has a name, parameters, and a body that consists of a number of names with types.
 The name is a way to refer to the overloaded operations, the parameters determine which aspects of the definitions can be overloaded, and the body provides the names and type signatures of the overloadable operations.
@@ -43,10 +39,9 @@ Lean will not begin searching for an instance until all input parameters are no 
 Parameters to a type class need not be types—they may also be ordinary values.
 The {moduleName}`OfNat` type class, used to overload natural number literals, takes the overloaded {moduleName}`Nat` itself as a parameter, which allows instances to restrict the allowed numbers.
 
-Instances may be marked with a {anchorTerm defaultAdd}`@[default_instance]` attribute.
-When an instance is a default instance, then it will be chosen as a fallback when Lean would otherwise fail to find an instance due to the presence of metavariables in the type.
+インスタンスには {anchorTerm defaultAdd}`@[default_instance]` 属性を付けることができます。インスタンス検索において型にメタ変数が存在してインスタンスを見つけることができない場合にはデフォルトインスタンスがフォールバックとして選択されます。
 
-# Type Classes for Common Syntax
+# 通常の文法に対しての型クラス
 %%%
 tag := none
 %%%
@@ -61,45 +56,34 @@ Indexing syntax is overloaded using a type class called {moduleName}`GetElem`, w
 This evidence is described by a proposition, and Lean attempts to prove this proposition when array indexing is used.
 When Lean is unable to check that list or array access operations are in bounds at compile time, the check can be deferred to run time by appending a {lit}`?` to the indexing syntax.
 
-# Functors
+# 関手
 %%%
 tag := none
 %%%
 
 
-A functor is a polymorphic type that supports a mapping operation.
-This mapping operation transforms all elements “in place”, changing no other structure.
-For instance, lists are functors and the mapping operation may neither drop, duplicate, nor mix up entries in the list.
+関手とは、マッピング操作をサポートする多相型です。このマッピング操作は、すべての要素を「データ中のその位置で」変換し、ほかの構造は変更しません。例えば、リストは関手であり、マッピング操作はリスト内の要素を削除したり、重複させたり、並べ替えたりすることはできません。
 
-While functors are defined by having {anchorName FunctorDef}`map`, the {anchorName FunctorDef}`Functor` type class in Lean contains an additional default method that is responsible for mapping the constant function over a value, replacing all values whose type are given by polymorphic type variable with the same new value.
-For some functors, this can be done more efficiently than traversing the entire structure.
+関手は {anchorName FunctorDef}`map` を持つことで定義されますが、Leanの {anchorName FunctorDef}`Functor` 型クラスにはそれ以外にも、定数関数を値にマッピングするデフォルトメソッドが追加されており、多相型変数で与えられた型を持つすべての値を同じ新しい値で置き換えます。関手によっては、これは構造体全体を走査するよりも効率的に行うことができます。
 
-# Deriving Instances
+# インスタンスの導出
 %%%
 tag := none
 %%%
 
 
-Many type classes have very standard implementations.
-For instance, the Boolean equality class {moduleName}`BEq` is usually implemented by first checking whether both arguments are built with the same constructor, and then checking whether all their arguments are equal.
-Instances for these classes can be created _automatically_.
+多くの型クラスはとても標準的な実装を持っています。例えば、真偽値の同値クラス {moduleName}`BEq` は通常、まず両方の引数が同じコンストラクタでビルドされているかどうかをチェックし、次にすべての引数が等しいかどうかをチェックすることで実装されています。これらのクラスのインスタンスは_自動的に_生成されます。
 
 When defining an inductive type or a structure, a {kw}`deriving` clause at the end of the declaration will cause instances to be created automatically.
 Additionally, the {kw}`deriving instance`﻿{lit}` ... `﻿{kw}`for`﻿{lit}` ...` command can be used outside of the definition of a datatype to cause an instance to be generated.
 Because each class for which instances can be derived requires special handling, not all classes are derivable.
 
-# Coercions
+# 型強制
 %%%
 tag := none
 %%%
 
 
-Coercions allow Lean to recover from what would normally be a compile-time error by inserting a call to a function that transforms data from one type to another.
-For example, the coercion from any type {anchorName CoeOption}`α` to the type {anchorTerm CoeOption}`Option α` allows values to be written directly, rather than with the {anchorName CoeOption}`some` constructor, making {anchorName CoeOption}`Option` work more like nullable types from object-oriented languages.
+期待された型と異なる型を指定した際に、通常であればコンパイル時にエラーとなるところを、Leanではある型から別の型にデータを変換する関数への呼び出しを挿入する型強制によってエラーを回避できます。例えば、任意の型 {anchorName CoeOption}`α` から {anchorTerm CoeOption}`Option α` 型への強制は、{anchorName CoeOption}`some` コンストラクタではなく、値を直接書くことを可能にし、{anchorName CoeOption}`Option` をオブジェクト指向言語のnullable型のように使うことができます。
 
-There are multiple kinds of coercion.
-They can recover from different kinds of errors, and they are represented by their own type classes.
-The {anchorName CoeOption}`Coe` class is used to recover from type errors.
-When Lean has an expression of type {anchorName Coe}`α` in a context that expects something with type {anchorName Coe}`β`, Lean first attempts to string together a chain of coercions that can transform {anchorName Coe}`α`s into {anchorName Coe}`β`s, and only displays the error when this cannot be done.
-The {moduleName}`CoeDep` class takes the specific value being coerced as an extra parameter, allowing either further type class search to be done on the value or allowing constructors to be used in the instance to limit the scope of the conversion.
-The {moduleName}`CoeFun` class intercepts what would otherwise be a “not a function” error when compiling a function application, and allows the value in the function position to be transformed into an actual function if possible.
+強制には複数の種類があります。これらは異なる種類のエラーから回復することができ、それぞれの型クラスで表現されます。{anchorName CoeOption}`Coe` クラスは型エラーを回復するために使われます。Leanが {anchorName Coe}`β` 型を期待するコンテキストに {anchorName Coe}`α` 型の式を置くと、Leanはまず {anchorName Coe}`α` 型を {anchorName Coe}`β` 型に変換できるような強制の連鎖を通そうと試み、それができなかった場合にのみエラーを表示します。{moduleName}`CoeDep` クラスは、強制される特定の値を追加パラメータとして受け取り、その値に対してさらに型クラスの検索を行うか、インスタンス内でコンストラクタを使用して変換の範囲を限定することができます。{moduleName}`CoeFun` クラスは、関数適用をコンパイルする際に「not a function」エラーとなるような値を途中で捕まえ、可能であれば関数の位置の値を実際の関数に変換できるようにします。

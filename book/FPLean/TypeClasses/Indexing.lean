@@ -12,27 +12,26 @@ set_option verso.exampleModule "Examples.Classes"
 
 set_option pp.rawOnError true
 
-#doc (Manual) "Arrays and Indexing" =>
+#doc (Manual) "配列と添え字アクセス" =>
+%%%
+file := "Arrays-and-Indexing"
+%%%
 
 
-The {ref "props-proofs-indexing"}[Interlude] describes how to use indexing notation in order to look up entries in a list by their position.
-This syntax is also governed by a type class, and it can be used for a variety of different types.
+{ref "props-proofs-indexing"}[休憩の章] ではリスト内の要素を位置で検索するためのインデックス記法の使い方を説明しています。この構文も型クラスによって管理され、様々な異なる型に対して使うことができます。
 
-# Arrays
+# 配列
 %%%
 tag := "array-indexing"
 %%%
 
-For instance, Lean arrays are much more efficient than linked lists for most purposes.
-In Lean, the type {anchorTerm arrVsList}`Array α` is a dynamically-sized array holding values of type {anchorName arrVsList}`α`, much like a Java {java}`ArrayList`, a C++ {cpp}`std::vector`, or a Rust {rust}`Vec`.
-Unlike {anchorTerm arrVsList}`List`, which has a pointer indirection on each use of the {anchorName arrVsList}`cons` constructor, arrays occupy a contiguous region of memory, which is much better for processor caches.
-Also, looking up a value in an array takes constant time, while lookup in a linked list takes time proportional to the index being accessed.
+例えば、Leanの配列は連結リストよりもはるかに効率的です。Leanでは、{anchorTerm arrVsList}`Array α` 型は {anchorName arrVsList}`α` 型の値を保持する可変長配列であり、Javaの {java}`ArrayList` 、C++の {cpp}`std::vector` 、Rustの {rust}`Vec` などにとても近いものです。コンストラクタ {anchorName arrVsList}`cons` を使用するたびにポインタのインダイレクトが発生する {anchorTerm arrVsList}`List` とは異なり、配列は連続したメモリ領域を占有します。これはプロセッサのキャッシュとかなり相性が良いです。また、配列の値を検索する時間は一定ですが、連結リストの値を検索する時間はアクセスしたい添え字に比例します。
 
 In pure functional languages like Lean, it is not possible to mutate a given position in a data structure.
 Instead, a copy is made that has the desired modifications.
 However, copying is not always necessary: the Lean compiler and runtime contain an optimization that can allow modifications to be implemented as mutations behind the scenes when there is only a single unique reference to an array.
 
-Arrays are written similarly to lists, but with a leading {lit}`#`:
+配列はリストと同じように記述しますが、先頭に {lit}`#` を付ける必要があります：
 
 ```anchor northernTrees
 def northernTrees : Array String :=
@@ -53,12 +52,12 @@ failed to prove index is valid, possible solutions:
 ⊢ 8 < northernTrees.size
 ```
 
-# Non-Empty Lists
+# 空でないリスト
 %%%
 tag := "non-empty-list-indexing"
 %%%
 
-A datatype that represents non-empty lists can be defined as a structure with a field for the head of the list and a field for the tail, which is an ordinary, potentially empty list:
+空でないリストを表すデータ型は、リストの先頭のフィールドと、その後ろに続くフィールドとして空である可能性もある普通のリストを持つ構造体として定義できます：
 
 ```anchor NonEmptyList
 structure NonEmptyList (α : Type) : Type where
@@ -79,12 +78,12 @@ def idahoSpiders : NonEmptyList String := {
 }
 ```
 
-Looking up the value at a specific index in this list with a recursive function should consider three possibilities:
+再帰関数でこのリストの特定のインデックスの値を調べるには3つの可能性を考慮する必要があります：
  1. The index is {anchorTerm NEListGetHuh}`0`, in which case the head of the list should be returned.
  2. The index is {anchorTerm NEListGetHuh}`n + 1` and the tail is empty, in which case the index is out of bounds.
  3. The index is {anchorTerm NEListGetHuh}`n + 1` and the tail is non-empty, in which case the function can be called recursively on the tail and {anchorTerm NEListGetHuh}`n`.
 
-For example, a lookup function that returns an {moduleName}`Option` can be written as follows:
+例えば、{moduleName}`Option` を返すルックアップ関数は次のように書くことができます：
 
 ```anchor NEListGetHuh
 def NonEmptyList.get? : NonEmptyList α → Nat → Option α
@@ -102,29 +101,25 @@ def NonEmptyList.get? : NonEmptyList α → Nat → Option α
   | xs, n + 1 => xs.tail[n]?
 ```
 
-If the list contains one entry, then only {anchorTerm nats}`0` is a valid index.
-If it contains two entries, then both {anchorTerm nats}`0` and {anchorTerm nats}`1` are valid indices.
-If it contains three entries, then {anchorTerm nats}`0`, {anchorTerm nats}`1`, and {anchorTerm nats}`2` are valid indices.
-In other words, the valid indices into a non-empty list are natural numbers that are strictly less than the length of the list, which are less than or equal to the length of the tail.
+リストの要素が1つの場合、{anchorTerm nats}`0` だけが有効なインデックスです。リストの要素が2つの場合、{anchorTerm nats}`0` と {anchorTerm nats}`1` の両方が有効なインデックスです。リストの要素が3つの場合、 {anchorTerm nats}`0` 、{anchorTerm nats}`1` 、{anchorTerm nats}`2` が有効なインデックスです。言い換えると、空でないリストへの有効なインデックスはリストの長さ未満の自然数であり、末尾のリストの長さ以下です。
 
-The definition of what it means for an index to be in bounds should be written as an {kw}`abbrev` because the tactics used to find evidence that indices are acceptable are able to solve inequalities of numbers, but they don't know anything about the name {moduleName}`NonEmptyList.inBounds`:
+添え字が許容されることの根拠を見つけるために使用されるタクティクによって整数についての不等式を解くことができますが、{moduleName}`NonEmptyList.inBounds` という名前については何も知らないため、添え字が範囲内であることの意味の定義は {kw}`abbrev` として書かれなければなりません：
 
 ```anchor inBoundsNEList
 abbrev NonEmptyList.inBounds (xs : NonEmptyList α) (i : Nat) : Prop :=
   i ≤ xs.tail.length
 ```
-This function returns a proposition that might be true or false.
-For instance, {anchorTerm spiderBoundsChecks}`2` is in bounds for {moduleName}`idahoSpiders`, while {anchorTerm spiderBoundsChecks}`5` is not:
+この関数は真または偽となるような命題を返します。例えば、{anchorTerm spiderBoundsChecks}`2` は {moduleName}`idahoSpiders` の範囲内ですが、{anchorTerm spiderBoundsChecks}`5` は範囲外です：
 
 ```anchor spiderBoundsChecks
 theorem atLeastThreeSpiders : idahoSpiders.inBounds 2 := by decide
 
 theorem notSixSpiders : ¬idahoSpiders.inBounds 5 := by decide
 ```
-The logical negation operator has a very low precedence, which means that {anchorTerm spiderBoundsChecks}`¬idahoSpiders.inBounds 5` is equivalent to {anchorTerm spiderBoundsChecks'}`¬(idahoSpiders.inBounds 5)`.
+論理否定演算子の優先順位は非常に低いため、{anchorTerm spiderBoundsChecks}`¬idahoSpiders.inBounds 5` は {anchorTerm spiderBoundsChecks'}`¬(idahoSpiders.inBounds 5)` と等価です。
 
 
-This fact can be used to write a lookup function that requires evidence that the index is valid, and thus need not return {moduleName}`Option`, by delegating to the version for lists that checks the evidence at compile time:
+この事実を利用して、添え字が有効であるという根拠を必要とするルックアップ関数を書くことができます。またコンパイル時の根拠をチェックする処理をリストの関数に委譲することで {moduleName}`Option` を返す必要もなくなります：
 
 ```anchor NEListGet
 def NonEmptyList.get (xs : NonEmptyList α)
@@ -133,11 +128,10 @@ def NonEmptyList.get (xs : NonEmptyList α)
   | 0 => xs.head
   | n + 1 => xs.tail[n]
 ```
-It is, of course, possible to write this function to use the evidence directly, rather than delegating to a standard library function that happens to be able to use the same evidence.
-This requires techniques for working with proofs and propositions that are described later in this book.
+もちろん、同じ根拠を使うことができる標準ライブラリ関数に委譲するのではなく、根拠を直接使うようにこの関数を書くことも可能です。これには本書で後述する証明や命題を扱うテクニックが必要です。
 
 
-# Overloading Indexing
+# オーバーロードされた添え字アクセス
 %%%
 tag := "overloading-indexing"
 %%%
@@ -149,8 +143,7 @@ For the sake of flexibility, {anchorName GetElem}`GetElem` has four parameters:
  * The type of elements that are extracted from the collection
  * A function that determines what counts as evidence that the index is in bounds
 
-The element type and the evidence function are both output parameters.
-{anchorName GetElem}`GetElem` has a single method, {anchorName GetElem}`getElem`, which takes a collection value, an index value, and evidence that the index is in bounds as arguments, and returns an element:
+要素の型と根拠の関数はどちらも出力パラメータになっています。{anchorName GetElem}`GetElem` には {anchorName GetElem}`getElem` というメソッドが1つだけあり、コレクションの値、インデックスの値、インデックスが範囲内にあることを示す根拠を引数として受け取り、要素を返します：
 
 ```anchor GetElem
 class GetElem
@@ -161,13 +154,13 @@ class GetElem
   getElem : (c : coll) → (i : idx) → inBounds c i → item
 ```
 
-In the case of {anchorTerm GetElemNEList}`NonEmptyList α`, these parameters are:
+{anchorTerm GetElemNEList}`NonEmptyList α` の場合、3つのパラメータは以下になります：
  * The collection is {anchorTerm GetElemNEList}`NonEmptyList α`
  * Indices have type {anchorName GetElemNEList}`Nat`
  * The type of elements is {anchorName GetElemNEList}`α`
  * An index is in bounds if it is less than or equal to the length of the tail
 
-In fact, the {anchorTerm GetElemNEList}`GetElem` instance can delegate directly to {anchorTerm GetElemNEList}`NonEmptyList.get`:
+実は、{anchorTerm GetElemNEList}`GetElem` のインスタンスは {anchorTerm GetElemNEList}`NonEmptyList.get` から直接与えられます：
 
 ```anchor GetElemNEList
 instance : GetElem (NonEmptyList α) Nat α NonEmptyList.inBounds where
@@ -194,13 +187,11 @@ instance : GetElem (List α) Pos α
   getElem (xs : List α) (i : Pos) ok := xs[i.toNat]
 ```
 
-Indexing can also make sense for non-numeric indices.
-For example, {moduleName}`Bool` can be used to select between the fields in a point, with {moduleName}`false` corresponding to {anchorTerm PPointBoolGetElem}`x` and {moduleName}`true` corresponding to {anchorTerm PPointBoolGetElem}`y`:
+また、数値以外の添え字を使うこともできます。例えば、{moduleName}`Bool` について、{moduleName}`false` を{anchorTerm PPointBoolGetElem}`x` に、{moduleName}`true` を {anchorTerm PPointBoolGetElem}`y` に対応付けることで、点のフィールドを選択するために使用することができます。
 
 ```anchor PPointBoolGetElem
 instance : GetElem (PPoint α) Bool α (fun _ _ => True) where
   getElem (p : PPoint α) (i : Bool) _ :=
     if not i then p.x else p.y
 ```
-In this case, both Booleans are valid indices.
-Because every possible {moduleName}`Bool` is in bounds, the evidence is simply the true proposition {moduleName}`True`.
+このケースにおいて、論理値がれっきとした添え字にになっています。そしてすべての {moduleName}`Bool` は有限であるため、根拠は恒真な命題 {moduleName}`True` になります。

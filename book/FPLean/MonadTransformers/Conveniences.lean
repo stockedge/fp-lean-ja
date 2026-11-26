@@ -10,55 +10,50 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.MonadTransformers.Conveniences"
 
-#doc (Manual) "Additional Conveniences" =>
+#doc (Manual) "その他の便利な機能" =>
 %%%
 tag := "monad-transformer-conveniences"
+file := "Additional-Conveniences"
 %%%
 
-# Pipe Operators
+# パイプ演算子
 %%%
 tag := "pipe-operators"
 %%%
 
-Functions are normally written before their arguments.
-When reading a program from left to right, this promotes a view in which the function's _output_ is paramount—the function has a goal to achieve (that is, a value to compute), and it receives arguments to support it in this process.
-But some programs are easier to understand in terms of an input that is successively refined to produce the output.
-For these situations, Lean provides a _pipeline_ operator which is similar to the that provided by F#.
-Pipeline operators are useful in the same situations as Clojure's threading macros.
+関数は通常、引数の前に書かれます。これはプログラムを左から右に読む際に、関数の_出力_が最重要だという見方を助長します。つまり、関数は達成すべきゴール（つまり計算すべき値）を持っており、そのプロセスをサポートするために引数を受け取るという視点です。しかし、プログラムの中には出力の生成のために入力が逐次的に改良されていく、という観点のほうが理解しやすいものも存在します。このような状況に対して、LeanはF#にあるものと似た_パイプライン_演算子を提供しています。パイプライン演算子はClojureのスレッディングマクロと同じ状況化で有用です。
 
 The pipeline {anchorTerm pipelineShort}`E₁ |> E₂` is short for {anchorTerm pipelineShort}`E₂ E₁`.
 For example, evaluating:
 ```anchor some5
 #eval some 5 |> toString
 ```
-results in:
+以下の結果になります：
 ```anchorInfo some5
 "(some 5)"
 ```
-While this change of emphasis can make some programs more convenient to read, pipelines really come into their own when they contain many components.
+このように強調箇所を変えることでより読みやすくなるプログラムもありますが、多くのコンポーネントを含む場合にパイプラインはその本領を発揮します。
 
-With the definition:
+以下の定義に対して：
 
 ```anchor times3
 def times3 (n : Nat) : Nat := n * 3
 ```
-the following pipeline:
+以下のパイプラインは：
 ```anchor itIsFive
 #eval 5 |> times3 |> toString |> ("It is " ++ ·)
 ```
-yields:
+以下を出力します：
 ```anchorInfo itIsFive
 "It is 15"
 ```
 More generally, a series of pipelines {anchorTerm pipeline}`E₁ |> E₂ |> E₃ |> E₄` is short for nested function applications {anchorTerm pipeline}`E₄ (E₃ (E₂ E₁))`.
 
-Pipelines may also be written in reverse.
-In this case, they do not place the subject of data transformation first; however, in cases where many nested parentheses pose a challenge for readers, they can clarify the steps of application.
-The prior example could be equivalently written as:
+パイプラインは反対向きに書くこともできます。この場合、変換する対象のデータを先に持ってきません；しかし、入れ子になった括弧が多くて読者が困るような場合にはパイプラインによって適用のステップを明確にすることができます。先ほどの例は以下の記述と等価です：
 ```anchor itIsAlsoFive
 #eval ("It is " ++ ·) <| toString <| times3 <| 5
 ```
-which is short for:
+これは以下の短縮形です：
 ```anchor itIsAlsoFiveParens
 #eval ("It is " ++ ·) (toString (times3 5))
 ```
@@ -72,21 +67,20 @@ However, it still requires the namespace to be provided by hand.
 As a final convenience, Lean provides the “pipeline dot” operator, which groups functions like the pipeline but uses the name of the type to resolve namespaces.
 With “pipeline dot”, the example can be rewritten to {anchorTerm listReverseDropReversePipe}`[1, 2, 3] |>.reverse |>.drop 1 |>.reverse`.
 
-# Infinite Loops
+# 無限ループ
 %%%
 tag := "infinite-loops"
 %%%
 
-Within a {kw}`do`-block, the {kw}`repeat` keyword introduces an infinite loop.
-For example, a program that spams the string {anchorTerm spam}`"Spam!"` can use it:
+{kw}`do` ブロックの中で、{kw}`repeat` キーワードを使うと無限ループを作れます。例えば、{anchorTerm spam}`"Spam!"` という文字列を連投するプログラムで以下のように使われます：
 
 ```anchor spam
 def spam : IO Unit := do
   repeat IO.println "Spam!"
 ```
-A {kw}`repeat` loop supports {kw}`break` and {kw}`continue`, just like {kw}`for` loops.
+{kw}`repeat` ループは {kw}`for` ループと同じように {kw}`break` と {kw}`continue` をサポートしています。
 
-The {anchorName dump (module := FelineLib)}`dump` function from the {ref "streams"}[implementation of {lit}`feline`] uses a recursive function to run forever:
+{ref "streams"}[{lit}`feline` の実装] における {anchorName dump (module := FelineLib)}`dump` 関数は再帰関数を使って永遠に実行していました：
 ```anchor dump (module := FelineLib)
 partial def dump (stream : IO.FS.Stream) : IO Unit := do
   let buf ← stream.read bufsize
@@ -97,7 +91,7 @@ partial def dump (stream : IO.FS.Stream) : IO Unit := do
     stdout.write buf
     dump stream
 ```
-This function can be greatly shortened using {kw}`repeat`:
+この関数は {kw}`repeat` を使うことで劇的に短縮できます：
 
 ```anchor dump
 def dump (stream : IO.FS.Stream) : IO Unit := do
@@ -108,16 +102,14 @@ def dump (stream : IO.FS.Stream) : IO Unit := do
     stdout.write buf
 ```
 
-Neither {anchorName spam}`spam` nor {anchorName dump}`dump` need to be declared as {kw}`partial` because they are not themselves infinitely recursive.
-Instead, {kw}`repeat` makes use of a type whose {anchorTerm names}`ForM` instance is {kw}`partial`.
-Partiality does not “infect” calling functions.
+{anchorName spam}`spam` も {anchorName dump}`dump` も、それ自体が無限再帰ではないため {kw}`partial` として宣言する必要はありません。その代わりに、{kw}`repeat` は {anchorTerm names}`ForM` インスタンスが {kw}`partial` である型を使用します。関数の部分性は、関数の呼び出し時に「感染」することはありません。
 
-# While Loops
+# whileループ
 %%%
 tag := "while-loops"
 %%%
 
-When programming with local mutability, {kw}`while` loops can be a convenient alternative to {kw}`repeat` with an {kw}`if`-guarded {kw}`break`:
+局所的な可変性を使ってプログラムを書く場合、{kw}`while` ループは {kw}`if` で {kw}`break` をガードするような {kw}`repeat` よりも便利です：
 
 ```anchor dumpWhile
 def dump (stream : IO.FS.Stream) : IO Unit := do
@@ -127,4 +119,4 @@ def dump (stream : IO.FS.Stream) : IO Unit := do
     stdout.write buf
     buf ← stream.read bufsize
 ```
-Behind the scenes, {kw}`while` is just a simpler notation for {kw}`repeat`.
+裏では、{kw}`while` は {kw}`repeat` をよりシンプルにした表記にすぎません。

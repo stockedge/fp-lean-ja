@@ -10,73 +10,50 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.FunctorApplicativeMonad.ActualDefs"
 
-#doc (Manual) "Summary" =>
+#doc (Manual) "まとめ" =>
 %%%
 tag := "structure-applicative-monad-summary"
+file := "Summary"
 %%%
 
-# Type Classes and Structures
-%%%
-tag := none
-%%%
-
-Behind the scenes, type classes are represented by structures.
-Defining a class defines a structure, and additionally creates an empty table of instances.
-Defining an instance creates a value that either has the structure as its type or is a function that can return the structure, and additionally adds an entry to the table.
-Instance search consists of constructing an instance by consulting the instance tables.
-Both structures and classes may provide default values for fields (which are default implementations of methods).
-
-# Structures and Inheritance
+# 型クラスと構造体
 %%%
 tag := none
 %%%
 
-Structures may inherit from other structures.
-Behind the scenes, a structure that inherits from another structure contains an instance of the original structure as a field.
-In other words, inheritance is implemented with composition.
-When multiple inheritance is used, only the unique fields from the additional parent structures are used to avoid a diamond problem, and the functions that would normally extract the parent value are instead organized to construct one.
-Record dot notation takes structure inheritance into account.
+型クラスは内部的には構造体として表現されます。クラスを定義することで対応する構造体が定義され、さらにインスタンスデータベースに空のテーブルが作成されます。インスタンスの定義によって構造体を型として持つか、その構造体を返す関数のどちらかの値が作成され、さらにテーブルにレコードが追加されます。インスタンス検索はインスタンステーブルを参照してインスタンスを構築します。構造体のクラスどちらでもフィールドのデフォルト値（メソッドの場合はデフォルト実装）を提供することができます。
 
-Because type classes are just structures with some additional automation applied, all of these features are available in type classes.
-Together with default methods, this can be used to create a fine-grained hierarchy of interfaces that nonetheless does not impose a large burden on clients, because the small classes that the large classes inherit from can be automatically implemented.
-
-# Applicative Functors
+# 構造体と継承
 %%%
 tag := none
 %%%
 
-An applicative functor is a functor with two additional operations:
+構造体はほかの構造体を継承することができます。その裏側では、他の構造体を継承した構造体は、元の構造体のインスタンスをフィールドとして含んでいます。言い換えると、継承は合成で実装されています。多重継承の場合、菱形継承問題を回避するために、親構造体に対して継承時に追加されたユニークなフィールドのみがその構造体のフィールドとして使用され、通常であれば親構造体の値を抽出する関数が、代わりに親の値を構築するために組み込まれます。レコードのドット記法は構造体の継承にも対応しています。
+
+型クラスは単に構造体にいくつかの自動化が施されたものであるため、これらのすべての機能は型クラスで利用できます。デフォルトメソッドと組み合わせることで、きめ細かいインタフェースの階層を作ることができます。これはクライアントに実装にあたっての負荷を軽減します。というのも、大きなクラスが継承するデフォルトメソッドを含むような小さなクラスは自動的に実装されるからです。
+
+# アプリカティブ関手
+%%%
+tag := none
+%%%
+
+アプリカティブ関手は関手に以下の2つの演算子を追加したものです：
  * {anchorName Applicative}`pure`, which is the same operator as that for {anchorName Monad}`Monad`
  * {anchorName Seq}`seq`, which allows a function to be applied in the context of the functor.
 
-While monads can represent arbitrary programs with control flow, applicative functors can only run function arguments from left to right.
-Because they are less powerful, they provide less control to programs written against the interface, while the implementor of the method has a greater degree of freedom.
-Some useful types can implement {anchorName Applicative}`Applicative` but not {anchorName Monad}`Monad`.
+モナドが制御フローを持つ任意のプログラムを表現できるのに対し、アプリカティブ関手は関数の引数を左から右にしか実行できません。アプリカティブ関手はモナドほど強力ではないためインタフェースに反して書かれたプログラムをそこまで制御できませんが、その代わりにメソッドの実装の自由度が増します。いくつかの便利な型では {anchorName Applicative}`Applicative` を実装できる一方で {anchorName Monad}`Monad` を実装することができません。
 
-In fact, the type classes {anchorName HonestFunctor}`Functor`, {anchorName Applicative}`Applicative`, and {anchorName Monad}`Monad` form a hierarchy of power.
-Moving up the hierarchy, from {anchorName HonestFunctor}`Functor` towards {anchorName Monad}`Monad`, allows more powerful programs to be written, but fewer types implement the more powerful classes.
-Polymorphic programs should be written to use as weak of an abstraction as possible, while datatypes should be given instances that are as powerful as possible.
-This maximizes code re-use.
-The more powerful type classes extend the less powerful ones, which means that an implementation of {anchorName Monad}`Monad` provides implementations of {anchorName HonestFunctor}`Functor` and {anchorName Applicative}`Applicative` for free.
+実は、型クラス {anchorName HonestFunctor}`Functor` ・{anchorName Applicative}`Applicative` ・{anchorName Monad}`Monad` は階層を構成しています。{anchorName HonestFunctor}`Functor` から {anchorName Monad}`Monad` へと階層が上がるにつれてより強力なプログラムを書けるようになりますが、より強力なクラスを実装できる型は限られてきます。多相なプログラムはできるだけ弱い抽象を使うように書くべきであり、データ型はできるだけ強力なインスタンスを与えるべきです。これはコードの再利用を最大化します。より強力な空クラスはより強力でない型を継承します。つまり、{anchorName Monad}`Monad` の実装は {anchorName HonestFunctor}`Functor` と {anchorName Applicative}`Applicative` の実装をタダで提供します。
 
-Each class has a set of methods to be implemented and a corresponding contract that specifies additional rules for the methods.
-Programs that are written against these interfaces expect that the additional rules are followed, and may be buggy if they are not.
-The default implementations of {anchorName HonestFunctor}`Functor`'s methods in terms of {anchorName Applicative}`Applicative`'s, and of {anchorName Applicative}`Applicative`'s in terms of {anchorName Monad}`Monad`'s, will obey these rules.
+各クラスには実装すべきメソッドの集合と、それに対応するメソッドに関する追加のルールを規定する約定があります。これらのインタフェースに対して書かれたプログラムは追加のルールが満たされていることを期待し、さもなければバグが発生する可能性があります。{anchorName HonestFunctor}`Functor` のメソッドを {anchorName Applicative}`Applicative` のメソッドとして実装する場合、または {anchorName Applicative}`Applicative` のメソッドを {anchorName Monad}`Monad` のメソッドとして実装する場合、デフォルトではこれらのルールに従います。
 
-# Universes
+# 宇宙
 %%%
 tag := none
 %%%
 
-To allow Lean to be used as both a programming language and a theorem prover, some restrictions on the language are necessary.
-This includes restrictions on recursive functions that ensure that they all either terminate or are marked as {kw}`partial` and written to return types that are not uninhabited.
-Additionally, it must be impossible to represent certain kinds of logical paradoxes as types.
+Leanをプログラミング言語と定理証明器のどちらとしても使えるようにするためには、言語に対していくつかの制限が必要になります。これにはすべての再帰関数がちゃんと終了するか、{kw}`partial` とマークされ、空ではない型を返すことを保証するかのどちらかでなければならないという制限が含まれます。さらに、ある種の論理的なパラドックスを型として表現することは不可能でなければなりません。
 
-One of the restrictions that rules out certain paradoxes is that every type is assigned to a _universe_.
-Universes are types such as {anchorTerm extras}`Prop`, {anchorTerm extras}`Type`, {anchorTerm extras}`Type 1`, {anchorTerm extras}`Type 2`, and so forth.
-These types describe other types—just as {anchorTerm extras}`0` and {anchorTerm extras}`17` are described by {anchorName extras}`Nat`, {anchorName extras}`Nat` is itself described by {anchorTerm extras}`Type`, and {anchorTerm extras}`Type` is described by {anchorTerm extras}`Type 1`.
-The type of functions that take a type as an argument must be a larger universe than the argument's universe.
+このようなパラドックスを排除するための制約の1つに、すべての型が_宇宙_に割り当てられているというものがあります。宇宙とは {anchorTerm extras}`Prop` ・{anchorTerm extras}`Type` ・{anchorTerm extras}`Type 1` ・{anchorTerm extras}`Type 2` などの型のことです。これらの型はほかの型を記述します。ちょうど {anchorTerm extras}`0` と {anchorTerm extras}`17` が {anchorName extras}`Nat` によって記述されるように、{anchorName extras}`Nat` 自身が {anchorTerm extras}`Type` に、{anchorTerm extras}`Type` が {anchorTerm extras}`Type 1` によって記述されます。型を引数に取る関数の型は引数の型よりも大きな宇宙でなければなりません。
 
-Because each declared datatype has a universe, writing code that uses types like data would quickly become annoying, requiring each polymorphic type to be copy-pasted to take arguments from {anchorTerm extras}`Type 1`.
-A feature called _universe polymorphism_ allows Lean programs and datatypes to take universe levels as arguments, just as ordinary polymorphism allows programs to take types as arguments.
-Generally speaking, Lean libraries should use universe polymorphism when implementing libraries of polymorphic operations.
+宣言されたデータ型はそれぞれ宇宙を持つため、データ型をデータのように使うコードを書くとそれぞれの多相型を {anchorTerm extras}`Type 1` から引数を取るようにコピペする必要があり、すぐに面倒なことになります。_宇宙多相_と呼ばれる機能により、通常の多相でプログラムが型を引数としてとることができるように、Leanのプログラムとデータ型が宇宙レベルを引数として取ることができるようになります。一般的に、Leanにて多相的な操作のライブラリを実装する場合は宇宙多相を使うべきです。

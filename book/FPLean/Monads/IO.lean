@@ -10,31 +10,23 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.Monads.IO"
 
-#doc (Manual) "The IO Monad" =>
+#doc (Manual) "IOモナド" =>
 %%%
 tag := "io-monad"
+file := "The-IO-Monad"
 %%%
 
-{anchorName names}`IO` as a monad can be understood from two perspectives, which were described in the section on {ref "running-a-program"}[running programs].
-Each can help to understand the meanings of {anchorName names}`pure` and {anchorName names}`bind` for {anchorName names}`IO`.
+モナドとしての {anchorName names}`IO` は2つの観点から理解することができます。これは {ref "running-a-program"}[プログラムの実行] の節で説明したとおりです。それぞれの観点から、{anchorName names}`IO` における {anchorName names}`pure` と {anchorName names}`bind` の意味の理解が促進されます。
 
-From the first perspective, an {anchorName names}`IO` action is an instruction to Lean's run-time system.
-For example, the instruction might be “read a string from this file descriptor, then re-invoke the pure Lean code with the string”.
-This perspective is an _exterior_ one, viewing the program from the perspective of the operating system.
-In this case, {anchorName names}`pure` is an {anchorName names}`IO` action that does not request any effects from the RTS, and {anchorName names}`bind` instructs the RTS to first carry out one potentially-effectful operation and then invoke the rest of the program with the resulting value.
+最初の観点では、{anchorName names}`IO` アクションはLeanのランタイムシステム（RTS）に対する命令として捉えられていました。その命令は、例えば「このファイル記述子から文字列を読み込み、その文字列で純粋なLeanコードを再度呼んでください」などのようなものです。この観点は_外部的な_もので、オペレーティングシステム側からプログラムを見ています。この場合、{anchorName names}`pure` は {anchorName names}`IO` アクションであり、RTSにいかなる作用も要求しません。また、{anchorName names}`bind` はRTSに対して、まず潜在的に作用を持つ操作を実行し、その結果得られた値で残りのプログラムを呼び出すように指示します。
 
-From the second perspective, an {anchorName names}`IO` action transforms the whole world.
-{anchorName names}`IO` actions are actually pure, because they receive a unique world as an argument and then return the changed world.
-This perspective is an _interior_ one that matches how {anchorName names}`IO` is represented inside of Lean.
-The world is represented in Lean as a token, and the {anchorName names}`IO` monad is structured to make sure that each token is used exactly once.
+2つ目の観点では、{anchorName names}`IO` アクションは世界全体を変換すると考えられます。{anchorName names}`IO` アクション自体は純粋です。というのもこれは一意な世界を引数として受け取り、変更後の世界を返すからです。この観点は_内部的な_もので、Leanの内部での {anchorName names}`IO` の表現方法に一致します。Leanにおいて世界はトークンとして表現され、{anchorName names}`IO` モナドは各トークンが正確に一度だけ利用されるように構造化されています。
 
-To see how this works, it can be helpful to peel back one definition at a time.
-The {kw}`#print` command reveals the internals of Lean datatypes and definitions.
-For example,
+これがどのように動作するかを知るためには、定義を1つずつはがしていくことが有用です。{kw}`#print` コマンドはLeanのデータ型と定義の内部を明らかにします。例えば、
 ```anchor printNat
 #print Nat
 ```
-results in
+は以下の結果となります。
 ```anchorInfo printNat
 inductive Nat : Type
 number of parameters: 0
@@ -42,22 +34,21 @@ constructors:
 Nat.zero : Nat
 Nat.succ : Nat → Nat
 ```
-and
+また、
 ```anchor printStringToLower
 #print String.toLower
 ```
-results in
+は以下の結果となります。
 ```anchorInfo printStringToLower
 def String.toLower : String → String :=
 fun s => String.map Char.toLower s
 ```
 
-Sometimes, the output of {kw}`#print` includes Lean features that have not yet been presented in this book.
-For example,
+{kw}`#print` の出力にはこの本でまだ紹介されていないLeanの特徴が含まれることが時折あります。例えば、
 ```anchor printListHeadHuh
 #print List.head?
 ```
-produces
+は以下を出力します。
 ```anchorInfo printListHeadHuh
 def List.head?.{u} : {α : Type u} → List α → Option α :=
 fun {α} x =>
@@ -65,10 +56,9 @@ fun {α} x =>
   | [] => none
   | a :: tail => some a
 ```
-which includes a {lit}`.{u}` after the definition's name, and annotates types as {anchorTerm names}`Type u` rather than just {anchorTerm names}`Type`.
-This can be safely ignored for now.
+ここで、上記の定義名の後ろに {lit}`.{u}` が含まれ、また型に対してただの {anchorTerm names}`Type` ではなく {anchorTerm names}`Type u` と注釈されています。これについては今のところ無視して問題ありません。
 
-Printing the definition of {anchorName names}`IO` shows that it's defined in terms of simpler structures:
+{anchorName names}`IO` の定義を表示すると、思ったより単純な構造で定義されていることがわかります：
 ```anchor printIO
 #print IO
 ```
@@ -76,7 +66,7 @@ Printing the definition of {anchorName names}`IO` shows that it's defined in ter
 @[reducible] def IO : Type → Type :=
 EIO IO.Error
 ```
-{anchorName printIOError}`IO.Error` represents all the errors that could be thrown by an {anchorName names}`IO` action:
+{anchorName printIOError}`IO.Error` は {anchorName names}`IO` アクションが投げる可能性のあるすべてのエラーを表します：
 ```anchor printIOError
 #print IO.Error
 ```
@@ -104,10 +94,9 @@ IO.Error.noSuchThing : Option String → UInt32 → String → IO.Error
 IO.Error.unexpectedEof : IO.Error
 IO.Error.userError : String → IO.Error
 ```
-{anchorTerm names}`EIO ε α` represents {anchorName names}`IO` actions that will either terminate with an error of type {anchorName names}`ε` or succeed with a value of type {anchorName names}`α`.
-This means that, like the {anchorTerm names}`Except ε` monad, the {anchorName names}`IO` monad includes the ability to define error handling and exceptions.
+{anchorTerm names}`EIO ε α` は、{anchorName names}`ε` 型のエラーで終了するか、{anchorName names}`α` 型の値で成功するかのどちらかになる {anchorName names}`IO` アクションを表します。つまり、{anchorTerm names}`Except ε` と同じように {anchorName names}`IO` モナドにもエラー処理と例外を定義することができます。
 
-Peeling back another layer, {anchorName names}`EIO` is itself defined in terms of a simpler structure:
+さらに展開をはがすと、{anchorName names}`EIO` もまたとてもシンプルな構造で定義されています：
 ```anchor printEIO
 #print EIO
 ```
@@ -168,11 +157,7 @@ fun {ε σ α β} x f s =>
   | EST.Out.error e s => EST.Out.error e s
 ```
 
-Putting all of this together, {anchorName names}`IO` is a monad that tracks state and errors at the same time.
-The collection of available errors is that given by the datatype {anchorName printIOError}`IO.Error`, which has constructors that describe many things that can go wrong in a program.
-The state is a type that represents the real world, called {anchorTerm RealWorld}`IO.RealWorld`.
-Each basic {anchorName names}`IO` action receives this real world and returns another one, paired either with an error or a result.
-In {anchorName names}`IO`, {anchorName names}`pure` returns the world unchanged, while {anchorName names}`bind` passes the modified world from one action into the next action.
+これらをすべてまとめると、{anchorName names}`IO` は状態とエラーを同時に追跡するモナドということになります。利用可能なエラーのあつまりは、{anchorName printIOError}`IO.Error` というデータ型によって与えられ、これはプログラム中に起こりうる様々なエラーを記述するコンストラクタを持ちます。状態は {anchorTerm RealWorld}`IO.RealWorld` という実世界を表すデータ型です。それぞれの基本的な {anchorName names}`IO` アクションはこの実世界を受け取り、エラーまたは結果と対になった別の実世界を返します。{anchorName names}`IO` では、{anchorName names}`pure` は世界を変更せずに返しますが、{anchorName names}`bind` はアクションから次のアクションに変更された世界を渡します。
 
 Because the entire universe doesn't fit in a computer's memory, the world being passed around is just a representation.
 So long as world tokens are not re-used, the representation is safe.

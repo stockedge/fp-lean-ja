@@ -14,14 +14,14 @@ set_option verso.exampleModule "HelloName"
 
 example_module Hello
 
-#doc (Manual) "Running a Program" =>
+#doc (Manual) "プログラムの実行" =>
 %%%
 tag := "running-a-program"
+file := "Running-a-Program"
 %%%
 
 :::paragraph
-The simplest way to run a Lean program is to use the {lit}`--run` option to the Lean executable.
-Create a file called {lit}`Hello.lean` and enter the following contents:
+Lean プログラムを実行する最も簡単な方法は、Lean の実行ファイルに {lit}`--run` オプションを使用することです。{lit}`Hello.lean` という名前のファイルを作成し、以下の内容を入力してみましょう。
 
 ```module (module:=Hello)
 def main : IO Unit := IO.println "Hello, world!"
@@ -29,7 +29,7 @@ def main : IO Unit := IO.println "Hello, world!"
 :::
 
 :::paragraph
-Then, from the command line, run:
+次に、コマンドラインから以下を実行してください。
 
 {command hello "simple-hello" "lean --run Hello.lean"}
 
@@ -38,15 +38,12 @@ The program displays {commandOut hello}`lean --run Hello.lean` and exits.
 
 
 
-# Anatomy of a Greeting
+# 挨拶の構造
 %%%
 tag := "hello-world-parts"
 %%%
 
-When Lean is invoked with the {lit}`--run` option, it invokes the program's {lit}`main` definition.
-In programs that do not take command-line arguments, {moduleName (module := Hello)}`main` should have type {moduleTerm}`IO Unit`.
-This means that {moduleName (module := Hello)}`main` is not a function, because there are no arrows ({lit}`→`) in its type.
-Instead of being a function that has side effects, {moduleTerm}`main` consists of a description of effects to be carried out.
+Lean を {lit}`--run` オプション付きで実行すると、プログラムの {lit}`main` 定義が呼び出されます。コマンドライン引数を取らないプログラムの場合、{moduleName (module := Hello)}`main` の型は {moduleTerm}`IO Unit` であるべきです。この型には矢印（{lit}`→`）が含まれていません。これは {moduleName (module := Hello)}`main` が関数でないことを意味します。つまり、{moduleTerm}`main` は副作用を持つ関数ではなく、実行される作用の説明から成り立っています。
 
 As discussed in {ref "polymorphism"}[the preceding chapter], {moduleTerm}`Unit` is the simplest inductive type.
 It has a single constructor called {moduleTerm}`unit` that takes no arguments.
@@ -64,35 +61,18 @@ If it did return something interesting, then that would be indicated by the {mod
 
 
 
-# Functional Programming vs Effects
+# 関数型プログラミングと作用
 %%%
 tag := "fp-effects"
 %%%
 
-Lean's model of computation is based on the evaluation of mathematical expressions, in which variables are given exactly one value that does not change over time.
-The result of evaluating an expression does not change, and evaluating the same expression again will always yield the same result.
+Lean の計算モデルは数学的な式の評価に基づいています。変数は正確に1つの値を持ち、時間が経っても変化することはありません。式を評価した結果も変わることがなく、同じ式を評価するたびに常に同じ結果が得られます。
 
-On the other hand, useful programs must interact with the world.
-A program that performs neither input nor output can't ask a user for data, create files on disk, or open network connections.
-Lean is written in itself, and the Lean compiler certainly reads files, creates files, and interacts with text editors.
-How can a language in which the same expression always yields the same result support programs that read files from disk, when the contents of these files might change over time?
+一方で、実用上プログラムは世界と相互作用する必要があります。入力や出力を行わないプログラムは、ユーザからデータを要求したり、ディスクにファイルを作成したり、ネットワーク接続を開いたりすることはできません。Lean は Lean 自身で記述されていますが、Lean コンパイラはファイルを読み込んだり、ファイルを作成したり、テキストエディタと対話したりします。ファイルの内容は時間によって変化しうるにも関わらず、「同じ式は常に同じ結果を返す」ような言語で、どうやって「ファイルをディスクから読み込む」というプログラムを実現しているのでしょうか？
 
-This apparent contradiction can be resolved by thinking a bit differently about side effects.
-Imagine a café that sells coffee and sandwiches.
-This café has two employees: a cook who fulfills orders, and a worker at the counter who interacts with customers and places order slips.
-The cook is a surly person, who really prefers not to have any contact with the world outside, but who is very good at consistently delivering the food and drinks that the café is known for.
-In order to do this, however, the cook needs peace and quiet, and can't be disturbed with conversation.
-The counter worker is friendly, but completely incompetent in the kitchen.
-Customers interact with the counter worker, who delegates all actual cooking to the cook.
-If the cook has a question for a customer, such as clarifying an allergy, they send a little note to the counter worker, who interacts with the customer and passes a note back to the cook with the result.
+この明らかな矛盾は、副作用について少し異なる考え方をすることで解決できます。とあるカフェを想像してみてください。コーヒーとサンドイッチを販売していて、従業員が2人います。このカフェには2人の従業員がいます。注文された料理を作るコックと、客と話して注文を取るカウンターの従業員の2人です。コックは不愛想な人物で、外の世界と接触したくないというのが本音ですが、そのカフェの名物である料理とドリンクを一貫して提供するのはとても得意です。しかし、そのためにはコックには平穏と静けさが必要で、会話で邪魔されてはいけません。カウンターの従業員はフレンドリーな人間ですが、キッチンの仕事は全くできません。客はカウンターの従業員と話し、カウンターの従業員はすべての調理をコックに任せます。コックが客に質問がある場合（アレルギーの確認など）、カウンターの従業員に小さなメモを送り、その従業員が客とやり取りし、返事を書いたメモをコックに返します。
 
-In this analogy, the cook is the Lean language.
-When provided with an order, the cook faithfully and consistently delivers what is requested.
-The counter worker is the surrounding run-time system that interacts with the world and can accept payments, dispense food, and have conversations with customers.
-Working together, the two employees serve all the functions of the restaurant, but their responsibilities are divided, with each performing the tasks that they're best at.
-Just as keeping customers away allows the cook to focus on making truly excellent coffee and sandwiches, Lean's lack of side effects allows programs to be used as part of formal mathematical proofs.
-It also helps programmers understand the parts of the program in isolation from each other, because there are no hidden state changes that create subtle coupling between components.
-The cook's notes represent {moduleTerm}`IO` actions that are produced by evaluating Lean expressions, and the counter worker's replies are the values that are passed back from effects.
+これは例え話で、コックは Lean 言語を表しています。注文が入ると、コックは一貫して注文されたものを忠実に提供します。カウンターの従業員は、世界と相互作用する周囲のランタイムシステムです。支払いを受け取り、食事を運び、お客さんと話をします。2人の従業員は協力して、レストランのすべての機能を提供しますが、彼らの責任は分かれており、それぞれが得意なタスクを実行します。客を遠ざけることでコックが本当においしいコーヒーやサンドイッチを作ることに集中できるのと同じように、Lean は副作用を隔離することで、プログラムを正式な数学的証明の一部として使うことができます。副作用がないことには、プログラムが理解しやすくなるという利点もあります。コンポーネント間の微妙な結合を生み出す隠れた状態変化がないため、プログラムを互いに切り離された部分の集まりとして理解できるからです。コックのメモは、Lean 式を評価して生成される {moduleTerm}`IO` アクションを表し、カウンターの従業員の返事は、実行結果から渡される値です。
 
 This model of side effects is quite similar to how the overall aggregate of the Lean language, its compiler, and its run-time system (RTS) work.
 Primitives in the run-time system, written in C, implement all the basic effects.
@@ -102,7 +82,7 @@ From the internal perspective of Lean, programs are free of side effects, and {m
 From the external perspective of the program's user, there is a layer of side effects that create an interface to the program's core logic.
 
 
-# Real-World Functional Programming
+# 現実世界の関数型プログラミング
 %%%
 tag := "fp-world-passing"
 %%%
@@ -115,26 +95,16 @@ Programs do need to be careful to never re-use the world, nor to fail to return 
 Careful abstraction boundaries can make this style of programming safe.
 If every primitive {moduleTerm}`IO` action accepts one world and returns a new one, and they can only be combined with tools that preserve this invariant, then the problem cannot occur.
 
-This model cannot be implemented.
-After all, the entire universe cannot be turned into a Lean value and placed into memory.
-However, it is possible to implement a variation of this model with an abstract token that stands for the world.
-When the program is started, it is provided with a world token.
-This token is then passed on to the IO primitives, and their returned tokens are similarly passed to the next step.
-At the end of the program, the token is returned to the operating system.
+このモデルは実装できません。結局のところ、宇宙全体を Lean の値に変えてメモリに配置することはできません。ただし、このモデルのバリエーションを、世界を表す抽象トークンを使用して実装することは可能です。プログラムが開始するとき、世界のトークンが渡されます。その後、このトークンは IO プリミティブに渡され、返されたトークンも同様に次のステップに渡されます。プログラムの終了時には、トークンは OS に返されます。
 
-This model of side effects is a good description of how {moduleTerm}`IO` actions as descriptions of tasks to be carried out by the RTS are represented internally in Lean.
-The actual functions that transform the real world are behind an abstraction barrier.
-But real programs typically consist of a sequence of effects, rather than just one.
-To enable programs to use multiple effects, there is a sub-language of Lean called {kw}`do` notation that allows these primitive {moduleTerm}`IO` actions to be safely composed into a larger, useful program.
+この副作用のモデルは、Lean 内部で RTS によって実行されるタスクの説明としての {moduleTerm}`IO` アクションがどのように表現されているかを良く説明しています。実際の世界を変える関数は抽象性の壁の背後に隠れています。しかし、実際のプログラムは通常、1つだけでなく一連の作用から成り立っています。プログラムが複数の作用を利用できるようにするために、Lean には {kw}`do` 記法と呼ばれるサブ言語があり、プリミティブな {moduleTerm}`IO` アクションを安全に組み合わせて、より大きく有用なプログラムを作ることができます。
 
-# Combining {anchorName all}`IO` Actions
+# {anchorName all}`IO` アクションの結合
 %%%
 tag := "combining-io-actions"
 %%%
 
-Most useful programs accept input in addition to producing output.
-Furthermore, they may take decisions based on input, using the input data as part of a computation.
-The following program, called {lit}`HelloName.lean`, asks the user for their name and then greets them:
+ほとんどの有用なプログラムは、出力を生成するだけでなく、入力を受け付けます。さらに、入力データをもとに計算を行い、決定を下すこともあります。次のプログラム、{lit}`HelloName.lean` は、ユーザに名前を尋ね、それから挨拶をします。
 
 ```module (anchor:=all)
 def main : IO Unit := do
@@ -148,16 +118,13 @@ def main : IO Unit := do
   stdout.putStrLn s!"Hello, {name}!"
 ```
 
-In this program, the {anchorName all}`main` action consists of a {kw}`do` block.
-This block contains a sequence of _statements_, which can be both local variables (introduced using {kw}`let`) and actions that are to be executed.
-Just as SQL can be thought of as a special-purpose language for interacting with databases, the {kw}`do` syntax can be thought of as a special-purpose sub-language within Lean that is dedicated to modeling imperative programs.
-{anchorName all}`IO` actions that are built with a {kw}`do` block are executed by executing the statements in order.
+このプログラムでは、{anchorName all}`main` アクションは {kw}`do` ブロックで構成されています。do ブロックには、一連の_文_(statement)が含まれています。それぞれの文は、{kw}`let` によるローカル変数の定義だったり、実行されるアクションであったりします。SQL がデータベースと対話するための特別な目的の言語と考えることができるように、{kw}`do` 構文は、Lean 内で命令型プログラムをモデル化するための専用のサブ言語だと考えることができます。{kw}`do` ブロックで構築された {anchorName all}`IO` アクションは、文を順番に実行することで実行されます。
 
-This program can be run in the same manner as the prior program:
+このプログラムは、前のプログラムと同じ方法で実行できます。
 
 {commandLine}`lean --run HelloName.lean`
 
-If the user responds with {lit}`David`, a session of interaction with the program reads:
+ユーザが {lit}`David` と応答する場合、プログラムとの対話セッションが次のように表示されます。
 
 ```interaction helloName "hello-name" -showCommand
 { command := "lean", args := #["--run", "HelloName.lean"],
@@ -172,14 +139,14 @@ If the user responds with {lit}`David`, a session of interaction with the progra
 < Hello, David!
 ```
 
-The type signature line is just like the one for {lit}`Hello.lean`:
+型のシグネチャ行は、{lit}`Hello.lean` のものと同じです。
 ```module (anchor:=sig)
 def main : IO Unit := do
 ```
 The only difference is that it ends with the keyword {moduleTerm}`do`, which initiates a sequence of commands.
 Each indented line following the keyword {kw}`do` is part of the same sequence of commands.
 
-The first two lines, which read:
+最初の2行は、次のように記載されています。
 ```module (anchor:=setup)
   let stdin ← IO.getStdin
   let stdout ← IO.getStdout
@@ -195,7 +162,7 @@ In other words, if the expression to the right of the arrow has type {moduleTerm
 {moduleTerm (anchor := setup)}`IO.getStdin` and {moduleTerm (anchor := setup)}`IO.getStdout` are {moduleTerm (anchor := sig)}`IO` actions in order to allow {moduleTerm (anchor := setup)}`stdin` and {moduleTerm (anchor := setup)}`stdout` to be locally overridden in a program, which can be convenient.
 If they were global variables as in C, then there would be no meaningful way to override them, but {moduleName}`IO` actions can return different values each time they are executed.
 
-The next part of the {moduleTerm}`do` block is responsible for asking the user for their name:
+{moduleTerm}`do` ブロックの次の部分は、ユーザに名前を尋ねます。
 
 ```module (anchor:=question)
   stdout.putStrLn "How would you like to be addressed?"
@@ -206,9 +173,9 @@ The next part of the {moduleTerm}`do` block is responsible for asking the user f
 The first line writes the question to {moduleTerm (anchor := setup)}`stdout`, the second line requests input from {moduleTerm (anchor := setup)}`stdin`, and the third line removes the trailing newline (plus any other trailing whitespace) from the input line.
 The definition of {moduleTerm (anchor := question)}`name` uses {lit}`:=`, rather than {lit}`←`, because {moduleTerm}`String.dropEndWhile` is an ordinary function on strings, rather than an {moduleTerm (anchor := sig)}`IO` action.
 
-Finally, the last line in the program is:
+最後に、プログラムの最終行は以下のようなものです。
 ```module (anchor:=answer)
   stdout.putStrLn s!"Hello, {name}!"
 ```
 
-It uses {ref "string-interpolation"}[string interpolation] to insert the provided name into a greeting string, writing the result to {moduleTerm (anchor := setup)}`stdout`.
+ここでは{ref "string-interpolation"}[文字列補間]を使って、与えられた名前を挨拶の文字列に挿入し、その結果を {moduleTerm (anchor := setup)}`stdout` に書き込んでいます。

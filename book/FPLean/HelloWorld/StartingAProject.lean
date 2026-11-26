@@ -11,9 +11,10 @@ open FPLean
 set_option verso.exampleProject "../examples/second-lake/greeting"
 set_option verso.exampleModule "Main"
 
-#doc (Manual) "Starting a Project" =>
+#doc (Manual) "プロジェクトの開始" =>
 %%%
 tag := "starting-a-project"
+file := "Starting-a-Project"
 %%%
 
 As a program written in Lean becomes more serious, an ahead-of-time compiler-based workflow that results in an executable becomes more attractive.
@@ -22,7 +23,7 @@ The standard Lean build tool is called Lake (short for “Lean Make”).
 Lake is typically configured using a TOML file that declaratively specifies dependencies and describes what is to be built.
 For advanced use cases, Lake can also be configured in Lean itself.
 
-# First steps
+# 最初のステップ
 %%%
 tag := "lake-new"
 %%%
@@ -36,16 +37,14 @@ This creates a directory called {lit}`greeting` that contains the following file
  * {lit}`lakefile.toml` contains the configuration that {lit}`lake` needs to build the application.
  * {lit}`lean-toolchain` contains an identifier for the specific version of Lean that is used for the project.
 
-Additionally, {lit}`lake new` initializes the project as a Git repository and configures its {lit}`.gitignore` file to ignore intermediate build products.
-Typically, the majority of the application logic will be in a collection of libraries for the program, while {lit}`Main.lean` will contain a small wrapper around these pieces that does things like parsing command lines and executing the central application logic.
-To create a project in an already-existing directory, run {lit}`lake init` instead of {lit}`lake new`.
+さらに，{lit}`lake new` はプロジェクトを Git リポジトリとして初期化し，{lit}`.gitignore` ファイルを設定して中間ビルド生成物を無視します．通常，アプリケーションロジックの大部分はプログラム用のライブラリの集まりに含まれ，一方で {lit}`Main.lean` にはコマンドラインの解析や中心的なアプリケーションロジックの実行を行う小さなラッパーが含まれます．すでに存在するディレクトリにプロジェクトを作成するには，{lit}`lake init` の代わりに {lit}`lake new` を実行します．
 
-By default, the library file {lit}`Greeting/Basic.lean` contains a single definition:
+デフォルトでは，ライブラリファイル {lit}`Greeting/Basic.lean` は1つの定義を含みます：
 ```file lake "first-lake/greeting/Greeting/Basic.lean" "Greeting/Basic.lean"
 def hello := "world"
 ```
 
-The library file {lit}`Greeting.lean` imports {lit}`Greeting/Basic.lean`:
+ライブラリファイル {lit}`Greeting.lean` は {lit}`Greeting/Basic.lean` をインポートします：
 ```file lake "first-lake/greeting/Greeting.lean" "Greeting.lean"
 -- This module serves as the root of the `Greeting` library.
 -- Import modules here that should be built as part of the library.
@@ -55,7 +54,7 @@ import Greeting.Basic
 This means that everything defined in {lit}`Greeting/Basic.lean` is also available to files that import {lit}`Greeting.lean`.
 In {kw}`import` statements, dots are interpreted as directories on disk.
 
-The executable source {lit}`Main.lean` contains:
+実行可能なソース {lit}`Main.lean` には以下の内容が含まれています：
 ```file lake "first-lake/greeting/Main.lean" "Main.lean"
 import Greeting
 
@@ -111,15 +110,12 @@ Libraries, executables, and custom targets are all called _targets_.
 By default, {lit}`lake build` builds those targets that are specified in the {lit}`defaultTargets` list.
 To build a target that is not a default target, specify the target's name as an argument after {lit}`lake build`.
 
-# Libraries and Imports
+# ライブラリとインポート
 %%%
 tag := "libraries-and-imports"
 %%%
 
-A Lean library consists of a hierarchically organized collection of source files from which names can be imported, called _modules_.
-By default, a library has a single root file that matches its name.
-In this case, the root file for the library {lit}`Greeting` is {lit}`Greeting.lean`.
-The first line of {lit}`Main.lean`, which is {moduleTerm}`import Greeting`, makes the contents of {lit}`Greeting.lean` available in {lit}`Main.lean`.
+Lean のライブラリは名前をインポートできるソースファイルの階層的に整理されたコレクションで構成され，これを_モジュール_（moudle）と呼びます．デフォルトでは，ライブラリにはその名前と一致する1つのルートファイルがあります．今回の場合，ライブラリ {lit}`Greeting` のルートファイルは {lit}`Greeting.lean` です． {lit}`Main.lean` の最初の行 {moduleTerm}`import Greeting` は {lit}`Greeting.lean` の内容を {lit}`Main.lean` で使用可能にします．
 
 Additional module files may be added to the library by creating a directory called {lit}`Greeting` and placing them inside.
 These names can be imported by replacing the directory separator with a dot.
@@ -128,7 +124,7 @@ For instance, creating the file {lit}`Greeting/Smile.lean` with the contents:
 def Expression.happy : String := "a big smile"
 ```
 
-means that {lit}`Main.lean` can use the definition as follows:
+これにより，{lit}`Main.lean` は以下のように定義を使用できます：
 ```file lake "second-lake/greeting/Main.lean" "Main.lean"
 import Greeting
 import Greeting.Smile

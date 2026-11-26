@@ -10,55 +10,42 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.Induction"
 
-#doc (Manual) "Interlude: Tactics, Induction, and Proofs" =>
+#doc (Manual) "休憩：タクティク・帰納法・証明" =>
 %%%
 tag := "tactics-induction-proofs"
 number := false
 htmlSplit := .never
+file := "Interlude___-Tactics___-Induction___-and-Proofs"
 %%%
 
-# A Note on Proofs and User Interfaces
+# 証明とユーザインタフェースについての注意
 %%%
 tag := "proofs-and-uis"
 %%%
 
-This book presents the process of writing proofs as if they are written in one go and submitted to Lean, which then replies with error messages that describe what remains to be done.
-The actual process of interacting with Lean is much more pleasant.
-Lean provides information about the proof as the cursor is moved through it and there are a number of interactive features that make proving easier.
-Please consult the documentation of your Lean development environment for more information.
+本書では証明の書き方について、あたかも一度に書いてLeanに提出し、Leanがエラーメッセージを返して残りの作業を説明するものであるかのように紹介しました。Leanとのやりとりは実際にはもっと楽しいものです。Leanはカーソルが移動するたびに証明に関する情報を提供し、証明を簡単にする対話的な機能も多数存在します。詳細についてはLean開発環境のドキュメントを参照してください。
 
-The approach in this book that focuses on incrementally building a proof and showing the messages that result demonstrates the kinds of interactive feedback that Lean provides while writing a proof, even though it is much slower than the process used by experts.
-At the same time, seeing incomplete proofs evolve towards completeness is a useful perspective on proving.
-As your skill in writing proofs increases, Lean's feedback will come to feel less like errors and more like support for your own thought processes.
-Learning the interactive approach is very important.
+本書での、証明の段階的な構築とその結果得られるメッセージの表示に焦点を当てたアプローチは、Leanのエキスパートが使う手順よりはるかに遅いとはいえ、証明を書いている最中にLeanが提供してくれる種類の対話的なフィードバックを示しています。同時に、不完全な証明が完全なものへと進化していく過程を見ることは、証明する上で有益な視点となります。証明を書くスキルが上がるにつれて、Leanのフィードバックはエラーではなく、読者自身の思考プロセスをサポートするものであると感じられるようになるでしょう。対話的なアプローチを学ぶことはとても重要です。
 
-# Recursion and Induction
+# 再帰と帰納法
 %%%
 tag := "recursion-vs-induction"
 %%%
 
-The functions {anchorName plusR_succ_left (module := Examples.DependentTypes.Pitfalls)}`plusR_succ_left` and {anchorName plusR_zero_left_thm (module:=Examples.DependentTypes.Pitfalls)}`plusR_zero_left` from the preceding chapter can be seen from two perspectives.
-On the one hand, they are recursive functions that build up evidence for a proposition, just as other recursive functions might construct a list, a string, or any other data structure.
-On the other, they also correspond to proofs by _mathematical induction_.
+前章の関数 {anchorName plusR_succ_left (module := Examples.DependentTypes.Pitfalls)}`plusR_succ_left` と {anchorName plusR_zero_left_thm (module:=Examples.DependentTypes.Pitfalls)}`plusR_zero_left` は2つの観点から見ることができます。一方からは、他の再帰関数がリストや文字列などのデータ構造を構築するのと同じように、命題の根拠を構築する再帰関数となります。他方からは、これは_数学的帰納法_（mathematical induction）による証明でもあります。
 
-Mathematical induction is a proof technique where a statement is proven for _all_ natural numbers in two steps:
+数学的帰納法はある文が以下の2つのステップによって_すべての_自然数について証明されるという証明技法です：
  1. The statement is shown to hold for $`0`. This is called the _base case_.
  2. Under the assumption that the statement holds for some arbitrarily chosen number $`n`, it is shown to hold for $`n + 1`. This is called the _induction step_. The assumption that the statement holds for $`n` is called the _induction hypothesis_.
 
-Because it's impossible to check the statement for _every_ natural number, induction provides a means of writing a proof that could, in principle, be expanded to any particular natural number.
-For example, if a concrete proof were desired for the number 3, then it could be constructed by using first the base case and then the induction step three times, to show the statement for 0, 1, 2, and finally 3.
-Thus, it proves the statement for all natural numbers.
+ある文を_すべての_自然数についてチェックすることは不可能であるため、帰納法は原理的にはどのような自然数にも拡張できる証明を書く手段を提供します。例えば、3という値について具体的な証明が必要な場合、まず基本ケースを使い、次に帰納法のステップを3回使うことで、0・1・2、そして最後に3について証明することができます。こうして、すべての自然数についての証明ができます。
 
-# The Induction Tactic
+# 帰納法のタクティク
 %%%
 tag := "induction-tactic"
 %%%
 
-Writing proofs by induction as recursive functions that use helpers such as {anchorName plusR_zero_left_done (module:=Examples.DependentTypes.Pitfalls)}`congrArg` does not always do a good job of expressing the intentions behind the proof.
-While recursive functions indeed have the structure of induction, they should probably be viewed as an _encoding_ of a proof.
-Furthermore, Lean's tactic system provides a number of opportunities to automate the construction of a proof that are not available when writing the recursive function explicitly.
-Lean provides an induction _tactic_ that can carry out an entire proof by induction in a single tactic block.
-Behind the scenes, Lean constructs the recursive function that corresponds the use of induction.
+{anchorName plusR_zero_left_done (module:=Examples.DependentTypes.Pitfalls)}`congrArg` のような補助関数を使用する再帰関数として帰納法による証明を書くことは、証明の背後にある意図を表現するにあたっては必ずしも良い仕事ではありません。再帰関数は確かに帰納法の構造を持っていますが、これは証明を_エンコード_したものと見なすべきでしょう。さらに、Leanのタクティクシステムは、再帰関数を明示的に記述する時には利用できない、証明の構築を自動化する多くの機会を提供します。Leanは1つのタクティクブロックで帰納法による証明全体を実行できる帰納法用の_タクティク_を提供しています。裏では、Leanは帰納法の使用に対応する再帰関数を構築しています。
 
 To prove {anchorName plusR_zero_left_done (module:=Examples.DependentTypes.Pitfalls)}`plusR_zero_left` with the {kw}`induction` tactic, begin by writing its signature (using {kw}`theorem`, because this really is a proof).
 Then, use {anchorTerm plusR_ind_zero_left_1}`by induction k` as the body of the definition:
@@ -66,7 +53,7 @@ Then, use {anchorTerm plusR_ind_zero_left_1}`by induction k` as the body of the 
 theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
   induction k
 ```
-The resulting message states that there are two goals:
+出力されるメッセージでは2つのゴールが示されます：
 ```anchorError plusR_ind_zero_left_1
 unsolved goals
 case zero
@@ -77,41 +64,26 @@ n✝ : Nat
 a✝ : n✝ = Nat.plusR 0 n✝
 ⊢ n✝ + 1 = Nat.plusR 0 (n✝ + 1)
 ```
-A tactic block is a program that is run while the Lean type checker processes a file, somewhat like a much more powerful C preprocessor macro.
-The tactics generate the actual program.
+タクティクブロックはLeanの型チェッカがファイルを処理する間に実行されるプログラムであり、C言語のプリプロセッサマクロをより強力にしたようなものです。これらのタクティクは実際のプログラムを生成します。
 
-In the tactic language, there can be a number of goals.
-Each goal consists of a type together with some assumptions.
-These are analogous to using underscores as placeholders—the type in the goal represents what is to be proved, and the assumptions represent what is in-scope and can be used.
-In the case of the goal {lit}`case zero`, there are no assumptions and the type is {anchorTerm others}`Nat.zero = Nat.plusR 0 Nat.zero`—this is the theorem statement with {anchorTerm others}`0` instead of {anchorName plusR_ind_zero_left_1}`k`.
-In the goal {lit}`case succ`, there are two assumptions, named {lit}`n✝` and {lit}`n_ih✝`.
-Behind the scenes, the {anchorTerm plusR_ind_zero_left_1}`induction` tactic creates a dependent pattern match that refines the overall type, and {lit}`n✝` represents the argument to {anchorName others}`Nat.succ` in the pattern.
-The assumption {lit}`n_ih✝` represents the result of calling the generated function recursively on {lit}`n✝`.
-Its type is the overall type of the theorem, just with {lit}`n✝` instead of {anchorName plusR_ind_zero_left_1}`k`.
-The type to be fulfilled as part of the goal {lit}`case succ` is the overall theorem statement, with {lit}`Nat.succ n✝` instead of {anchorName plusR_ind_zero_left_1}`k`.
+タクティク言語ではゴールは複数になることがあります。それぞれのゴールは型といくつかの仮定から構成されます。これらはアンダースコアをプレースホルダとして使った場合と似ています。すなわち、ゴールの型は証明されるものを、仮定はスコープ内で使用できるものをそれぞれ表します。ゴール {lit}`case zero` の場合、仮定は無く、型は {anchorTerm others}`Nat.zero = Nat.plusR 0 Nat.zero` となり、これは定理の {anchorName plusR_ind_zero_left_1}`k` を {anchorTerm others}`0` に置き換えた文です。ゴール {lit}`case succ` では、{lit}`n✝` と {lit}`n_ih✝` という2つの仮定があります。裏では、{anchorTerm plusR_ind_zero_left_1}`induction` タクティクによって全体の型を絞り込む依存パターンマッチが作成され、{lit}`n✝` はそのパターンにおける {anchorName others}`Nat.succ` の引数を表しています。仮定 {lit}`n_ih✝` は生成された関数を {lit}`n✝` に対して再帰的に呼び出した結果を表します。その型は定理の全体的な型に対して、ただ {anchorName plusR_ind_zero_left_1}`k` の代わりに {lit}`n✝` にしただけのものです。ゴール {lit}`case succ` の一部として満たされる型は、定理全体の型に対して、{anchorName plusR_ind_zero_left_1}`k` の代わりに {lit}`Nat.succ n✝` にしたものです。
 
-The two goals that result from the use of the {anchorTerm plusR_ind_zero_left_1}`induction` tactic correspond to the base case and the induction step in the description of mathematical induction.
-The base case is {lit}`case zero`.
-In {lit}`case succ`, {lit}`n_ih✝` corresponds to the induction hypothesis, while the whole of {lit}`case succ` is the induction step.
+{anchorTerm plusR_ind_zero_left_1}`induction` タクティクを使用した結果得られた2つのゴールは数学的帰納法の説明における基本ケースと帰納法のステップに相当します。基本ケースは {lit}`case zero` です。{lit}`case succ` では、{lit}`n_ih✝` が帰納法の仮定に、{lit}`case succ` の全体が帰納法のステップにそれぞれ相当します。
 
-The next step in writing the proof is to focus on each of the two goals in turn.
-Just as {anchorTerm others}`pure ()` can be used in a {kw}`do` block to indicate “do nothing”, the tactic language has a statement {kw}`skip` that also does nothing.
-This can be used when Lean's syntax requires a tactic, but it's not yet clear which one should be used.
-Adding {kw}`with` to the end of the {kw}`induction` statement provides a syntax that is similar to pattern matching:
+この証明の記述にあたっての次のステップは2つのゴールに対して順番に焦点を当てることです。{kw}`do` ブロックにおいて {anchorTerm others}`pure ()` を使うことで「何もしない」ことを示すことができるように、タクティク言語には {kw}`skip` という文があり、これも何もしません、これはLeanの構文がタクティクを要求しているものの、まだどれを使うべきか明確でない場合に使うことができます。{kw}`with` を {kw}`induction` 文の最後に追加すると、パターンマッチに似た構文になります：
 ```anchor plusR_ind_zero_left_2a
 theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
   induction k with
   | zero => skip
   | succ n ih => skip
 ```
-Each of the two {kw}`skip` statements has a message associated with it.
-The first shows the base case:
+2つの {kw}`skip` 文にはそれぞれメッセージが関連付けられます。1つ目は基本ケースについて示しています：
 ```anchorError plusR_ind_zero_left_2a
 unsolved goals
 case zero
 ⊢ 0 = Nat.plusR 0 0
 ```
-The second shows the induction step:
+2つ目は帰納法のステップについて示しています：
 ```anchorError plusR_ind_zero_left_2b
 unsolved goals
 case succ
@@ -119,7 +91,7 @@ n : Nat
 ih : n = Nat.plusR 0 n
 ⊢ n + 1 = Nat.plusR 0 (n + 1)
 ```
-In the induction step, the inaccessible names with daggers have been replaced with the names provided after {lit}`succ`, namely {anchorName plusR_ind_zero_left_2a}`n` and {anchorName plusR_ind_zero_left_2a}`ih`.
+帰納法のステップにて、ダガーが付いたアクセスできない名前は {lit}`succ` の後に置いた名前、すなわち {anchorName plusR_ind_zero_left_2a}`n` と {anchorName plusR_ind_zero_left_2a}`ih` によって置き換えられています。
 
 The cases after {kw}`induction`{lit}` ...`{kw}`with` are not patterns: they consist of the name of a goal followed by zero or more names.
 The names are used for assumptions introduced in the goal; it is an error to provide more names than the goal introduces:
@@ -133,16 +105,14 @@ theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
 Too many variable names provided at alternative `succ`: 5 provided, but 2 expected
 ```
 
-Focusing on the base case, the {kw}`rfl` tactic works just as well inside of the {kw}`induction` tactic as it does in a recursive function:
+基本ケースに焦点を当てると、再帰関数の中での場合と同じように、{kw}`rfl` タクティクが {kw}`induction` タクティクの中でもうまく機能します：
 ```anchor plusR_ind_zero_left_4
 theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
   induction k with
   | zero => rfl
   | succ n ih => skip
 ```
-In the recursive function version of the proof, a type annotation made the expected type something that was easier to understand.
-In the tactic language, there are a number of specific ways to transform a goal to make it easier to solve.
-The {kw}`unfold` tactic replaces a defined name with its definition:
+この証明の再帰関数によるものでは、型注釈によって期待される型が理解しやすいものになっていました。タクティク言語ではゴールを解きやすくするための具体的な変換方法がいくつもあります。{kw}`unfold` タクティクは定義された名前をその定義に置き換えます：
 ```anchor plusR_ind_zero_left_5
 theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
   induction k with
@@ -150,7 +120,7 @@ theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
   | succ n ih =>
     unfold Nat.plusR
 ```
-Now, the right-hand side of the equality in the goal has become {anchorTerm others}`Nat.plusR 0 n + 1` instead of {anchorTerm others}`Nat.plusR 0 (Nat.succ n)`:
+これで、ゴールの等式の右辺は {anchorTerm others}`Nat.plusR 0 (Nat.succ n)` ではなく {anchorTerm others}`Nat.plusR 0 n + 1` になりました：
 ```anchorError plusR_ind_zero_left_5
 unsolved goals
 case succ
@@ -159,9 +129,7 @@ ih : n = Nat.plusR 0 n
 ⊢ n + 1 = Nat.plusR 0 n + 1
 ```
 
-Instead of appealing to functions like {anchorName plusR_succ_left (module:=Examples.DependentTypes.Pitfalls)}`congrArg` and operators like {anchorTerm appendR (module:=Examples.DependentTypes.Pitfalls)}`▸`, there are tactics that allow equality proofs to be used to transform proof goals.
-One of the most important is {kw}`rw`, which takes a list of equality proofs and replaces the left side with the right side in the goal.
-This almost does the right thing in {anchorName plusR_ind_zero_left_6}`plusR_zero_left`:
+{anchorName plusR_succ_left (module:=Examples.DependentTypes.Pitfalls)}`congrArg` のような関数や {anchorTerm appendR (module:=Examples.DependentTypes.Pitfalls)}`▸` のような演算子に訴える代わりに、証明のゴールを等号の証明によって変換することができるタクティクがあります。最も重要なものの1つが {kw}`rw` で、これは等号の証明のリストを受け取り、各等式の左辺に対応するゴールの式を右辺で置き換えます。これは {anchorName plusR_ind_zero_left_6}`plusR_zero_left` にてほとんど正しく機能します：
 ```anchor plusR_ind_zero_left_6
 theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
   induction k with
@@ -170,8 +138,7 @@ theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
     unfold Nat.plusR
     rw [ih]
 ```
-However, the direction of the rewrite was incorrect.
-Replacing {anchorName others}`n` with {anchorTerm others}`Nat.plusR 0 n` made the goal more complicated rather than less complicated:
+しかし、書き換えの方向性が誤っていました。{anchorName others}`n` を {anchorTerm others}`Nat.plusR 0 n` に置き換えたことでゴールの複雑性は減るどころかむしろ増えました：
 ```anchorError plusR_ind_zero_left_6
 unsolved goals
 case succ
@@ -189,21 +156,16 @@ theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
     unfold Nat.plusR
     rw [←ih]
 ```
-This rewrite makes both sides of the equation identical, and Lean takes care of the {kw}`rfl` on its own.
-The proof is complete.
+この書き換えによって等式の両辺が同一になり、Leanはこれをもって {kw}`rfl` を処理します。これで証明は完了です。
 
-# Tactic Golf
+# タクティクゴルフ
 %%%
 tag := "tactic-golf"
 %%%
 
-So far, the tactic language has not shown its true value.
-The above proof is no shorter than the recursive function; it's merely written in a domain-specific language instead of the full Lean language.
-But proofs with tactics can be shorter, easier, and more maintainable.
-Just as a lower score is better in the game of golf, a shorter proof is better in the game of tactic golf.
+ここまでのところ、タクティク言語はその真価をまだ発揮していません。上記の証明は再帰関数より短くありません；これは完全なLeanの言語ではなく、ドメイン固有の言語で書かれているに過ぎません。しかし、タクティクを使った証明はより短く、より簡単で、より保守しやすいものになります。ゴルフでスコアが低い方が良いように、タクティクゴルフでは証明が短い方が良いです。
 
-The induction step of {anchorName plusR_zero_left_golf_1}`plusR_zero_left` can be proved using the simplification tactic {tactic}`simp`.
-Using {tactic}`simp` on its own does not help:
+{anchorName plusR_zero_left_golf_1}`plusR_zero_left` の帰納法のステップは単純化のためのタクティク {tactic}`simp` を使って証明することができます。{tactic}`simp` を単独で使っても役に立ちません：
 ```anchor plusR_zero_left_golf_1
 theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
   induction k with
@@ -214,9 +176,7 @@ theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
 ```anchorError plusR_zero_left_golf_1
 `simp` made no progress
 ```
-However, {tactic}`simp` can be configured to make use of a set of definitions.
-Just like {kw}`rw`, these arguments are provided in a list.
-Asking {tactic}`simp` to take the definition of {anchorName plusR_zero_left_golf_1}`Nat.plusR` into account leads to a simpler goal:
+しかし、{tactic}`simp` は定義の集まりを使用するように設定することができます。{kw}`rw` と同様に、これらの引数はリストで提供します。{tactic}`simp` に {anchorName plusR_zero_left_golf_1}`Nat.plusR` の定義を考慮するよう依頼すると、よりシンプルなゴールにたどり着きます：
 ```anchor plusR_zero_left_golf_2
 theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
   induction k with
@@ -231,9 +191,7 @@ n : Nat
 ih : n = Nat.plusR 0 n
 ⊢ n = Nat.plusR 0 n
 ```
-In particular, the goal is now identical to the induction hypothesis.
-In addition to automatically proving simple equality statements, the simplifier automatically replaces goals like {anchorTerm others}`Nat.succ A = Nat.succ B` with {anchorTerm others}`A = B`.
-Because the induction hypothesis {anchorName plusR_zero_left_golf_3}`ih` has exactly the right type, the {kw}`exact` tactic can indicate that it should be used:
+特に、このゴールは帰納法の仮定と同じものになりました。単純な等式を自動的に証明するだけでなく、単純化は {anchorTerm others}`Nat.succ A = Nat.succ B` のようなゴールを {anchorTerm others}`A = B` に自動的に置き換えます。帰納法の仮定 {anchorName plusR_zero_left_golf_3}`ih` はまさに（exactly）正しい型を持っているため、{kw}`exact` タクティクによってその仮定を使うべきであることを示すことができます：
 
 ```anchor plusR_zero_left_golf_3
 theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
@@ -244,9 +202,7 @@ theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
     exact ih
 ```
 
-However, the use of {kw}`exact` is somewhat fragile.
-Renaming the induction hypothesis, which may happen while “golfing” the proof, would cause this proof to stop working.
-The {kw}`assumption` tactic solves the current goal if _any_ of the assumptions match it:
+しかし、{kw}`exact` の使用はやや脆弱です。証明を「ゴルフ」している最中に帰納法の仮定の名前の変更があり得るため、この証明が機能しなくなる原因になります。{kw}`assumption` タクティクは仮定のうちの_どれか_がゴールにマッチすれば、それによって現在のゴールを解決します：
 
 ```anchor plusR_zero_left_golf_4
 theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
@@ -257,12 +213,7 @@ theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
     assumption
 ```
 
-This proof is no shorter than the prior proof that used unfolding and explicit rewriting.
-However, a series of transformations can make it much shorter, taking advantage of the fact that {tactic}`simp` can solve many kinds of goals.
-The first step is to drop the {kw}`with` at the end of {kw}`induction`.
-For structured, readable proofs, the {kw}`with` syntax is convenient.
-It complains if any cases are missing, and it shows the structure of the induction clearly.
-But shortening proofs can often require a more liberal approach.
+この証明は展開と明示的な書き換えを行った以前の証明よりも短くありません。しかし、{tactic}`simp` が多くの種類のゴールを解決できるという事実を利用して、一連の変換を変換をより短くすることができます。最初のステップは {kw}`induction` の後ろの {kw}`with` を削除することです。構造化された読みやすい証明のためには、{kw}`with` 構文は便利です。ケースが欠けていれば文句を言い、帰納法の構造を明確に示すことができます。しかし、証明を短くするには、もっと自由なアプローチが必要になることがよくあります。
 
 Using {kw}`induction` without {kw}`with` simply results in a proof state with two goals.
 The {kw}`case` tactic can be used to select one of them, just as in the branches of the {kw}`induction`{lit}` ...`{kw}`with` tactic.
@@ -277,22 +228,19 @@ theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
     assumption
 ```
 
-In a context with a single goal (namely, {anchorTerm plusR_zero_left_golf_6a}`k = Nat.plusR 0 k`), the {anchorTerm plusR_zero_left_golf_5}`induction k` tactic yields two goals.
-In general, a tactic will either fail with an error or take a goal and transform it into zero or more new goals.
-Each new goal represents what remains to be proved.
-If the result is zero goals, then the tactic was a success, and that part of the proof is done.
+ゴールを1つ持つコンテキスト（つまり {anchorTerm plusR_zero_left_golf_6a}`k = Nat.plusR 0 k` ）では、{anchorTerm plusR_zero_left_golf_5}`induction k` タクティクは2つのゴールを生成します。一般的には、タクティクはエラーで失敗するかあるゴールを0個以上の新しいゴールに変換します。それぞれの新しいゴールは証明すべきことが残っていることを表します。もしその結果ゴールが0個になれば、そのタクティクは成功であり、その部分の証明は終わったことになります。
 
 The {kw}`<;>` operator takes two tactics as arguments, resulting in a new tactic.
 {lit}`T1 `{kw}`<;>`{lit}` T2` applies {lit}`T1` to the current goal, and then applies {lit}`T2` in _all_ goals created by {lit}`T1`.
 In other words, {kw}`<;>` enables a general tactic that can solve many kinds of goals to be used on multiple new goals all at once.
 One such general tactic is {tactic}`simp`.
 
-Because {tactic}`simp` can both complete the proof of the base case and make progress on the proof of the induction step, using it with {kw}`induction` and {kw}`<;>` shortens the proof:
+{tactic}`simp` はこの証明の基本ケースの完成と帰納法のステップを進めることの両方を行うことができるため、{kw}`induction` と {kw}`<;>` と一緒に使うことで証明を短縮することができます：
 ```anchor plusR_zero_left_golf_6a
 theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
   induction k <;> simp [Nat.plusR]
 ```
-This results in only a single goal, the transformed induction step:
+この結果、ゴールはただ1つ、変換された帰納法のステップだけとなります：
 ```anchorError plusR_zero_left_golf_6a
 unsolved goals
 case succ
@@ -300,35 +248,28 @@ n✝ : Nat
 a✝ : n✝ = Nat.plusR 0 n✝
 ⊢ n✝ = Nat.plusR 0 n✝
 ```
-Running {kw}`assumption` in this goal completes the proof:
+このゴールで {kw}`assumption` を実行すれば証明が完了します：
 
 ```anchor plusR_zero_left_golf_6
 theorem plusR_zero_left (k : Nat) : k = Nat.plusR 0 k := by
   induction k <;> simp [Nat.plusR] <;> assumption
 ```
-Here, {kw}`exact` would not have been possible, because {lit}`ih` was never explicitly named.
+ここで {lit}`ih` が明示的に名付けられていないため、{kw}`exact` は使えないでしょう。
 
-For beginners, this proof is not easier to read.
-However, a common pattern for expert users is to take care of a number of simple cases with powerful tactics like {tactic}`simp`, allowing them to focus the text of the proof on the interesting cases.
-Additionally, these proofs tend to be more robust in the face of small changes to the functions and datatypes involved in the proof.
-The game of tactic golf is a useful part of developing good taste and style when writing proofs.
+初心者にとって、この証明は読みやすくはありません。しかし、熟練したユーザにとって {tactic}`simp` のような強力なタクティクで多くの単純なケースを処理し、証明のテキストを興味深いケースに集中させることはよくあるパターンです。さらに、このような証明は、証明に関係する関数やデータ型の小さな変更に対して頑強である傾向があります。タクティクゴルフゲームは、証明を書く時のセンスとスタイルを磨くことに役立ちます。
 
-# Induction on Other Datatypes
+# 他のデータ型への帰納法
 %%%
 tag := "induction-other-types"
 %%%
 
-Mathematical induction proves a statement for natural numbers by providing a base case for {anchorName others}`Nat.zero` and an induction step for {anchorName others}`Nat.succ`.
-The principle of induction is also valid for other datatypes.
-Constructors without recursive arguments form the base cases, while constructors with recursive arguments form the induction steps.
-The ability to carry out proofs by induction is the very reason why they are called _inductive_ datatypes.
+数学的帰納法は {anchorName others}`Nat.zero` の基本ケースと {anchorName others}`Nat.succ` の帰納法のステップを提供することで自然数についての文を証明します。帰納法の原理はほかのデータ型でも有効です。再帰引数を持たないコンストラクタが基本ケースを形成し、再帰引数を持つコンストラクタが帰納法のステップを形成します。帰納法によって証明を実行できるこの能力がまさにこれらのデータ型を_帰納的_データ型と呼ぶ所以です。
 
-One example of this is induction on binary trees.
-Induction on binary trees is a proof technique where a statement is proven for _all_ binary trees in two steps:
+その一例が二分木に対する帰納法です。二分木に対する帰納法は、ある文が以下の2つのステップによって_すべての_二分木について証明されるという証明技法です：
  1. The statement is shown to hold for {anchorName TreeCtors}`BinTree.leaf`. This is called the base case.
  2. Under the assumption that the statement holds for some arbitrarily chosen trees {anchorName TreeCtors}`l` and {anchorName TreeCtors}`r`, it is shown to hold for {anchorTerm TreeCtors}`BinTree.branch l x r`, where {anchorName TreeCtors}`x` is an arbitrarily-chosen new data point. This is called the _induction step_. The assumptions that the statement holds for {anchorName TreeCtors}`l` and {anchorName TreeCtors}`r` are called the _induction hypotheses_.
 
-{anchorName BinTree_count}`BinTree.count` counts the number of branches in a tree:
+{anchorName BinTree_count}`BinTree.count` は木にある枝の数を数えます：
 
 ```anchor BinTree_count
 def BinTree.count : BinTree α → Nat
@@ -336,9 +277,7 @@ def BinTree.count : BinTree α → Nat
   | .branch l _ r =>
     1 + l.count + r.count
 ```
-{ref "leading-dot-notation"}[Mirroring a tree] does not change the number of branches in it.
-This can be proven using induction on trees.
-The first step is to state the theorem and invoke {kw}`induction`:
+{ref "leading-dot-notation"}[木のコピー] は木の枝の数を変えません。これは木に対する帰納法を使って証明できます。最初のステップは定義を述べて {kw}`induction` を呼び出すことです：
 ```anchor mirror_count_0a
 theorem BinTree.mirror_count (t : BinTree α) :
     t.mirror.count = t.count := by
@@ -346,14 +285,14 @@ theorem BinTree.mirror_count (t : BinTree α) :
   | leaf => skip
   | branch l x r ihl ihr => skip
 ```
-The base case states that counting the mirror of a leaf is the same as counting the leaf:
+基本ケースは葉のコピーの数の計上は、もとの葉の数の計上と同じということを述べています：
 ```anchorError mirror_count_0a
 unsolved goals
 case leaf
 α : Type
 ⊢ leaf.mirror.count = leaf.count
 ```
-The induction step allows the assumption that mirroring the left and right subtrees won't affect their branch counts, and requests a proof that mirroring a branch with these subtrees also preserves the overall branch count:
+帰納法のステップでは、左と右の部分木のコピーをしても枝の数に影響がないという仮定を許し、これらの部分木を含んだ木をコピーしても全体の枝の数が保たれるという証明を要求します：
 ```anchorError mirror_count_0b
 unsolved goals
 case branch
@@ -367,8 +306,7 @@ ihr : r.mirror.count = r.count
 ```
 
 
-The base case is true because mirroring {anchorName mirror_count_1}`leaf` results in {anchorName mirror_count_1}`leaf`, so the left and right sides are definitionally equal.
-This can be expressed by using {tactic}`simp` with instructions to unfold {anchorName mirror_count_1}`BinTree.mirror`:
+基本ケースは真です。というのも {anchorName mirror_count_1}`leaf` をコピーすると {anchorName mirror_count_1}`leaf` になり、式の左右は定義上同値になるからです。これは {tactic}`simp` を使って {anchorName mirror_count_1}`BinTree.mirror` を展開する命令で表現できます：
 ```anchor mirror_count_1
 theorem BinTree.mirror_count (t : BinTree α) :
     t.mirror.count = t.count := by
@@ -376,8 +314,7 @@ theorem BinTree.mirror_count (t : BinTree α) :
   | leaf => simp [BinTree.mirror]
   | branch l x r ihl ihr => skip
 ```
-In the induction step, nothing in the goal immediately matches the induction hypotheses.
-Simplifying using the definitions of {anchorName mirror_count_2}`BinTree.count` and {anchorName mirror_count_2}`BinTree.mirror` reveals the relationship:
+帰納法のステップでは、ゴールの中に帰納法の仮定とすぐに一致するものはありません。{anchorName mirror_count_2}`BinTree.count` と {anchorName mirror_count_2}`BinTree.mirror` の定義を使って単純化すると、関係性が明らかになります：
 ```anchor mirror_count_2
 theorem BinTree.mirror_count (t : BinTree α) :
     t.mirror.count = t.count := by
@@ -397,7 +334,7 @@ ihl : l.mirror.count = l.count
 ihr : r.mirror.count = r.count
 ⊢ 1 + r.mirror.count + l.mirror.count = 1 + l.count + r.count
 ```
-Both induction hypotheses can be used to rewrite the left-hand side of the goal into something almost like the right-hand side:
+帰納法の仮定がどちらもゴールの左辺を右辺の近いものに書き換えるために使うことができます：
 ```anchor mirror_count_3
 theorem BinTree.mirror_count (t : BinTree α) :
     t.mirror.count = t.count := by
@@ -433,8 +370,7 @@ theorem BinTree.mirror_count (t : BinTree α) :
     simp +arith
 ```
 
-In addition to definitions to be unfolded, the simplifier can also be passed names of equality proofs to use as rewrites while it simplifies proof goals.
-{anchorName mirror_count_5}`BinTree.mirror_count` can also be written:
+展開される定義に加えて、単純化器は証明ゴールを単純化する間に書き換えとして使用する等式証明の名前を渡すこともできます。{anchorName mirror_count_5}`BinTree.mirror_count` は以下のように書くこともできます：
 
 ```anchor mirror_count_5
 theorem BinTree.mirror_count (t : BinTree α) :
@@ -457,7 +393,7 @@ theorem BinTree.mirror_count (t : BinTree α) :
   | branch l x r ihl ihr =>
     simp +arith [BinTree.mirror, BinTree.count, *]
 ```
-Because both branches are using the simplifier, the proof can be reduced to:
+どちらの分岐も単純化器を使用しているため、証明は以下のように簡約されます：
 
 ```anchor mirror_count_7
 theorem BinTree.mirror_count (t : BinTree α) :
@@ -483,7 +419,7 @@ theorem BinTree.mirror_count (t : BinTree α) :
 Because the proofs in this book are fairly modest, most of them do not provide an opportunity for {tactic}`grind` to show its full power.
 However, it is very convenient in some of the later proofs in the book.
 
-# Exercises
+# 演習問題
 %%%
 tag := "tactics-induction-proofs-exercises"
 %%%

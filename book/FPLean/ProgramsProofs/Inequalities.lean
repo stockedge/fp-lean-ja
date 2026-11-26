@@ -10,27 +10,23 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.ProgramsProofs.Inequalities"
 
-#doc (Manual) "More Inequalities" =>
+#doc (Manual) "その他の不等式" =>
 %%%
 tag := "more-inequalities"
+file := "More-Inequalities"
 %%%
 
-Lean's built-in proof automation is sufficient to check that {anchorName ArrayMapHelperOk (module:=Examples.ProgramsProofs.Arrays)}`arrayMapHelper` and {anchorName ArrayFindHelper (module:=Examples.ProgramsProofs.Arrays)}`findHelper` terminate.
-All that was needed was to provide an expression whose value decreases with each recursive call.
-However, Lean's built-in automation is not magic, and it often needs some help.
+{anchorName ArrayMapHelperOk (module:=Examples.ProgramsProofs.Arrays)}`arrayMapHelper` と {anchorName ArrayFindHelper (module:=Examples.ProgramsProofs.Arrays)}`findHelper` が停止することをチェックするにはLeanの組み込みの証明自動化だけで十分です。必要なものは再帰的に呼び出すたびに値が減少する式を提供することだけです。しかし、Leanの組み込みの自動化は魔法ではないため、しばしば手助けが必要になります。
 
-# Merge Sort
+# マージソート
 %%%
 tag := "merge-sort"
 %%%
 
 
-One example of a function whose termination proof is non-trivial is merge sort on {moduleName}`List`.
-Merge sort consists of two phases: first, a list is split in half.
-Each half is sorted using merge sort, and then the results are merged using a function that combines two sorted lists into a larger sorted list.
-The base cases are the empty list and the singleton list, both of which are already considered to be sorted.
+停止証明が自明でない関数の一例として、{moduleName}`List` のマージソートがあります。マージソートは2つのフェーズから構成されます。まずリストが半分に分割されます。半分になったそれぞれがマージソートでソートされ、その結果を結合してより大きなソート済みリストにする関数を使ってマージされます。基本ケースは空リストと要素が1つのリストで、どちらもすでにソート済みであると見なされます。
 
-To merge two sorted lists, there are two basic cases to consider:
+2つのソート済みのリストをマージするには2つの基本ケースを考慮する必要があります：
  1. If one of the input lists is empty, then the result is the other list.
  2. If both lists are non-empty, then their heads should be compared. The result of the function is the smaller of the two heads, followed by the result of merging the remaining entries of both lists.
 
@@ -50,7 +46,7 @@ def merge [Ord α] (xs : List α) (ys : List α) : List α :=
 ```
 
 
-A simple way to split a list is to add each entry in the input list to two alternating output lists:
+リストを分割する簡単な方法は、入力リストの各要素を2つの出力リストに楮に追加することです：
 
 ```anchor splitList
 def splitList (lst : List α) : (List α × List α) :=
@@ -62,9 +58,7 @@ def splitList (lst : List α) : (List α × List α) :=
 ```
 This splitting function is structurally recursive.
 
-Merge sort checks whether a base case has been reached.
-If so, it returns the input list.
-If not, it splits the input, and merges the result of sorting each half:
+マージソートでは基本ケースに到達したかどうかをチェックします。もしそうであれば入力リストを返します。そうでない場合は、入力を分割し、それぞれの半分をソートした結果をマージします：
 ```anchor mergeSortNoTerm
 def mergeSort [Ord α] (xs : List α) : List α :=
   if h : xs.length < 2 then
@@ -116,8 +110,7 @@ def mergeSort [Ord α] (xs : List α) : List α :=
     merge (mergeSort halves.fst) (mergeSort halves.snd)
 termination_by xs.length
 ```
-With this clause, the error message changes.
-Instead of complaining that the function isn't structurally recursive, Lean instead points out that it was unable to automatically prove that {lit}`(splitList xs).fst.length < xs.length`:
+この節によってエラーメッセージが変化します。Leanは関数が構造的に再帰的でないと文句を言う代わりに、{lit}`(splitList xs).fst.length < xs.length` を自動的に証明できなかった旨を指摘します：
 ```anchorError mergeSortGottaProveIt
 failed to prove termination, possible solutions:
   - Use `have`-expressions to prove the remaining goals
@@ -130,7 +123,7 @@ halves : List α × List α := splitList xs
 ⊢ (splitList xs).fst.length < xs.length
 ```
 
-# Splitting a List Makes it Shorter
+# 分割によってリストが短くなること
 %%%
 tag := "splitting-shortens"
 %%%
@@ -144,9 +137,7 @@ In particular, {anchorTerm splitListEmpty}`splitList []` is {anchorTerm splitLis
 Similarly, {anchorTerm splitListOne}`splitList ["basalt"]` evaluates to {anchorTerm splitListOne}`(["basalt"], [])`, and {anchorTerm splitListOne}`["basalt"]` is not shorter than {anchorTerm splitListOne}`["basalt"]`.
 However, {anchorTerm splitListTwo}`splitList ["basalt", "granite"]` evaluates to {anchorTerm splitListTwo}`(["basalt"], ["granite"])`, and both of these output lists are shorter than the input list.
 
-It turns out that the lengths of the output lists are always less than or equal to the length of the input list, but they are only strictly shorter when the input list contains at least two entries.
-It turns out to be easiest to prove the former statement, then extend it to the latter statement.
-Begin with a theorem statement:
+したがって出力されるリストの長さは必ず入力リストの長さ以下である一方で、入力リストが2つ以上要素を持つときだけ出力リストの長さが入力リストより短くなることがわかります。前者を証明し、後者に拡張することが簡単です。まず次の定理から始めます：
 ```anchor splitList_shorter_le0
 theorem splitList_shorter_le (lst : List α) :
     (splitList lst).fst.length ≤ lst.length ∧
@@ -159,9 +150,7 @@ unsolved goals
 lst : List α
 ⊢ (splitList lst).fst.length ≤ lst.length ∧ (splitList lst).snd.length ≤ lst.length
 ```
-Because {anchorName splitList}`splitList` is structurally recursive on the list, the proof should use induction.
-The structural recursion in {anchorName splitList}`splitList` fits a proof by induction perfectly: the base case of the induction matches the base case of the recursion, and the inductive step matches the recursive call.
-The {kw}`induction` tactic gives two goals:
+{anchorName splitList}`splitList` はリスト上において構造的に再帰的であるため、証明は帰納法を使うべきです。{anchorName splitList}`splitList` についての構造的な再帰は帰納法による証明に完璧に合致します：帰納法の基本ケースは再帰の基本ケースに、帰納法のステップは再帰呼び出しに一致します。{kw}`induction` タクティクは2つのゴールを与えます：
 ```anchor splitList_shorter_le1a
 theorem splitList_shorter_le (lst : List α) :
     (splitList lst).fst.length ≤ lst.length ∧
@@ -186,8 +175,7 @@ ih : (splitList xs).fst.length ≤ xs.length ∧ (splitList xs).snd.length ≤ x
 ⊢ (splitList (x :: xs)).fst.length ≤ (x :: xs).length ∧ (splitList (x :: xs)).snd.length ≤ (x :: xs).length
 ```
 
-The goal for the {anchorName splitList_shorter_le2}`nil` case can be proved by invoking the simplifier and instructing it to unfold the definition of {anchorName splitList}`splitList`, because the length of the empty list is less than or equal to the length of the empty list.
-Similarly, simplifying with {anchorName splitList}`splitList` in the {anchorName splitList_shorter_le2}`cons` case places {anchorName various}`Nat.succ` around the lengths in the goal:
+空リストの長さは空リストの長さ以下であるため、{anchorName splitList_shorter_le2}`nil` のケースについてのゴールは単純化器を起動して {anchorName splitList}`splitList` の定義を展開するよう指示することで証明できます。同様に、{anchorName splitList_shorter_le2}`cons` の場合に {anchorName splitList}`splitList` を用いて単純化するとゴールの長さを {anchorName various}`Nat.succ` が包みます：
 ```anchor splitList_shorter_le2
 theorem splitList_shorter_le (lst : List α) :
     (splitList lst).fst.length ≤ lst.length ∧
@@ -206,10 +194,9 @@ xs : List α
 ih : (splitList xs).fst.length ≤ xs.length ∧ (splitList xs).snd.length ≤ xs.length
 ⊢ (splitList xs).snd.length ≤ xs.length ∧ (splitList xs).fst.length ≤ xs.length + 1
 ```
-This is because the call to {anchorName various}`List.length` consumes the head of the list {anchorTerm splitList}`x :: xs`, converting it to a {anchorName various}`Nat.succ`, in both the length of the input list and the length of the first output list.
+これは {anchorName various}`List.length` の呼び出しがリストの先頭 {anchorTerm splitList}`x :: xs` を消費し、入力リストの長さと最初の出力リストの長さの両方で {anchorName various}`Nat.succ` に変換するからです。
 
-Writing {anchorTerm various}`A ∧ B` in Lean is short for {anchorTerm various}`And A B`.
-{anchorName And}`And` is a structure type in the {anchorTerm And}`Prop` universe:
+Leanにおいて {anchorTerm various}`A ∧ B` は {anchorTerm various}`And A B` の略記です。{anchorName And}`And` は {anchorTerm And}`Prop` 宇宙での構造体型です。
 
 ```anchor And
 structure And (a b : Prop) : Prop where
@@ -217,14 +204,11 @@ structure And (a b : Prop) : Prop where
   left : a
   right : b
 ```
-In other words, a proof of {anchorTerm various}`A ∧ B` consists of the {anchorName AndUse}`And.intro` constructor applied to a proof of {anchorName AndUse}`A` in the {anchorName And}`left` field and a proof of {anchorName AndUse}`B` in the {anchorName And}`right` field.
+言いかえれば、{anchorTerm various}`A ∧ B` の証明は {anchorName AndUse}`And.intro` コンストラクタを {anchorName And}`left` フィールドの {anchorName AndUse}`A` の証明と {anchorName And}`right` フィールドの {anchorName AndUse}`B` の証明に適用したものです。
 
-The {kw}`cases` tactic allows a proof to consider each constructor of a datatype or each potential proof of a proposition in turn.
-It corresponds to a {kw}`match` expression without recursion.
-Using {kw}`cases` on a structure results in the structure being broken apart, with an assumption added for each field of the structure, just as a pattern match expression extracts the field of a structure for use in a program.
-Because structures have only one constructor, using {kw}`cases` on a structure does not result in additional goals.
+{kw}`cases` タクティクを使うと、証明をデータ型の各コンストラクタや命題の各証明に対して順番に考慮することができます。これは再帰のない {kw}`match` 式に相当します。構造体に対して {kw}`cases` を使用すると、プログラムで使用するためにパターンマッチ式が構造体のフィールドを展開するのと同じように、構造体が分解され構造体の各フィールドに対して仮定が追加されます。構造体にはコンストラクタが1つしかないため、構造体に対して {kw}`cases` を使用してもゴールが追加されることはありません。
 
-Because {anchorName splitList_shorter_le3}`ih` is a proof of {lit}`List.length (splitList xs).fst ≤ List.length xs ∧ List.length (splitList xs).snd ≤ List.length xs`, using {anchorTerm splitList_shorter_le3}`cases ih` results in an assumption that {lit}`List.length (splitList xs).fst ≤ List.length xs` and an assumption that {lit}`List.length (splitList xs).snd ≤ List.length xs`:
+{anchorName splitList_shorter_le3}`ih` は {lit}`List.length (splitList xs).fst ≤ List.length xs ∧ List.length (splitList xs).snd ≤ List.length xs` の証明であるため、{anchorTerm splitList_shorter_le3}`cases ih` を使うと仮定 {lit}`List.length (splitList xs).fst ≤ List.length xs` と仮定 {lit}`List.length (splitList xs).snd ≤ List.length xs` が得られます：
 ```anchor splitList_shorter_le3
 theorem splitList_shorter_le (lst : List α) :
     (splitList lst).fst.length ≤ lst.length ∧
@@ -246,7 +230,7 @@ right✝ : (splitList xs).snd.length ≤ xs.length
 ⊢ (splitList xs).snd.length ≤ xs.length ∧ (splitList xs).fst.length ≤ xs.length + 1
 ```
 
-Because the goal of the proof is also an {anchorName AndUse}`And`, the {kw}`constructor` tactic can be used to apply {anchorName AndUse}`And.intro`, resulting in a goal for each argument:
+証明のゴールも {anchorName AndUse}`And` であるため、{kw}`constructor` タクティクを使って {anchorName AndUse}`And.intro` を適用し、各引数のゴールを得ることができます：
 ```anchor splitList_shorter_le4
 theorem splitList_shorter_le (lst : List α) :
     (splitList lst).fst.length ≤ lst.length ∧
@@ -305,7 +289,7 @@ right✝ : (splitList xs).snd.length ≤ xs.length
 The {anchorTerm splitList_shorter_le}`right` goal resembles the {lit}`right✝` assumption, except the goal adds a {anchorTerm le_succ_of_le}`+ 1` only to the length of the input list.
 It's time to prove that the inequality holds.
 
-## Adding One to the Greater Side
+## 大きい辺に1を足す
 %%%
 tag := "le-succ-of-le"
 %%%
@@ -431,15 +415,13 @@ theorem Nat.le_succ_of_le : n ≤ m → n ≤ m + 1 := by
   | step _ ih => apply Nat.le.step; exact ih
 ```
 
-The proof can be golfed:
+この証明をゴルフすることができます：
 
 ```anchor le_succ_of_le_golf
 theorem Nat.le_succ_of_le (h : n ≤ m) : n ≤ m + 1:= by
   induction h <;> repeat (first | constructor | assumption)
 ```
-In this short tactic script, both goals introduced by {kw}`induction` are addressed using {anchorTerm le_succ_of_le_golf}`repeat (first | constructor | assumption)`.
-The tactic {lit}`first | T1 | T2 | ... | Tn` means to use try {lit}`T1` through {lit}`Tn` in order, using the first tactic that succeeds.
-In other words, {anchorTerm le_succ_of_le_golf}`repeat (first | constructor | assumption)` applies constructors as long as it can, and then attempts to solve the goal using an assumption.
+この短いタクティクのスクリプトでは、{kw}`induction` によって導入された両方のゴールに {anchorTerm le_succ_of_le_golf}`repeat (first | constructor | assumption)` を使って対処しています。タクティク {lit}`first | T1 | T2 | ... | Tn` は {lit}`T1` から {lit}`Tn` まで順番に試してみて、最初に成功したタクティクを使うことを意味します。つまり、{anchorTerm le_succ_of_le_golf}`repeat (first | constructor | assumption)` はできる限りコンストラクタを適用し、その後仮定を使ってゴールを解こうとします。
 
 The proof can be shortened even further by using {tactic}`grind`, which includes a solver for linear arithmetic:
 
@@ -448,7 +430,7 @@ theorem Nat.le_succ_of_le (h : n ≤ m) : n ≤ m + 1:= by
   grind
 ```
 
-Finally, the proof can be written as a recursive function:
+最後に、この証明は再帰関数を使っても書くことができます：
 
 ```anchor le_succ_of_le_recursive
 theorem Nat.le_succ_of_le : n ≤ m → n ≤ m + 1
@@ -456,12 +438,9 @@ theorem Nat.le_succ_of_le : n ≤ m → n ≤ m + 1
   | .step h => .step (Nat.le_succ_of_le h)
 ```
 
-Each style of proof can be appropriate to different circumstances.
-The detailed proof script is useful in cases where beginners may be reading the code, or where the steps of the proof provide some kind of insight.
-The short, highly-automated proof script is typically easier to maintain, because automation is frequently both flexible and robust in the face of small changes to definitions and datatypes.
-The recursive function is typically both harder to understand from the perspective of mathematical proofs and harder to maintain, but it can be a useful bridge for programmers who are beginning to work with interactive theorem proving.
+証明についての各スタイルは適材適所です。詳細な証明のスクリプトは初心者がコードを読む場合や、証明のステップから何らかの洞察が得られるような場合に有用です。短く、高度に自動化された証明スクリプトは一般的に保守が容易です。なぜなら、自動化は定義やデータ型の小さな変更を柔軟に吸収し、かつロバストであることが多いからです。再帰関数は一般的に数学的証明の観点からは理解しにくく、保守もしづらいですが、対話型定理証明に取り組み始めたばかりのプログラマにとっては有用な橋渡しになります。
 
-## Finishing the Proof
+## 証明を完成させる
 %%%
 tag := "finishing-splitList-shorter-proof"
 %%%
@@ -497,7 +476,7 @@ theorem splitList_shorter_le (lst : List α) :
       assumption
 ```
 
-The next step is to return to the actual theorem that is needed to prove that merge sort terminates: that so long as a list has at least two entries, both results of splitting it are strictly shorter.
+次のステップはマージソートが終了することを証明するために必要な実際の定理に戻ることです：すなわち、リストが少なくとも2つの要素を持つ限り、それを分割した結果の長さは両方とももとのリスト未満という定理です。
 ```anchor splitList_shorter_start
 theorem splitList_shorter (lst : List α) (_ : lst.length ≥ 2) :
     (splitList lst).fst.length < lst.length ∧
@@ -511,8 +490,7 @@ lst : List α
 x✝ : lst.length ≥ 2
 ⊢ (splitList lst).fst.length < lst.length ∧ (splitList lst).snd.length < lst.length
 ```
-Pattern matching works just as well in tactic scripts as it does in programs.
-Because {anchorName splitList_shorter_1}`lst` has at least two entries, they can be exposed with {kw}`match`, which also refines the type through dependent pattern matching:
+パターンマッチは通常のプログラムと同様にタクティクスクリプトでもうまく機能します。{anchorName splitList_shorter_1}`lst` には少なくとも2つの要素があるため、{kw}`match` をつかって展開することができます。同時に依存パターンマッチによって型も絞り込まれます：
 ```anchor splitList_shorter_1
 theorem splitList_shorter (lst : List α) (_ : lst.length ≥ 2) :
     (splitList lst).fst.length < lst.length ∧
@@ -567,7 +545,7 @@ xs : List α
 x✝ : (x :: y :: xs).length ≥ 2
 ⊢ (splitList xs).fst.length ≤ xs.length ∧ (splitList xs).snd.length ≤ xs.length
 ```
-This goal now matches {anchorName splitList_shorter}`splitList_shorter_le`, which can be used to conclude the proof:
+これでこのゴールは {anchorName splitList_shorter}`splitList_shorter_le` にマッチし、証明が完結します：
 
 ```anchor splitList_shorter
 theorem splitList_shorter (lst : List α) (_ : lst.length ≥ 2) :
@@ -579,7 +557,7 @@ theorem splitList_shorter (lst : List α) (_ : lst.length ≥ 2) :
     apply splitList_shorter_le
 ```
 
-The facts needed to prove that {anchorName mergeSort}`mergeSort` terminates can be pulled out of the resulting {anchorName AndUse}`And`:
+{anchorName mergeSort}`mergeSort` が停止することを証明するために必要な事実は、結果として得られる {anchorName AndUse}`And` から引き出すことができます：
 
 ```anchor splitList_shorter_sides
 theorem splitList_shorter_fst (lst : List α) (h : lst.length ≥ 2) :
@@ -638,24 +616,16 @@ theorem splitList_shorter_le (lst : List α) :
   fun_induction splitList <;> grind
 ```
 
-# Merge Sort Terminates
+# マージソートが停止すること
 %%%
 tag := "merge-sort-terminates"
 %%%
 
-Merge sort has two recursive calls, one for each sub-list returned by {anchorName splitList}`splitList`.
-Each recursive call will require a proof that the length of the list being passed to it is shorter than the length of the input list.
-It's usually convenient to write a termination proof in two steps: first, write down the propositions that will allow Lean to verify termination, and then prove them.
-Otherwise, it's possible to put a lot of effort into proving the propositions, only to find out that they aren't quite what's needed to establish that the recursive calls are on smaller inputs.
+マージソートは2つの再帰呼び出しを持ち、それぞれ {anchorName splitList}`splitList` が返すサブリストに対して呼び出されます。それぞれの再帰呼び出しでは渡されるリストの長さが入力リストの長さよりも短いことを証明する必要があります。停止性の証明は通常2つのステップで書くと便利です：まずLeanが停止を検証できる命題を書き出し、それを証明します。そうでないと、命題の証明に多くの労力を費やした結果、それが再帰呼び出しの入力が小さくなることの証明に全く必要ないということだけが判明するということにもなりかねません。
 
-The {lit}`sorry` tactic can prove any goal, even false ones.
-It isn't intended for use in production code or final proofs, but it is a convenient way to “sketch out” a proof or program ahead of time.
-Any definitions or theorems that use {lit}`sorry` are annotated with a warning.
+{lit}`sorry` タクティクはどのようなゴール、それこそ偽のものであっても証明することができます。これは本番のコードや最終的な証明に使うことは意図されていませんが、証明やプログラムを前もって「下書き」する便利な方法です。{lit}`sorry` を使った定義や定理には警告が付きます。
 
-The initial sketch of {anchorName mergeSortSorry}`mergeSort`'s termination argument that uses {lit}`sorry` can be written by copying the goals that Lean couldn't prove into {kw}`have`-expressions.
-In Lean, {kw}`have` is similar to {kw}`let`.
-When using {kw}`have`, the name is optional.
-Typically, {kw}`let` is used to define names that refer to interesting values, while {kw}`have` is used to locally prove propositions that can be found when Lean is searching for evidence that an array lookup is in-bounds or that a function terminates.
+{lit}`sorry` を使った {anchorName mergeSortSorry}`mergeSort` の停止引数についての最初のスケッチは、Leanが証明できなかったゴールを {kw}`have` 式にコピーすることから書き始められます。Leanにおいて、{kw}`have` は {kw}`let` に似ています。{kw}`have` を使う場合、名前を省略することができます。一般的に、{kw}`let` は興味の対象の値を参照する名前の定義のために使用され、{kw}`have` はLeanが何かしらの根拠を検索した際に見つかる命題を局所的に証明するために使用されます。この根拠は配列の検索が範囲内であることや関数が停止することなどです。
 ```anchor mergeSortSorry
 def mergeSort [Ord α] (xs : List α) : List α :=
   if h : xs.length < 2 then
@@ -671,13 +641,13 @@ def mergeSort [Ord α] (xs : List α) : List α :=
     merge (mergeSort halves.fst) (mergeSort halves.snd)
 termination_by xs.length
 ```
-The warning is located on the name {anchorName mergeSortSorry}`mergeSort`:
+名前 {anchorName mergeSortSorry}`mergeSort` に対して警告が現れます：
 ```anchorWarning mergeSortSorry
 declaration uses `sorry`
 ```
-Because there are no errors, the proposed propositions are enough to establish termination.
+エラーは無いため、この命題の方向性は停止性の証明に十分です。
 
-The proofs begin by applying the helper theorems:
+この証明はまず補助定理の適用からはじまります：
 ```anchor mergeSortNeedsGte
 def mergeSort [Ord α] (xs : List α) : List α :=
   if h : xs.length < 2 then
@@ -693,7 +663,7 @@ def mergeSort [Ord α] (xs : List α) : List α :=
     merge (mergeSort halves.fst) (mergeSort halves.snd)
 termination_by xs.length
 ```
-Both proofs fail, because {anchorName mergeSortNeedsGte}`splitList_shorter_fst` and {anchorName mergeSortNeedsGte}`splitList_shorter_snd` both require a proof that {anchorTerm mergeSortGteStarted}`xs.length ≥ 2`:
+{anchorName mergeSortNeedsGte}`splitList_shorter_fst` と {anchorName mergeSortNeedsGte}`splitList_shorter_snd` はどちらも {anchorTerm mergeSortGteStarted}`xs.length ≥ 2` の証明を必要とするため、どちらの証明も失敗します：
 ```anchorError mergeSortNeedsGte
 unsolved goals
 α : Type ?u.3
@@ -703,7 +673,7 @@ h : ¬xs.length < 2
 halves : List α × List α := ⋯
 ⊢ xs.length ≥ 2
 ```
-To check that this will be enough to complete the proof, add it using {lit}`sorry` and check for errors:
+これが証明を完成させることを確認するために、{lit}`sorry` を使いエラーになるかチェックします：
 ```anchor mergeSortGteStarted
 def mergeSort [Ord α] (xs : List α) : List α :=
   if h : xs.length < 2 then
@@ -722,7 +692,7 @@ def mergeSort [Ord α] (xs : List α) : List α :=
     merge (mergeSort halves.fst) (mergeSort halves.snd)
 termination_by xs.length
 ```
-Once again, there is only a warning.
+ここでも警告のみとなります。
 ```anchorWarning mergeSortGteStarted
 declaration uses `sorry`
 ```
@@ -751,7 +721,7 @@ def mergeSort [Ord α] (xs : List α) : List α :=
 termination_by xs.length
 ```
 
-The function can be tested on examples:
+この関数は以下のような例でテストできます：
 ```anchor mergeSortRocks
 #eval mergeSort ["soapstone", "geode", "mica", "limestone"]
 ```
@@ -765,14 +735,12 @@ The function can be tested on examples:
 [3, 5, 15, 22]
 ```
 
-# Division as Iterated Subtraction
+# 割り算が引き算の繰り返しであること
 %%%
 tag := "division-as-iterated-subtraction"
 %%%
 
-Just as multiplication is iterated addition and exponentiation is iterated multiplication, division can be understood as iterated subtraction.
-The {ref "recursive-functions"}[very first description of recursive functions in this book] presents a version of division that terminates when the divisor is not zero, but that Lean does not accept.
-Proving that division terminates requires the use of a fact about inequalities.
+掛け算が足し算の繰り返しであり、累乗が掛け算の繰り返しであるように、割り算は引き算の繰り返しとして理解することができます。{ref "recursive-functions"}[本書における再帰関数の最初の説明] では、除数が0でないときに停止する割り算を紹介していますが、Leanはこれを受け入れません。割り算が終了することを証明するためには、不等式に関する事実を使用する必要があります。
 
 Lean cannot prove that this definition of division terminates:
 ```anchor divTermination (module := Examples.ProgramsProofs.Div)
@@ -819,8 +787,7 @@ def div (n k : Nat) (ok : k ≠ 0) : Nat :=
 ```
 :::
 
-This definition of {anchorName divRecursiveWithProof (module:=Examples.ProgramsProofs.Div)}`div` terminates because the first argument {anchorName divRecursiveWithProof (module:=Examples.ProgramsProofs.Div)}`n` is smaller on each recursive call.
-This can be expressed using a {kw}`termination_by` clause:
+この {anchorName divRecursiveWithProof (module:=Examples.ProgramsProofs.Div)}`div` の定義は最初の引数 {anchorName divRecursiveWithProof (module:=Examples.ProgramsProofs.Div)}`n` が再帰呼び出しのたびに小さくなることから停止します。これは {kw}`termination_by` 節を使うことで表現されます：
 
 
 ```anchor divRecursiveWithProof (module := Examples.ProgramsProofs.Div)
@@ -833,7 +800,7 @@ termination_by n
 ```
 
 
-# Exercises
+# 演習問題
 %%%
 tag := "inequalities-exercises"
 %%%

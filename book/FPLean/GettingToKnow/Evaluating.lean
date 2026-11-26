@@ -15,9 +15,10 @@ set_option verso.exampleProject "../examples"
 
 set_option verso.exampleModule "Examples.Intro"
 
-#doc (Manual) "Evaluating Expressions" =>
+#doc (Manual) "式の評価" =>
 %%%
 tag := "evaluating"
+file := "Evaluating-Expressions"
 %%%
 
 
@@ -28,11 +29,7 @@ To find the value of the latter expression, $`3 + 1` is first replaced by $`4`, 
 Sometimes, mathematical expressions contain variables: the value of $`x + 1` cannot be computed until we know what the value of $`x` is.
 In Lean, programs are first and foremost expressions, and the primary way to think about computation is as evaluating expressions to find their values.
 
-Most programming languages are _imperative_, where a program consists of a series of statements that should be carried out in order to find the program's result.
-Programs have access to mutable memory, so the value referred to by a variable can change over time.
-In addition to mutable state, programs may have other side effects, such as deleting files, making outgoing network connections,
-throwing or catching exceptions, and reading data from a database.
-“Side effects” is essentially a catch-all term for describing things that may happen in a program that don't follow the model of evaluating mathematical expressions.
+ほとんどのプログラミング言語は_命令型_であり、プログラムは、プログラムの結果を求めるために実行されるべき一連の文で構成されています。プログラムは可変なメモリにアクセスできるので、変数が参照する値は時間とともに変化する可能性があります。可変な状態に加えて、プログラムには、ファイルの削除・ネットワーク接続の発信・例外のスローまたはキャッチ・データベースからのデータの読み込みなど、他の副作用があるかもしれません。「副作用」とは、本質的に、数学的な式を評価するモデルに従わないプログラム内で起こりうることの総称です。
 
 In Lean, however, programs work the same way as mathematical expressions.
 Once given a value, variables cannot be reassigned. Evaluating an expression cannot have side effects.
@@ -41,9 +38,7 @@ This does not mean that Lean cannot be used to write {lit}`Hello, world!` to the
 Thus, this chapter focuses on how to evaluate expressions interactively with Lean, while the next chapter describes how to write, compile, and run the {lit}`Hello, world!` program.
 
 :::paragraph
-To ask Lean to evaluate an expression, write {kw}`#eval` before it in your editor, which will then report the result back.
-Typically, the result is found by putting the cursor or mouse pointer over {kw}`#eval`.
-For instance,
+Lean に式の評価をしてもらいたいとき、エディタで式の前に {kw}`#eval` と書けば結果を報告してくれます。通常、カーソルやマウスポインタを {kw}`#eval` の上に置くと結果が表示されます。例えば、
 
 ```anchor threeEval
 #eval 1 + 2
@@ -58,8 +53,7 @@ yields the value
 :::
 
 :::paragraph
-Lean obeys the ordinary rules of precedence and associativity for
-arithmetic operators. That is,
+Lean は通常の算術演算子の優先順位と結合法則に従います。つまり、
 
 ```anchor orderOfOperations
 #eval 1 + 2 * 5
@@ -84,13 +78,12 @@ to compute {anchorInfo stringAppendHello}`"Hello, Lean!"`, one would instead wri
 #eval String.append "Hello, " "Lean!"
 ```
 
-where the function's two arguments are simply written next to it with spaces.
+とします。
 :::
 
 
 :::paragraph
-Just as the order-of-operations rules for arithmetic demand parentheses in the expression {anchorTerm orderOfOperationsWrong}`(1 + 2) * 5`, parentheses are also necessary when a function's argument is to be computed via another function call.
-For instance, parentheses are required in
+算術の演算順序規則で、{anchorTerm orderOfOperationsWrong}`(1 + 2) * 5` という式に括弧が必要なように、関数の引数を別の関数呼び出しで計算する場合にも括弧が必要です。例えば次の式では括弧が必要です。
 
 ```anchor stringAppendNested
 #eval String.append "great " (String.append "oak " "tree")
@@ -112,13 +105,13 @@ For example,
 String.append "it is " (if 1 > 2 then "yes" else "no")
 ```
 
-evaluates to
+は次のように評価されます。
 
 ```anchorEvalStep stringAppend 1
 String.append "it is " (if false then "yes" else "no")
 ```
 
-which evaluates to
+これはさらに次のように評価され、
 
 ```anchorEvalStep stringAppend 2
 String.append "it is " "no"
@@ -131,7 +124,7 @@ which finally evaluates to {anchorEvalStep stringAppend 3}`"it is no"`.
 
 
 :::paragraph
-For the sake of brevity, a series of evaluation steps like this will sometimes be written with arrows between them:
+簡潔にするために、このような一連の評価ステップを矢印で区切って書くことがあります：
 
 ```anchorEvalSteps stringAppend
 String.append "it is " (if 1 > 2 then "yes" else "no")
@@ -145,20 +138,19 @@ String.append "it is " "no"
 :::
 
 
-# Messages You May Meet
+# よくあるエラー
 %%%
 tag := "evaluating-messages"
 %%%
 
 :::paragraph
-Asking Lean to evaluate a function application that is missing an argument will lead to an error message.
-In particular, the example
+Lean に引数のない関数適用の評価を依頼すると、エラーメッセージが表示されます。たとえば、特に
 
 ```anchor stringAppendReprFunction
 #eval String.append "it is "
 ```
 
-yields a quite long error message:
+とすると、かなり長いエラーメッセージを出力します：
 
 ```anchorError stringAppendReprFunction
 Could not synthesize a `ToExpr`, `Repr`, or `ToString` instance for type
@@ -167,11 +159,10 @@ Could not synthesize a `ToExpr`, `Repr`, or `ToString` instance for type
 
 :::
 
-This message occurs because Lean functions that are applied to only some of their arguments return new functions that are waiting for the rest of the arguments.
-Lean cannot display functions to users, and thus returns an error when asked to do so.
+このメッセージは、一部の引数のみ与えられた Lean 関数が、残りの引数を待つ新しい関数を返すために発生します。Lean はユーザに関数を表示することができないため、表示するように要求されるとエラーを返すのです。
 
 
-# Exercises
+# 演習問題
 %%%
 tag := "evaluating-exercises"
 %%%

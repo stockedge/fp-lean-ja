@@ -10,26 +10,25 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.ProgramsProofs.TCO"
 
-#doc (Manual) "Proving Equivalence" =>
+#doc (Manual) "同値の証明" =>
 %%%
 tag := "proving-tail-rec-equiv"
+file := "Proving-Equivalence"
 %%%
 
-Programs that have been rewritten to use tail recursion and an accumulator can look quite different from the original program.
-The original recursive function is often much easier to understand, but it runs the risk of exhausting the stack at run time.
-After testing both versions of the program on examples to rule out simple bugs, proofs can be used to show once and for all that the programs are equivalent.
+あるプログラムを末尾再帰とアキュムレータを使うように書き直すと、元のプログラムとはかなり異なった見た目になることがあります。オリジナルの再帰関数の方が大抵理解しやすいですが、実行時にスタックを使い果たしてしまう危険性があります。両方のバージョンのプログラムをいくつかの例でテストして単純なバグを取り除いた後に、証明を使ってこれらのプログラムが同値であることをはっきりと示すことができます。
 
-# Proving {lit}`sum` Equal
+# {lit}`sum` の等価の証明
 %%%
 tag := "proving-sum-equal"
 %%%
 
-To prove that both versions of {lit}`sum` are equal, begin by writing the theorem statement with a stub proof:
+{lit}`sum` についてこの両方のバージョンが等しいことを証明するには、まずスタブの証明で定理の文を書き始めます：
 ```anchor sumEq0
 theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
   skip
 ```
-As expected, Lean describes an unsolved goal:
+想定されるようにLeanは未解決のゴールを表示します：
 ```anchorError sumEq0
 unsolved goals
 ⊢ NonTail.sum = Tail.sum
@@ -42,8 +41,7 @@ In other words, $`f = g` can be proved by proving that $`f(x) = g(x)` for all po
 This principle is called _function extensionality_.
 Function extensionality is exactly the reason why {anchorName sumEq0}`NonTail.sum` equals {anchorName sumEq0}`Tail.sum`: they both sum lists of numbers.
 
-In Lean's tactic language, function extensionality is invoked using {anchorTerm sumEq1}`funext`, followed by a name to be used for the arbitrary argument.
-The arbitrary argument is added as an assumption to the context, and the goal changes to require a proof that the functions applied to this argument are equal:
+Leanのタクティク言語では、関数の外延性は {anchorTerm sumEq1}`funext` を使うことで呼び出され、その後に任意の引数に使われる名前が続きます。この任意の引数はコンテキスト中に仮定として追加され、ゴールはこの引数に適用される関数が等しいことの証明を要求するものへと変化します：
 ```anchor sumEq1
 theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
   funext xs
@@ -54,10 +52,7 @@ xs : List Nat
 ⊢ NonTail.sum xs = Tail.sum xs
 ```
 
-This goal can be proved by induction on the argument {anchorName sumEq1}`xs`.
-Both {lit}`sum` functions return {anchorTerm TailSum}`0` when applied to the empty list, which serves as a base case.
-Adding a number to the beginning of the input list causes both functions to add that number to the result, which serves as an induction step.
-Invoking the {anchorTerm sumEq2a}`induction` tactic results in two goals:
+このゴールは引数 {anchorName sumEq1}`xs` の帰納法によって証明できます。どちらの {lit}`sum` 関数も、空のリストに適用すると基本ケースに対応する {anchorTerm TailSum}`0` を返します。入力リストの先頭に数値を追加すると、両方の関数でその数値を計算結果に加算します。これは帰納法のステップに対応します。{anchorTerm sumEq2a}`induction` タクティクを実行すると、2つのゴールが得られます：
 ```anchor sumEq2a
 theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
   funext xs
@@ -79,7 +74,7 @@ ih : NonTail.sum ys = Tail.sum ys
 ⊢ NonTail.sum (y :: ys) = Tail.sum (y :: ys)
 ```
 
-The base case for {anchorName sumEq3}`nil` can be solved using {anchorTerm sumEq3}`rfl`, because both functions return {anchorTerm TailSum}`0` when passed the empty list:
+{anchorName sumEq3}`nil` に対応する基本ケースは {anchorTerm sumEq3}`rfl` を使って解決できます。というのも、どちらの関数も空のリストを渡すと {anchorTerm TailSum}`0` を返すからです：
 ```anchor sumEq3
 theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
   funext xs
@@ -88,7 +83,7 @@ theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
   | cons y ys ih => skip
 ```
 
-The first step in solving the induction step is to simplify the goal, asking {anchorTerm sumEq4}`simp` to unfold {anchorName sumEq4}`NonTail.sum` and {anchorName sumEq4}`Tail.sum`:
+帰納法のステップを解く最初のステップはゴールを単純化することで、{anchorTerm sumEq4}`simp` によって {anchorName sumEq4}`NonTail.sum` と {anchorName sumEq4}`Tail.sum` を展開します：
 ```anchor sumEq4
 theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
   funext xs
@@ -105,7 +100,7 @@ ys : List Nat
 ih : NonTail.sum ys = Tail.sum ys
 ⊢ y + NonTail.sum ys = Tail.sumHelper 0 (y :: ys)
 ```
-Unfolding {anchorName sumEq5}`Tail.sum` revealed that it immediately delegates to {anchorName sumEq5}`Tail.sumHelper`, which should also be simplified:
+{anchorName sumEq5}`Tail.sum` を展開することで処理が {anchorName sumEq5}`Tail.sumHelper` に即座に委譲されていることがわかり、これもまた単純化されるべきです：
 ```anchor sumEq5
 theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
   funext xs
@@ -114,7 +109,7 @@ theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
   | cons y ys ih =>
     simp [NonTail.sum, Tail.sum, Tail.sumHelper]
 ```
-In the resulting goal, {anchorName TailSum}`sumHelper` has taken a step of computation and added {anchorName sumEq5}`y` to the accumulator:
+これらによって、ゴールでは {anchorName TailSum}`sumHelper` の計算のステップが進み、アキュムレータに {anchorName sumEq5}`y` が加算されます：
 ```anchorError sumEq5
 unsolved goals
 case cons
@@ -123,7 +118,7 @@ ys : List Nat
 ih : NonTail.sum ys = Tail.sum ys
 ⊢ y + NonTail.sum ys = Tail.sumHelper y ys
 ```
-Rewriting with the induction hypothesis removes all mentions of {anchorName sumEq6}`NonTail.sum` from the goal:
+帰納法の仮定で書き換えを行うことで、ゴールから {anchorName sumEq6}`NonTail.sum` のすべての言及が削除されます：
 ```anchor sumEq6
 theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
   funext xs
@@ -141,8 +136,7 @@ ys : List Nat
 ih : NonTail.sum ys = Tail.sum ys
 ⊢ y + Tail.sum ys = Tail.sumHelper y ys
 ```
-This new goal states that adding some number to the sum of a list is the same as using that number as the initial accumulator in {anchorName TailSum}`sumHelper`.
-For the sake of clarity, this new goal can be proved as a separate theorem:
+この新しいゴールは、あるリストの和にある数を加えることは、{anchorName TailSum}`sumHelper` の最初のアキュムレータとしてその数を使うことと同じであるということを述べています。わかりやすくするために、この新しいゴールは別の定理として証明することができます：
 ```anchor sumEqHelperBad0
 theorem helper_add_sum_accum (xs : List Nat) (n : Nat) :
     n + Tail.sum xs = Tail.sumHelper n xs := by
@@ -154,7 +148,7 @@ xs : List Nat
 n : Nat
 ⊢ n + Tail.sum xs = Tail.sumHelper n xs
 ```
-Once again, this is a proof by induction where the base case uses {anchorTerm sumEqHelperBad1}`rfl`:
+繰り返しになりますが、これは帰納法による証明であり、基本ケースは {anchorTerm sumEqHelperBad1}`rfl` を使っています：
 ```anchor sumEqHelperBad1
 theorem helper_add_sum_accum (xs : List Nat) (n : Nat) :
     n + Tail.sum xs = Tail.sumHelper n xs := by
@@ -170,8 +164,7 @@ ys : List Nat
 ih : n + Tail.sum ys = Tail.sumHelper n ys
 ⊢ n + Tail.sum (y :: ys) = Tail.sumHelper n (y :: ys)
 ```
-Because this is an inductive step, the goal should be simplified until it matches the induction hypothesis {anchorName sumEqHelperBad2}`ih`.
-Simplifying, using the definitions of {anchorName sumEqHelperBad2}`Tail.sum` and {anchorName sumEqHelperBad2}`Tail.sumHelper`, results in the following:
+これは帰納法のステップであるため、ゴールは帰納法の仮定 {anchorName sumEqHelperBad2}`ih` と一致するまで単純化する必要があります。{anchorName sumEqHelperBad2}`Tail.sum` と {anchorName sumEqHelperBad2}`Tail.sumHelper` の定義を使って単純化すると、以下のようになります：
 ```anchor sumEqHelperBad2
 theorem helper_add_sum_accum (xs : List Nat) (n : Nat) :
     n + Tail.sum xs = Tail.sumHelper n xs := by
@@ -188,35 +181,28 @@ ys : List Nat
 ih : n + Tail.sum ys = Tail.sumHelper n ys
 ⊢ n + Tail.sumHelper y ys = Tail.sumHelper (y + n) ys
 ```
-Ideally, the induction hypothesis could be used to replace {lit}`Tail.sumHelper (y + n) ys`, but they don't match.
-The induction hypothesis can be used for {lit}`Tail.sumHelper n ys`, not {lit}`Tail.sumHelper (y + n) ys`.
-In other words, this proof is stuck.
+理想的には、帰納法の仮定を使って {lit}`Tail.sumHelper (y + n) ys` を置き換えることができますが、両者は一致しません。この帰納法の仮定は {lit}`Tail.sumHelper n ys` には使えますが、{lit}`Tail.sumHelper (y + n) ys` には使えません。つまり、この証明は行き詰ってしまいます。
 
-# A Second Attempt
+# 再挑戦
 %%%
 tag := "proving-sum-equal-again"
 %%%
 
-Rather than attempting to muddle through the proof, it's time to take a step back and think.
-Why is it that the tail-recursive version of the function is equal to the non-tail-recursive version?
-Fundamentally speaking, at each entry in the list, the accumulator grows by the same amount as would be added to the result of the recursion.
-This insight can be used to write an elegant proof.
-Crucially, the proof by induction must be set up such that the induction hypothesis can be applied to _any_ accumulator value.
+この方針でなんとか頑張る代わりに、ここで一歩引いて考えてみましょう。なぜこの関数の末尾再帰バージョンと非末尾再帰バージョンは等しいのでしょうか？根本的に言えばリストの各要素について、再帰版の結果に加算されるのと同じ量だけアキュムレータが増えます。この洞察によってエレガントな証明を書くことができます。重要なのは、帰納法による証明は帰納法の仮定を_任意の_アキュムレータ値に適用できるように設定しなければならないということです。
 
-Discarding the prior attempt, the insight can be encoded as the following statement:
+先ほどの試みは置いておいて、上記の洞察は次の文にエンコードされます：
 ```anchor nonTailEqHelper0
 theorem non_tail_sum_eq_helper_accum (xs : List Nat) :
     (n : Nat) → n + NonTail.sum xs = Tail.sumHelper n xs := by
   skip
 ```
-In this statement, it's very important that {anchorName nonTailEqHelper0}`n` is part of the type that's after the colon.
-The resulting goal begins with {lit}`∀ (n : Nat)`, which is short for “For all {lit}`n`”:
+この文において、{anchorName nonTailEqHelper0}`n` がコロンの後にある型の一部であることが非常に重要です。この結果、ゴールは「全ての {lit}`n` について～」の略である {lit}`∀ (n : Nat)` で始まります。
 ```anchorError nonTailEqHelper0
 unsolved goals
 xs : List Nat
 ⊢ ∀ (n : Nat), n + NonTail.sum xs = Tail.sumHelper n xs
 ```
-Using the induction tactic results in goals that include this “for all” statement:
+帰納法のタクティクを用いると、この「全ての～について～」という文を含んだゴールができます：
 ```anchor nonTailEqHelper1a
 theorem non_tail_sum_eq_helper_accum (xs : List Nat) :
     (n : Nat) → n + NonTail.sum xs = Tail.sumHelper n xs := by
@@ -224,13 +210,13 @@ theorem non_tail_sum_eq_helper_accum (xs : List Nat) :
   | nil => skip
   | cons y ys ih => skip
 ```
-In the {anchorName nonTailEqHelper1a}`nil` case, the goal is:
+{anchorName nonTailEqHelper1a}`nil` のケースでは、ゴールは次のようになります：
 ```anchorError nonTailEqHelper1a
 unsolved goals
 case nil
 ⊢ ∀ (n : Nat), n + NonTail.sum [] = Tail.sumHelper n []
 ```
-For the induction step for {anchorName nonTailEqHelper1a}`cons`, both the induction hypothesis and the specific goal contain the “for all {lit}`n`”:
+{anchorName nonTailEqHelper1a}`cons` の帰納法のステップでは、帰納法の仮定と具体的なゴールの両方に「全ての {lit}`n` について～」が含まれます：
 ```anchorError nonTailEqHelper1b
 unsolved goals
 case cons
@@ -239,7 +225,7 @@ ys : List Nat
 ih : ∀ (n : Nat), n + NonTail.sum ys = Tail.sumHelper n ys
 ⊢ ∀ (n : Nat), n + NonTail.sum (y :: ys) = Tail.sumHelper n (y :: ys)
 ```
-In other words, the goal has become more challenging to prove, but the induction hypothesis is correspondingly more useful.
+言い換えると、ゴールの証明はより難しくなりましたが、これに応じて帰納法の仮定はより有用なものになったということです。
 
 A mathematical proof for a statement that beings with “for all $`x`” should assume some arbitrary $`x`, and prove the statement.
 “Arbitrary” means that no additional properties of $`x` are assumed, so the resulting statement will work for _any_ $`x`.
@@ -248,7 +234,7 @@ Similarly, the process of picking an arbitrary $`x` is the same as using {lit}`f
 In the tactic language, this process of selecting an arbitrary $`x` is performed using the {kw}`intro` tactic, which produces the function behind the scenes when the tactic script has completed.
 The {kw}`intro` tactic should be provided with the name to be used for this arbitrary value.
 
-Using the {kw}`intro` tactic in the {anchorName nonTailEqHelper2}`nil` case removes the {lit}`∀ (n : Nat),` from the goal, and adds an assumption {lit}`n : Nat`:
+{anchorName nonTailEqHelper2}`nil` のケースで {kw}`intro` タクティクを使うことでゴールから {lit}`∀ (n : Nat),` が取り除かれ、仮定 {lit}`n : Nat` が追加されます：
 ```anchor nonTailEqHelper2
 theorem non_tail_sum_eq_helper_accum (xs : List Nat) :
     (n : Nat) → n + NonTail.sum xs = Tail.sumHelper n xs := by
@@ -262,7 +248,7 @@ case nil
 n : Nat
 ⊢ n + NonTail.sum [] = Tail.sumHelper n []
 ```
-Both sides of this propositional equality are definitionally equal to {anchorName nonTailEqHelper3}`n`, so {anchorTerm nonTailEqHelper3}`rfl` suffices:
+この命題の同値の両辺は、定義上 {anchorName nonTailEqHelper3}`n` に同値であるため、{anchorTerm nonTailEqHelper3}`rfl` で十分です：
 ```anchor nonTailEqHelper3
 theorem non_tail_sum_eq_helper_accum (xs : List Nat) :
     (n : Nat) → n + NonTail.sum xs = Tail.sumHelper n xs := by
@@ -272,7 +258,7 @@ theorem non_tail_sum_eq_helper_accum (xs : List Nat) :
     rfl
   | cons y ys ih => skip
 ```
-The {anchorName nonTailEqHelper3}`cons` goal also contains a “for all”:
+{anchorName nonTailEqHelper3}`cons` のゴールにも「全ての～について～」が含まれます：
 ```anchorError nonTailEqHelper3
 unsolved goals
 case cons
@@ -281,7 +267,7 @@ ys : List Nat
 ih : ∀ (n : Nat), n + NonTail.sum ys = Tail.sumHelper n ys
 ⊢ ∀ (n : Nat), n + NonTail.sum (y :: ys) = Tail.sumHelper n (y :: ys)
 ```
-This suggests the use of {kw}`intro`.
+このことから {kw}`intro` を使う必要があります。
 ```anchor nonTailEqHelper4
 theorem non_tail_sum_eq_helper_accum (xs : List Nat) :
     (n : Nat) → n + NonTail.sum xs = Tail.sumHelper n xs := by
@@ -301,8 +287,7 @@ ih : ∀ (n : Nat), n + NonTail.sum ys = Tail.sumHelper n ys
 n : Nat
 ⊢ n + NonTail.sum (y :: ys) = Tail.sumHelper n (y :: ys)
 ```
-The proof goal now contains both {anchorName nonTailEqHelper5}`NonTail.sum` and {anchorName nonTailEqHelper5}`Tail.sumHelper` applied to {lit}`y :: ys`.
-The simplifier can make the next step more clear:
+これでこの証明のゴールは {anchorName nonTailEqHelper5}`NonTail.sum` と {anchorName nonTailEqHelper5}`Tail.sumHelper` の両方を {lit}`y :: ys` に適用したものとなります。単純化することで次のステップをより明確にすることができます。
 ```anchor nonTailEqHelper5
 theorem non_tail_sum_eq_helper_accum (xs : List Nat) :
     (n : Nat) → n + NonTail.sum xs = Tail.sumHelper n xs := by
@@ -323,8 +308,7 @@ ih : ∀ (n : Nat), n + NonTail.sum ys = Tail.sumHelper n ys
 n : Nat
 ⊢ n + (y + NonTail.sum ys) = Tail.sumHelper (y + n) ys
 ```
-This goal is very close to matching the induction hypothesis.
-There are two ways in which it does not match:
+このゴールは帰納法の仮定に非常に近いです。一致しない点は2つです：
  * The left-hand side of the equation is {lit}`n + (y + NonTail.sum ys)`, but the induction hypothesis needs the left-hand side to be a number added to {lit}`NonTail.sum ys`.
    In other words, this goal should be rewritten to {lit}`(n + y) + NonTail.sum ys`, which is valid because addition of natural numbers is associative.
  * When the left side has been rewritten to {lit}`(y + n) + NonTail.sum ys`, the accumulator argument on the right side should be {lit}`n + y` rather than {lit}`y + n` in order to match.
@@ -380,7 +364,7 @@ ih : ∀ (n : Nat), n + NonTail.sum ys = Tail.sumHelper n ys
 n : Nat
 ⊢ NonTail.sum ys + (n + y) = Tail.sumHelper (y + n) ys
 ```
-This can be fixed by explicitly providing {anchorName nonTailEqHelper8}`y` and {anchorName nonTailEqHelper8}`n` as arguments to {anchorName nonTailEqHelper8}`Nat.add_comm`:
+これは {anchorName nonTailEqHelper8}`Nat.add_comm` の引数として {anchorName nonTailEqHelper8}`y` と {anchorName nonTailEqHelper8}`n` を明示的に提示することで解決します：
 ```anchor nonTailEqHelper8
 theorem non_tail_sum_eq_helper_accum (xs : List Nat) :
     (n : Nat) → n + NonTail.sum xs = Tail.sumHelper n xs := by
@@ -403,10 +387,7 @@ ih : ∀ (n : Nat), n + NonTail.sum ys = Tail.sumHelper n ys
 n : Nat
 ⊢ n + y + NonTail.sum ys = Tail.sumHelper (n + y) ys
 ```
-The goal now matches the induction hypothesis.
-In particular, the induction hypothesis's type is a dependent function type.
-Applying {anchorName nonTailEqHelperDone}`ih` to {anchorTerm nonTailEqHelperDone}`n + y` results in exactly the desired type.
-The {kw}`exact` tactic completes a proof goal if its argument has exactly the desired type:
+これでゴールは帰納法の仮定にマッチするようになりました。特に、帰納法の仮定の型は依存型の関数型です。{anchorName nonTailEqHelperDone}`ih` を {anchorTerm nonTailEqHelperDone}`n + y` に適用すると、期待していた型そのものになります。{kw}`exact` タクティクはその引数が正確に望みの型である場合、証明のゴールを完成させます：
 
 ```anchor nonTailEqHelperDone
 theorem non_tail_sum_eq_helper_accum (xs : List Nat) :
@@ -421,8 +402,7 @@ theorem non_tail_sum_eq_helper_accum (xs : List Nat) :
     exact ih (n + y)
 ```
 
-The actual proof requires only a little additional work to get the goal to match the helper's type.
-The first step is still to invoke function extensionality:
+実際の証明では、ゴールをこのような補助的な定義の型と一致させるためにはさらにほんの少しだけ追加作業が必要になります。最初のステップは、ここでも関数の外延性を呼び出すことです：
 ```anchor nonTailEqReal0
 theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
   funext xs
@@ -432,7 +412,7 @@ unsolved goals
 xs : List Nat
 ⊢ NonTail.sum xs = Tail.sum xs
 ```
-The next step is unfold {anchorName nonTailEqReal1}`Tail.sum`, exposing {anchorName TailSum}`Tail.sumHelper`:
+次のステップは {anchorName nonTailEqReal1}`Tail.sum` を展開し、{anchorName TailSum}`Tail.sumHelper` を公開することです：
 ```anchor nonTailEqReal1
 theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
   funext xs
@@ -459,7 +439,7 @@ unsolved goals
 xs : List Nat
 ⊢ 0 + NonTail.sum xs = Tail.sumHelper 0 xs
 ```
-Finally, the helper can be used to complete the proof:
+最終的に、この補助定理によって証明が完成します：
 
 ```anchor nonTailEqRealDone
 theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
@@ -469,14 +449,7 @@ theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
   exact non_tail_sum_eq_helper_accum xs 0
 ```
 
-This proof demonstrates a general pattern that can be used when proving that an accumulator-passing tail-recursive function is equal to the non-tail-recursive version.
-The first step is to discover the relationship between the starting accumulator argument and the final result.
-For instance, beginning {anchorName TailSum}`Tail.sumHelper` with an accumulator of {anchorName accum_stmt}`n` results in the final sum being added to {anchorName accum_stmt}`n`, and beginning {anchorName accum_stmt}`Tail.reverseHelper` with an accumulator of {anchorName accum_stmt}`ys` results in the final reversed list being prepended to {anchorName accum_stmt}`ys`.
-The second step is to write down this relationship as a theorem statement and prove it by induction.
-While the accumulator is always initialized with some neutral value in practice, such as {anchorTerm TailSum}`0` or {anchorTerm accum_stmt}`[]`, this more general statement that allows the starting accumulator to be any value is what's needed to get a strong enough induction hypothesis.
-Finally, using this helper theorem with the actual initial accumulator value results in the desired proof.
-For example, in {anchorName nonTailEqRealDone}`non_tail_sum_eq_tail_sum`, the accumulator is specified to be {anchorTerm TailSum}`0`.
-This may require rewriting the goal to make the neutral initial accumulator values occur in the right place.
+この証明はアキュムレータを渡す版の末尾再帰関数が非末尾再帰版と等しいことを証明する時に使用できる一般的なパターンを示しています。最初のステップでは、開始時のアキュムレータの引数と最終結果の関係を発見することです。例えば、{anchorName TailSum}`Tail.sumHelper` を {anchorName accum_stmt}`n` のアキュムレータで開始すると、最終的な合計に {anchorName accum_stmt}`n` が加算され、{anchorName accum_stmt}`Tail.reverseHelper` を {anchorName accum_stmt}`ys` のアキュムレータで開始すると、最終的な反転されたリストが {anchorName accum_stmt}`ys` の前に追加されます。2つ目のステップは、この関係を定理として書き出し、帰納法によって証明することです。実際にはアキュムレータは常に {anchorTerm TailSum}`0` や {anchorTerm accum_stmt}`[]` などの中立な値で初期化されますが、開始時のアキュムレータを任意の値にすることができるこの一般的な文は、十分に強力な帰納法の仮定を得るために必要なものです。最後に、この補助定理を実際のアキュムレータの初期値で使用すると望ましい証明が得られます。例えば、{anchorName nonTailEqRealDone}`non_tail_sum_eq_tail_sum` ではアキュムレータは {anchorTerm TailSum}`0` が指定されます。この場合、中立的なアキュムレータの初期値が適切な場所で発生するようにゴールを書き換える必要があるかもしれません。
 
 # Functional Induction
 %%%
@@ -554,24 +527,24 @@ theorem non_tail_sum_eq_helper_accum (xs : List Nat) (n : Nat) :
 This proof also matches the way the proof might be explained to a skilled programmer: “Just check both branches of {anchorName nonTailEqHelperFunInd3}`Tail.sumHelper`!”
 :::
 
-# Exercise
+# 演習問題
 %%%
 tag := "tail-recursion-proof-exercises"
 %%%
 
-## Warming Up
+## 準備運動
 %%%
 tag := none
 %%%
 
-Write your own proofs for {anchorName NatZeroAdd}`Nat.zero_add`, {anchorName NatAddAssoc}`Nat.add_assoc`, and {anchorName NatAddComm}`Nat.add_comm` using the {kw}`induction` tactic.
+{anchorName NatZeroAdd}`Nat.zero_add` ・{anchorName NatAddAssoc}`Nat.add_assoc` ・{anchorName NatAddComm}`Nat.add_comm` の証明を {kw}`induction` タクティクを使って自分で書いてみましょう。
 
-## More Accumulator Proofs
+## アキュムレータについて他の証明
 %%%
 tag := none
 %%%
 
-### Reversing Lists
+### リストの反転
 %%%
 tag := none
 %%%
@@ -590,7 +563,7 @@ theorem non_tail_reverse_eq_tail_reverse :
     @NonTail.reverse = @Tail.reverse := by
   funext α xs
 ```
-This results in a suitable goal:
+これによって適切なゴールが生まれます：
 ```anchorError reverseEqStart
 unsolved goals
 α : Type u_1
@@ -599,7 +572,7 @@ xs : List α
 ```
 
 
-### Factorial
+### 階乗
 %%%
 tag := none
 %%%

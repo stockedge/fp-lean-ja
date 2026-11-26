@@ -10,47 +10,37 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.DependentTypes.IndicesParameters"
 
-#doc (Manual) "Indices, Parameters, and Universe Levels" =>
+#doc (Manual) "添字・パラメータ・宇宙レベル" =>
 %%%
 tag := "indices-parameters-universe-levels"
+file := "Indices___-Parameters___-and-Universe-Levels"
 %%%
 
-The distinction between indices and parameters of an inductive type is more than just a way to describe arguments to the type that either vary or do not between the constructors.
-Whether an argument to an inductive type is a parameter or an index also matters when it comes time to determine the relationships between their universe levels.
-In particular, an inductive type may have the same universe level as a parameter, but it must be in a larger universe than its indices.
-This restriction is necessary to ensure that Lean can be used as a theorem prover as well as a programming language—without it, Lean's logic would be inconsistent.
-Experimenting with error messages is a good way to illustrate these rules, as well as the precise rules that determine whether an argument to a type is a parameter or an index.
+帰納型の添字とパラメータの区別は、単にコンストラクタ間で型への引数が変化するか、もしくはしないかを記述する方法だけにとどまりません。帰納型の引数がパラメータか添字かは、それらの宇宙レベル間の関係を決定するときに重要になります。特に、帰納型はパラメータと同じ宇宙レベルを持つことが可能ですが、添字に対しては宇宙レベルは大きくなければなりません。この制約はLeanがプログラミング言語としてだけでなく、定理証明器としても使用できるようにするために必要です。こうしなければLeanの論理は一貫性が無くなることでしょう。型に対する引数がパラメータと添字のどちらにするべきかを決定する正確なルールと共に、これらのルールを説明するにはエラーメッセージを使って実験するのは良い方法です。
 
-Generally speaking, the definition of an inductive type takes its parameters before a colon and its indices after the colon.
-Parameters are given names like function arguments, whereas indices only have their types described.
-This can be seen in the definition of {anchorName Vect (module := Examples.DependentTypes)}`Vect`:
+一般的に、帰納型の定義ではパラメータはコロンの前、添字はコロンの後に取られます。パラメータには関数の引数のように名前が与えられる一方、添字には型のみが記述されます。これは {anchorName Vect (module := Examples.DependentTypes)}`Vect` の定義で見ることができます：
 
 ```anchor Vect (module := Examples.DependentTypes)
 inductive Vect (α : Type u) : Nat → Type u where
    | nil : Vect α 0
    | cons : α → Vect α n → Vect α (n + 1)
 ```
-In this definition, {anchorName Vect (module:=Examples.DependentTypes)}`α` is a parameter and the {anchorName Vect (module:=Examples.DependentTypes)}`Nat` is an index.
-Parameters may be referred to throughout the definition (for example, {anchorName consNotLengthN (module:=Examples.DependentTypes)}`Vect.cons` uses {anchorName Vect (module:=Examples.DependentTypes)}`α` for the type of its first argument), but they must always be used consistently.
-Because indices are expected to change, they are assigned individual values at each constructor, rather than being provided as arguments at the top of the datatype definition.
+この定義では、{anchorName Vect (module:=Examples.DependentTypes)}`α` はパラメータで {anchorName Vect (module:=Examples.DependentTypes)}`Nat` は添字です。パラメータは定義全体を通して参照することができますが（例えば、{anchorName consNotLengthN (module:=Examples.DependentTypes)}`Vect.cons` は第一引数の型として {anchorName Vect (module:=Examples.DependentTypes)}`α` を使用しています）、それらは常に一貫使用される必要があります。添字は変更されることが期待されるため、データ型の定義の先頭で引数として提供されるのではなく、コンストラクタごとに個別の値が割り当てられます。
 
 
-A very simple datatype with a parameter is {anchorName WithParameter}`WithParameter`:
+パラメータを使った非常にシンプルなデータ型として次の {anchorName WithParameter}`WithParameter` を考えます：
 
 ```anchor WithParameter
 inductive WithParameter (α : Type u) : Type u where
   | test : α → WithParameter α
 ```
-The universe level {anchorTerm WithParameter}`u` can be used for both the parameter and for the inductive type itself, illustrating that parameters do not increase the universe level of a datatype.
-Similarly, when there are multiple parameters, the inductive type receives whichever universe level is greater:
+宇宙レベル {anchorTerm WithParameter}`u` は、パラメータと帰納型自体の両方に使用することができ、これはパラメータがデータ型の宇宙レベルを増大させないことを示します。同様に、複数のパラメータがある場合、帰納型はどちらか大きい方の宇宙レベルを受け取ります：
 
 ```anchor WithTwoParameters
 inductive WithTwoParameters (α : Type u) (β : Type v) : Type (max u v) where
   | test : α → β → WithTwoParameters α β
 ```
-Because parameters do not increase the universe level of a datatype, they can be more convenient to work with.
-Lean attempts to identify arguments that are described like indices (after the colon), but used like parameters, and turn them into parameters:
-Both of the following inductive datatypes have their parameter written after the colon:
+パラメータはデータ型の宇宙レベルを増加させないため、より便利に扱うことができます。Leanは添字のように（コロンの後に）記述されるがパラメータのように用いられる引数を識別し、それらをパラメータに変えようとします：以下の帰納的データ型はどちらもコロンの後にパラメータが記述されています：
 
 ```anchor WithParameterAfterColon
 inductive WithParameterAfterColon : Type u → Type u where
@@ -63,15 +53,14 @@ inductive WithParameterAfterColon2 : Type u → Type u where
   | test2 : WithParameterAfterColon2 α
 ```
 
-When a parameter is not named in the initial datatype declaration, different names may be used for it in each constructor, so long as they are used consistently.
-The following declaration is accepted:
+最初のデータ型の宣言でパラメータに名前が付けられていない場合、一貫して使用される限り各コンストラクタで異なる名前を使用しても良いです。次の宣言はLeanに受け入れられます：
 
 ```anchor WithParameterAfterColonDifferentNames
 inductive WithParameterAfterColonDifferentNames : Type u → Type u where
   | test1 : α → WithParameterAfterColonDifferentNames α
   | test2 : β → WithParameterAfterColonDifferentNames β
 ```
-However, this flexibility does not extend to datatypes that explicitly declare the names of their parameters:
+しかし、この柔軟性は、パラメータの名前を明示的に宣言するデータ型には適用されません：
 ```anchor WithParameterBeforeColonDifferentNames
 inductive WithParameterBeforeColonDifferentNames (α : Type u) : Type u where
   | test1 : α → WithParameterBeforeColonDifferentNames α
@@ -87,7 +76,7 @@ is not definitionally equal to the expected parameter
 
 Note: The value of parameter `α` must be fixed throughout the inductive declaration. Consider making this parameter an index if it must vary.
 ```
-Similarly, attempting to name an index results in an error:
+同様に、添字に名前を付けようとするとエラーになります：
 ```anchor WithNamedIndex
 inductive WithNamedIndex (α : Type u) : Type (u + 1) where
   | test1 : WithNamedIndex α
@@ -104,7 +93,7 @@ is not definitionally equal to the expected parameter
 Note: The value of parameter `α` must be fixed throughout the inductive declaration. Consider making this parameter an index if it must vary.
 ```
 
-Using an appropriate universe level and placing the index after the colon results in a declaration that is acceptable:
+適切な宇宙レベルを用い添字をコロンの後ろに置くことで、Leanに許容される宣言となります：
 
 ```anchor WithIndex
 inductive WithIndex : Type u → Type (u + 1) where
@@ -113,8 +102,7 @@ inductive WithIndex : Type u → Type (u + 1) where
 ```
 
 
-Even though Lean can sometimes determine that an argument after the colon in an inductive type declaration is a parameter when it is used consistently in all constructors, all parameters are still required to come before all indices.
-Attempting to place a parameter after an index results in the argument being considered an index itself, which would require the universe level of the datatype to increase:
+帰納型の宣言においてコロンの後にある引数がすべてのコンストラクタで一貫して使用されていればパラメータであるとLeanが判断できる場合もありますが、それでもすべてのパラメータはすべての添字より前に来る必要があります。添字の後にパラメータを置こうとすると、引数自体が添字と見なされ、データ型の宇宙レベルを上げる必要があります：
 ```anchor ParamAfterIndex
 inductive ParamAfterIndex : Nat → Type u → Type u where
   | test1 : ParamAfterIndex 0 γ
@@ -129,8 +117,7 @@ which is not less than or equal to the inductive type's resulting universe level
   u + 1
 ```
 
-Parameters need not be types.
-This example shows that ordinary datatypes such as {anchorName NatParamFour}`Nat` may be used as parameters:
+パラメータは型である必要はありません。次の例は {anchorName NatParamFour}`Nat` のような通常のデータ型をパラメータとして使用できることを示しています：
 ```anchor NatParamFour
 inductive NatParam (n : Nat) : Nat → Type u where
   | five : NatParam 4 5
@@ -145,7 +132,7 @@ is not definitionally equal to the expected parameter
 
 Note: The value of parameter `n` must be fixed throughout the inductive declaration. Consider making this parameter an index if it must vary.
 ```
-Using the {anchorName NatParam}`n` as suggested causes the declaration to be accepted:
+エラーメッセージの通りに {anchorName NatParam}`n` を使用すると、宣言が受理されます：
 
 ```anchor NatParam
 inductive NatParam (n : Nat) : Nat → Type u where
@@ -155,15 +142,13 @@ inductive NatParam (n : Nat) : Nat → Type u where
 
 
 
-What can be concluded from these experiments?
-The rules of parameters and indices are as follows:
+これらの実験から何が結論付けられるでしょうか？パラメータと添字のルールは以下の通りです：
  1. Parameters must be used identically in each constructor's type.
  2. All parameters must come before all indices.
  3. The universe level of the datatype being defined must be at least as large as the largest parameter, and strictly larger than the largest index.
  4. Named arguments written before the colon are always parameters, while arguments after the colon are typically indices. Lean may determine that the usage of arguments after the colon makes them into parameters if they are used consistently in all constructors and don't come after any indices.
 
-When in doubt, the Lean command {kw}`#print` can be used to check how many of a datatype's arguments are parameters.
-For example, for {anchorTerm printVect}`Vect`, it points out that the number of parameters is 1:
+どれがパラメータであるかわからない場合は、Leanのコマンド {kw}`#print` を使ってデータ型の引き数のうちいくつがパラメータなのかをチェックすることができます。例えば、{anchorTerm printVect}`Vect` の場合、パラメータ数が1であることが示されます：
 ```anchor printVect
 #print Vect
 ```
@@ -175,9 +160,6 @@ Vect.nil : {α : Type u} → Vect α 0
 Vect.cons : {α : Type u} → {n : Nat} → α → Vect α n → Vect α (n + 1)
 ```
 
-It is worth thinking about which arguments should be parameters and which should be indices when choosing the order of arguments to a datatype.
-Having as many arguments as possible be parameters helps keep universe levels under control, which can make a complicated program easier to type check.
-One way to make this possible is to ensure that all parameters come before all indices in the argument list.
+データ型の引き数の順番を決める際に、どの引数をパラメータにし、どの引数を添字にするかを考えることには価値があります。可能な限り多くの引数をパラメータにすることは宇宙レベルを制御し、複雑なプログラムの型チェックを容易にすることができます。これを可能にする1つの方法は、引数リストにおいてすべてのパラメータがすべての添字の前に来るようにすることです。
 
-Additionally, even though Lean is capable of determining that arguments after the colon are nonetheless parameters by their usage, it's a good idea to write parameters with explicit names.
-This makes the intention clear to readers, and it causes Lean to report an error if the argument is mistakenly used inconsistently across the constructors.
+さらに、Leanはコロンの後にある引数がなんであろうともその使われ方からパラメータであることを判断することができますが、パラメータを明示的な名前で書くことは良い考え方です。こうすることで読み手に意図が明確に伝わ子、コンストラクタ間で引数が誤って一貫しない使われ方をした際にLeanがエラーを報告するようになります。

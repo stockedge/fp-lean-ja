@@ -7,22 +7,21 @@ open Verso.Code.External
 
 open FPLean
 
-#doc (Manual) "Next Steps" =>
+#doc (Manual) "次のステップ" =>
 %%%
 tag := "next-steps"
 htmlSplit := .never
+file := "Next-Steps"
 %%%
 
-This book introduces the very basics of functional programming in Lean, including a tiny amount of interactive theorem proving.
-Using dependently-typed functional languages like Lean is a deep topic, and much can be said.
-Depending on your interests, the following resources might be useful for learning Lean 4.
+本書は、ごくわずかの対話的定理証明を含めたLeanによる関数型プログラミングのごく基本的なことについて紹介しています。Leanのような依存型関数型言語の使用は深いトピックであり、語るべきことはまだまだあります。読者の興味に応じて、以下のリソースがLean4の学習に役立つでしょう。
 
-# Learning Lean
+# Lean自体の学習
 %%%
 tag := "learning-lean"
 %%%
 
-Lean 4 itself is described in the following resources:
+Lean4そのものについては以下のリソースで記述されています：
 
  * [Theorem Proving in Lean 4](https://lean-lang.org/theorem_proving_in_lean4/) is a tutorial on writing proofs using Lean.
  * [The Lean 4 Manual](https://lean-lang.org/doc/reference/latest/) provides a detailed description of the language and its features.
@@ -30,17 +29,16 @@ Lean 4 itself is described in the following resources:
  * [Metaprogramming in Lean 4](https://github.com/arthurpaulino/lean4-metaprogramming-book) provides an overview of Lean's extension mechanisms, from infix operators and notations to macros, custom tactics, and full-on custom embedded languages.
  * [Functional Programming in Lean](https://lean-lang.org/functional_programming_in_lean/) may be interesting to readers who enjoy jokes about recursion.
 
-However, the best way to continue learning Lean is to start reading and writing code, consulting the documentation when you get stuck.
-Additionally, the [Lean Zulip](https://leanprover.zulipchat.com/) is an excellent place to meet other Lean users, ask for help, and help others.
+しかし、Leanを学び続ける最善の方法はコードを読み、実際に書いてみて、行き詰った時にはドキュメントを参照することです。さらに、[Lean Zulip](https://leanprover.zulipchat.com/) はほかのLeanユーザに会ったり、助けを求めたり、他の人を助けたりするのに最適な場所です。
 
-# Mathematics in Lean
+# Leanによる数学
 %%%
 tag := none
 %%%
 
 A wide selection of learning resources for mathematicians are available at [the community site](https://leanprover-community.github.io/learn.html).
 
-# Using Dependent Types in Computer Science
+# 計算機科学における依存型の利用
 %%%
 tag := none
 %%%
@@ -49,7 +47,7 @@ Rocq is a language that has a lot in common with Lean.
 For computer scientists, the [Software Foundations](https://softwarefoundations.cis.upenn.edu/) series of interactive textbooks provides an excellent introduction to applications of Rocq in computer science.
 The fundamental ideas of Lean and Rocq are very similar, and skills are readily transferable between the systems.
 
-# Programming with Dependent Types
+# 依存型によるプログラミング
 %%%
 tag := none
 %%%
@@ -57,7 +55,7 @@ tag := none
 For programmers who are interested in learning to use indexed families and dependent types to structure programs, Edwin Brady's [_Type Driven Development with Idris_](https://www.manning.com/books/type-driven-development-with-idris) provides an excellent introduction.
 Like Rocq, Idris is a close cousin of Lean, though it lacks tactics.
 
-# Understanding Dependent Types
+# 依存型の理解
 %%%
 tag := none
 %%%

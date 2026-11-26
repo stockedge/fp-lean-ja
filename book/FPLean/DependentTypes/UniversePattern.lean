@@ -10,14 +10,13 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.DependentTypes.Finite"
 
-#doc (Manual) "The Universe Design Pattern" =>
+#doc (Manual) "ユニバースによるデザインパターン" =>
 %%%
 tag := "universe-pattern"
+file := "The-Universe-Design-Pattern"
 %%%
 
-In Lean, types such as {anchorTerm sundries}`Type`, {anchorTerm sundries}`Type 3`, and {anchorTerm sundries}`Prop` that classify other types are known as universes.
-However, the term _universe_ is also used for a design pattern in which a datatype is used to represent a subset of Lean's types, and a function converts the datatype's constructors into actual types.
-The values of this datatype are called _codes_ for their types.
+Leanにおいて、{anchorTerm sundries}`Type` や {anchorTerm sundries}`Type 3` 、{anchorTerm sundries}`Prop` などの他の型を分類する型を宇宙（universe）と呼んでいます。しかし、_ユニバース_という用語は、Leanの型のサブセットを表すためのデータ型とデータ型のコンストラクタを実際の型に変換するための関数を使用するデザインパターンに対しても用いられます。このデータ型の値は、その型に対しての_コード_（code）と呼ばれます。
 
 Just like Lean's built-in universes, the universes implemented with this pattern are types that describe some collection of available types, even though the mechanism by which it is done is different.
 In Lean, there are types such as {anchorTerm sundries}`Type`, {anchorTerm sundries}`Type 3`, and {anchorTerm sundries}`Prop` that directly describe other types.
@@ -26,9 +25,7 @@ The user-defined universes described in this section represent all of their type
 This arrangement is referred to as {deftech}_universes à la Tarski_.
 While languages such as Lean that are based on dependent type theory almost always use Russell-style universes, Tarski-style universes are a useful pattern for defining APIs in these languages.
 
-Defining a custom universe makes it possible to carve out a closed collection of types that can be used with an API.
-Because the collection of types is closed, recursion over the codes allows programs to work for _any_ type in the universe.
-One example of a custom universe has the codes {anchorName NatOrBool}`nat`, standing for {anchorName NatOrBool}`Nat`, and {anchorName NatOrBool}`bool`, standing for {anchorName NatOrBool}`Bool`:
+カスタムのユニバースを定義することで、APIで使用できる範囲に閉じた型のコレクションを切り出すことが可能になります。型のコレクションが閉じていることから、コードに対して再帰させることでユニバース内の_すべての_型に対してプログラムを動作させることができます。カスタムユニバースの一例として、以下ではコード {anchorName NatOrBool}`nat` は {anchorName NatOrBool}`Nat` を、{anchorName NatOrBool}`bool` は {anchorName NatOrBool}`Bool` をそれぞれ表しています：
 
 ```anchor NatOrBool
 inductive NatOrBool where
@@ -39,8 +36,7 @@ abbrev NatOrBool.asType (code : NatOrBool) : Type :=
   | .nat => Nat
   | .bool => Bool
 ```
-Pattern matching on a code allows the type to be refined, just as pattern matching on the constructors of {moduleName (module := Examples.DependentTypes)}`Vect` allows the expected length to be refined.
-For instance, a program that deserializes the types in this universe from a string can be written as follows:
+{moduleName (module := Examples.DependentTypes)}`Vect` のコンストラクタのパターンマッチで期待される長さを絞り込めるように、コードのパターンマッチで型を絞り込むことができます。例えば、このユニバースの型を文字列からデシリアライズするプログラムは次のように書くことができます：
 
 ```anchor decode
 def decode (t : NatOrBool) (input : String) : Option t.asType :=
@@ -52,10 +48,9 @@ def decode (t : NatOrBool) (input : String) : Option t.asType :=
     | "false" => some false
     | _ => none
 ```
-Dependent pattern matching on {anchorName decode}`t` allows the expected result type {anchorTerm decode}`t.asType` to be respectively refined to {anchorTerm natOrBoolExamples}`NatOrBool.nat.asType` and {anchorTerm natOrBoolExamples}`NatOrBool.bool.asType`, and these compute to the actual types {anchorName NatOrBool}`Nat` and {anchorName NatOrBool}`Bool`.
+{anchorName decode}`t` に対する依存パターンマッチにより、期待される結果の型 {anchorTerm decode}`t.asType` はそれぞれ {anchorTerm natOrBoolExamples}`NatOrBool.nat.asType` と {anchorTerm natOrBoolExamples}`NatOrBool.bool.asType` に精練され、これらは実際の型 {anchorName NatOrBool}`Nat` と {anchorName NatOrBool}`Bool` に計算されます。
 
-Like any other data, codes may be recursive.
-The type {anchorName NestedPairs}`NestedPairs` codes for any possible nesting of the pair and natural number types:
+他の一般的なデータと同じように、コードは再帰的である場合があります。{anchorName NestedPairs}`NestedPairs` 型は自然数型とあらゆる入れ子に対応したペアの型を実装しています：
 
 ```anchor NestedPairs
 inductive NestedPairs where
@@ -66,8 +61,7 @@ abbrev NestedPairs.asType : NestedPairs → Type
   | .nat => Nat
   | .pair t1 t2 => asType t1 × asType t2
 ```
-In this case, the interpretation function {anchorName NestedPairs}`NestedPairs.asType` is recursive.
-This means that recursion over codes is required in order to implement {anchorName NestedPairsbeq}`BEq` for the universe:
+この場合、解釈関数 {anchorName NestedPairs}`NestedPairs.asType` は再帰的になります。これはユニバースに {anchorName NestedPairsbeq}`BEq` を実装するためには、コードに対する再帰が必要になるということです：
 
 ```anchor NestedPairsbeq
 def NestedPairs.beq (t : NestedPairs) (x y : t.asType) : Bool :=
@@ -91,43 +85,32 @@ failed to synthesize instance of type class
 
 Hint: Type class instance resolution failures can be inspected with the `set_option trace.Meta.synthInstance true` command.
 ```
-The {anchorName beqNoCases}`t` in the error message stands for an unknown value of type {anchorName beqNoCases}`NestedPairs`.
+エラーメッセージの {anchorName beqNoCases}`t` は {anchorName beqNoCases}`NestedPairs` 型の未知の値を表しています。
 
-# Type Classes vs Universes
+# 型クラス vs ユニバース
 %%%
 tag := "type-classes-vs-universe-pattern"
 %%%
 
-Type classes allow an open-ended collection of types to be used with an API as long as they have implementations of the necessary interfaces.
-In most cases, this is preferable.
-It is hard to predict all use cases for an API ahead of time, and type classes are a convenient way to allow library code to be used with more types than the original author expected.
+型クラスは必要なインタフェースの実装を持っている限りAPIとともにオープンエンドな型のコレクションを使用することができます。大体の場合、この方が望ましいです。APIのすべてのユースケースを事前に予測することは困難であり、型クラスはオリジナルの作者が予想したよりも多くの型でライブラリコードを使用できるようにする便利な方法です。
 
-A universe à la Tarski, on the other hand, restricts the API to be usable only with a predetermined collection of types.
-This is useful in a few situations:
+一方、Tarski風ユニバースは、APIがあらかじめ決められた型のコレクションでしか使えないように制限します。これはいくつかの状況で役に立ちます：
  * When a function should act very differently depending on which type it is passed—it is impossible to pattern match on types themselves, but pattern matching on codes for types is allowed
  * When an external system inherently limits the types of data that may be provided, and extra flexibility is not desired
  * When additional properties of a type are required over and above the implementation of some operations
 
-Type classes are useful in many of the same situations as interfaces in Java or C#, while a universe à la Tarski can be useful in cases where a sealed class might be used, but where an ordinary inductive datatype is not usable.
+型クラスはJavaやC#のインタフェースと同じような状況の多くで役に立ちます。一方で、Tarski風ユニバースはsealed classは使えそうだが、通常の帰納的データ型が使えないようなケースで役に立ちます。
 
-# A Universe of Finite Types
+# 有限の型に対するユニバース
 %%%
 tag := "finite-type-universe"
 %%%
 
-Restricting the types that can be used with an API to a predetermined collection can enable operations that would be impossible for an open-ended API.
-For example, functions can't normally be compared for equality.
-Functions should be considered equal when they map the same inputs to the same outputs.
-Checking this could take infinite amounts of time, because comparing two functions with type {anchorTerm sundries}`Nat → Bool` would require checking that the functions returned the same {anchorName sundries}`Bool` for each and every {anchorName sundries}`Nat`.
+APIで使用できる型をあらかじめ決められたコレクションに制限することで、オープンエンドなAPIでは不可能な操作を可能にすることができます。例えば、関数は通常同値性を確かめることはできません。関数は同じ入力に対して同じ出力を写した時に等しいとみなせます。これは無限に時間がかかってしまう可能性があります。なぜなら、{anchorTerm sundries}`Nat → Bool` 型を持つ2つの関数を比較するにはすべての各 {anchorName sundries}`Nat` に対して関数が同じ {anchorName sundries}`Bool` を返すかどうかをチェックする必要があるからです。
 
-In other words, a function from an infinite type is itself infinite.
-Functions can be viewed as tables, and a function whose argument type is infinite requires infinitely many rows to represent each case.
-But functions from finite types require only finitely many rows in their tables, making them finite.
-Two functions whose argument type is finite can be checked for equality by enumerating all possible arguments, calling the functions on each of them, and then comparing the results.
-Checking higher-order functions for equality requires generating all possible functions of a given type, which additionally requires that the return type is finite so that each element of the argument type can be mapped to each element of the return type.
-This is not a _fast_ method, but it does complete in finite time.
+言い換えれば、無限の型からの関数はそれ自体が無限です。関数は表として見ることができ、関数の引数の型が無限である場合はそれぞれのケースを表すために無限の行が必要になります。しかし有限の型からの関数はその表の行として有限個しか必要とせず、関数自体も有限となります。引数の型が有限である2つの関数は、すべての可能な引数を列挙し、それぞれの引数に対して関数を呼び出してその結果を比較することで関数同士が等しいかどうかをチェックすることができます。高階関数の同値チェックには与えられた型であるようなすべての関数を生成する必要があり、さらに引数の型の各要素を戻り値の各要素に写せるように戻り値の型が有限である必要があります。これは_速い_方法ではありませんが、有限時間で完了します。
 
-One way to represent finite types is by a universe:
+有限の型を表現する1つの方法としてユニバースを使うものがあります：
 
 ```anchor Finite
 inductive Finite where
@@ -142,7 +125,7 @@ abbrev Finite.asType : Finite → Type
   | .pair t1 t2 => asType t1 × asType t2
   | .arr dom cod => asType dom → asType cod
 ```
-In this universe, the constructor {anchorName Finite}`arr` stands for the function type, which is written with an {anchorName Finite}`arr`ow.
+このユニバースでは関数型が矢印（{anchorName Finite}`arr`ow）で書かれることから、コンストラクタ {anchorName Finite}`arr` が関数型を表しています。
 
 :::paragraph
 Comparing two values from this universe for equality is almost the same as in the {anchorName NestedPairs}`NestedPairs` universe.
@@ -157,32 +140,31 @@ def Finite.beq (t : Finite) (x y : t.asType) : Bool :=
   | .arr dom cod =>
     dom.enumerate.all fun arg => beq cod (x arg) (y arg)
 ```
-The standard library function {anchorName sundries}`List.all` checks that the provided function returns {anchorName sundries}`true` on every entry of a list.
-This function can be used to compare functions on the Booleans for equality:
+標準ライブラリにある関数 {anchorName sundries}`List.all` は与えられた関数がリストのすべての要素で {anchorName sundries}`true` を返すかどうかをチェックします。この関数は真偽値の関数の同値性を確かめるために使用できます：
 ```anchor arrBoolBoolEq
 #eval Finite.beq (.arr .bool .bool) (fun _ => true) (fun b => b == b)
 ```
 ```anchorInfo arrBoolBoolEq
 true
 ```
-It can also be used to compare functions from the standard library:
+また標準ライブラリの関数を比較するのにも使えます：
 ```anchor arrBoolBoolEq2
 #eval Finite.beq (.arr .bool .bool) (fun _ => true) not
 ```
 ```anchorInfo arrBoolBoolEq2
 false
 ```
-It can even compare functions built using tools such as function composition:
+関数合成などのツールを使って作られた関数でさえも比較することができます：
 ```anchor arrBoolBoolEq3
 #eval Finite.beq (.arr .bool .bool) id (not ∘ not)
 ```
 ```anchorInfo arrBoolBoolEq3
 true
 ```
-This is because the {anchorName Finite}`Finite` universe codes for Lean's _actual_ function type, not a special analogue created by the library.
+これは {anchorName Finite}`Finite` ユニバースのコードがライブラリによって作成される特別に用意された類似物などではなく、Leanの_実際の_関数型を示すしているからです。
 :::
 
-The implementation of {anchorName FiniteAll}`enumerate` is also by recursion on the codes from {anchorName FiniteAll}`Finite`.
+{anchorName FiniteAll}`enumerate` の実装も {anchorName FiniteAll}`Finite` のコードに対する再帰です。
 ```anchor FiniteAll
   def Finite.enumerate (t : Finite) : List t.asType :=
     match t with
@@ -205,13 +187,13 @@ def List.product (xs : List α) (ys : List β) : List (α × β) := Id.run do
       out := (x, y) :: out
   pure out.reverse
 ```
-Finally, the case of {anchorName FiniteAll}`Finite.enumerate` for functions delegates to a helper called {anchorName FiniteFunctionSigStart}`Finite.functions` that takes a list of all of the return values to target as an argument.
+最後に、関数に対する {anchorName FiniteAll}`Finite.enumerate` のケースは、対象のすべての戻り値のリストを引数として受け取る {anchorName FiniteFunctionSigStart}`Finite.functions` という補助関数に委譲されます。
 
 Generally speaking, generating all of the functions from some finite type to a collection of result values can be thought of as generating the functions' tables.
 Each function assigns an output to each input, which means that a given function has $`k` rows in its table when there are $`k` possible arguments.
 Because each row of the table could select any of $`n` possible outputs, there are $`n ^ k` potential functions to generate.
 
-Once again, generating the functions from a finite type to some list of values is recursive on the code that describes the finite type:
+繰り返しになりますが、有限の型から値へのリストへの関数の生成は、有限の型を記述するコードに対して再帰的に行われます：
 ```anchor FiniteFunctionSigStart
 def Finite.functions
     (t : Finite)
@@ -219,8 +201,7 @@ def Finite.functions
   match t with
 ```
 
-The table for functions from {anchorName Finite}`Unit` contains one row, because the function can't pick different results based on which input it is provided.
-This means that one function is generated for each potential input.
+{anchorName Finite}`Unit` からの関数の表は1行です。これは関数がどの入力が与えられるかによって異なる結果を選ぶことができないからです。つまり、1つの入力に対して1つの関数が生成されます。
 ```anchor FiniteFunctionUnit
 | .unit =>
   results.map fun r =>
@@ -234,9 +215,7 @@ There are $`n^2` functions from {anchorName sundries}`Bool` when there are $`n` 
       | true => r1
       | false => r2
 ```
-Generating the functions from pairs can be achieved by taking advantage of currying.
-A function from a pair can be transformed into a function that takes the first element of the pair and returns a function that's waiting for the second element of the pair.
-Doing this allows {anchorName FiniteFunctionSigStart}`Finite.functions` to be used recursively in this case:
+ペアからの関数を生成するにはカリー化を利用します。ペアからの関数はペアの最初の要素を受け取り、ペアの2番目の要素を待つ関数を返す関数に変換できます。こうすることで {anchorName FiniteFunctionSigStart}`Finite.functions` を再帰的に使うことができます：
 ```anchor FiniteFunctionPair
 | .pair t1 t2 =>
   let f1s := t1.functions <| t2.functions results
@@ -245,27 +224,20 @@ Doing this allows {anchorName FiniteFunctionSigStart}`Finite.functions` to be us
       f x y
 ```
 
-Generating higher-order functions is a bit of a brain bender.
-Each higher-order function takes a function as its argument.
-This argument function can be distinguished from other functions based on its input/output behavior.
-In general, the higher-order function can apply the argument function to every possible argument, and it can then carry out any possible behavior based on the result of applying the argument function.
-This suggests a means of constructing the higher-order functions:
+高階関数の生成はちょっと頭を使います。各高階関数は関数を引数に取ります。この引数の関数はその入出力の挙動に基づいて他の関数と区別することができます。一般的に、高階関数は引数の関数をあらゆる引数に適用することができ、その適用結果に基づいてあらゆる挙動を実行することができます。このことから高階関数の構成手段が示唆されます：
  * Begin with a list of all possible arguments to the function that is itself an argument.
  * For each possible argument, construct all possible behaviors that can result from the observation of applying the argument function to the possible argument. This can be done using {anchorName FiniteFunctionSigStart}`Finite.functions` and recursion over the rest of the possible arguments, because the result of the recursion represents the functions based on the observations of the rest of the possible arguments. {anchorName FiniteFunctionSigStart}`Finite.functions` constructs all the ways of achieving these based on the observation for the current argument.
  * For potential behavior in response to these observations, construct a higher-order function that applies the argument function to the current possible argument. The result of this is then passed to the observation behavior.
  * The base case of the recursion is a higher-order function that observes nothing for each result value—it ignores the argument function and simply returns the result value.
 
-Defining this recursive function directly causes Lean to be unable to prove that the whole function terminates.
-However, using a simpler form of recursion called a _right fold_ can be used to make it clear to the termination checker that the function terminates.
-A right fold takes three arguments: a step function that combines the head of the list with the result of the recursion over the tail, a default value to return when the list is empty, and the list being processed.
-It then analyzes the list, essentially replacing each {lit}`::` in the list with a call to the step function and replacing {lit}`[]` with the default value:
+この再帰関数を直接定義しようとすると、Leanは関数全体が終了することを証明できません。しかし、_右畳み込み_（right fold）と呼ばれるより単純な再帰の形式を使用することで、関数が終了することを終了チェッカに明確に伝えることができます。右畳み込みは3つの引数を受け取ります：すなわち、リストの先頭と末尾の再帰結果を結合するステップ関数、リストが空の時に返すデフォルト値、そして処理対象のリストです。この処理は本質的にはリストを解析し、リストの各 {lit}`::` をステップ関数の呼び出しに置き換え、 {lit}`[]` をデフォルト値に置き換えます：
 
 ```anchor foldr
 def List.foldr (f : α → β → β) (default : β) : List α → β
   | []     => default
   | a :: l => f a (foldr f default l)
 ```
-Finding the sum of the {anchorName sundries}`Nat`s in a list can be done with {anchorName foldrSum}`foldr`:
+リストの {anchorName sundries}`Nat` の合計を求めるには {anchorName foldrSum}`foldr` を使用します：
 ```anchorEvalSteps foldrSum
 [1, 2, 3, 4, 5].foldr (· + ·) 0
 ===>
@@ -276,7 +248,7 @@ Finding the sum of the {anchorName sundries}`Nat`s in a list can be done with {a
 15
 ```
 
-With {anchorName foldrSum}`foldr`, the higher-order functions can be created as follows:
+{anchorName foldrSum}`foldr` を使うことで、高階関数は次のように作ることができます：
 ```anchor FiniteFunctionArr
     | .arr t1 t2 =>
       let args := t1.enumerate
@@ -322,14 +294,13 @@ def Finite.functions
 
 
 
-Because {anchorName MutualStart}`Finite.enumerate` and {anchorName FiniteFunctions}`Finite.functions` call each other, they must be defined in a {kw}`mutual` block.
-In other words, right before the definition of {anchorName MutualStart}`Finite.enumerate` is the {kw}`mutual` keyword:
+{anchorName MutualStart}`Finite.enumerate` と {anchorName FiniteFunctions}`Finite.functions` がお互いに呼び合っているため、これらは {kw}`mutual` ブロック内で定義しなければなりません。つまり、{anchorName MutualStart}`Finite.enumerate` の定義の直前に {kw}`mutual` キーワードが置かれます：
 ```anchor MutualStart
 mutual
   def Finite.enumerate (t : Finite) : List t.asType :=
     match t with
 ```
-and right after the definition of {anchorName FiniteFunctions}`Finite.functions` is the {kw}`end` keyword:
+そして {anchorName FiniteFunctions}`Finite.functions` の定義の直後に {kw}`end` キーワードが置かれます：
 ```anchor MutualEnd
     | .arr t1 t2 =>
       let args := t1.enumerate
@@ -359,7 +330,7 @@ or 65536.
 Nested exponentials grow quickly, and there are many higher-order functions.
 
 
-# Exercises
+# 演習問題
 %%%
 tag := "universe-exercises"
 %%%

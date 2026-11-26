@@ -10,9 +10,10 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.FunctorApplicativeMonad"
 
-#doc (Manual) "Applicative Functors" =>
+#doc (Manual) "アプリカティブ関手" =>
 %%%
 tag := "applicative"
+file := "Applicative-Functors"
 %%%
 
 An _applicative functor_ is a functor that has two additional operations available: {anchorName ApplicativeOption}`pure` and {anchorName ApplicativeOption}`seq`.
@@ -22,7 +23,7 @@ However, with {anchorName ApplicativeOption}`seq`, the function is itself contai
 Having the function under the type {anchorName seqType}`f` allows the {anchorName ApplicativeOption}`Applicative` instance to control how the function is applied, while {anchorName FunctorNames}`Functor.map` unconditionally applies a function.
 The second argument has a type that begins with {anchorTerm seqType}`Unit →` to allow the definition of {anchorName ApplicativeOption}`seq` to short-circuit in cases where the function will never be applied.
 
-The value of this short-circuiting behavior can be seen in the instance of {anchorTerm ApplicativeOption}`Applicative Option`:
+この短絡的なふるまいの真価は、{anchorTerm ApplicativeOption}`Applicative Option` のインスタンスで見ることができます：
 
 ```anchor ApplicativeOption
 instance : Applicative Option where
@@ -32,8 +33,7 @@ instance : Applicative Option where
     | none => none
     | some g => g <$> x ()
 ```
-In this case, if there is no function for {anchorName ApplicativeOption}`seq` to apply, then there is no need to compute its argument, so {anchorName ApplicativeOption}`x` is never called.
-The same consideration informs the instance of {anchorName ApplicativeExcept}`Applicative` for {anchorName ApplicativeExcept}`Except`:
+このケースにおいて、{anchorName ApplicativeOption}`seq` に適用する関数が無ければ、引数を計算する必要もないので {anchorName ApplicativeOption}`x` が呼ばれることはありません。同じことが {anchorName ApplicativeExcept}`Except` の {anchorName ApplicativeExcept}`Applicative` インスタンスにも当てはまります：
 
 ```anchor ApplicativeExcept
 instance : Applicative (Except ε) where
@@ -43,7 +43,7 @@ instance : Applicative (Except ε) where
     | .error e => .error e
     | .ok g => g <$> x ()
 ```
-This short-circuiting behavior depends only on the {anchorName AlternativeOption}`Option` or {anchorName ApplicativeExcept}`Except` structures that _surround_ the function, rather than on the function itself.
+この短絡的な挙動は関数自体というよりも、関数を_取り囲む_ {anchorName AlternativeOption}`Option` や {anchorName ApplicativeExcept}`Except` の構造にのみ依存します。
 
 Monads can be seen as a way of capturing the notion of sequentially executing statements into a pure functional language.
 The result of one statement can affect which further statements run.
@@ -51,10 +51,7 @@ This can be seen in the type of {anchorName bindType}`bind`: {anchorTerm bindTyp
 The first statement's resulting value is an input into a function that computes the next statement to execute.
 Successive uses of {anchorName bindType}`bind` are like a sequence of statements in an imperative programming language, and {anchorName bindType}`bind` is powerful enough to implement control structures like conditionals and loops.
 
-Following this analogy, {anchorName ApplicativeId}`Applicative` captures function application in a language that has side effects.
-The arguments to a function in languages like Kotlin or C# are evaluated from left to right.
-Side effects performed by earlier arguments occur before those performed by later arguments.
-A function is not powerful enough to implement custom short-circuiting operators that depend on the specific _value_ of an argument, however.
+このアナロジーに従うと、{anchorName ApplicativeId}`Applicative` は副作用を持つ言語での関数適用を捉えたものと言えます。KotlinやC#のような言語では、関数の引数は左から右に評価されます。先に評価された引数によって実行される副作用は、その後の引数によって実行される副作用よりも先に発生します。しかし、関数は引数の特定の_値_に依存するカスタムの短絡演算子を実装するほど強力ではありません。
 
 Typically, {anchorName ApplicativeExtendsFunctorOne}`seq` is not invoked directly.
 Instead, the operator {lit}`<*>` is used.
@@ -68,8 +65,7 @@ For example, {anchorTerm somePlus}`some Plus.plus` can have the type {anchorTerm
 Providing one argument, {anchorTerm somePlusFour}`some Plus.plus <*> some 4`, results in the type {anchorTerm somePlusFour}`Option (Nat → Nat)`.
 This can itself be used with {anchorName ApplicativeExtendsFunctorOne}`seq`, so {anchorTerm somePlusFourSeven}`some Plus.plus <*> some 4 <*> some 7` has the type {anchorTerm somePlusFourSeven}`Option Nat`.
 
-Not every functor is applicative.
-{anchorName Pair}`Pair` is like the built-in product type {anchorName names}`Prod`:
+すべての関手がアプリカティブにはなりません。{anchorName Pair}`Pair` は組み込みの直積型 {anchorName names}`Prod` のようなものです：
 
 ```anchor Pair
 structure Pair (α β : Type) : Type where
@@ -83,7 +79,7 @@ This means that {anchorTerm FunctorPair}`Pair α` has type {anchorTerm PairType}
 instance : Functor (Pair α) where
   map f x := ⟨x.first, f x.second⟩
 ```
-This instance obeys the {anchorName FunctorPair}`Functor` contract.
+これは {anchorName FunctorPair}`Functor` の約定に従います。
 
 The two properties to check are that {anchorEvalStep checkPairMapId 0}`id <$> Pair.mk x y`{lit}` = `{anchorEvalStep checkPairMapId 2}`Pair.mk x y` and that {anchorEvalStep checkPairMapComp1 0}`f <$> g <$> Pair.mk x y`{lit}` = `{anchorEvalStep checkPairMapComp2 0}`(f ∘ g) <$> Pair.mk x y`.
 The first property can be checked by just stepping through the evaluation of the left side, and noticing that it evaluates to the right side:
@@ -94,7 +90,7 @@ Pair.mk x (id y)
 ===>
 Pair.mk x y
 ```
-The second can be checked by stepping through both sides, and noting that they yield the same result:
+2つ目は、両辺を逐一評価し、同じ結果が得られることを確認します：
 ```anchorEvalSteps checkPairMapComp1
 f <$> g <$> Pair.mk x y
 ===>
@@ -122,7 +118,7 @@ context:
 x : β
 ⊢ Pair α β
 ```
-There is a value with type {anchorName Pairpure2}`β` in scope (namely {anchorName Pairpure2}`x`), and the error message from the underscore suggests that the next step is to use the constructor {anchorName Pairpure2}`Pair.mk`:
+スコープ内に {anchorName Pairpure2}`β` 型の値（つまり {anchorName Pairpure2}`x` ）があり、アンダースコアからのエラーメッセージは、次のステップとしてコンストラクタ {anchorName Pairpure2}`Pair.mk` を使用することを示唆しています：
 ```anchor Pairpure2
 def Pair.pure (x : β) : Pair α β := Pair.mk _ x
 ```
@@ -137,52 +133,43 @@ Unfortunately, there is no {anchorName Pairpure2}`α` available.
 Because {anchorName Pairpure2 (show := pure)}`Pair.pure` would need to work for _all possible types_ {anchorName Pairpure2}`α` to define an instance of {anchorTerm ApplicativePair}`Applicative (Pair α)`, this is impossible.
 After all, a caller could choose {anchorName Pairpure2}`α` to be {anchorName ApplicativePair}`Empty`, which has no values at all.
 
-# A Non-Monadic Applicative
+# 非モナドなアプリカティブ関手
 %%%
 tag := "validate"
 %%%
 
-When validating user input to a form, it's generally considered to be best to provide many errors at once, rather than one error at a time.
-This allows the user to have an overview of what is needed to please the computer, rather than feeling badgered as they correct the errors field by field.
+フォームへのユーザ入力のバリデーションにあたっては、いちいち1つずつエラーを報告するのではなく、まとめて一度にエラーを出すことが一般的に最善と考えられています。これによってユーザはフィールドごとにエラーをうんざりしながら修正することなく、コンピュータに受け入れられるために何が必要かを概観することができます。
 
-Ideally, validating user input will be visible in the type of the function that's doing the validating.
-It should return a datatype that is specific—checking that a text box contains a number should return an actual numeric type, for instance.
-A validation routine could throw an exception when the input does not pass validation.
-Exceptions have a major drawback, however: they terminate the program at the first error, making it impossible to accumulate a list of errors.
+理想的には、ユーザ入力のバリデーションは、それを行う関数の型に現れます。この関数はチェックが行われたことを体現するデータ型を返却すべきです。例えば、テキストボックスに数値が含まれているかどうかをチェックする関数は、実際の数値型を返すべきです。バリデーションのルーチンは、入力がバリデーションを通過しなかったことを例外を投げることで表現できます。しかし、例外には大きな欠点があります：最初のエラーでプログラムが終了してしまうため、エラーのリストを蓄積することができないのです。
 
-On the other hand, the common design pattern of accumulating a list of errors and then failing when it is non-empty is also problematic.
-A long nested sequences of {kw}`if` statements that validate each sub-section of the input data is hard to maintain, and it's easy to lose track of an error message or two.
-Ideally, validation can be performed using an API that enables a new value to be returned yet automatically tracks and accumulates error messages.
+一方で、エラーのリストを蓄積し、リストが空でなければ失敗にする一般的な設計パターンにも問題があります。入力データの各部分をバリデーションする {kw}`if` 文の長くネストされた列はメンテナンス性に欠け、出てきたエラーメッセージから何個かのエラーをいともたやすく見落とすでしょう。理想的には、バリデーションは新しい値を返しつつエラーメッセージを自動的に追跡して蓄積するようなAPIを使って動作するものであってほしいでしょう。
 
-An applicative functor called {anchorName Validate}`Validate` provides one way to implement this style of API.
-Like the {anchorName ApplicativeExcept}`Except` monad, {anchorName Validate}`Validate` allows a new value to be constructed that characterizes the validated data accurately.
-Unlike {anchorName ApplicativeExcept}`Except`, it allows multiple errors to be accumulated, without a risk of forgetting to check whether the list is empty.
+{anchorName Validate}`Validate` というアプリカティブ関手はまさにそんなAPIを実装する1つの方法を提供します。{anchorName ApplicativeExcept}`Except` モナドのように、{anchorName Validate}`Validate` によってバリデーションされたデータを正確に特徴づける新しい値を構築することができます。しかし一方で {anchorName ApplicativeExcept}`Except` と異なり、リストが空かどうかをチェックし忘れるリスク無しに複数のエラーを蓄積することができます。
 
-## User Input
+## ユーザ入力
 %%%
 tag := "user-input"
 %%%
-As an example of user input, take the following structure:
+ユーザ入力の例として、次のような構造を考えてみましょう：
 
 ```anchor RawInput
 structure RawInput where
   name : String
   birthYear : String
 ```
-The business logic to be implemented is the following:
+実装ビジネスロジックは以下の通りです：
  1. The name may not be empty
  2. The birth year must be numeric and non-negative
  3. The birth year must be greater than 1900, and less than or equal to the year in which the form is validated
 
-Representing these as a datatype will require a new feature, called _subtypes_.
-With this tool in hand, a validation framework can be written that uses an applicative functor to track errors, and these rules can be implemented in the framework.
+これらをデータ型として表現するには、_部分型_と呼ばれる新しい機能が必要になります。このツールがあれば、バリデーションのフレームワークをエラーを追跡するアプリカティブ関手を使って書くことができ、バリデーションルールもこのフレームワークで実装することができます。
 
-## Subtypes
+## 部分型
 %%%
 tag := "subtypes"
 %%%
 
-Representing these conditions is easiest with one additional Lean type, called {anchorName Subtype}`Subtype`:
+これらの条件を表現するにあたって最も簡単なのは、{anchorName Subtype}`Subtype` と呼ばれるLeanの型を1つ追加することです：
 
 ```anchor Subtype
 structure Subtype {α : Type} (p : α → Prop) where
@@ -196,19 +183,13 @@ The structure's two fields are, respectively, a value from {anchorName Subtype}`
 Lean has special syntax for {anchorName Subtype}`Subtype`.
 If {anchorName Subtype}`p` has type {anchorTerm Subtype}`α → Prop`, then the type {anchorTerm subtypeSugarIn}`Subtype p` can also be written {anchorTerm subtypeSugar}`{x : α // p x}`, or even {anchorTerm subtypeSugar2}`{x // p x}` when the type {anchorName Subtype}`α` can be inferred automatically.
 
-{ref "positive-numbers"}[Representing positive numbers as inductive types] is clear and easy to program with.
-However, it has a key disadvantage.
-While {anchorName names}`Nat` and {anchorName names}`Int` have the structure of ordinary inductive types from the perspective of Lean programs, the compiler treats them specially and uses fast arbitrary-precision number libraries to implement them.
-This is not the case for additional user-defined types.
-However, a subtype of {anchorName names}`Nat` that restricts it to non-zero numbers allows the new type to use the efficient representation while still ruling out zero at compile time:
+{ref "positive-numbers"}[正の整数を帰納的な型として表現すること] は明快で、プログラムしやすいです。しかし、これには重要な欠点があります。{anchorName names}`Nat` と {anchorName names}`Int` はLeanプログラムにおいては普通の帰納型の構造を持っていますが、コンパイラはこれらを特別に扱い、高速な任意精度の数値ライブラリを使用して実装します。これは後から追加されるユーサ定義型には当てはまりません。しかし、{anchorName names}`Nat` の部分型を0以外の数に制限することで、コンパイル時に0を除きながら効率的な表現を使用することができます：
 
 ```anchor FastPos
 def FastPos : Type := {x : Nat // x > 0}
 ```
 
-The smallest fast positive number is still one.
-Now, instead of being a constructor of an inductive type, it's an instance of a structure that's constructed with angle brackets.
-The first argument is the underlying {anchorName FastPos}`Nat`, and the second argument is the evidence that said {anchorName FastPos}`Nat` is greater than zero:
+最も小さい正の整数はもちろん1です。さて、これは帰納型のコンストラクタではなく、角括弧で構成される構造体のインスタンスです。第1引数は基礎となる {anchorName FastPos}`Nat` で、第2引数はその {anchorName FastPos}`Nat` が0より大きいという根拠です：
 
 ```anchor one
 def one : FastPos := ⟨1, by decide⟩
@@ -222,15 +203,9 @@ instance : OfNat FastPos (n + 1) where
 ```
 Here, {tactic}`simp` is needed because {tactic}`decide` requires concrete values, but the proposition in question is {anchorTerm OfNatFastPosp}`n + 1 > 0`.
 
-Subtypes are a two-edged sword.
-They allow efficient representation of validation rules, but they transfer the burden of maintaining these rules to the users of the library, who have to _prove_ that they are not violating important invariants.
-Generally, it's a good idea to use them internally to a library, providing an API to users that automatically ensures that all invariants are satisfied, with any necessary proofs being internal to the library.
+部分型は諸刃の剣です。これによってバリデーションルールの効率的な表現を可能にしますが、これらのルールを維持する負担をライブラリのユーザに移し、ユーザは重要な不変量に違反していないことを_証明_しなければなりません。一般的には、ライブラリの内部で使用し、すべての不変量が満たされていることを自動的に保障するAPIをユーザに提供し、必要な証明はライブラリの内部で行うのが良いでしょう。
 
-Checking whether a value of type {anchorName NatFastPosRemarks}`α` is in the subtype {anchorTerm NatFastPosRemarks}`{x : α // p x}` usually requires that the proposition {anchorTerm NatFastPosRemarks}`p x` be decidable.
-The {ref "equality-and-ordering"}[section on equality and ordering classes] describes how decidable propositions can be used with {kw}`if`.
-When {kw}`if` is used with a decidable proposition, a name can be provided.
-In the {kw}`then` branch, the name is bound to evidence that the proposition is true, and in the {kw}`else` branch, it is bound to evidence that the proposition is false.
-This comes in handy when checking whether a given {anchorName NatFastPos}`Nat` is positive:
+ある {anchorName NatFastPosRemarks}`α` 型の値が {anchorTerm NatFastPosRemarks}`{x : α // p x}` の部分型に含まれるかどうかを調べるには、通常 {anchorTerm NatFastPosRemarks}`p x` という命題が決定可能である必要があります。{ref "equality-and-ordering"}[等式と順序クラスについての節] では、決定可能な命題を {kw}`if` と一緒に使用する方法について説明しました。{kw}`if` を決定可能な命題で使用する場合、名前を指定することができます。{kw}`then` ブランチでは、その名前は命題が真であることの根拠に束縛され、{kw}`else` ブランチでは命題が偽であることの根拠に束縛されます。これは、与えられた {anchorName NatFastPos}`Nat` が正であるかどうかをチェックする時に便利です：
 
 ```anchor NatFastPos
 def Nat.asFastPos? (n : Nat) : Option FastPos :=
@@ -238,15 +213,15 @@ def Nat.asFastPos? (n : Nat) : Option FastPos :=
     some ⟨n, h⟩
   else none
 ```
-In the {kw}`then` branch, {anchorName NatFastPos}`h` is bound to evidence that {anchorTerm NatFastPos}`n > 0`, and this evidence can be used as the second argument to {anchorName Subtype}`Subtype`'s constructor.
+{kw}`then` ブランチでは、{anchorName NatFastPos}`h` は {anchorTerm NatFastPos}`n > 0` という根拠に束縛され、この根拠は {anchorName Subtype}`Subtype` のコンストラクタの第2引数として使うことができます。
 
 
-## Validated Input
+## 入力のバリデーション
 %%%
 tag := "validated-input"
 %%%
 
-The validated user input is a structure that expresses the business logic using multiple techniques:
+バリデーションされたユーザ入力は、以下の技術を駆使してビジネスロジックを表現した構造体です：
  * The structure type itself encodes the year in which it was checked for validity, so that {anchorTerm CheckedInputEx}`CheckedInput 2019` is not the same type as {anchorTerm CheckedInputEx}`CheckedInput 2020`
  * The birth year is represented as a {anchorName CheckedInput}`Nat` rather than a {anchorName CheckedInput}`String`
  * Subtypes are used to constrain the allowed values in the name and birth year fields
@@ -258,15 +233,13 @@ structure CheckedInput (thisYear : Nat) : Type where
 ```
 
 :::paragraph
-An input validator should take the current year and a {anchorName RawInput}`RawInput` as arguments, returning either a checked input or at least one validation failure.
-This is represented by the {anchorName Validate}`Validate` type:
+入力のバリデータは現在の年と {anchorName RawInput}`RawInput` を引数に取り、チェック済みの入力か、少なくとも1つのバリデーション失敗のどちらかを返すべきです。これは {anchorName Validate}`Validate` 型で表されます：
 ```anchor Validate
 inductive Validate (ε α : Type) : Type where
   | ok : α → Validate ε α
   | errors : NonEmptyList ε → Validate ε α
 ```
-It looks very much like {anchorName ApplicativeExcept}`Except`.
-The only difference is that the {anchorName Validate}`errors` constructor may contain more than one failure.
+見た目は {anchorName ApplicativeExcept}`Except` によく似ています。唯一の違いは、{anchorName Validate}`errors` コンストラクタに複数の失敗を含めることができる点です。
 :::
 
 {anchorName Validate}`Validate` is a functor.
@@ -279,7 +252,7 @@ instance : Functor (Validate ε) where
    | .errors errs => .errors errs
 ```
 
-The {anchorName ApplicativeValidate}`Applicative` instance for {anchorName ApplicativeValidate}`Validate` has an important difference from the instance for {anchorName ApplicativeExcept}`Except`: while the instance for {anchorName ApplicativeExcept}`Except` terminates at the first error encountered, the instance for {anchorName ApplicativeValidate}`Validate` is careful to accumulate all errors from _both_ the function and the argument branches:
+{anchorName ApplicativeValidate}`Validate` の {anchorName ApplicativeValidate}`Applicative` インスタンスには {anchorName ApplicativeExcept}`Except` のインスタンスと重要な違いがあります：{anchorName ApplicativeExcept}`Except` のインスタンスは最初に遭遇したエラーで終了するのに対して、{anchorName ApplicativeValidate}`Validate` のインスタンスは関数と引数のブランチの_両方_からのすべてのエラーを蓄積することに注意を払っています：
 
 ```anchor ApplicativeValidate
 instance : Applicative (Validate ε) where
@@ -294,9 +267,7 @@ instance : Applicative (Validate ε) where
 ```
 
 :::paragraph
-Using {anchorName ApplicativeValidate}`.errors` together with the constructor for {anchorName Validate}`NonEmptyList` is a bit verbose.
-Helpers like {anchorName reportError}`reportError` make code more readable.
-In this application, error reports will consist of field names paired with messages:
+{anchorName ApplicativeValidate}`.errors` を {anchorName Validate}`NonEmptyList` のコンストラクタと一緒に使うと少し冗長になります。{anchorName reportError}`reportError` のような補助関数によって可読性が上がります。このアプリケーションでは、エラーのレポートはフィールド名とメッセージの組み合わせで構成されます：
 
 ```anchor Field
 def Field := String
@@ -308,9 +279,7 @@ def reportError (f : Field) (msg : String) : Validate (Field × String) α :=
 ```
 :::
 
-The {anchorName ApplicativeValidate}`Applicative` instance for {anchorName ApplicativeValidate}`Validate` allows the checking procedures for each field to be written independently and then composed.
-Checking a name consists of ensuring that a string is non-empty, then returning evidence of this fact in the form of a {anchorName Subtype}`Subtype`.
-This uses the evidence-binding version of {kw}`if`:
+{anchorName ApplicativeValidate}`Validate` の {anchorName ApplicativeValidate}`Applicative` インスタンスでは、各フィールドのチェック手順を個別に記述し、組み合わせることができます。名前のチェックでは、文字列が空でないことを確認し、その根拠を {anchorName Subtype}`Subtype` という形で返します。これは {kw}`if` の根拠による束縛のバージョンを使用しています：
 
 ```anchor checkName
 def checkName (name : String) :
@@ -319,7 +288,7 @@ def checkName (name : String) :
     reportError "name" "Required"
   else pure ⟨name, h⟩
 ```
-In the {kw}`then` branch, {anchorName checkName}`h` is bound to evidence that {anchorTerm checkName}`name = ""`, while it is bound to evidence that {lit}`¬name = ""` in the {kw}`else` branch.
+{kw}`then` ブランチでは、{anchorName checkName}`h` は {anchorTerm checkName}`name = ""` という根拠に束縛され、{kw}`else` ブランチでは {lit}`¬name = ""` という根拠に束縛されます。
 
 It's certainly the case that some validation errors make other checks impossible.
 For example, it makes no sense to check whether the birth year field is greater than 1900 if a confused user wrote the word {anchorTerm checkDavidSyzygy}`"syzygy"` instead of a number.
@@ -333,8 +302,7 @@ def Validate.andThen (val : Validate ε α)
   | .errors errs => .errors errs
   | .ok x => next x
 ```
-While this function's type signature makes it suitable to be used as {anchorName bindType}`bind` in a {anchorTerm bindType}`Monad` instance, there are good reasons not to do so.
-They are described {ref "additional-stipulations"}[in the section that describes the {anchorName ApplicativeExcept}`Applicative` contract].
+この関数の型シグネチャは {anchorTerm bindType}`Monad` インスタンスの {anchorName bindType}`bind` として使用するのに適していますが、そうしないのにはれっきとした理由があります。それについては {ref "additional-stipulations"}[{anchorName ApplicativeExcept}`Applicative` の約定を説明する節] で説明します。
 
 To check that the birth year is a number, a built-in function called {anchorTerm CheckedInputEx}`String.Slice.toNat? : String.Slice → Option Nat` is useful.
 It's most user-friendly to eliminate leading and trailing whitespace first using {anchorName CheckedInputEx}`String.trimAscii`:
@@ -347,7 +315,7 @@ def checkYearIsNat (year : String) : Validate (Field × String) Nat :=
 ```
 
 :::paragraph
-To check that the provided year is in the expected range, nested uses of the evidence-providing form of {kw}`if` are in order:
+提供された年が予想される範囲内であることをチェックするには、{kw}`if` の根拠提供の形式をネストして使用します：
 
 ```anchor checkBirthYear
 def checkBirthYear (thisYear year : Nat) :
@@ -361,7 +329,7 @@ def checkBirthYear (thisYear year : Nat) :
 :::
 
 :::paragraph
-Finally, these three components can be combined using {anchorTerm checkInput}`<*>`:
+最後に、これら3つの要素を {anchorTerm checkInput}`<*>` を使って結合します：
 
 ```anchor checkInput
 def checkInput (year : Nat) (input : RawInput) :
@@ -374,7 +342,7 @@ def checkInput (year : Nat) (input : RawInput) :
 :::
 
 :::paragraph
-Testing {anchorName checkDavid1984}`checkInput` shows that it can indeed return multiple pieces of feedback:
+{anchorName checkDavid1984}`checkInput` をテストしてみると、実際に複数のフィードバックを返してくれることがわかるでしょう：
 ```anchor checkDavid1984
 #eval checkInput 2023 {name := "David", birthYear := "1984"}
 ```
@@ -395,12 +363,4 @@ Validate.errors { head := ("birth year", "Must be digits"), tail := [] }
 ```
 :::
 
-Form validation with {anchorName checkInput}`checkInput` illustrates a key advantage of {anchorName ApplicativeNames}`Applicative` over {anchorName MonadExtends}`Monad`.
-Because {lit}`>>=` provides enough power to modify the rest of the program's execution based on the value from the first step, it _must_ receive a value from the first step to pass on.
-If no value is received (e.g. because an error has occurred), then {lit}`>>=` cannot execute the rest of the program.
-{anchorName Validate}`Validate` demonstrates why it can be useful to run the rest of the program anyway: in cases where the earlier data isn't needed, running the rest of the program can yield useful information (in this case, more validation errors).
-{anchorName ApplicativeNames}`Applicative`'s {lit}`<*>` may run both of its arguments before recombining the results.
-Similarly, {lit}`>>=` forces sequential execution.
-Each step must complete before the next may run.
-This is generally useful, but it makes it impossible to have parallel execution of different threads that naturally emerges from the program's actual data dependencies.
-A more powerful abstraction like {anchorName MonadExtends}`Monad` increases the flexibility that's available to the API consumer, but it decreases the flexibility that is available to the API implementor.
+{anchorName checkInput}`checkInput` による入力のバリデーションは、{anchorName MonadExtends}`Monad` に対する {anchorName ApplicativeNames}`Applicative` の重要な利点を示しています。なぜなら、{lit}`>>=` は最初のステップの値に基づいて残りのプログラムを変更するのに十分なパワーを提供するため、最初のステップから渡される値を_受け取らなくてはならないからです_。もし値を受け取らなかった場合（例えばエラーが発生した場合）、{lit}`>>=` はプログラムの残りの部分を実行することができません。{anchorName Validate}`Validate` はどんな時でもプログラムの残りの部分を実行することが有用である理由を示しています：それ以前のデータが不要なケースでは、プログラムの残りの部分を実行することで有用な情報（この場合はより多くのバリデーションエラー）を得ることができます。{anchorName ApplicativeNames}`Applicative` の {lit}`<*>` は結果を再結合する前に両方の引数を実行することができます。同様に、{lit}`>>=` は逐次実行を強制します。各ステップは、次のステップを実行する前に完了しなければなりません。一般的にはこれは便利ですが、プログラムの実際のデータ依存関係から自然に生まれる異なるスレッドの並列実行を不可能にしてしまいます。{anchorName MonadExtends}`Monad` のようなより強力な抽象化によって、API利用者が利用できる柔軟性は向上しますが、API実装者が利用できる柔軟性は低下します。

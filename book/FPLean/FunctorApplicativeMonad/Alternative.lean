@@ -10,30 +10,28 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.FunctorApplicativeMonad"
 
-#doc (Manual) "Alternatives" =>
+#doc (Manual) "オルタナティブ" =>
 %%%
 tag := "alternative"
+file := "Alternatives"
 %%%
 
 
-# Recovery from Failure
+# 失敗からの復帰
 %%%
 tag := "alternative-recovery"
 %%%
 
-{anchorName Validate}`Validate` can also be used in situations where there is more than one way for input to be acceptable.
-For the input form {anchorName RawInput}`RawInput`, an alternative set of business rules that implement conventions from a legacy system might be the following:
+{anchorName Validate}`Validate` は入力を受け付ける方法が複数ある場合にも使用することができます。{anchorName RawInput}`RawInput` の形式の入力に対して前節の方法の代わりに、レガシーなシステムからの慣習に則ったビジネスルールは以下のようになります：
 
  1. All human users must provide a birth year that is four digits.
  2. Users born prior to 1970 do not need to provide names, due to incomplete older records.
  3. Users born after 1970 must provide names.
  4. Companies should enter {anchorTerm checkCompany}`"FIRM"` as their year of birth and provide a company name.
 
-No particular provision is made for users born in 1970.
-It is expected that they will either give up, lie about their year of birth, or call.
-The company considers this an acceptable cost of doing business.
+1970年生まれの利用者に該当する規定はありません。これに該当する場合は入力を諦めるか、誕生年を偽るか、このサービスの会社に電話をかけるかのいずれかになるでしょう。この会社は、これはビジネス上許容できるコストだと考えています。
 
-The following inductive type captures the values that can be produced from these stated rules:
+以下の帰納型は、これらの記述されたルールに基づいた値を表現しています：
 
 ```anchor LegacyCheckedInput
 abbrev NonEmptyString := {s : String // s ≠ ""}
@@ -53,9 +51,7 @@ inductive LegacyCheckedInput where
 deriving Repr
 ```
 
-A validator for these rules is more complicated, however, as it must address all three cases.
-While it can be written as a series of nested {kw}`if` expressions, it's easier to design the three cases independently and then combine them.
-This requires a means of recovering from failure while preserving error messages:
+しかし、このルールに対応するバリデータは3つのケースすべてに対応しなければならないため、前節のものより複雑になります。入れ子になった一連の {kw}`if` 式として書くこともできますが、3つのケースを個別に設計しそれらを組み合わせる方が簡単です。そのためには、エラーメッセージを保持しながら失敗から回復する手段が必要になります：
 
 ```anchor ValidateorElse
 def Validate.orElse
@@ -84,12 +80,9 @@ instance : OrElse (Validate ε α) where
   orElse := Validate.orElse
 ```
 
-The validator for {anchorName LegacyCheckedInput}`LegacyCheckedInput` can be built from a validator for each constructor.
-The rules for a company state that the birth year should be the string {anchorTerm checkCompany}`"FIRM"` and that the name should be non-empty.
-The constructor {anchorName names1}`LegacyCheckedInput.company`, however, has no representation of the birth year at all, so there's no easy way to carry it out using {anchorTerm checkCompanyProv}`<*>`.
-The key is to use a function with {anchorTerm checkCompanyProv}`<*>` that ignores its argument.
+{anchorName LegacyCheckedInput}`LegacyCheckedInput` のバリデータは各コンストラクタのバリデータから構築することができます。会社用のルールでは誕生年は文字列 {anchorTerm checkCompany}`"FIRM"` でなければならず、名前は空であってはなりません。しかし、コンストラクタ {anchorName names1}`LegacyCheckedInput.company` は誕生年をまったく表現しないため、単に {anchorTerm checkCompanyProv}`<*>` を使ってバリデーションすることはできません。ポイントは引数を無視する {anchorTerm checkCompanyProv}`<*>` 関数を使うことです。
 
-Checking that a Boolean condition holds without recording any evidence of this fact in a type can be accomplished with {anchorName checkThat}`checkThat`:
+型にこの根拠を付与することなく、論理条件が成立することをチェックするには {anchorName checkThat}`checkThat` を使用します：
 
 ```anchor checkThat
 def checkThat (condition : Bool)
@@ -97,7 +90,7 @@ def checkThat (condition : Bool)
     Validate (Field × String) Unit :=
   if condition then pure () else reportError field msg
 ```
-This definition of {anchorName checkCompanyProv}`checkCompany` uses {anchorName checkCompanyProv}`checkThat`, and then throws away the resulting {anchorName checkThat}`Unit` value:
+この {anchorName checkCompanyProv}`checkCompany` の定義は {anchorName checkCompanyProv}`checkThat` を使用し、その結果の {anchorName checkThat}`Unit` 値を捨てています：
 
 ```anchor checkCompanyProv
 def checkCompany (input : RawInput) :
@@ -117,9 +110,9 @@ This operator is also controlled by a type class, called {anchorName ClassSeqRig
 class SeqRight (f : Type → Type) where
   seqRight : f α → (Unit → f β) → f β
 ```
-There is a default implementation of {anchorName ClassSeqRight}`seqRight` in terms of {anchorName fakeSeq}`seq`: {lit}`seqRight (a : f α) (b : Unit → f β) : f β := pure (fun _ x => x) <*> a <*> b ()`.
+{anchorName ClassSeqRight}`seqRight` の実装には {anchorName fakeSeq}`seq` によるデフォルト実装：{lit}`seqRight (a : f α) (b : Unit → f β) : f β := pure (fun _ x => x) <*> a <*> b ()` が存在します。
 
-Using {anchorName ClassSeqRight}`seqRight`, {anchorName checkCompanyProv2}`checkCompany` becomes simpler:
+{anchorName ClassSeqRight}`seqRight` を使うことで、{anchorName checkCompanyProv2}`checkCompany` はもっとシンプルになります：
 
 ```anchor checkCompanyProv2
 def checkCompany (input : RawInput) :
@@ -141,8 +134,7 @@ def checkCompany (input : RawInput) :
   .company <$> checkName input.name
 ```
 
-The remaining two constructors of {anchorName LegacyCheckedInput}`LegacyCheckedInput` use subtypes for their fields.
-A general-purpose tool for checking subtypes will make these easier to read:
+{anchorName LegacyCheckedInput}`LegacyCheckedInput` の残り2つのコンストラクタは、フィールドに部分型を使用しています。部分型をチェックする汎用的なツールがあれば、さらに読みやすくなるでしょう：
 
 ```anchor checkSubtype
 def checkSubtype {α : Type} (v : α) (p : α → Prop) [Decidable (p v)]
@@ -152,11 +144,9 @@ def checkSubtype {α : Type} (v : α) (p : α → Prop) [Decidable (p v)]
   else
     .errors { head := err, tail := [] }
 ```
-In the function's argument list, it's important that the type class {anchorTerm checkSubtype}`[Decidable (p v)]` occur after the specification of the arguments {anchorName checkSubtype}`v` and {anchorName checkSubtype}`p`.
-Otherwise, it would refer to an additional set of automatic implicit arguments, rather than to the manually-provided values.
-The {anchorName checkSubtype}`Decidable` instance is what allows the proposition {anchorTerm checkSubtype}`p v` to be checked using {kw}`if`.
+関数の引数リストにて、引数 {anchorName checkSubtype}`v` と {anchorName checkSubtype}`p` を指定した後に {anchorTerm checkSubtype}`[Decidable (p v)]` という型クラスが来ていることがミソです。そうでなければ手動で指定した値ではなく、自動的な暗黙の引数を追加で参照することになります。{anchorName checkSubtype}`Decidable` インスタンスは、命題 {anchorTerm checkSubtype}`p v` を {kw}`if` を使ってチェックできるようにするものです。
 
-The two human cases do not need any additional tools:
+人間についての2つのケースでは追加の道具は必要ありません：
 
 ```anchor checkHumanBefore1970
 def checkHumanBefore1970 (input : RawInput) :
@@ -178,7 +168,7 @@ def checkHumanAfter1970 (input : RawInput) :
       checkName input.name
 ```
 
-The validators for the three cases can be combined using {anchorTerm OrElseSugar}`<|>`:
+以上の3つのケースのバリデータは {anchorTerm OrElseSugar}`<|>` を使って組み合わせることができます：
 
 ```anchor checkLegacyInput
 def checkLegacyInput (input : RawInput) :
@@ -188,7 +178,7 @@ def checkLegacyInput (input : RawInput) :
   checkHumanAfter1970 input
 ```
 
-The successful cases return constructors of {anchorName LegacyCheckedInput}`LegacyCheckedInput`, as expected:
+成功したケースでは、期待通りに {anchorName LegacyCheckedInput}`LegacyCheckedInput` のコンストラクタが返されます：
 ```anchor trollGroomers
 #eval checkLegacyInput ⟨"Johnny's Troll Groomers", "FIRM"⟩
 ```
@@ -208,7 +198,7 @@ Validate.ok (LegacyCheckedInput.humanBefore1970 1963 "Johnny")
 Validate.ok (LegacyCheckedInput.humanBefore1970 1963 "")
 ```
 
-The worst possible input returns all the possible failures:
+最悪の入力においては、起こりうるすべての失敗が返されます：
 ```anchor allFailures
 #eval checkLegacyInput ⟨"", "1970"⟩
 ```
@@ -222,30 +212,28 @@ Validate.errors
 ```
 
 
-# The {lit}`Alternative` Class
+# {lit}`Alternative` クラス
 %%%
 tag := "Alternative"
 %%%
 
-Many types support a notion of failure and recovery.
-The {anchorName AlternativeMany}`Many` monad from the section on {ref "nondeterministic-search"}[evaluating arithmetic expressions in a variety of monads] is one such type, as is {anchorName AlternativeOption}`Option`.
-Both support failure without providing a reason (unlike, say, {anchorName ApplicativeExcept}`Except` and {anchorName Validate}`Validate`, which require some indication of what went wrong).
+多くの型が失敗と復帰の概念をサポートしています。{ref "nondeterministic-search"}[様々なモナドでの算術式の評価] についての節で定義した {anchorName AlternativeMany}`Many` モナドや、{anchorName AlternativeOption}`Option` 型はそのような型の1つです。どちらも失敗に対して理由を付与しません（一方で {anchorName ApplicativeExcept}`Except` と {anchorName Validate}`Validate` では何が間違っていたのかを示す必要があります）。
 
-The {anchorName FakeAlternative}`Alternative` class describes applicative functors that have additional operators for failure and recovery:
+{anchorName FakeAlternative}`Alternative` クラスはアプリカティブ関手に失敗と復帰のための演算子を追加したものとして記述されます：
 
 ```anchor FakeAlternative
 class Alternative (f : Type → Type) extends Applicative f where
   failure : f α
   orElse : f α → (Unit → f α) → f α
 ```
-Just as implementors of {anchorTerm misc}`Add α` get {anchorTerm misc}`HAdd α α α` instances for free, implementors of {anchorName FakeAlternative}`Alternative` get {anchorName OrElse}`OrElse` instances for free:
+{anchorTerm misc}`Add α` の実装者が {anchorTerm misc}`HAdd α α α` のインスタンスをタダで取得できるように、{anchorName FakeAlternative}`Alternative` の実装者は {anchorName OrElse}`OrElse` インスタンスを何もせずに手に入れることができます：
 
 ```anchor AltOrElse
 instance [Alternative f] : OrElse (f α) where
   orElse := Alternative.orElse
 ```
 
-The implementation of {anchorName FakeAlternative}`Alternative` for {anchorName ApplicativeOption}`Option` keeps the first non-{anchorName ApplicativeOption}`none` argument:
+{anchorName ApplicativeOption}`Option` に対する {anchorName FakeAlternative}`Alternative` は引数のうち一番初めの非 {anchorName ApplicativeOption}`none` を保持するように実装されます：
 
 ```anchor AlternativeOption
 instance : Alternative Option where
@@ -254,7 +242,7 @@ instance : Alternative Option where
     | some x, _ => some x
     | none, y => y ()
 ```
-Similarly, the implementation for {anchorName AlternativeMany}`Many` follows the general structure of {moduleName (module := Examples.Monads.Many)}`Many.union`, with minor differences due to the laziness-inducing {anchorName guard}`Unit` parameters being placed differently:
+同様に、{anchorName AlternativeMany}`Many` の実装は {moduleName (module := Examples.Monads.Many)}`Many.union` の一般的な構造に従っていますが、遅延評価のための {anchorName guard}`Unit` パラメータの配置が異なるため若干の違いがあります：
 
 ```anchor AlternativeMany
 def Many.orElse : Many α → (Unit → Many α) → Many α
@@ -266,8 +254,7 @@ instance : Alternative Many where
   orElse := Many.orElse
 ```
 
-Like other type classes, {anchorName FakeAlternative}`Alternative` enables the definition of a variety of operations that work for _any_ applicative functor that implements {anchorName FakeAlternative}`Alternative`.
-One of the most important is {anchorName guard}`guard`, which causes {anchorName guard}`failure` when a decidable proposition is false:
+他の型クラスと同様に、{anchorName FakeAlternative}`Alternative` は {anchorName FakeAlternative}`Alternative` を実装したアプリカティブ関手_すべて_に対して機能する様々な操作を定義することができます。最も重要なもののの1つは {anchorName guard}`guard` で、これは決定可能な命題が偽の場合に {anchorName guard}`failure` を実行します：
 
 ```anchor guard
 def guard [Alternative f] (p : Prop) [Decidable p] : f Unit :=
@@ -275,8 +262,7 @@ def guard [Alternative f] (p : Prop) [Decidable p] : f Unit :=
     pure ()
   else failure
 ```
-It is very useful in monadic programs to terminate execution early.
-In {anchorName evenDivisors}`Many`, it can be used to filter out a whole branch of a search, as in the following program that computes all even divisors of a natural number:
+これはモナドを使ったプログラムの実行を早期に終了させるのに非常に便利です。{anchorName evenDivisors}`Many` においては、ある自然数に対するすべての偶数の約数を計算する以下のプログラムのように、検索の分岐全体をフィルタリングするために使うことができます：
 
 ```anchor evenDivisors
 def Many.countdown : Nat → Many Nat
@@ -289,7 +275,7 @@ def evenDivisors (n : Nat) : Many Nat := do
   guard (n % k = 0)
   pure k
 ```
-Running it on {anchorTerm evenDivisors20}`20` yields the expected results:
+{anchorTerm evenDivisors20}`20` に対して実行すると予想通りの結果を得ます：
 ```anchor evenDivisors20
 #eval (evenDivisors 20).takeAll
 ```
@@ -298,18 +284,17 @@ Running it on {anchorTerm evenDivisors20}`20` yields the expected results:
 ```
 
 
-# Exercises
+# 演習問題
 %%%
 tag := "Alternative-exercises"
 %%%
 
-## Improve Validation Friendliness
+## バリデータの利便性向上
 %%%
 tag := none
 %%%
 
-The errors returned from {anchorName Validate}`Validate` programs that use {anchorTerm OrElseSugar}`<|>` can be difficult to read, because inclusion in the list of errors simply means that the error can be reached through _some_ code path.
-A more structured error report can be used to guide the user through the process more accurately:
+{anchorTerm OrElseSugar}`<|>` を使用した {anchorName Validate}`Validate` プログラムから返されるエラーは読みにくいものになります。というのも、あるエラーがエラーのリストに含まれているということは、ただ単にそのエラーがバリデーション中の経路の_どこか_で発生したということを意味します。より構造化されたエラーレポートがあれば、ユーザをより正確に導くことができます：
 
  * Replace the {anchorName Validate}`NonEmptyList` in {anchorName misc}`Validate.errors` with a bare type variable, and then update the definitions of the {anchorTerm ApplicativeValidate}`Applicative (Validate ε)` and {anchorTerm OrElseValidate}`OrElse (Validate ε α)` instances to require only that there be an {anchorTerm misc}`Append ε` instance available.
  * Define a function {anchorTerm misc}`Validate.mapErrors : Validate ε α → (ε → ε') → Validate ε' α` that transforms all the errors in a validation run.

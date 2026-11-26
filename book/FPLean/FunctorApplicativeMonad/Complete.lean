@@ -10,21 +10,21 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.FunctorApplicativeMonad.ActualDefs"
 
-#doc (Manual) "The Complete Definitions" =>
+#doc (Manual) "完全な定義" =>
 %%%
 tag := "complete-definitions"
+file := "The-Complete-Definitions"
 %%%
 
-Now that all the relevant language features have been presented, this section describes the complete, honest definitions of {anchorName HonestFunctor}`Functor`, {anchorName Applicative}`Applicative`, and {anchorName Monad}`Monad` as they occur in the Lean standard library.
-For the sake of understanding, no details are omitted.
+ようやく関連する言語機能をすべて紹介したので、本節ではLeanの標準ライブラリにある {anchorName HonestFunctor}`Functor` と {anchorName Applicative}`Applicative` 、{anchorName Monad}`Monad` の正真正銘完全な定義について説明します。理解促進のために細部に至るまで省略しません。
 
-# Functor
+# 関手
 %%%
 tag := "complete-functor-definition"
 %%%
 
 
-The complete definition of the {anchorName Applicative}`Functor` class makes use of universe polymorphism and a default method implementation:
+{anchorName Applicative}`Functor` クラスの完全な定義では、宇宙多相とデフォルトメソッドの実装が用いられています：
 
 ```anchor HonestFunctor
 class Functor (f : Type u → Type v) : Type (max (u+1) v) where
@@ -32,37 +32,32 @@ class Functor (f : Type u → Type v) : Type (max (u+1) v) where
   mapConst : {α β : Type u} → α → f β → f α :=
     Function.comp map (Function.const _)
 ```
-In this definition, {anchorName HonestFunctor}`Function.comp` is function composition, which is typically written with the {lit}`∘` operator.
-{anchorName HonestFunctor}`Function.const` is the _constant function_, which is a two-argument function that ignores its second argument.
-Applying this function to only one argument produces a function that always returns the same value, which is useful when an API demands a function but a program doesn't need to compute different results for different arguments.
-A simple version of {anchorName HonestFunctor}`Function.const` can be written as follows:
+この定義において、{anchorName HonestFunctor}`Function.comp` は関数合成のことで、よく {lit}`∘` という演算子として記述されます。{anchorName HonestFunctor}`Function.const` は_定数関数_（constant function）で、引数を2つ取り、2つ目を無視する関数です。この関数に1つだけ引数を適用することで常に同じ値を返す関数が出来上がります。これは関数を要求するAPIに対して、プログラムとしては引数ごとに異なる計算結果を返す必要がない場合に有用です。{anchorName HonestFunctor}`Function.const` の定義を簡潔にすると以下のようになります：
 
 ```anchor simpleConst
 def simpleConst  (x : α) (_ : β) : α := x
 ```
-Using it with one argument as the function argument to {anchorTerm extras}`List.map` demonstrates its utility:
+この関数に1つ引数を適用した上で {anchorTerm extras}`List.map` の関数の引数として使うとその便利さがよくわかるでしょう：
 ```anchor mapConst
 #eval [1, 2, 3].map (simpleConst "same")
 ```
 ```anchorInfo mapConst
 ["same", "same", "same"]
 ```
-The actual function has the following signature:
+この関数は実際には以下のシグネチャを持ちます：
 ```anchorInfo FunctionConstType
 Function.const.{u, v} {α : Sort u} (β : Sort v) (a : α) : β → α
 ```
 Here, the type argument {anchorName HonestFunctor}`β` is an explicit argument, so the default definition of {anchorName HonestFunctor}`mapConst` provides an {anchorTerm HonestFunctor}`_` argument that instructs Lean to find a unique type to pass to {anchorName HonestFunctor}`Function.const` that would cause the program to type check.
 {anchorTerm unfoldCompConst}`Function.comp map (Function.const _)` is equivalent to {anchorTerm unfoldCompConst}`fun (x : α) (y : f β) => map (fun _ => x) y`.
 
-The {anchorName HonestFunctor}`Functor` type class inhabits a universe that is the greater of {anchorTerm HonestFunctor}`u+1` and {anchorTerm HonestFunctor}`v`.
-Here, {anchorTerm HonestFunctor}`u` is the level of universes accepted as arguments to {anchorName HonestFunctor}`f`, while {anchorTerm HonestFunctor}`v` is the universe returned by {anchorName HonestFunctor}`f`.
-To see why the structure that implements the {anchorName HonestFunctor}`Functor` type class must be in a universe that's larger than {anchorTerm HonestFunctor}`u`, begin with a simplified definition of the class:
+{anchorName HonestFunctor}`Functor` クラスは {anchorTerm HonestFunctor}`u+1` と {anchorTerm HonestFunctor}`v` のうち大きい方の宇宙に存在します。ここで、 {anchorTerm HonestFunctor}`u` は {anchorName HonestFunctor}`f` の引数として受け入れられる宇宙レベルで、{anchorTerm HonestFunctor}`v` は {anchorName HonestFunctor}`f` が返す宇宙です。{anchorName HonestFunctor}`Functor` 型クラスを実装する構造体が何故 {anchorTerm HonestFunctor}`u` よりも大きな宇宙に存在しなければならないかということを説明するために、まず簡略化したクラス定義から始めます：
 
 ```anchor FunctorSimplified
 class Functor (f : Type u → Type v) : Type (max (u+1) v) where
   map : {α β : Type u} → (α → β) → f α → f β
 ```
-This type class's structure type is equivalent to the following inductive type:
+この型クラスの構造体型は以下の帰納型と等価です：
 
 ```anchor FunctorDatatype
 inductive Functor (f : Type u → Type v) : Type (max (u+1) v) where
@@ -73,13 +68,12 @@ This means that the type of the function itself is in {lit}`Type (u+1)`, so {anc
 Similarly, other arguments to the function have a type built by applying {anchorName FunctorDatatype}`f`, so it must also have a level that is at least {anchorTerm FunctorDatatype}`v`.
 All the type classes in this section share this property.
 
-# Applicative
+# アプリカティブ関手
 %%%
 tag := "complete-applicative-definition"
 %%%
 
-The {anchorName Applicative}`Applicative` type class is actually built from a number of smaller classes that each contain some of the relevant methods.
-The first are {anchorName Applicative}`Pure` and {anchorName Applicative}`Seq`, which contain {anchorName Applicative}`pure` and {anchorName Seq}`seq` respectively:
+{anchorName Applicative}`Applicative` 型クラスは実際にはいくつかの小さなクラスから構成されており、それぞれに関連するメソッドが含まれています。最初は {anchorName Applicative}`Pure` と {anchorName Applicative}`Seq` で、それぞれ {anchorName Applicative}`pure` と {anchorName Seq}`seq` を含んでいます：
 
 ```anchor Pure
 class Pure (f : Type u → Type v) : Type (max (u+1) v) where
@@ -91,7 +85,7 @@ class Seq (f : Type u → Type v) : Type (max (u+1) v) where
   seq : {α β : Type u} → f (α → β) → (Unit → f α) → f β
 ```
 
-In addition to these, {anchorName Applicative}`Applicative` also depends on {anchorName SeqRight}`SeqRight` and an analogous {anchorName SeqLeft}`SeqLeft` class:
+これらに加えて、{anchorName Applicative}`Applicative` は　{anchorName SeqRight}`SeqRight` とこれに似た {anchorName SeqLeft}`SeqLeft` クラスにも依存しています：
 
 ```anchor SeqRight
 class SeqRight (f : Type u → Type v) : Type (max (u+1) v) where
@@ -115,7 +109,7 @@ Its cousin {anchorName SeqLeft}`seqLeft` is very similar, except the leftmost ex
 If {anchorName SeqLeft}`f` has a {anchorName Monad}`Monad` instance, then {anchorTerm seqLeftSugar}`E1 <* E2` is equivalent to {lit}`do let x ← E1; _ ← E2; pure x`.
 Generally speaking, {anchorName SeqLeft}`seqLeft` is useful for specifying extra conditions on a value in a validation or parser-like workflow without changing the value itself.
 
-The definition of {anchorName Applicative}`Applicative` extends all these classes, along with {anchorName Applicative}`Functor`:
+{anchorName Applicative}`Applicative` の定義は {anchorName Applicative}`Functor` に加えてこれらすべてのクラスを継承しています：
 
 ```anchor Applicative
 class Applicative (f : Type u → Type v)
@@ -124,18 +118,13 @@ class Applicative (f : Type u → Type v)
   seqLeft  := fun a b => Seq.seq (Functor.map (Function.const _) a) b
   seqRight := fun a b => Seq.seq (Functor.map (Function.const _ id) a) b
 ```
-A complete definition of {anchorName Applicative}`Applicative` requires only definitions for {anchorName Applicative}`pure` and {anchorName Seq}`seq`.
-This is because there are default definitions for all of the methods from {anchorName Applicative}`Functor`, {anchorName SeqLeft}`SeqLeft`, and {anchorName SeqRight}`SeqRight`.
-The {anchorName HonestFunctor}`mapConst` method of {anchorName HonestFunctor}`Functor` has its own default implementation in terms of {anchorName Applicative}`Functor.map`.
-These default implementations should only be overridden with new functions that are behaviorally equivalent, but more efficient.
-The default implementations should be seen as specifications for correctness as well as automatically-created code.
+{anchorName Applicative}`Applicative` の完全な定義には {anchorName Applicative}`pure` と {anchorName Seq}`seq` の定義だけが必要です。というのも {anchorName Applicative}`Functor` ・{anchorName SeqLeft}`SeqLeft` ・{anchorName SeqRight}`SeqRight` のすべてのメソッドにデフォルトの定義があるからです。{anchorName HonestFunctor}`Functor` の {anchorName HonestFunctor}`mapConst` メソッドには {anchorName Applicative}`Functor.map` によるデフォルトの実装があります。これらのデフォルト実装をオーバーライドして良いのは、挙動が同じなのにより効率的な新しい関数がある場合のみとすべきです。デフォルト実装はその実装について、自動生成コードと同じ正しさを持つことへの仕様とみなすべきでしょう。
 
-The default implementation for {anchorName SeqLeft}`seqLeft` is very compact.
-Replacing some of the names with their syntactic sugar or their definitions can provide another view on it, so:
+{anchorName SeqLeft}`seqLeft` のデフォルト実装はとてもコンパクトです。いくつかの名前を糖衣構文や定義に置き換えると、別の視点が見えてきます。以下のデフォルト実装：
 ```anchorTerm unfoldMapConstSeqLeft
 Seq.seq (Functor.map (Function.const _) a) b
 ```
-becomes
+は以下になります：
 ```anchorTerm unfoldMapConstSeqLeft
 fun a b => Seq.seq ((fun x _ => x) <$> a) b
 ```
@@ -163,18 +152,18 @@ Once again, examples are useful.
 In other words, {anchorTerm unfoldMapConstSeqRight}`(fun _ x => x) <$> a` preserves the overall shape of {anchorName unfoldMapConstSeqRight}`a`, but each value is replaced by the identity function.
 From the perspective of effects, the side effects of {anchorName unfoldMapConstSeqRight}`a` occur, but the values are thrown out when it is used with {anchorName Seq}`seq`.
 
-# Monad
+# モナド
 %%%
 tag := "complete-monad-definition"
 %%%
 
-Just as the constituent operations of {anchorName Applicative}`Applicative` are split into their own type classes, {anchorName Bind}`Bind` has its own class as well:
+{anchorName Applicative}`Applicative` を構成する操作がそれぞれの型クラスに分かれているように、{anchorName Bind}`Bind` も独自のクラスを持ちます：
 
 ```anchor Bind
 class Bind (m : Type u → Type v) where
   bind : {α β : Type u} → m α → (α → m β) → m β
 ```
-{anchorName Monad}`Monad` extends {anchorName Applicative}`Applicative` with {anchorName Bind}`Bind`:
+{anchorName Monad}`Monad` は {anchorName Bind}`Bind` と共に {anchorName Applicative}`Applicative` を継承しています：
 
 ```anchor Monad
 class Monad (m : Type u → Type v) : Type (max (u+1) v)
@@ -184,12 +173,10 @@ class Monad (m : Type u → Type v) : Type (max (u+1) v)
   seqLeft  x y := bind x fun a => bind (y ()) (fun _ => pure a)
   seqRight x y := bind x fun _ => y ()
 ```
-Tracing the collection of inherited methods and default methods from the entire hierarchy shows that a {anchorName Monad}`Monad` instance requires only implementations of {anchorName Bind}`bind` and {anchorName Pure}`pure`.
-In other words, {anchorName Monad}`Monad` instances automatically yield implementations of {anchorName Seq}`seq`, {anchorName SeqLeft}`seqLeft`, {anchorName SeqRight}`seqRight`, {anchorName HonestFunctor}`map`, and {anchorName HonestFunctor}`mapConst`.
-From the perspective of API boundaries, any type with a {anchorName Monad}`Monad` instance gets instances for {anchorName Bind}`Bind`, {anchorName Pure}`Pure`, {anchorName Seq}`Seq`, {anchorName Applicative}`Functor`, {anchorName SeqLeft}`SeqLeft`, and {anchorName SeqRight}`SeqRight`.
+クラスの階層全体から継承したメソッドとデフォルトのメソッドを走査すると、{anchorName Monad}`Monad` インスタンスに必要な実装は {anchorName Bind}`bind` と {anchorName Pure}`pure` だけであることがわかります。つまり、{anchorName Monad}`Monad` インスタンスは自動的に {anchorName Seq}`seq` ・{anchorName SeqLeft}`seqLeft` ・{anchorName SeqRight}`seqRight` ・{anchorName HonestFunctor}`map` ・{anchorName HonestFunctor}`mapConst` の実装を生成します。APIの教会から見ると、{anchorName Monad}`Monad` インスタンスを持つ型は {anchorName Bind}`Bind` ・{anchorName Pure}`Pure` ・{anchorName Seq}`Seq` ・{anchorName Applicative}`Functor` ・{anchorName SeqLeft}`SeqLeft` ・{anchorName SeqRight}`SeqRight` のインスタンスを持つことになります。
 
 
-# Exercises
+# 演習問題
 %%%
 tag := "complete-functor-applicative-monad-exercises"
 %%%

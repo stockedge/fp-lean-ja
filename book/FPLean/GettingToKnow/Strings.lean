@@ -17,6 +17,7 @@ set_option verso.exampleModule "Examples.Strings"
 #doc (Manual) "Characters, Strings, and Slices" =>
 %%%
 tag := "chars-strings-slices"
+file := "Characters___-Strings___-and-Slices"
 %%%
 
 In Lean, strings contain Unicode text.
@@ -129,7 +130,7 @@ The slice is converted to a string in order to illustrate that the trailing spac
 :::
 
 
-# Messages You May Meet
+# よくあるエラー
 %%%
 tag := "string-messages-you-may-meet"
 %%%

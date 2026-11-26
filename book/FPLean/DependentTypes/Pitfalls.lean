@@ -10,48 +10,39 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.DependentTypes.Pitfalls"
 
-#doc (Manual) "Pitfalls of Programming with Dependent Types" =>
+#doc (Manual) "依存型プログラミングの落とし穴" =>
 %%%
 tag := "dependent-type-pitfalls"
+file := "Pitfalls-of-Programming-with-Dependent-Types"
 %%%
 
-The flexibility of dependent types allows more useful programs to be accepted by a type checker, because the language of types is expressive enough to describe variations that less-expressive type systems cannot.
-At the same time, the ability of dependent types to express very fine-grained specifications allows more buggy programs to be rejected by a type checker.
-This power comes at a cost.
+依存型の柔軟性によって、より便利なプログラムが型チェッカに受理されるようになります。というのも、この型の言語は表現力の乏しい型システムでは記述できないようなものについて記述するのに十分な表現力を備えているからです。同時に、依存型は非常にきめ細やかな仕様を表現できるため、バグを含むプログラムについて通常の型システムよりも多くのものが型チェッカで拒否されるようになります。このパワーには代償が伴います。
 
-The close coupling between the internals of type-returning functions such as {anchorName Row (module:=Examples.DependentTypes.DB)}`Row` and the types that they produce is an instance of a bigger difficulty: the distinction between the interface and the implementation of functions begins to break down when functions are used in types.
-Normally, all refactorings are valid as long as they don't change the type signature or input-output behavior of a function.
-Functions can be rewritten to use more efficient algorithms and data structures, bugs can be fixed, and code clarity can be improved without breaking client code.
-When the function is used in a type, however, the internals of the function's implementation become part of the type, and thus part of the _interface_ to another program.
+{anchorName Row (module:=Examples.DependentTypes.DB)}`Row` のような型を返す関数の内部と、その関数が生成する型との間の密結合などはより大きな困難の一例です：関数のインタフェースと実装の区別は関数が型の中で使われると崩れ始めます。通常、関数の型シグネチャや入出力の動作を変更しない限り、すべてのリファクタリングが有効です。クライアントコードを壊すことなく、関数はより効率的なアルゴリズムやデータ構造を使用するように書き換え、バグを修正し、ソースコードの明瞭性を向上させることができます。しかし、関数が型の中で使用されると、関数の実装内部は型の一部となり、したがって他のプログラムへの_インタフェース_の一部となります。
 
-As an example, take the following two implementations of addition on {anchorName plusL}`Nat`.
-{anchorName plusL}`Nat.plusL` is recursive on its first argument:
+例として、以下の2つの {anchorName plusL}`Nat` の加算の実装を見てみましょう。{anchorName plusL}`Nat.plusL` は最初の引数に対して再帰的です：
 
 ```anchor plusL
 def Nat.plusL : Nat → Nat → Nat
   | 0, k => k
   | n + 1, k => plusL n k + 1
 ```
-{anchorName plusR}`Nat.plusR`, on the other hand, is recursive on its second argument:
+一方、{anchorName plusR}`Nat.plusR` は第2引数に対して再帰的です：
 
 ```anchor plusR
 def Nat.plusR : Nat → Nat → Nat
   | n, 0 => n
   | n, k + 1 => plusR n k + 1
 ```
-Both implementations of addition are faithful to the underlying mathematical concept, and they thus return the same result when given the same arguments.
+足し算の実装はどちらもベースの数学的なコンセプトに忠実であるため、同じ引数が与えられた時に同じ結果を返します。
 
-However, these two implementations present quite different interfaces when they are used in types.
-As an example, take a function that appends two {anchorName appendL}`Vect`s.
-This function should return a {anchorName appendL}`Vect` whose length is the sum of the length of the arguments.
-Because {anchorName appendL}`Vect` is essentially a {anchorName moreNames}`List` with a more informative type, it makes sense to write the function just as one would for {anchorName moreNames}`List.append`, with pattern matching and recursion on the first argument.
-Starting with a type signature and initial pattern match pointing at placeholders yields two messages:
+しかし、これら2つの実装は型の中で用いられると全く異なるインタフェースを示します。例として、2つの {anchorName appendL}`Vect` を連結する関数を考えてみましょう。この関数は引数の長さの和を長さとした {anchorName appendL}`Vect` を返す必要があります。{anchorName appendL}`Vect` は基本的に {anchorName moreNames}`List` により情報をもった型を加えたものであるので、この関数を {anchorName moreNames}`List.append` と同じように最初の引数に対してパターンマッチと再帰を行うように記述することは理にかなっているでしょう。型シグネチャとプレースホルダを指す最初のパターンマッチから始めると、2つのメッセージが得られます。
 ```anchor appendL1
 def appendL : Vect α n → Vect α k → Vect α (n.plusL k)
   | .nil, ys => _
   | .cons x xs, ys => _
 ```
-The first message, in the {anchorName moreNames}`nil` case, states that the placeholder should be replaced by a {anchorName appendL}`Vect` with length {lit}`plusL 0 k`:
+{anchorName moreNames}`nil` のケースにある最初のメッセージは、プレースホルダが {lit}`plusL 0 k` の長さを持つ {anchorName appendL}`Vect` で置き換えられるべきであるということを述べています：
 ```anchorError appendL1
 don't know how to synthesize placeholder
 context:
@@ -60,7 +51,7 @@ n k : Nat
 ys : Vect α k
 ⊢ Vect α (Nat.plusL 0 k)
 ```
-The second message, in the {anchorName moreNames}`cons` case, states that the placeholder should be replaced by a {anchorName appendL}`Vect` with length {lit}`plusL (n✝ + 1) k`:
+{anchorName moreNames}`cons` のケースにある2番目のメッセージでは、プレースホルダは長さ {lit}`plusL (n✝ + 1) k` の {anchorName appendL}`Vect` で置き換えられるべきであることを述べています：
 ```anchorError appendL2
 don't know how to synthesize placeholder
 context:
@@ -71,11 +62,9 @@ xs : Vect α n✝
 ys : Vect α k
 ⊢ Vect α ((n✝ + 1).plusL k)
 ```
-The symbol after {lit}`n`, called a _dagger_, is used to indicate names that Lean has internally invented.
-Behind the scenes, pattern matching on the first {anchorName appendL1}`Vect` implicitly caused the value of the first {anchorName plusL}`Nat` to be refined as well, because the index on the constructor {anchorName moreNames}`cons` is {anchorTerm Vect (module:=Examples.DependentTypes)}`n + 1`, with the tail of the {anchorName appendL}`Vect` having length {anchorTerm Vect (module:=Examples.DependentTypes)}`n`.
-Here, {lit}`n✝` represents the {anchorName moreNames}`Nat` that is one less than the argument {anchorName appendL1}`n`.
+{lit}`n` の後にある_ダガー_と呼ばれる記号はLeanが内部的に考案した名前を示すために使用されます。コンストラクタ {anchorName moreNames}`cons` の添字は {anchorTerm Vect (module:=Examples.DependentTypes)}`n + 1` であり {anchorName appendL1}`Vect` の後続のリストの長さが {anchorTerm Vect (module:=Examples.DependentTypes)}`n` であることから、裏では最初の {anchorName appendL}`Vect` に対して暗黙的に行われたパターンマッチによって、最初の {anchorName plusL}`Nat` の値が絞り込まれます。ここで、{lit}`n✝` は引数 {anchorName appendL1}`n` より1つ小さい {anchorName moreNames}`Nat` を表します。
 
-# Definitional Equality
+# 定義上の同値
 %%%
 tag := "definitional-equality"
 %%%
@@ -85,7 +74,7 @@ This applies in the length used in the first placeholder, so another way to writ
 Similarly, {anchorName plusL}`plusL` contains a pattern case {anchorTerm plusL}`n + 1, k => plusL n k + 1`.
 This means that the type of the second underscore can be equivalently written {lit}`Vect α (plusL n✝ k + 1)`.
 
-To expose what is going on behind the scenes, the first step is to write the {anchorName plusL}`Nat` arguments explicitly, which also results in daggerless error messages because the names are now written explicitly in the program:
+裏で何が行われているかを明らかにするために、まず最初に {anchorName plusL}`Nat` の引数を明示的に記述します。これによってプログラム中で今や名前が明示的に書かれることになるため、ダガーのないエラーメッセージが得られます：
 ```anchor appendL3
 def appendL : (n k : Nat) → Vect α n → Vect α k → Vect α (n.plusL k)
   | 0, k, .nil, ys => _
@@ -109,7 +98,7 @@ xs : Vect α n
 ys : Vect α k
 ⊢ Vect α ((n + 1).plusL k)
 ```
-Annotating the underscores with the simplified versions of the types does not introduce a type error, which means that the types as written in the program are equivalent to the ones that Lean found on its own:
+アンダースコアに簡略化された型の注釈を付けても型エラーは発生しません。これはプログラム内で書かれた型がLeanが自力で見つけたものと等価であることを意味します：
 ```anchor appendL5
 def appendL : (n k : Nat) → Vect α n → Vect α k → Vect α (n.plusL k)
   | 0, k, .nil, ys => (_ : Vect α k)
@@ -134,9 +123,7 @@ ys : Vect α k
 ⊢ Vect α (n.plusL k + 1)
 ```
 
-The first case demands a {anchorTerm appendL5}`Vect α k`, and {anchorName appendL5}`ys` has that type.
-This is parallel to the way that appending the empty list to any other list returns that other list.
-Refining the definition with {anchorName appendL7}`ys` instead of the first underscore yields a program with only one remaining underscore to be filled out:
+最初のケースは {anchorTerm appendL5}`Vect α k` を要求し、{anchorName appendL5}`ys` はその型を持ちます。これは空リストを他のリストに追加するとそのリストが返されることと対になっています。最初のアンダースコアの代わりに {anchorName appendL7}`ys` を使って型を絞り込むと、プログラム中にまだ埋められていないアンダースコアは残り1つとなります：
 ```anchor appendL7
 def appendL : (n k : Nat) → Vect α n → Vect α k → Vect α (n.plusL k)
   | 0, k, .nil, ys => ys
@@ -153,55 +140,23 @@ ys : Vect α k
 ⊢ Vect α (n.plusL k + 1)
 ```
 
-Something very important has happened here.
-In a context where Lean expected a {anchorTerm moreNames}`Vect α (Nat.plusL 0 k)`, it received a {anchorTerm moreNames}`Vect α k`.
-However, {anchorName plusL}`Nat.plusL` is not an {kw}`abbrev`, so it may seem like it shouldn't be running during type checking.
-Something else is happening.
+ここで非常に重要なことが起こりました。Leanが {anchorTerm moreNames}`Vect α (Nat.plusL 0 k)` を期待したコンテキストで {anchorTerm moreNames}`Vect α k` を受け取ったのです。しかし、{anchorName plusL}`Nat.plusL` は {kw}`abbrev` ではないため、型チェック中に実行されるべくもないと思われるかもしれません。つまり何か別のことが起こっています。
 
-The key to understanding what's going on is that Lean doesn't just expand {kw}`abbrev`s while type checking.
-It can also perform computation while checking whether two types are equivalent to one another, such that any expression of one type can be used in a context that expects the other type.
-This property is called _definitional equality_, and it is subtle.
+何が起こっているかを理解する鍵となるのは、Leanが型チェックをする際に行うことはただ {kw}`abbrev` を展開するだけではないということです。それだけでなく、片方の型の任意の式がもう片方の型を期待するコンテキストで使われているような2つの型が等しいかどうかのチェックをしながら計算を行うこともできます。この性質は_定義上の同値_（definitional equality）と呼ばれ、とらえがたいものです。
 
-Certainly, two types that are written identically are considered to be definitionally equal—{anchorName moreNames}`Nat` and {anchorName moreNames}`Nat` or {anchorTerm moreNames}`List String` and {anchorTerm moreNames}`List String` should be considered equal.
-Any two concrete types built from different datatypes are not equal, so {anchorTerm moreNames}`List Nat` is not equal to {anchorName moreNames}`Int`.
-Additionally, types that differ only by renaming internal names are equal, so {anchorTerm moreNames}`(n : Nat) → Vect String n` is the same as {anchorTerm moreNames}`(k : Nat) → Vect String k`.
-Because types can contain ordinary data, definitional equality must also describe when data are equal.
-Uses of the same constructors are equal, so {anchorTerm moreNames}`0` equals {anchorTerm moreNames}`0` and {anchorTerm moreNames}`[5, 3, 1]` equals {anchorTerm moreNames}`[5, 3, 1]`.
+当たり前ですが、同じように書かれた2つの型は定義上同値です。例えば、{anchorName moreNames}`Nat` は {anchorName moreNames}`Nat` と、{anchorTerm moreNames}`List String` は {anchorTerm moreNames}`List String` と等しいと見なされるべきです。異なるデータ型から構築された任意の2つの具体的な型は等しくありません。そのため {anchorTerm moreNames}`List Nat` は {anchorName moreNames}`Int` と等しくありません。さらに、内部的な名前の変更だけが異なる型は等しいです。そのため、{anchorTerm moreNames}`(n : Nat) → Vect String n` は {anchorTerm moreNames}`(k : Nat) → Vect String k` と同じです。型は通常のデータを含むことができるため、定義上の同値はデータが等しい場合についても記述しなければなりません。同じコンストラクタの使用は等しいです。そのため、{anchorTerm moreNames}`0` は {anchorTerm moreNames}`0` と、{anchorTerm moreNames}`[5, 3, 1]` は {anchorTerm moreNames}`[5, 3, 1]` と等しくなります。
 
-Types contain more than just function arrows, datatypes, and constructors, however.
-They also contain _variables_ and _functions_.
-Definitional equality of variables is relatively simple: each variable is equal only to itself, so {anchorTerm moreNames}`(n k : Nat) → Vect Int n` is not definitionally equal to {anchorTerm moreNames}`(n k : Nat) → Vect Int k`.
-Functions, on the other hand, are more complicated.
-While mathematics considers two functions to be equal if they have identical input-output behavior, there is no efficient algorithm to check that, and the whole point of definitional equality is for Lean to check whether two types are interchangeable.
-Instead, Lean considers functions to be definitionally equal either when they are both {kw}`fun`-expressions with definitionally equal bodies.
-In other words, two functions must use _the same algorithm_ that calls _the same helpers_ to be considered definitionally equal.
-This is not typically very helpful, so definitional equality of functions is mostly used when the exact same defined function occurs in two types.
+しかし、型に含まれるのは型に含まれるのは関数の矢印、データ型、コンストラクタだけではありません。型には_変数_と_関数_も含まれます。変数の定義上の同値は比較的シンプルです：各変数は自分自身と等しくなります。そのため {anchorTerm moreNames}`(n k : Nat) → Vect Int n` は {anchorTerm moreNames}`(n k : Nat) → Vect Int k` と定義上等しくありません。一方で関数はもっと複雑です。数学では2つの関数が入力と出力の挙動が同じであるときに等しいと見なしますが、それをチェックする効率的なアルゴリズムは無いため、Leanでは定義上同値なボディを持つ {kw}`fun` 式を持つ関数は定義上同値であると見なします。言い換えると、2つの関数が定義上同値であるためには_同じアルゴリズム_を使い、_同じ補助関数_を呼ばなければなりません。これは通常あまり役に立たないため、関数の定義上の同値は2つの型に全く同じ定義関数が存在する場合に使用されることがほとんどです。
 
-When functions are _called_ in a type, checking definitional equality may involve reducing the function call.
-The type {anchorTerm moreNames}`Vect String (1 + 4)` is definitionally equal to the type {anchorTerm moreNames}`Vect String (3 + 2)` because {anchorTerm moreNames}`1 + 4` is definitionally equal to {anchorTerm moreNames}`3 + 2`.
-To check their equality, both are reduced to {anchorTerm moreNames}`5`, and then the constructor rule can be used five times.
-Definitional equality of functions applied to data can be checked first by seeing if they're already the same—there's no need to reduce {anchorTerm moreNames}`["a", "b"] ++ ["c"]` to check that it's equal to {anchorTerm moreNames}`["a", "b"] ++ ["c"]`, after all.
-If not, the function is called and replaced with its value, and the value can then be checked.
+関数が型の中で_呼ばれた_場合、定義上の同値のチェックによって関数呼び出しの簡約が発火される場合があります。型 {anchorTerm moreNames}`Vect String (1 + 4)` は、{anchorTerm moreNames}`1 + 4` が {anchorTerm moreNames}`3 + 2` と定義上等しいため、型 {anchorTerm moreNames}`Vect String (3 + 2)` と定義上等しいです。これらの等価性をチェックするには、どちらも {anchorTerm moreNames}`5` に簡約され、コンストラクタのルールが5回使われることで確認できます。データに適用された関数の定義上の同値は、まずそれらがすでに同じであるかのチェックを行います。つまるところ、{anchorTerm moreNames}`["a", "b"] ++ ["c"]` が {anchorTerm moreNames}`["a", "b"] ++ ["c"]` と等しいことのチェックのために簡約する必要はないわけです。等しくなかった場合、関数が呼ばれ、得られた値で置き換えられ、その値がチェックされます。
 
-Not all function arguments are concrete data.
-For example, types may contain {anchorName moreNames}`Nat`s that are not built from the {anchorName moreNames}`zero` and {anchorName moreNames}`succ` constructors.
-In the type {anchorTerm moreFun}`(n : Nat) → Vect String n`, the variable {anchorName moreFun}`n` is a {anchorName moreFun}`Nat`, but it is impossible to know _which_ {anchorName moreFun}`Nat` it is before the function is called.
-Indeed, the function may be called first with {anchorTerm moreNames}`0`, and then later with {anchorTerm moreNames}`17`, and then again with {anchorTerm moreNames}`33`.
-As seen in the definition of {anchorName appendL}`appendL`, variables with type {anchorName moreFun}`Nat` may also be passed to functions such as {anchorName appendL}`plusL`.
-Indeed, the type {anchorTerm moreFun}`(n : Nat) → Vect String n` is definitionally equal to the type {anchorTerm moreNames}`(n : Nat) → Vect String (Nat.plusL 0 n)`.
+全ての関数の引数が具体的なデータというわけではありません。例えば、型の中には {anchorName moreNames}`zero` と {anchorName moreNames}`succ` コンストラクタのどちらからも生成されていない {anchorName moreNames}`Nat` が含まれることがあります。型 {anchorTerm moreFun}`(n : Nat) → Vect String n` の中で、変数 {anchorName moreFun}`n` は {anchorName moreFun}`Nat` ですが、この関数が呼ばれるまではこれが_どっちの_ {anchorName moreFun}`Nat` であるか知ることは不可能です。実際、この関数はまず {anchorTerm moreNames}`0` で呼び、その後で {anchorTerm moreNames}`17` を、それから {anchorTerm moreNames}`33` で呼び出されるかもしれません。{anchorName appendL}`appendL` の定義で見たように、{anchorName moreFun}`Nat` 型の変数も {anchorName appendL}`plusL` のような関数に渡すことができます。実際、型 {anchorTerm moreFun}`(n : Nat) → Vect String n` は {anchorTerm moreNames}`(n : Nat) → Vect String (Nat.plusL 0 n)` と定義上等しくなります。
 
-The reason that {anchorName againFun}`n` and {anchorTerm againFun}`Nat.plusL 0 n` are definitionally equal is that {anchorName plusL}`plusL`'s pattern match examines its _first_ argument.
-This is problematic: {anchorTerm moreFun}`(n : Nat) → Vect String n` is _not_ definitionally equal to {anchorTerm stuckFun}`(n : Nat) → Vect String (Nat.plusL n 0)`, even though zero should be both a left and a right identity of addition.
-This happens because pattern matching gets stuck when it encounters variables.
-Until the actual value of {anchorName stuckFun}`n` becomes known, there is no way to know which case of {anchorTerm stuckFun}`Nat.plusL n 0` should be selected.
+{anchorName againFun}`n` と {anchorTerm againFun}`Nat.plusL 0 n` が定義上同値である理由は、{anchorName plusL}`plusL` のパターンマッチがその_最初の_引数を調べるからです。これは問題です：0は足し算の左右どちらともの単位元であるべきであるにもかかわらず、{anchorTerm moreFun}`(n : Nat) → Vect String n` は {anchorTerm stuckFun}`(n : Nat) → Vect String (Nat.plusL n 0)` と定義上同値_ではない_からです。これはパターンマッチが変数に遭遇したことで行き詰ってしまうことで発生します。{anchorName stuckFun}`n` の実際の値がわかるまで、{anchorTerm stuckFun}`Nat.plusL n 0` のどのケースを選択すべきか知るすべはありません。
 
-The same issue appears with the {anchorName Row (module:=Examples.DependentTypes.DB)}`Row` function in the query example.
-The type {anchorTerm RowStuck (module:=Examples.DependentTypes.DB)}`Row (c :: cs)` does not reduce to any datatype because the definition of {anchorName RowStuck (module:=Examples.DependentTypes.DB)}`Row` has separate cases for singleton lists and lists with at least two entries.
-In other words, it gets stuck when trying to match the variable {anchorName RowStuck (module:=Examples.DependentTypes.DB)}`cs` against concrete {anchorName moreNames}`List` constructors.
-This is why almost every function that takes apart or constructs a {anchorName RowStuck (module:=Examples.DependentTypes.DB)}`Row` needs to match the same three cases as {anchorName RowStuck (module:=Examples.DependentTypes.DB)}`Row` itself: getting it unstuck reveals concrete types that can be used for either pattern matching or constructors.
+同じ問題がクエリの例での {anchorName Row (module:=Examples.DependentTypes.DB)}`Row` 関数でも発生します。{anchorName RowStuck (module:=Examples.DependentTypes.DB)}`Row` の定義が中身が1つのリストと最低でも2つ以上要素を持つリストを分けているため、型 {anchorTerm RowStuck (module:=Examples.DependentTypes.DB)}`Row (c :: cs)` はどのデータ型にも簡約することができません。つまり、具体的な {anchorName moreNames}`List` コンストラクタに対して変数 {anchorName RowStuck (module:=Examples.DependentTypes.DB)}`cs` をマッチさせようとすると詰まってしまいます。これが {anchorName RowStuck (module:=Examples.DependentTypes.DB)}`Row` を分解したり構成したりするほとんどすべての関数が {anchorName RowStuck (module:=Examples.DependentTypes.DB)}`Row` の3つのケースと同じようにマッチさせる必要がある理由です：これを解消すると、パターンマッチにもコンストラクタにも使える具体的な型が見えてきます。
 
-The missing case in {anchorName appendL8}`appendL` requires a {lit}`Vect α (Nat.plusL n k + 1)`.
-The {lit}`+ 1` in the index suggests that the next step is to use {anchorName consNotLengthN (module:=Examples.DependentTypes)}`Vect.cons`:
+{anchorName appendL8}`appendL` の欠落しているケースでは {lit}`Vect α (Nat.plusL n k + 1)` が必要になります。この添字での {lit}`+ 1` によって次のステップで {anchorName consNotLengthN (module:=Examples.DependentTypes)}`Vect.cons` を使うことが示唆されます：
 ```anchor appendL8
 def appendL : (n k : Nat) → Vect α n → Vect α k → Vect α (n.plusL k)
   | 0, k, .nil, ys => ys
@@ -217,14 +172,14 @@ xs : Vect α n
 ys : Vect α k
 ⊢ Vect α (n.plusL k)
 ```
-A recursive call to {anchorName appendL9}`appendL` can construct a {anchorName appendL9}`Vect` with the desired length:
+{anchorName appendL9}`appendL` を再帰的に呼び出すことで、目的の長さの {anchorName appendL9}`Vect` を構築することができます：
 
 ```anchor appendL9
 def appendL : (n k : Nat) → Vect α n → Vect α k → Vect α (n.plusL k)
   | 0, k, .nil, ys => ys
   | n + 1, k, .cons x xs, ys => .cons x (appendL n k xs ys)
 ```
-Now that the program is finished, removing the explicit matching on {anchorName appendL9}`n` and {anchorName appendL9}`k` makes it easier to read and easier to call the function:
+これでプログラムが完成したので、{anchorName appendL9}`n` と {anchorName appendL9}`k` への明示的なマッチを削除することで読みやすく、関数も呼び出しやすくなります：
 
 ```anchor appendL
 def appendL : Vect α n → Vect α k → Vect α (n.plusL k)
@@ -232,17 +187,14 @@ def appendL : Vect α n → Vect α k → Vect α (n.plusL k)
   | .cons x xs, ys => .cons x (appendL xs ys)
 ```
 
-Comparing types using definitional equality means that everything involved in definitional equality, including the internals of function definitions, becomes part of the _interface_ of programs that use dependent types and indexed families.
-Exposing the internals of a function in a type means that refactoring the exposed program may cause programs that use it to no longer type check.
-In particular, the fact that {anchorName appendL}`plusL` is used in the type of {anchorName appendL}`appendL` means that the definition of {anchorName appendL}`plusL` cannot be replaced by the otherwise-equivalent {anchorName plusR}`plusR`.
+定義上の同値を使った型の比較は関数定義の内部を含め、定義上同値なものに関連するすべてのものが、依存型と添字族を使うプログラムの_インタフェース_の一部になるということを意味します。型の中に関数の内部を公開するということは、その公開されたプログラムをリファクタリングすることでそれを使用するプログラムが型チェックをしなくなってしまう可能性があるということです。特に、{anchorName appendL}`plusL` が {anchorName appendL}`appendL` の型に使われているということは、{anchorName appendL}`plusL` の定義を {anchorName plusR}`plusR` と同等な他の定義に置き換えることができないということを意味します。
 
-# Getting Stuck on Addition
+# 足し算での行き詰まり
 %%%
 tag := "stuck-addition"
 %%%
 
-What happens if append is defined with {anchorName appendR}`plusR` instead?
-Beginning in the same way, with explicit lengths and placeholder underscores in each case, reveals the following useful error messages:
+appendを {anchorName appendR}`plusR` で代わりに定義するとどうなるでしょうか？同じように始めると、それぞれのケースで長さとプレースホルダのアンダースコアが明示され、次のような有益なエラーメッセージが表示されます：
 ```anchor appendR1
 def appendR : (n k : Nat) → Vect α n → Vect α k → Vect α (n.plusR k)
   | 0, k, .nil, ys => _
@@ -266,7 +218,7 @@ xs : Vect α n
 ys : Vect α k
 ⊢ Vect α ((n + 1).plusR k)
 ```
-However, attempting to place a {anchorTerm appendR3}`Vect α k` type annotation around the first placeholder results in an type mismatch error:
+しかし、最初のプレースホルダを囲んで {anchorTerm appendR3}`Vect α k` の型注釈を付けようとすると、型の不一致エラーとなります：
 ```anchor appendR3
 def appendR : (n k : Nat) → Vect α n → Vect α k → Vect α (n.plusR k)
   | 0, k, .nil, ys => (_ : Vect α k)
@@ -283,7 +235,7 @@ but is expected to have type
 This error is pointing out that {anchorTerm plusRinfo}`Nat.plusR 0 k` and {anchorName plusRinfo}`k` are _not_ definitionally equal.
 
 :::paragraph
-This is because {anchorName plusR}`plusR` has the following definition:
+これは {anchorName plusR}`plusR` が次のような定義を持っているためです：
 
 ```anchor plusR
 def Nat.plusR : Nat → Nat → Nat
@@ -306,23 +258,17 @@ but is expected to have type
   Vect α (0 + k)
 ```
 
-Addition is getting _stuck_ on the variables.
-Getting it unstuck requires {ref "equality-and-ordering"}[propositional equality].
+足し算は変数に_つまって_しまいます。これを解消するには、{ref "equality-and-ordering"}[命題の同値] を使用します。
 :::
 
-# Propositional Equality
+# 命題の同値
 %%%
 tag := "propositional-equality"
 %%%
 
-Propositional equality is the mathematical statement that two expressions are equal.
-While definitional equality is a kind of ambient fact that Lean automatically checks when required, statements of propositional equality require explicit proofs.
-Once an equality proposition has been proved, it can be used in a program to modify a type, replacing one side of the equality with the other, which can unstick the type checker.
+命題の同値は2つの式が等しいという数学的な文です。定義上の同値はLeanが必要な時に自動的にチェックする一種の曖昧な事実ですが、命題の同値の記述には明示的な証明が必要です。一度命題の同値が証明されると、プログラム内でそれを使って型を修正し、等式を片方の辺を他方のもので置き換えることができ、型チェッカの詰まりを解消できます。
 
-The reason why definitional equality is so limited is to enable it to be checked by an algorithm.
-Propositional equality is much richer, but the computer cannot in general check whether two expressions are propositionally equal, though it can verify that a purported proof is in fact a proof.
-The split between definitional and propositional equality represents a division of labor between humans and machines: the most boring equalities are checked automatically as part of definitional equality, freeing the human mind to work on the interesting problems available in propositional equality.
-Similarly, definitional equality is invoked automatically by the type checker, while propositional equality must be specifically appealed to.
+定義上の同値がこのように限定されている理由は、アルゴリズムによるチェックを可能にするためです。命題の同値はより機能が豊かですが、証明と称されるものが実際に証明であることを検証できたとしても、コンピュータは一般的に2つの式が命題的に等しいかどうかをチェックすることができません。定義上の同値と命題の同値の断絶は人間と機械の間の分業を表現しています：退屈極まりない等式は定義上の同値の一部として自動的にチェックされ、人間の頭脳は命題の同値で利用される興味深い問題に向けることができます。同様に、定義上の同値は型チェッカによって自動的に呼び出されますが、命題の同値は明確に呼びかけなければなりません。
 
 
 In {ref "props-proofs-indexing"}[Propositions, Proofs, and Indexing], some equality statements are proved using {tactic}`decide`.
@@ -332,14 +278,10 @@ The {tactic}`simp` tactic is quite powerful: behind the scenes, it uses a number
 A simpler tactic called {kw}`rfl` specifically uses definitional equality to prove propositional equality.
 The name {kw}`rfl` is short for _reflexivity_, which is the property of equality that states that everything equals itself.
 
-Unsticking {anchorName appendR}`appendR` requires a proof that {anchorTerm plusR_zero_left1}`k = Nat.plusR 0 k`, which is not a definitional equality because {anchorName plusR}`plusR` is stuck on the variable in its second argument.
-To get it to compute, the {anchorName plusR_zero_left1}`k` must become a concrete constructor.
-This is a job for pattern matching.
+{anchorName appendR}`appendR` の詰まりを解消するには、{anchorTerm plusR_zero_left1}`k = Nat.plusR 0 k` という証明が必要ですが、これは {anchorName plusR}`plusR` が第2引数の変数に着目しているため定義上の同値ではないのでした。これを計算させるためには {anchorName plusR_zero_left1}`k` を具体的なコンストラクタにしなければなりません。これはパターンマッチの仕事です。
 
 :::paragraph
-In particular, because {anchorName plusR_zero_left1}`k` could be _any_ {anchorName plusR_zero_left1}`Nat`, this task requires a function that can return evidence that {anchorTerm plusR_zero_left1}`k = Nat.plusR 0 k` for _any_ {anchorName plusR_zero_left1}`k` whatsoever.
-This should be a function that returns a proof of equality, with type {anchorTerm plusR_zero_left1}`(k : Nat) → k = Nat.plusR 0 k`.
-Getting it started with initial patterns and placeholders yields the following messages:
+特に、{anchorName plusR_zero_left1}`k` は_任意の_ {anchorName plusR_zero_left1}`Nat` でありうるので、このタスクは_任意の_ {anchorName plusR_zero_left1}`k` に対して {anchorTerm plusR_zero_left1}`k = Nat.plusR 0 k` であるという根拠を返す関数を必要とします。これは {anchorTerm plusR_zero_left1}`(k : Nat) → k = Nat.plusR 0 k` という型を持つ同値の証明を返す関数でなければなりません。一番初めのパターンとプレースホルダから始めると、次のようなメッセージが返ってきます：
 ```anchor plusR_zero_left1
 def plusR_zero_left : (k : Nat) → k = Nat.plusR 0 k
   | 0 => _
@@ -356,8 +298,7 @@ context:
 k : Nat
 ⊢ k + 1 = Nat.plusR 0 (k + 1)
 ```
-Having refined {anchorName plusR_zero_left1}`k` to {anchorTerm plusR_zero_left1}`0` via pattern matching, the first placeholder stands for evidence of a statement that does hold definitionally.
-The {kw}`rfl` tactic takes care of it, leaving only the second placeholder:
+パターンマッチによって {anchorName plusR_zero_left1}`k` を {anchorTerm plusR_zero_left1}`0` に絞り込むと、最初のプレースホルダは定義上成立する文の根拠となります。{kw}`rfl` タクティクはこれを処理し、残るは2番目のプレースホルダのみとなります：
 ```anchor plusR_zero_left3
 def plusR_zero_left : (k : Nat) → k = Nat.plusR 0 k
   | 0 => by rfl
@@ -381,12 +322,7 @@ k : Nat
 ```
 
 :::paragraph
-Underneath the {anchorTerm plusR_zero_left4}`+ 1` on each side of the equality statement is another instance of what the function itself returns.
-In other words, a recursive call on {anchorName plusR_zero_left4}`k` would return evidence that {anchorTerm plusR_zero_left4}`k = Nat.plusR 0 k`.
-Equality wouldn't be equality if it didn't apply to function arguments.
-In other words, if {anchorTerm congr}`x = y`, then {anchorTerm congr}`f x = f y`.
-The standard library contains a function {anchorName congr}`congrArg` that takes a function and an equality proof and returns a new proof where the function has been applied to both sides of the equality.
-In this case, the function is {anchorTerm plusR_zero_left_done}`(· + 1)`:
+文の等式の両側にある {anchorTerm plusR_zero_left4}`+ 1` の下には関数自体が返す別のインスタンスがあります。言い換えれば、{anchorName plusR_zero_left4}`k` に対する再帰呼び出しは {anchorTerm plusR_zero_left4}`k = Nat.plusR 0 k` という根拠を返すことになります。等式は関数の引数に適用されなければ等式になりません。つまり {anchorTerm congr}`x = y` ならば {anchorTerm congr}`f x = f y` となります。標準ライブラリには関数 {anchorName congr}`congrArg` があり、関数と同値の証明を受け取り、等号の両辺に関数を適用した新しい証明を返します。今回の場合、関数は {anchorTerm plusR_zero_left_done}`(· + 1)` です：
 
 ```anchor plusR_zero_left_done
 def plusR_zero_left : (k : Nat) → k = Nat.plusR 0 k
@@ -415,7 +351,7 @@ def appendR : (n k : Nat) → Vect α n → Vect α k → Vect α (n.plusR k)
   | 0, k, .nil, ys => plusR_zero_left k ▸ (_ : Vect α k)
   | n + 1, k, .cons x xs, ys => _
 ```
-The first placeholder has the expected type:
+最初のプレースホルダは以下の型が期待されています：
 ```anchorError appendRsubst
 don't know how to synthesize placeholder
 context:
@@ -424,14 +360,14 @@ k : Nat
 ys : Vect α k
 ⊢ Vect α k
 ```
-It can now be filled in with {anchorName appendR5}`ys`:
+これは {anchorName appendR5}`ys` で埋めることができます：
 ```anchor appendR5
 def appendR : (n k : Nat) → Vect α n → Vect α k → Vect α (n.plusR k)
   | 0, k, .nil, ys => plusR_zero_left k ▸ ys
   | n + 1, k, .cons x xs, ys => _
 ```
 
-Filling in the remaining placeholder requires unsticking another instance of addition:
+残りのプレースホルダを埋めるには、別の加算についてのインスタンスでの詰まりを解消する必要があります：
 ```anchorError appendR5
 don't know how to synthesize placeholder
 context:
@@ -442,7 +378,7 @@ xs : Vect α n
 ys : Vect α k
 ⊢ Vect α ((n + 1).plusR k)
 ```
-Here, the statement to be proved is that {anchorTerm plusR_succ_left}`Nat.plusR (n + 1) k = Nat.plusR n k + 1`, which can be used with {anchorTerm appendRsubst}`▸` to draw the {anchorTerm appendRsubst}`+ 1` out to the top of the expression so that it matches the index of {anchorName Vect}`cons`.
+ここで、証明すべき文は {anchorTerm plusR_succ_left}`Nat.plusR (n + 1) k = Nat.plusR n k + 1` です。これは {anchorTerm appendRsubst}`▸` を使うことで {anchorTerm appendRsubst}`+ 1` を先頭に抜き出し、これによって {anchorName Vect}`cons` のインデックスと一致させることができます。
 
 The proof is a recursive function that pattern matches on the second argument to {anchorName appendR}`plusR`, namely {anchorName appendR5}`k`.
 This is because {anchorName appendR5}`plusR` itself pattern matches on its second argument, so the proof can “unstick” it through pattern matching, exposing the computational behavior.
@@ -454,14 +390,14 @@ theorem plusR_succ_left (n : Nat) :
   | k + 1 => _
 ```
 
-The remaining case's type is definitionally equal to {anchorTerm congr}`Nat.plusR (n + 1) k + 1 = Nat.plusR n (k + 1) + 1`, so it can be solved with {anchorName congr}`congrArg`, just as in {anchorName plusR_zero_left_thm}`plusR_zero_left`:
+残ったケースの型は {anchorTerm congr}`Nat.plusR (n + 1) k + 1 = Nat.plusR n (k + 1) + 1` と定義上同値であるため、{anchorName plusR_zero_left_thm}`plusR_zero_left` と同様に {anchorName congr}`congrArg` で解くことができます：
 ```anchorError plusR_succ_left_2
 don't know how to synthesize placeholder
 context:
 n k : Nat
 ⊢ (n + 1).plusR (k + 1) = n.plusR (k + 1) + 1
 ```
-This results in a finished proof:
+これによって証明が完成します：
 
 ```anchor plusR_succ_left
 theorem plusR_succ_left (n : Nat) :
@@ -470,7 +406,7 @@ theorem plusR_succ_left (n : Nat) :
   | k + 1 => congrArg (· + 1) (plusR_succ_left n k)
 ```
 
-The finished proof can be used to unstick the second case in {anchorName appendR}`appendR`:
+完成した証明は {anchorName appendR}`appendR` の2番目のケースの詰まりを解くことに使うことができます：
 
 ```anchor appendR
 def appendR : (n k : Nat) → Vect α n → Vect α k → Vect α (n.plusR k)
@@ -479,8 +415,7 @@ def appendR : (n k : Nat) → Vect α n → Vect α k → Vect α (n.plusR k)
   | n + 1, k, .cons x xs, ys =>
     plusR_succ_left n k ▸ .cons x (appendR n k xs ys)
 ```
-When making the length arguments to {anchorName appendR}`appendR` implicit again, they are no longer explicitly named to be appealed to in the proofs.
-However, Lean's type checker has enough information to fill them in automatically behind the scenes, because no other values would allow the types to match:
+再び {anchorName appendR}`appendR` の長さの引数を暗黙にすると、証明の中で要求されていた明示的な名前がなくなります。しかし、これらの型をマッチさせるための値はほかにありえないため、Leanの型チェッカは裏で自動的にそれらを埋めるための情報を十分に持っています：
 
 ```anchor appendRImpl
 def appendR : Vect α n → Vect α k → Vect α (n.plusR k)
@@ -488,7 +423,7 @@ def appendR : Vect α n → Vect α k → Vect α (n.plusR k)
   | .cons x xs, ys => plusR_succ_left _ _ ▸ .cons x (appendR xs ys)
 ```
 
-# Pros and Cons
+# 長所と短所
 %%%
 tag := "dependent-types-pros-and-cons"
 %%%
@@ -497,34 +432,15 @@ Indexed families have an important property: pattern matching on them affects de
 For example, in the {anchorName Vect}`nil` case in a {kw}`match` expression on a {anchorTerm Vect}`Vect`, the length simply _becomes_ {anchorTerm moreNames}`0`.
 Definitional equality can be very convenient, because it is always active and does not need to be invoked explicitly.
 
-However, the use of definitional equality with dependent types and pattern matching has serious software engineering drawbacks.
-First off, functions must be written especially to be used in types, and functions that are convenient to use in types may not use the most efficient algorithms.
-Once a function has been exposed through using it in a type, its implementation has become part of the interface, leading to difficulties in future refactoring.
-Secondly, definitional equality can be slow.
-When asked to check whether two expressions are definitionally equal, Lean may need to run large amounts of code if the functions in question are complicated and have many layers of abstraction.
-Third, error messages that result from failures of definitional equality are not always very easy to understand, because they may be phrased in terms of the internals of functions.
-It is not always easy to understand the provenance of the expressions in the error messages.
-Finally, encoding non-trivial invariants in a collection of indexed families and dependently-typed functions can often be brittle.
-It is often necessary to change early definitions in a system when the exposed reduction behavior of functions proves to not provide convenient definitional equalities.
-The alternative is to litter the program with appeals to equality proofs, but these can become quite unwieldy.
+しかし、依存型とパターンマッチによる定義上の同値の使用にはソフトウェア工学的に重大な欠点があります。まず第一に、関数は型の中で使用する用として特別に書かなければならず、型の中で便利に使用される関数では最も効率的なアルゴリズムを使用していない可能性があります。一度型の中で関数が使用されて公開されると、その実装はインタフェースの一部となり、将来のリファクタリングが困難になります。第二に、定義上の同値は時間がかかることがあります。2つの式が定義上同値であるかどうかをチェックするよう求められた時で問題の関数が複雑で抽象化のレイヤーが多い場合、Leanは大量のコードを実行する必要がある可能性が発生します。第三に、定義上の同値が失敗した時に得られるエラーメッセージは関数の内部的な用語で表現されるため、いつでも理解しやすいとは限りません。エラーメッセージに含まれる式の出所を理解するのは必ずしも容易ではありません。最後に、添字族と依存型関数のあつまりに自明でない不変量をエンコードすることはしばしば脆弱になります。関数の簡約についての挙動の公開によって便利な定義上の同値を提供しないことが判明した際に、システムの初期の定義を変更しなければならないことがよくあります。別の方法として、等式の証明の要求をプログラムにちりばめることもできますが、これは非常に扱いにくくなる可能性があります。
 
-In idiomatic Lean code, indexed datatypes are not used very often.
-Instead, subtypes and explicit propositions are typically used to enforce important invariants.
-This approach involves many explicit proofs, and very few appeals to definitional equality.
-As befits an interactive theorem prover, Lean has been designed to make explicit proofs convenient.
-Generally speaking, this approach should be preferred in most cases.
+慣用的なLeanのコードでは、添字族はあまり使われません。その代わりに、部分型と明示的な命題を使用して重要な不変性を強制することが一般的です。このアプローチでは明示的な証明が多く、定義上の同値に訴えることはほとんどありません。対話型の定理証明器にふさわしく、Leanは明示的な証明を便利にするように設計されています。一般的に、ほとんどの場合においてこのアプローチが望ましいです。
 
-However, understanding indexed families of datatypes is important.
-Recursive functions such as {anchorName plusR_zero_left_thm}`plusR_zero_left` and {anchorName plusR_succ_left}`plusR_succ_left` are in fact _proofs by mathematical induction_.
-The base case of the recursion corresponds to the base case in induction, and the recursive call represents an appeal to the induction hypothesis.
-More generally, new propositions in Lean are often defined as inductive types of evidence, and these inductive types usually have indices.
-The process of proving theorems is in fact constructing expressions with these types behind the scenes, in a process not unlike the proofs in this section.
-Also, indexed datatypes are sometimes exactly the right tool for the job.
-Fluency in their use is an important part of knowing when to use them.
+しかし、データ型の添字族を理解することは重要です。{anchorName plusR_zero_left_thm}`plusR_zero_left` や {anchorName plusR_succ_left}`plusR_succ_left` などの再帰関数は、実は_数学的帰納法による証明_（proofs by mathematical induction）です。再帰の基本ケースは帰納法の基本ケースに対応し、再帰呼び出しは帰納法の仮定に訴えることを表しています。より一般的には、Leanにおける新しい命題はしばしば帰納的な根拠の型として定義され、これらの帰納型は通常は添字を持ちます。定理を証明するプロセスはこの節の証明と同じようなプロセスで、実際にはこれらの型を持つ式を裏で構築しています。また、添字を持つデータ型はまさにその仕事に適したツールであることもあります。添字付きのデータ型の使い方を熟知することは、どのような場合に添字付きのデータ型を使うべきか知るための重要な要素です。
 
 
 
-# Exercises
+# 演習問題
 %%%
 tag := "dependent-type-pitfalls-exercises"
 %%%

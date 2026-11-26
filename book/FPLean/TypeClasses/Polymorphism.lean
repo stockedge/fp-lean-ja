@@ -14,9 +14,10 @@ set_option pp.rawOnError true
 
 
 
-#doc (Manual) "Type Classes and Polymorphism" =>
+#doc (Manual) "型クラスと多相性" =>
 %%%
 tag := "tc-polymorphism"
+file := "Type-Classes-and-Polymorphism"
 %%%
 
 It can be useful to write functions that work for _any_ overloading of a given function.
@@ -26,22 +27,20 @@ This type says that {anchorTerm printlnType}`IO.println` accepts an argument of 
 It returns an {anchorTerm printlnType}`IO` action.
 
 
-# Checking Polymorphic Functions' Types
+# 多相関数の型のチェック
 %%%
 tag := "checking-polymorphic-types"
 %%%
 
-Checking the type of a function that takes implicit arguments or uses type classes requires the use of some additional syntax.
-Simply writing
+暗黙の引数を取る関数や型クラスを使用する関数の型をチェックするにはいくつか追加の構文を利用する必要があります。単純に以下のように書くと
 ```anchor printlnMetas
 #check (IO.println)
 ```
-yields a type with metavariables:
+メタ変数を伴った以下の型を出力します：
 ```anchorInfo printlnMetas
 IO.println : ?m.2620 → IO Unit
 ```
-This is because Lean does its best to discover implicit arguments, and the presence of metavariables indicates that it did not yet discover enough type information to do so.
-To understand the signature of a function, this feature can be suppressed with an at-sign ({anchorTerm printlnNoMetas}`@`) before the function's name:
+Leanは暗黙の引数の発見に最善を尽くしますが、それでもメタ変数が存在するということから、暗黙の引数発見のために十分な型情報をまだ発見していないことを示しています。関数シグネチャを理解するために、関数名の前にアットマーク（ {anchorTerm printlnNoMetas}`@` ）を付けてこの機能を抑制することができます：
 ```anchor printlnNoMetas
 #check @IO.println
 ```
@@ -51,13 +50,13 @@ To understand the signature of a function, this feature can be suppressed with a
 There is a {lit}`u_1` after {lit}`Type`, which uses a feature of Lean that has not yet been introduced.
 For now, ignore these parameters to {lit}`Type`.
 
-# Defining Polymorphic Functions with Instance Implicits
+# 暗黙のインスタンスを取る多相関数の定義
 %%%
 tag := "defining-polymorphic-functions-with-instance-implicits"
 %%%
 
 :::paragraph
-A function that sums all entries in a list needs two instances: {moduleName}`Add` allows the entries to be added, and an {moduleName}`OfNat` instance for {anchorTerm ListSum}`0` provides a sensible value to return for the empty list:
+リストの要素をすべて足し合わせる関数は2つのインスタンスを必要とします：{moduleName}`Add` は要素を足すためのもので、{anchorTerm ListSum}`0` に対する {moduleName}`OfNat` インスタンスは空のリストに対しての戻り値です：
 
 ```anchor ListSum
 def List.sumOfContents [Add α] [OfNat α 0] : List α → α
@@ -76,7 +75,7 @@ def List.sumOfContents [Add α] [Zero α] : List α → α
 
 :::paragraph
 
-This function can be used for a list of {anchorTerm fourNats}`Nat`s:
+この関数は {anchorTerm fourNats}`Nat` のリストに対して使うことができます：
 
 ```anchor fourNats
 def fourNats : List Nat := [1, 2, 3, 4]
@@ -87,7 +86,7 @@ def fourNats : List Nat := [1, 2, 3, 4]
 ```anchorInfo fourNatsSum
 10
 ```
-but not for a list of {anchorTerm fourPos}`Pos` numbers:
+しかし {anchorTerm fourPos}`Pos` の数値のリストに対しては使えません：
 
 ```anchor fourPos
 def fourPos : List Pos := [1, 2, 3, 4]
@@ -105,45 +104,29 @@ The Lean standard library includes this function, where it is called {moduleName
 
 :::
 
-Specifications of required instances in square brackets are called _instance implicits_.
-Behind the scenes, every type class defines a structure that has a field for each overloaded operation.
-Instances are values of that structure type, with each field containing an implementation.
-At a call site, Lean is responsible for finding an instance value to pass for each instance implicit argument.
-The most important difference between ordinary implicit arguments and instance implicits is the strategy that Lean uses to find an argument value.
-In the case of ordinary implicit arguments, Lean uses a technique called _unification_ to find a single unique argument value that would allow the program to pass the type checker.
-This process relies only on the specific types involved in the function's definition and the call site.
-For instance implicits, Lean instead consults a built-in table of instance values.
+角括弧で囲まれた必須なインスタンスの指定は_暗黙のインスタンス_（instance implicit）と呼ばれます。裏側では、すべての型クラスはオーバーロードされた演算ごとのフィールドを持つ構造体として定義されています。インスタンスはその構造体の値であり、各フィールドには具体的な実装が含まれています。呼び出し先では、Leanが各暗黙引数のインスタンスに渡す値を見つける責任を負います。通常の暗黙引数と暗黙のインスタンス引数の最も重要な違いは、Leanが引数の値を見つけるために使用する戦略です。通常の暗黙引数の場合、Leanは_ユニフィケーション_（unification）と呼ばれるテクニックを使って、プログラムが型チェッカをパスできるような一意の引数の値を見つけます。このプロセスは関数の定義と呼び出しにかかわる特定の型にのみ依存します。暗黙のインスタンスの場合、Leanはこの代わりにインスタンスの値についての組み込みテーブルを参照します。
 
-Just as the {anchorTerm OfNatPos}`OfNat` instance for {anchorName OfNatPos}`Pos` took a natural number {anchorName OfNatPos}`n` as an automatic implicit argument, instances may also take instance implicit arguments themselves.
-The {ref "polymorphism"}[section on polymorphism] presented a polymorphic point type:
+{anchorName OfNatPos}`Pos` に対する {anchorTerm OfNatPos}`OfNat` のインスタンスが自然数 {anchorName OfNatPos}`n` を自動的な暗黙の引数として取っていたように、インスタンスもインスタンス自身の暗黙の引数を取ることができます。{ref "polymorphism"}[「多相性」節] では、多相なポイント型を紹介しました：
 
 ```anchor PPoint
 structure PPoint (α : Type) where
   x : α
   y : α
 ```
-Addition of points should add the underlying {anchorName PPoint}`x` and {anchorName PPoint}`y` fields.
-Thus, an {anchorName AddPPoint}`Add` instance for {anchorName AddPPoint}`PPoint` requires an {anchorName AddPPoint}`Add` instance for whatever type these fields have.
-In other words, the {anchorName AddPPoint}`Add` instance for {anchorName AddPPoint}`PPoint` requires a further {anchorName AddPPoint}`Add` instance for {anchorName AddPPoint}`α`:
+点の足し算を考える際には、その中にある {anchorName PPoint}`x` フィールドと {anchorName PPoint}`y` フィールド同士を足し算する必要があります。したがって、{anchorName AddPPoint}`PPoint` の {anchorName AddPPoint}`Add` インスタンスには、これらのフィールドの型がどういうものであってもそれ自体にも {anchorName AddPPoint}`Add` インスタンスが必要になります。言い換えると、{anchorName AddPPoint}`PPoint` の {anchorName AddPPoint}`Add` インスタンスには、さらに {anchorName AddPPoint}`α` の {anchorName AddPPoint}`Add` インスタンスが必要になります：
 
 ```anchor AddPPoint
 instance [Add α] : Add (PPoint α) where
   add p1 p2 := { x := p1.x + p2.x, y := p1.y + p2.y }
 ```
-When Lean encounters an addition of two points, it searches for and finds this instance.
-It then performs a further search for the {anchorTerm AddPPoint}`Add α` instance.
+Leanが2つの点の足し算に遭遇すると、まずこのインスタンスを検索して見つけます。そして、{anchorTerm AddPPoint}`Add α` インスタンスをさらに検索します。
 
-The instance values that are constructed in this way are values of the type class's structure type.
-A successful recursive instance search results in a structure value that has a reference to another structure value.
-An instance of {anchorTerm AddPPointNat}`Add (PPoint Nat)` contains a reference to the instance of {anchorTerm AddPPointNat}`Add Nat` that was found.
+このようにして構築されるインスタンスの値は、型クラスの構造体型としての値です。再帰的なインスタンスの探索に成功すると、さらに別の構造体の値への参照を持つ構造体の値が得られます。{anchorTerm AddPPointNat}`Add (PPoint Nat)` のインスタンスはこの過程で見つかった {anchorTerm AddPPointNat}`Add Nat` のインスタンスへの参照を持ちます。
 
-This recursive search process means that type classes offer significantly more power than plain overloaded functions.
-A library of polymorphic instances is a set of code building blocks that the compiler will assemble on its own, given nothing but the desired type.
-Polymorphic functions that take instance arguments are latent requests to the type class mechanism to assemble helper functions behind the scenes.
-The API's clients are freed from the burden of plumbing together all of the necessary parts by hand.
+この再帰的な探索プロセスは、型クラスが単なるオーバーロードされた関数よりもはるかに大きなパワーを提供することを意味します。多相なインスタンスのライブラリは、コンパイラが独自に組み立てるコードを組むためのブロックの集合であり、必要な型以外は何も与えられていません。インスタンスを引数に取る多相関数は、型クラスの機構に対して、裏側で補助関数を組み立てるように潜在的に要求しています。APIのクライアントは、必要な部分をすべて手作業で組み立てる負担から解放されます。
 
 
-# Methods and Implicit Arguments
+# メソッドと暗黙の引数
 %%%
 tag := "method-implicit-params"
 %%%
@@ -174,12 +157,12 @@ Thus, in these cases, Lean uses an explicit parameter for the class's method.
 
 
 
-# Exercises
+# 演習問題
 %%%
 tag := "type-class-polymorphism-exercises"
 %%%
 
-## Even Number Literals
+## 偶数値リテラル
 %%%
 tag := none
 %%%
@@ -187,11 +170,9 @@ tag := none
 
 Write an instance of {anchorName ofNatType}`OfNat` for the even number datatype from the {ref "even-numbers-ex"}[previous section's exercises] that uses recursive instance search.
 
-## Recursive Instance Search Depth
+## 再帰的なインスタンス探索の深さ
 %%%
 tag := none
 %%%
 
-There is a limit to how many times the Lean compiler will attempt a recursive instance search.
-This places a limit on the size of even number literals defined in the previous exercise.
-Experimentally determine what the limit is.
+Leanのコンパイラが再帰的なインスタンス探索を試みる回数には上限があります。これは前の練習問題で定義した偶数リテラルのサイズに制限を設けます。実験的にその制限を確認してみてください。

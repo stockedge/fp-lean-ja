@@ -11,12 +11,13 @@ set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.Intro"
 
 
-#doc (Manual) "Additional Conveniences" =>
+#doc (Manual) "その他の便利な機能" =>
 %%%
 tag := "getting-to-know-conveniences"
+file := "Additional-Conveniences"
 %%%
 
-Lean contains a number of convenience features that make programs much more concise.
+Leanにはプログラムをより簡潔にする便利な機能がたくさんあります。
 
 # Automatic Implicit Parameters
 %%%
@@ -36,7 +37,7 @@ def length {α : Type} (xs : List α) : Nat :=
   | y :: ys => Nat.succ (length ys)
 ```
 
-can be written without {anchorTerm lengthImp}`{α : Type}`:
+{anchorTerm lengthImp}`{α : Type}` を書かずに定義できます：
 
 ```anchor lengthImpAuto
 def length (xs : List α) : Nat :=
@@ -49,19 +50,15 @@ This can greatly simplify highly polymorphic definitions that take many implicit
 
 :::
 
-# Pattern-Matching Definitions
+# パターンマッチによる定義
 %%%
 tag := "pattern-matching-definitions"
 %%%
 
-When defining functions with {kw}`def`, it is quite common to name an argument and then immediately use it with pattern matching.
-For instance, in {anchorName lengthImpAuto}`length`, the argument {anchorName lengthImpAuto}`xs` is used only in {kw}`match`.
-In these situations, the cases of the {kw}`match` expression can be written directly, without naming the argument at all.
+{kw}`def` で関数を定義するとき、引数に名前をつけてもすぐにパターンマッチに適用してしまうケースはよくあります。例えば、{anchorName lengthImpAuto}`length` では引数 {anchorName lengthImpAuto}`xs` は {kw}`match` でのみ使用されます。このような状況では、引数に名前を付けずに {kw}`match` 式のケースを直接書くことができます。
 
 :::paragraph
-The first step is to move the arguments' types to the right of the colon, so the return type is a function type.
-For instance, the type of {anchorName lengthMatchDef}`length` is {anchorTerm lengthMatchDef}`List α → Nat`.
-Then, replace the {lit}`:=` with each case of the pattern match:
+最初のステップは、引数の型をコロンの右側に移動させることです。例えば {anchorName lengthMatchDef}`length` の型は {anchorTerm lengthMatchDef}`List α → Nat` となります。次に、{lit}`:=` をパターンマッチの各ケースで置き換えます：
 
 ```anchor lengthMatchDef
 def length : List α → Nat
@@ -84,8 +81,7 @@ def drop : Nat → List α → List α
 
 :::paragraph
 
-Named arguments and patterns can also be used in the same definition.
-For instance, a function that takes a default value and an optional value, and returns the default when the optional value is {anchorName fromOption}`none`, can be written:
+名前の付いた引数とパターンを同じ定義で使用することもできます。例えば、デフォルト値とオプション値を受け取り、オプション値が {anchorName fromOption}`none` の場合はデフォルト値を返す関数を書くことができます：
 
 ```anchor fromOption
 def fromOption (default : α) : Option α → α
@@ -93,7 +89,7 @@ def fromOption (default : α) : Option α → α
   | some x => x
 ```
 
-This function is called {anchorTerm fragments}`Option.getD` in the standard library, and can be called with dot notation:
+この関数は標準ライブラリに {anchorTerm fragments}`Option.getD` という名前で定義されており、ドット記法で呼び出すことができます：
 
 ```anchor getD
 #eval (some "salmonberry").getD ""
@@ -116,15 +112,12 @@ This function is called {anchorTerm fragments}`Option.getD` in the standard libr
 
 :::
 
-# Local Definitions
+# ローカル定義
 %%%
 tag := "local-definitions"
 %%%
 
-It is often useful to name intermediate steps in a computation.
-In many cases, intermediate values represent useful concepts all on their own, and naming them explicitly can make the program easier to read.
-In other cases, the intermediate value is used more than once.
-As in most other languages, writing down the same code twice in Lean causes it to be computed twice, while saving the result in a variable leads to the result of the computation being saved and re-used.
+計算の途中のステップに名前を付けると便利なことが多いものです。多くの場合、こうした中間値はそれだけで有用な概念を表しており、明示的に名前をつけることでプログラムを読みやすくすることができます。また中間値が複数回使われる場合もあります。ほかの多くの言語と同じように、Leanにて同じコードを2回書くと2回計算されることになる一方で、結果を変数に保存すると計算結果が保存されて再利用されることになります。
 
 :::paragraph
 
@@ -140,9 +133,7 @@ def unzip : List (α × β) → List α × List β
     (x :: (unzip xys).fst, y :: (unzip xys).snd)
 ```
 
-Unfortunately, there is a problem: this code is slower than it needs to be.
-Each entry in the list of pairs leads to two recursive calls, which makes this function take exponential time.
-However, both recursive calls will have the same result, so there is no reason to make the recursive call twice.
+残念ながら、このコードには問題があります: これは必要以上に遅いのです。ペアのリストの各要素が2回の再帰呼び出しを行うため、この関数には指数関数的な時間がかかります。しかし、どちらの再帰呼び出しも結果は同じであるため、再帰呼び出しを2回行う必要はありません。
 :::
 
 :::paragraph
@@ -159,13 +150,11 @@ def unzip : List (α × β) → List α × List β
     (x :: unzipped.fst, y :: unzipped.snd)
 ```
 
-To use {kw}`let` on a single line, separate the local definition from the body with a semicolon.
+{kw}`let` を1行で使用するには、ローカル定義と本体をセミコロンで区切ります。
 :::
 
 :::paragraph
-Local definitions with {kw}`let` may also use pattern matching when one pattern is enough to match all cases of a datatype.
-In the case of {anchorName unzip}`unzip`, the result of the recursive call is a pair.
-Because pairs have only a single constructor, the name {anchorName unzip}`unzipped` can be replaced with a pair pattern:
+{kw}`let` を使用したローカル定義では、1つのパターンでデータ型のすべてのケースにマッチする場合であればパターンマッチを使うこともできます。{anchorName unzip}`unzip` の場合、再帰呼び出しの結果はペアになります。ペアは単一のコンストラクタしか持たないので、{anchorName unzip}`unzipped` という名前をペアのパターンに置き換えることができます：
 
 ```anchor unzipPat
 def unzip : List (α × β) → List α × List β
@@ -175,12 +164,11 @@ def unzip : List (α × β) → List α × List β
     (x :: xs, y :: ys)
 ```
 
-Judicious use of patterns with {kw}`let` can make code easier to read, compared to writing the accessor calls by hand.
+{kw}`let` を使ったパターンをうまく使えば、手作業でアクセサの呼び出しを書くよりもコードを読みやすくすることができます。
 :::
 
 :::paragraph
-The biggest difference between {kw}`let` and {kw}`def` is that recursive {kw}`let` definitions must be explicitly indicated by writing {kw}`let rec`.
-For instance, one way to reverse a list involves a recursive helper function, as in this definition:
+{kw}`let` と {kw}`def` の最大の違いは再帰的な {kw}`let` 定義は {kw}`let rec` と書いて明示的に示さなければならない点です。例えば、リストを反転させる方法の1つに、以下の定義のような再帰的な補助関数を用いるものがあります：
 
 ```anchor reverse
 def reverse (xs : List α) : List α :=
@@ -190,11 +178,10 @@ def reverse (xs : List α) : List α :=
   helper xs []
 ```
 
-The helper function walks down the input list, moving one entry at a time over to {anchorName reverse}`soFar`.
-When it reaches the end of the input list, {anchorName reverse}`soFar` contains a reversed version of the input.
+補助関数は入力リストを下向きに進み、そのたびに1つの要素を {anchorName reverse}`soFar` に移動していきます。入力リストの最後に到達すると、{anchorName reverse}`soFar` には入力されたリストの逆順が格納されます。
 :::
 
-# Type Inference
+# 型推論
 %%%
 tag := "type-inference"
 %%%
@@ -220,7 +207,7 @@ Omitting return types for function definitions will often work, but function par
 Definitions that are not functions, like {anchorName unzipNT}`unzipped` in the example, do not need type annotations if their bodies do not need type annotations, and the body of this definition is a function application.
 
 :::paragraph
-Omitting the return type for {anchorName unzipNRT}`unzip` is possible when using an explicit {kw}`match` expression:
+明示的な {kw}`match` 式を使用する場合、{anchorName unzipNRT}`unzip` の戻り値の型を省略することができます：
 
 ```anchor unzipNRT
 def unzip (pairs : List (α × β)) :=
@@ -269,8 +256,7 @@ For instance, {anchorTerm fourteenNat}`14` can be a {anchorName length1}`Nat` or
 :::
 
 :::paragraph
-Missing type annotations can give confusing error messages.
-Omitting all types from the definition of {anchorName unzipNoTypesAtAll}`unzip`:
+型注釈が欠落すると、エラーメッセージがわかりづらくなります。{anchorName unzipNoTypesAtAll}`unzip` の定義からすべての型を省略すると：
 
 ```anchor unzipNoTypesAtAll
 def unzip pairs :=
@@ -281,34 +267,30 @@ def unzip pairs :=
     (x :: unzipped.fst, y :: unzipped.snd)
 ```
 
-leads to a message about the {kw}`match` expression:
+{kw}`match` 式について以下のようなメッセージが出力されます：
 
 ```anchorError unzipNoTypesAtAll
 Invalid match expression: This pattern contains metavariables:
   []
 ```
 
-This is because {kw}`match` needs to know the type of the value being inspected, but that type was not available.
-A “metavariable” is an unknown part of a program, written {lit}`?m.XYZ` in error messages—they are described in the {ref "polymorphism"}[section on Polymorphism].
-In this program, the type annotation on the argument is required.
+これは {kw}`match` が受け取った検査対象の値の型を知る必要がありますが、その型が利用できなかったためです。「metavariable（メタ変数）」とはプログラムの未知の部分のことで、エラーメッセージでは {lit}`?m.XYZ` と書かれます。これについては {ref "polymorphism"}[「多相性」節] で解説しています。このプログラムでは、引数の型注釈が必要です。
 :::
 
 :::paragraph
-Even some very simple programs require type annotations.
-For instance, the identity function just returns whatever argument it is passed.
-With argument and type annotations, it looks like this:
+非常に単純なプログラムであっても、型注釈を必要とするものがあります。例えば、恒等関数は渡された引数をそのまま返すだけの関数です。引数と型注釈を使うと次のようになります：
 
 ```anchor idA
 def id (x : α) : α := x
 ```
 
-Lean is capable of determining the return type on its own:
+Leanはこの戻り値の型を自力で決定できます：
 
 ```anchor idB
 def id (x : α) := x
 ```
 
-Omitting the argument type, however, causes an error:
+ここで引数の型を削除すると、以下のエラーを引き起こします：
 
 ```anchor identNoTypes
 def id x := x
@@ -320,19 +302,16 @@ Failed to infer type of binder `x`
 ```
 :::
 
-In general, messages that say something like “failed to infer” or that mention metavariables are often a sign that more type annotations are necessary.
-Especially while still learning Lean, it is useful to provide most types explicitly.
+一般的に、「failed to infer（推論に失敗）」のようなメッセージやメタ変数に言及したメッセージは型注釈が足りていないというサインであることが多いです。特にLeanを学習している段階においては、ほとんどの型を明示的に提供することが有用です。
 
-# Simultaneous Matching
+# 一斉パターンマッチ
 %%%
 tag := "simultaneous-matching"
 %%%
 
 :::paragraph
 
-Pattern-matching expressions, just like pattern-matching definitions, can match on multiple values at once.
-Both the expressions to be inspected and the patterns that they match against are written with commas between them, similarly to the syntax used for definitions.
-Here is a version of {anchorName dropMatch}`drop` that uses simultaneous matching:
+パターンマッチング式は、パターンマッチング定義と同様に、一度に複数の値にマッチすることができます。検査する式とマッチするパターンは、定義に使われる構文と同じようにカンマで区切って記述します。以下は一斉パターンマッチを使用するバージョンの {anchorName dropMatch}`drop` です：
 
 ```anchor dropMatch
 def drop (n : Nat) (xs : List α) : List α :=
@@ -395,14 +374,14 @@ def sameLength (xs : List α) (ys : List β) : Bool :=
 
 :::
 
-# Natural Number Patterns
+# 整数のパターンマッチ
 %%%
 tag := "natural-number-patterns"
 %%%
 
 :::paragraph
 
-In the section on {ref "datatypes-and-patterns"}[datatypes and patterns], {anchorName even}`even` was defined like this:
+{ref "datatypes-and-patterns"}[「データ型・パターン・再帰」]の節において、{anchorName even}`even` は次のように定義されていました：
 
 ```anchor even
 def even (n : Nat) : Bool :=
@@ -420,9 +399,7 @@ def even : Nat → Bool
   | n + 1 => not (even n)
 ```
 
-In this notation, the arguments to the {anchorTerm evenFancy}`+` pattern serve different roles.
-Behind the scenes, the left argument ({anchorName evenFancy}`n` above) becomes an argument to some number of {anchorName even}`Nat.succ` patterns, and the right argument ({anchorTerm evenFancy}`1` above) determines how many {anchorName even}`Nat.succ`s to wrap around the pattern.
-The explicit patterns in {anchorName explicitHalve}`halve`, which divides a {anchorName explicitHalve}`Nat` by two and drops the remainder:
+この記法では、{anchorTerm evenFancy}`+` パターンの引数は異なる役割を果たします。裏側では、左の引数（上の {anchorName evenFancy}`n` ）は何かしらの数値の {anchorName even}`Nat.succ` パターンの引数になり、右の引数（上の {anchorTerm evenFancy}`1` ）はパターンにラップする {anchorName even}`Nat.succ` の数を決定します。さて、次に {anchorName explicitHalve}`halve` 関数の明示的なパターンでは {anchorName explicitHalve}`Nat` を2で割って余りを落とします：
 
 ```anchor explicitHalve
 def halve : Nat → Nat
@@ -431,7 +408,7 @@ def halve : Nat → Nat
   | Nat.succ (Nat.succ n) => halve n + 1
 ```
 
-can be replaced by numeric literals and {anchorTerm halve}`+`:
+このパターンマッチは数値リテラルと {anchorTerm halve}`+` で置き換えることができます：
 
 ```anchor halve
 def halve : Nat → Nat
@@ -440,15 +417,13 @@ def halve : Nat → Nat
   | n + 2 => halve n + 1
 ```
 
-Behind the scenes, both definitions are completely equivalent.
-Remember: {anchorTerm halve}`halve n + 1` is equivalent to {anchorTerm halveParens}`(halve n) + 1`, not {anchorTerm halveParens}`halve (n + 1)`.
+この裏側では、上記二つの定義はどちらも完全に等価です。ここで覚えておいてほしいこととして、{anchorTerm halve}`halve n + 1` は {anchorTerm halveParens}`(halve n) + 1` と等価であり、{anchorTerm halveParens}`halve (n + 1)` とは等価ではありません。
 
 :::
 
 :::paragraph
 
-When using this syntax, the second argument to {anchorTerm halveFlippedPat}`+` should always be a literal {anchorName halveFlippedPat}`Nat`.
-Even though addition is commutative, flipping the arguments in a pattern can result in errors like the following:
+この構文を使う場合、{anchorTerm halveFlippedPat}`+` の第二引数は常に {anchorName halveFlippedPat}`Nat` のリテラルでなければなりません。また加算は可換であるにもかかわらず、パターン内の引数を反転させると次のようなエラーになることがあります：
 
 ```anchor halveFlippedPat
 def halve : Nat → Nat
@@ -462,11 +437,11 @@ Invalid pattern(s): `n` is an explicit pattern variable, but it only occurs in p
   .(Nat.add 2 n)
 ```
 
-This restriction enables Lean to transform all uses of the {anchorTerm halveFlippedPat}`+` notation in a pattern into uses of the underlying {anchorName even}`Nat.succ`, keeping the language simpler behind the scenes.
+この制限により、Leanはパターン内で {anchorTerm halveFlippedPat}`+` 表記を使用する場合はすべて、その基礎となる {anchorName even}`Nat.succ` 表記に変換することができます。
 
 :::
 
-# Anonymous Functions
+# 無名関数
 %%%
 tag := "anonymous-functions"
 %%%
@@ -486,7 +461,7 @@ For instance, a function that adds one to a number can be written:
 fun x => x + 1 : Nat → Nat
 ```
 
-Type annotations are written the same way as on {kw}`def`, using parentheses and colons:
+型注釈は {kw}`def` と同じように括弧とコロンを使って記述します：
 
 ```anchor incrInt
 #check fun (x : Int) => x + 1
@@ -507,15 +482,13 @@ Similarly, implicit parameters may be written with curly braces:
 fun {α} x => x : {α : Type} → α → α
 ```
 
-This style of anonymous function expression is often referred to as a _lambda expression_, because the typical notation used in mathematical descriptions of programming languages uses the Greek letter λ (lambda) where Lean has the keyword {kw}`fun`.
-Even though Lean does permit {kw}`λ` to be used instead of {kw}`fun`, it is most common to write {kw}`fun`.
+この無名関数式のスタイルはしばしば_ラムダ式_（lambda expression）と呼ばれます、というのもLeanではキーワード {kw}`fun` に対応するプログラミング言語の数学的な記述で使われる典型的な表記法はギリシャ文字のλ（ラムダ）だからです。Leanでも {kw}`fun` の代わりに {kw}`λ` を使うことができますが、{kw}`fun` と書く方が一般的です。
 
 :::
 
 :::paragraph
 
-Anonymous functions also support the multiple-pattern style used in {kw}`def`.
-For instance, a function that returns the predecessor of a natural number if it exists can be written:
+無名関数は {kw}`def` で使われる複数パターンのスタイルもサポートしています。例えば、ある自然数に対して、もし存在するならそのひとつ前を返す関数は以下のように書けます：
 
 ```anchor predHuh
 #check fun
@@ -531,15 +504,13 @@ fun x =>
   | n.succ => some n : Nat → Option Nat
 ```
 
-Note that Lean's own description of the function has a named argument and a {kw}`match` expression.
-Many of Lean's convenient syntactic shorthands are expanded to simpler syntax behind the scenes, and the abstraction sometimes leaks.
+この関数に対してLeanから実際に付けられる情報には、名前付き引数と {kw}`match` 式があることに注意してください。Leanの便利な構文の短縮形の多くは、裏ではより単純な構文に拡張されており、抽象化が漏れることもあります。
 
 :::
 
 :::paragraph
 
-Definitions using {kw}`def` that take arguments may be rewritten as function expressions.
-For instance, a function that doubles its argument can be written as follows:
+{kw}`def` を使った定義で引数を取るものは、関数式に置き換えることができます。例えば、引数を2倍にする関数は以下のように書けます：
 
 ```anchor doubleLambda
 def double : Nat → Nat := fun
@@ -584,26 +555,21 @@ while {anchor applyCdot}`#eval (· * 2) 5` results in:
 
 :::
 
-# Namespaces
+# 名前空間
 %%%
 tag := "namespaces"
 %%%
 
-Each name in Lean occurs in a _namespace_, which is a collection of names.
-Names are placed in namespaces using {lit}`.`, so {anchorName fragments}`List.map` is the name {anchorName fragments}`map` in the {lit}`List` namespace.
-Names in different namespaces do not conflict with each other, even if they are otherwise identical.
-This means that {anchorName fragments}`List.map` and {anchorName fragments}`Array.map` are different names.
-Namespaces may be nested, so {lit}`Project.Frontend.User.loginTime` is the name {lit}`loginTime` in the nested namespace {lit}`Project.Frontend.User`.
+Leanの各名前は名前の集まりである_名前空間_（namespace）の中に存在します。名前は {lit}`.` を使って名前空間に配置されるので、{anchorName fragments}`List.map` は {lit}`List` 名前空間の {anchorName fragments}`map` という名前になります。名前空間が異なる名前同士は、たとえ同じ名前であっても衝突することはありません。つまり、{anchorName fragments}`List.map` と {anchorName fragments}`Array.map` は異なる名前です。名前空間は入れ子にすることができるので、{lit}`Project.Frontend.User.loginTime` は入れ子の名前空間 {lit}`Project.Frontend.User` 内の {lit}`loginTime` という名前になります。
 
 :::paragraph
-Names can be directly defined within a namespace.
-For instance, the name {anchorName fragments}`double` can be defined in the {anchorName even}`Nat` namespace:
+名前は名前空間内で直接定義することができます。例えば、{anchorName fragments}`double` という名前は {anchorName even}`Nat` 名前空間で定義することができます：
 
 ```anchor NatDouble
 def Nat.double (x : Nat) : Nat := x + x
 ```
 
-Because {anchorName even}`Nat` is also the name of a type, dot notation is available to call {anchorName fragments}`Nat.double` on expressions with type {anchorName even}`Nat`:
+{anchorName even}`Nat` は型の名前でもあるので、ドット記法を使えば {anchorName even}`Nat` 型の式で {anchorName fragments}`Nat.double` を呼び出すことができる：
 
 ```anchor NatDoubleFour
 #eval (4 : Nat).double
@@ -617,8 +583,7 @@ Because {anchorName even}`Nat` is also the name of a type, dot notation is avail
 
 :::paragraph
 
-In addition to defining names directly in a namespace, a sequence of declarations can be placed in a namespace using the {kw}`namespace` and {kw}`end` commands.
-For instance, this defines {anchorName NewNamespace}`triple` and {anchorName NewNamespace}`quadruple` in the namespace {lit}`NewNamespace`:
+名前空間内で直接名前を定義するだけでなく、{kw}`namespace` コマンドと {kw}`end` コマンドを使用して一連の宣言を名前空間内に配置することができます。例えば、以下では名前空間 {lit}`NewNamespace` に {anchorName NewNamespace}`triple` と {anchorName NewNamespace}`quadruple` を定義しています：
 
 ```anchor NewNamespace
 namespace NewNamespace
@@ -627,7 +592,7 @@ def quadruple (x : Nat) : Nat := 2 * x + 2 * x
 end NewNamespace
 ```
 
-To refer to them, prefix their names with {lit}`NewNamespace.`:
+これらを参照するには、それらの名前に接頭辞 {lit}`NewNamespace.` を付けます：
 
 ```anchor tripleNamespace
 #check NewNamespace.triple
@@ -675,9 +640,7 @@ open NewNamespace in
 NewNamespace.quadruple (x : Nat) : Nat
 ```
 
-Function signatures show the name's full namespace.
-Namespaces may additionally be opened for _all_ following commands for the rest of the file.
-To do this, simply omit the {kw}`in` from a top-level usage of {kw}`open`.
+関数のシグネチャは、名前の完全な名前空間を示します。名前空間はさらに、ファイルの残りの部分_すべて_のコマンドのために開くこともできます。これを行うには {kw}`open` のトップレベルの使用法から {kw}`in` を省略するだけです。
 
 :::
 
@@ -698,7 +661,7 @@ inductive Inline : Type where
   | strong : Inline → Inline
 ```
 
-a function that recognizes string elements and extracts their contents can be written:
+ここで文字列要素を認識してその内容を抽出する関数を書くことができます：
 
 ```anchor inlineStringHuhMatch
 def Inline.string? (inline : Inline) : Option String :=
@@ -710,7 +673,7 @@ def Inline.string? (inline : Inline) : Option String :=
 :::
 
 :::paragraph
-An alternative way of writing this function's body uses {kw}`if` together with {kw}`let`:
+この関数の本体部分は、{kw}`if` を {kw}`let` と一緒に使うことでも記述できます：
 
 ```anchor inlineStringHuh
 def Inline.string? (inline : Inline) : Option String :=
@@ -719,18 +682,16 @@ def Inline.string? (inline : Inline) : Option String :=
   else none
 ```
 
-This is very much like the pattern-matching {kw}`let` syntax.
-The difference is that it can be used with sum types, because a fallback is provided in the {kw}`else` case.
-In some contexts, using {kw}`if let` instead of {kw}`match` can make code easier to read.
+これはパターンマッチの {kw}`let` 構文によく似ています。違いは、{kw}`else` の場合にフォールバックするようになるため、直和型で使用できる点です。文脈によっては、{kw}`match` の代わりに {kw}`if let` を使うとコードが読みやすくなることがあります。
 
 :::
 
-# Positional Structure Arguments
+# 構造体の位置引数
 %%%
 tag := "positional-structure-arguments"
 %%%
 
-The {ref "structures"}[section on structures] presents two ways of constructing structures:
+{ref "structures"}[「構造体」の節] では構造体の構築の仕方について2つの方法を紹介しました：
  1. The constructor can be called directly, as in {anchorTerm pointCtor}`Point.mk 1 2`.
  2. Brace notation can be used, as in {anchorTerm pointBraces}`{ x := 1, y := 2 }`.
 
@@ -759,21 +720,19 @@ Adding an annotation, such as in {anchorTerm pointPosWithType}`#eval (⟨1, 2⟩
 
 :::
 
-# String Interpolation
+# 文字列への内挿
 %%%
 tag := "string-interpolation"
 %%%
 
 :::paragraph
-In Lean, prefixing a string with {kw}`s!` triggers _interpolation_, where expressions contained in curly braces inside the string are replaced with their values.
-This is similar to {python}`f`-strings in Python and {CSharp}`$`-prefixed strings in C#.
-For instance,
+Leanでは、文字列の先頭に {kw}`s!` を付けると_内挿_が発動し、文字列内の波括弧に含まれる式がその値に置き換えられます。これはPythonの {python}`f` 文字列や、C#の {CSharp}`$` 接頭辞付き文字列に似ています。例えば、
 
 ```anchor interpolation
 #eval s!"three fives is {NewNamespace.triple 5}"
 ```
 
-yields the output
+は以下を出力します
 
 ```anchorInfo interpolation
 "three fives is 15"
@@ -782,8 +741,7 @@ yields the output
 :::
 
 :::paragraph
-Not all expressions can be interpolated into a string.
-For instance, attempting to interpolate a function results in an error.
+すべての式を文字列に内挿できるわけではありません。例えば、関数を内挿しようとするとエラーになります。
 
 ```anchor interpolationOops
 #check s!"three fives is {NewNamespace.triple}"

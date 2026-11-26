@@ -14,26 +14,19 @@ set_option verso.exampleModule "FelineLib"
 
 example_module Examples.Cat
 
-#doc (Manual) "Worked Example: {lit}`cat`" =>
+#doc (Manual) "実例：{lit}`cat`" =>
 %%%
 tag := "example-cat"
+file := "Worked-Example___--cat"
 %%%
 
-The standard Unix utility {lit}`cat` takes a number of command-line options, followed by zero or more input files.
-If no files are provided, or if one of them is a dash ({lit}`-`), then it takes the standard input as the corresponding input instead of reading a file.
-The contents of the inputs are written, one after the other, to the standard output.
-If a specified input file does not exist, this is noted on standard error, but {lit}`cat` continues concatenating the remaining inputs.
-A non-zero exit code is returned if any of the input files do not exist.
+Unix の標準ユーティリティである {lit}`cat` はいくつかのコマンドラインオプションと、それに続く0個以上の入力ファイルを受け付けます。ファイルが指定されないか、指定したファイルのうち1つがダッシュ（{lit}`-`）の場合、ファイルを読む代わりに標準入力を対応する入力として受け付けます。入力の内容は次々に標準出力に書き出されます。指定した入力ファイルが存在しない場合、そのことが標準エラー出力に表示されますが、{lit}`cat` は入力を連結し続けます。存在しない入力ファイルがあったとき、0以外の終了コードが返されます。
 
-This section describes a simplified version of {lit}`cat`, called {lit}`feline`.
-Unlike commonly-used versions of {lit}`cat`, {lit}`feline` has no command-line options for features such as numbering lines, indicating non-printing characters, or displaying help text.
-Furthermore, it cannot read more than once from a standard input that's associated with a terminal device.
+この節では、{lit}`feline` と呼ばれる {lit}`cat` の簡易版について説明します。一般的なバージョンの {lit}`cat` と異なり、{lit}`feline` は行番号表示や非印字文字の表示、ヘルプテキストの表示といった機能のコマンドラインオプションはありません。さらに、端末デバイスに関連付けられた標準入力から複数回読み込むこともできません。
 
-To get the most benefit from this section, follow along yourself.
-It's OK to copy-paste the code examples, but it's even better to type them in by hand.
-This makes it easier to learn the mechanical process of typing in code, recovering from mistakes, and interpreting feedback from the compiler.
+この節で最大限の効果を得るには、自分自身でコードを書いてください。コード例をコピーペーストしてもかまいませんが、手書きで入力することを推奨します。そうすることで、コードを入力し、ミスから回復し、コンパイラからのフィードバックを解釈するという機械的なプロセスを学びやすくなります。
 
-# Getting Started
+# はじめる
 %%%
 tag := "example-cat-start"
 %%%
@@ -54,17 +47,17 @@ name = "feline"
 root = "Main"
 ```
 
-and {lit}`Main.lean` should contain something like:
+そして {lit}`Main.lean` も次のようになります：
 ```plainFile "feline/1/Main.lean"
 def main : IO Unit :=
   IO.println s!"Hello, cats!"
 ```
-Alternatively, running {lit}`lake new feline exe` instructs {lit}`lake` to use a template that does not include a library section, making it unnecessary to edit the file.
+あるいは、{lit}`lake new feline exe` を実行すると {lit}`lake` にライブラリセクションを含まないテンプレートを使用するように指示されるため、ファイルを編集する必要がなくなります。
 
 Ensure that the code can be built by running {command feline1 "feline/1"}`lake build`.
 
 
-# Concatenating Streams
+# ストリームの連結
 %%%
 tag := "example-cat-streams"
 %%%
@@ -74,15 +67,13 @@ A proper implementation of {lit}`cat` can be used with infinite IO streams, such
 Furthermore, it should not work one character at a time, as this leads to frustratingly slow performance.
 Instead, it's better to read contiguous blocks of data all at once, directing the data to the standard output one block at a time.
 
-The first step is to decide how big of a block to read.
-For the sake of simplicity, this implementation uses a conservative 20 kilobyte block.
-{anchorName bufsize}`USize` is analogous to {c}`size_t` in C—it's an unsigned integer type that is big enough to represent all valid array sizes.
+最初のステップはどのくらいの大きさのブロックを読み取るかを決めることです。簡単にするため、この実装では控えめに20キロバイトのブロックを使用します。{anchorName bufsize}`USize` は C 言語の {c}`size_t` に類似しており、すべての有効な配列サイズを表すのに十分な大きさの符号なし整数型です。
 ```module (anchor:=bufsize)
 def bufsize : USize := 20 * 1024
 ```
 
 
-## Streams
+## ストリーム
 %%%
 tag := "streams"
 %%%
@@ -100,15 +91,9 @@ partial def dump (stream : IO.FS.Stream) : IO Unit := do
     dump stream
 ```
 
-The {anchorName dump}`dump` function is declared {anchorTerm dump}`partial`, because it calls itself recursively on input that is not immediately smaller than an argument.
-When a function is declared to be partial, Lean does not require a proof that it terminates.
-On the other hand, partial functions are also much less amenable to proofs of correctness, because allowing infinite loops in Lean's logic would make it unsound.
-However, there is no way to prove that {anchorName dump}`dump` terminates, because infinite input (such as from {lit}`/dev/random`) would mean that it does not, in fact, terminate.
-In cases like this, there is no alternative to declaring the function {anchorTerm dump}`partial`.
+{anchorName dump}`dump` 関数は {anchorTerm dump}`partial` 関数（部分関数）として宣言されています。これは、引数が即座に小さくならない入力に対して再帰的に自分自身を呼び出すためです。関数が部分関数として定義されると、Lean はその終了を証明する必要がなくなります。一方で、部分関数は無限ループを許容するため、Lean の論理が不健全になる可能性があり、正しさの証明が非常に困難になります。しかし、{anchorName dump}`dump` が終了することを証明する方法はありません。なぜなら、無限の入力（例えば {lit}`/dev/random` からの入力）は実際に終了しないからです。このような場合、関数を {anchorTerm dump}`partial` 関数として宣言する以外の選択肢はありません。
 
-The type {anchorName dump}`IO.FS.Stream` represents a POSIX stream.
-Behind the scenes, it is represented as a structure that has one field for each POSIX stream operation.
-Each operation is represented as an IO action that provides the corresponding operation:
+{anchorName dump}`IO.FS.Stream` 型は POSIX ストリームを返します。内部的には、各 POSIX ストリーム操作のフィールドを持つ構造体です。各操作は対応する操作を提供する IO アクションとして表現されます。
 
 ```anchor Stream (module := Examples.Cat)
 structure Stream where
@@ -129,13 +114,9 @@ When {anchorName dump}`dump` is called, if the stream has reached the end of the
 If the stream has not yet reached the end of the file, one block is read, and its contents are written to {anchorName dump}`stdout`, after which {anchorName dump}`dump` calls itself directly.
 The recursive calls continue until {anchorTerm dump}`stream.read` returns an empty byte array, which indicates the end of the file.
 
-When an {kw}`if` expression occurs as a statement in a {kw}`do`, as in {anchorName dump}`dump`, each branch of the {kw}`if` is implicitly provided with a {kw}`do`.
-In other words, the sequence of steps following the {kw}`else` are treated as a sequence of {anchorName dump}`IO` actions to be executed, just as if they had a {kw}`do` at the beginning.
-Names introduced with {kw}`let` in the branches of the {kw}`if` are visible only in their own branches, and are not in scope outside of the {kw}`if`.
+{anchorName dump}`dump` のように、{kw}`do` の中で {kw}`if` 式が使用される場合、{kw}`if` の各分岐には暗黙的に {kw}`do` が付与されます。つまり、{kw}`else` に続く一連の手順は、あたかも先頭に {kw}`do` があるかのような一連の {anchorName dump}`IO` アクションとして扱われます。また、{kw}`if` の分岐内で {kw}`let` によって導入された名前は、それぞれの分岐内でのみ有効であり、{kw}`if` の外側ではスコープに入らないことに注意してください。
 
-There is no danger of running out of stack space while calling {anchorName dump}`dump` because the recursive call happens as the very last step in the function, and its result is returned directly rather than being manipulated or computed with.
-This kind of recursion is called _tail recursion_, and it is described in more detail {ref "tail-recursion"}[later in this book].
-Because the compiled code does not need to retain any state, the Lean compiler can compile the recursive call to a jump.
+{anchorName dump}`dump` を呼び出してもスタック領域が不足する心配はありません。これは、再帰呼び出しが関数内での最後の処理として実行され、その結果が直接返されるだけで、追加の操作や計算が行われないためです。このような再帰は_末尾再帰_（tail recursion）と呼ばれ、{ref "tail-recursion"}[この本の後半]でより詳しく説明されています。また、コンパイルされたコードが状態を保持する必要がないため、Lean コンパイラはこの再帰呼び出しを単なるジャンプ命令に変換できます。
 
 If {lit}`feline` only redirected standard input to standard output, then {anchorName dump}`dump` would be sufficient.
 However, it also needs to be able to open files that are provided as command-line arguments and emit their contents.
@@ -153,20 +134,14 @@ def fileStream (filename : System.FilePath) : IO (Option IO.FS.Stream) := do
     pure (some (IO.FS.Stream.ofHandle handle))
 ```
 
-Opening a file as a stream takes two steps.
-First, a file handle is created by opening the file in read mode.
-A Lean file handle tracks an underlying file descriptor.
-When there are no references to the file handle value, a finalizer closes the file descriptor.
-Second, the file handle is given the same interface as a POSIX stream using {anchorName fileStream}`IO.FS.Stream.ofHandle`, which fills each field of the {anchorName Names}`Stream` structure with the corresponding {anchorName fileStream}`IO` action that works on file handles.
+ファイルをストリームとして開くには、2つのステップが必要です。まず、ファイルを読み取りモードで開くことでファイルハンドルが作成されます。Lean のファイルハンドルは、基盤となるファイルディスクリプタを追跡します。ファイルハンドル値への参照がなくなると、ファイナライザがファイルディスクリプタを閉じます。次に、そのファイルハンドルに POSIX ストリームと同じインターフェースを与えます。これは {anchorName fileStream}`IO.FS.Stream.ofHandle` を使用して行われます。この関数は、{anchorName Names}`Stream` 構造体の各フィールドに、ファイルハンドル上で動作する対応する {anchorName fileStream}`IO` アクションを埋め込みます。
 
-## Handling Input
+## 入力の処理
 %%%
 tag := "handling-input"
 %%%
 
-The main loop of {lit}`feline` is another tail-recursive function, called {anchorName process}`process`.
-In order to return a non-zero exit code if any of the inputs could not be read, {anchorName process}`process` takes an argument {anchorName process}`exitCode` that represents the current exit code for the whole program.
-Additionally, it takes a list of input files to be processed.
+{lit}`feline` のメインループは、もう一つの末尾再帰関数である {anchorName process}`process` です。{anchorName process}`process` は、入力のいずれかが読み取れなかった場合にゼロではない終了コードを返すため、プログラム全体の現在の終了コードを表す {anchorName process}`exitCode` を引数として受け取ります。さらに、処理する入力ファイルのリストも引数として受け取ります。
 ```module (anchor:=process)
 def process (exitCode : UInt32) (args : List String) : IO UInt32 := do
   match args with
@@ -185,22 +160,13 @@ def process (exitCode : UInt32) (args : List String) : IO UInt32 := do
       process exitCode args
 ```
 
-Just as with {kw}`if`, each branch of a {kw}`match` that is used as a statement in a {kw}`do` is implicitly provided with its own {kw}`do`.
+{kw}`if` と同様に、{kw}`do` の中で使用される {kw}`match` の各分岐には、暗黙的にそれぞれ独自の {kw}`do` が付与されます。
 
-There are three possibilities.
-One is that no more files remain to be processed, in which case {anchorName process}`process` returns the error code unchanged.
-Another is that the specified filename is {anchorTerm process}`"-"`, in which case {anchorName process}`process` dumps the contents of the standard input and then processes the remaining filenames.
-The final possibility is that an actual filename was specified.
-In this case, {anchorName process}`fileStream` is used to attempt to open the file as a POSIX stream.
-Its argument is encased in {lit}`⟨ ... ⟩` because a {anchorName Names}`FilePath` is a single-field structure that contains a string.
-If the file could not be opened, it is skipped, and the recursive call to {anchorName process}`process` sets the exit code to {anchorTerm process}`1`.
-If it could, then it is dumped, and the recursive call to {anchorName process}`process` leaves the exit code unchanged.
+ここでは3つの可能性があります。1つ目は、処理するファイルがもう残っていない場合で、このとき {anchorName process}`process` はエラーコードを変更せずにそのまま返します。2つ目は、指定されたファイル名が {anchorTerm process}`"-"` の場合で、このとき {anchorName process}`process` は標準入力の内容をダンプした後、残りのファイル名を処理します。3つ目は、実際のファイル名が指定された場合です。このときは {anchorName process}`fileStream` を使用してそのファイルを POSIX ストリームとして開こうとします。引数は {lit}`⟨ ... ⟩` で囲まれていますが、これは {anchorName Names}`FilePath` が文字列を含む単一フィールドの構造体だからです。もしファイルが開けなかった場合、そのファイルはスキップされ、{anchorName process}`process` の再帰呼び出しで終了コードが {anchorTerm process}`1` に設定されます。ファイルが開けた場合、ファイルの内容がダンプされ、その後の {anchorName process}`process` の再帰呼び出しでは終了コードは変更されません。
 
-{anchorName process}`process` does not need to be marked {kw}`partial` because it is structurally recursive.
-Each recursive call is provided with the tail of the input list, and all Lean lists are finite.
-Thus, {anchorName process}`process` does not introduce any non-termination.
+{anchorName process}`process` は構造的に再帰であるため、{kw}`partial` としてマークする必要はありません。すべての Lean のリストは有限で、各再帰呼び出しには入力リストの末尾が渡されます。そのため、{anchorName process}`process` は終了しないことはありません。
 
-## Main
+## Main の処理
 %%%
 tag := "example-cat-main"
 %%%
@@ -212,8 +178,7 @@ In Lean, {anchorName main}`main` can have one of three types:
  * {anchorTerm Names}`main : IO UInt32` corresponds to {c}`int main(void)` in C, for programs without arguments that return exit codes, and
  * {anchorTerm Names}`main : List String → IO UInt32` corresponds to {c}`int main(int argc, char **argv)` in C, for programs that take arguments and signal success or failure.
 
-If no arguments were provided, {lit}`feline` should read from standard input as if it were called with a single {anchorTerm main}`"-"` argument.
-Otherwise, the arguments should be processed one after the other.
+引数がない場合、{lit}`feline` は標準入力から読み取るようにします。このとき、{anchorTerm main}`"-"` 引数が1つ渡されたかのように扱います。引数が提供されている場合は、それぞれの引数を順番に処理します。
 ```module (anchor:=main)
 def main (args : List String) : IO UInt32 :=
   match args with
@@ -221,7 +186,7 @@ def main (args : List String) : IO UInt32 :=
   | _ =>  process 0 args
 ```
 
-# Meow!
+# ニャー！
 %%%
 tag := "example-cat-running"
 %%%
@@ -237,34 +202,33 @@ emits {commandOut feline2}`echo "It works!" | lake exe feline`.
 :::
 
 :::paragraph
-Secondly, when called with files as arguments, it should print them.
-If the file {lit}`test1.txt` contains
+次に、引数を渡して呼び出すと、それらのファイルの内容が出力されるはずです。例えば {lit}`test1.txt` が、
 ```plainFile "feline/2/test1.txt"
 It's time to find a warm spot
 ```
 
-and {lit}`test2.txt` contains
+として、{lit}`test2.txt` が、
 ```plainFile "feline/2/test2.txt"
 and curl up!
 ```
 
-then the command
+のとき、次のコマンドを実行すると、
 
 {command feline2 "feline/2" "lake exe feline test1.txt test2.txt"}
 
-should emit
+以下のような出力になるはずです。
 ```commandOut feline2 "lake exe feline test1.txt test2.txt"
 It's time to find a warm spot
 and curl up!
 ```
 :::
 
-Finally, the {lit}`-` argument should be handled appropriately.
+最後に、{lit}`-` の引数が適切に処理されることを確認します。
 ```command feline2 "feline/2" (shell := true)
 echo "and purr" | lake exe feline test1.txt - test2.txt
 ```
 
-should yield
+結果は次のようになるはずです。
 ```commandOut feline2 "echo \"and purr\" | lake exe feline test1.txt - test2.txt"
 It's time to find a warm spot
 and purr
@@ -272,7 +236,7 @@ and curl up!
 ```
 
 
-# Exercise
+# 演習問題
 %%%
 tag := "example-cat-exercise"
 %%%

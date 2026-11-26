@@ -10,30 +10,27 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.FunctorApplicativeMonad"
 
-#doc (Manual) "Structures and Inheritance" =>
+#doc (Manual) "構造体と継承" =>
 %%%
 tag := "structure-inheritance"
+file := "Structures-and-Inheritance"
 %%%
 
-In order to understand the full definitions of {anchorName ApplicativeLaws}`Functor`, {anchorName ApplicativeLaws}`Applicative`, and {anchorName ApplicativeLaws}`Monad`, another Lean feature is necessary: structure inheritance.
-Structure inheritance allows one structure type to provide the interface of another, along with additional fields.
-This can be useful when modeling concepts that have a clear taxonomic relationship.
-For example, take a model of mythical creatures.
-Some of them are large, and some are small:
+{anchorName ApplicativeLaws}`Functor` と {anchorName ApplicativeLaws}`Applicative` 、{anchorName ApplicativeLaws}`Monad` の完全な定義を理解するためには、構造体の継承というLeanの機能が必要になります。構造体の継承は、ある構造体型にフィールドを追加した別の構造体のインタフェースを提供することを可能にします。これは明確な分類学的な関係を持つ概念をモデル化するときに便利です。例えば、神話上の生き物のモデルを考えてみましょう。その中には大きいものも居れば、小さいものも居ます：
 
 ```anchor MythicalCreature
 structure MythicalCreature where
   large : Bool
 deriving Repr
 ```
-Behind the scenes, defining the {anchorName MythicalCreature}`MythicalCreature` structure creates an inductive type with a single constructor called {anchorName MythicalCreatureMore}`mk`:
+裏側では、{anchorName MythicalCreature}`MythicalCreature` 構造体を定義すると {anchorName MythicalCreatureMore}`mk` というコンストラクタを1つだけ持つ帰納型が作られます：
 ```anchor MythicalCreatureMk
 #check MythicalCreature.mk
 ```
 ```anchorInfo MythicalCreatureMk
 MythicalCreature.mk (large : Bool) : MythicalCreature
 ```
-Similarly, a function {anchorName MythicalCreatureLarge}`MythicalCreature.large` is created that actually extracts the field from the constructor:
+同様に、コンストラクタから実際のフィールドを取り出す関数 {anchorName MythicalCreatureLarge}`MythicalCreature.large` が作られます：
 ```anchor MythicalCreatureLarge
 #check MythicalCreature.large
 ```
@@ -41,17 +38,14 @@ Similarly, a function {anchorName MythicalCreatureLarge}`MythicalCreature.large`
 MythicalCreature.large (self : MythicalCreature) : Bool
 ```
 
-In most old stories, each monster can be defeated in some way.
-A description of a monster should include this information, along with whether it is large:
+ほとんどの昔話において、それぞれの怪物は何らかの方法で倒すことができます。怪物の説明文には、大型かどうかと共に、この情報を含めるべきでしょう：
 
 ```anchor Monster
 structure Monster extends MythicalCreature where
   vulnerability : String
 deriving Repr
 ```
-The {anchorTerm Monster}`extends MythicalCreature` in the heading states that every monster is also mythical.
-To define a {anchorName Monster}`Monster`, both the fields from {anchorName Monster}`MythicalCreature` and the fields from {anchorName Monster}`Monster` should be provided.
-A troll is a large monster that is vulnerable to sunlight:
+先頭行に含まれる {anchorTerm Monster}`extends MythicalCreature` はすべての怪物もまた神話的であると述べています。{anchorName Monster}`Monster` を定義するには、{anchorName Monster}`MythicalCreature` のフィールドと {anchorName Monster}`Monster` のフィールドの両方を提供しなければなりません。トロールは大型の怪物で、その弱点は日光です：
 
 ```anchor troll
 def troll : Monster where
@@ -59,8 +53,7 @@ def troll : Monster where
   vulnerability := "sunlight"
 ```
 
-Behind the scenes, inheritance is implemented using composition.
-The constructor {anchorName MonsterMk}`Monster.mk` takes a {anchorName Monster}`MythicalCreature` as its argument:
+裏側では、継承は合成を用いて実装されています。コンストラクタ {anchorName MonsterMk}`Monster.mk` は {anchorName Monster}`MythicalCreature` を引数に取ります：
 ```anchor MonsterMk
 #check Monster.mk
 ```
@@ -70,25 +63,22 @@ Monster.mk (toMythicalCreature : MythicalCreature) (vulnerability : String) : Mo
 In addition to defining functions to extract the value of each new field, a function {anchorTerm MonsterToCreature}`Monster.toMythicalCreature` is defined with type {anchorTerm MonsterToCreature}`Monster → MythicalCreature`.
 This can be used to extract the underlying creature.
 
-Moving up the inheritance hierarchy in Lean is not the same thing as upcasting in object-oriented languages.
-An upcast operator causes a value from a derived class to be treated as an instance of the parent class, but the value retains its identity and structure.
-In Lean, however, moving up the inheritance hierarchy actually erases the underlying information.
-To see this in action, consider the result of evaluating {anchorTerm evalTrollCast}`troll.toMythicalCreature`:
+Leanにおける継承の階層の移動はオブジェクト指向言語におけるアップキャストとは異なります。アップキャスト演算子は派生クラスの値を親クラスのインスタンスとして扱いますが、値自体は中身も構造もそのままです。しかしLeanでは、継承階層を上がることで実際にその中に含まれる情報を削除します。このことを実際に見るために、{anchorTerm evalTrollCast}`troll.toMythicalCreature` の評価結果を考察してみましょう：
 ```anchor evalTrollCast
 #eval troll.toMythicalCreature
 ```
 ```anchorInfo evalTrollCast
 { large := true }
 ```
-Only the fields of {anchorName MythicalCreature}`MythicalCreature` remain.
+{anchorName MythicalCreature}`MythicalCreature` のフィールドだけが残ります。
 
 
-Just like the {kw}`where` syntax, curly-brace notation with field names also works with structure inheritance:
+{kw}`where` 構文と同様に、フィールド名を伴った波括弧記法でも構造体の継承が機能します：
 
 ```anchor troll2
 def troll : Monster := {large := true, vulnerability := "sunlight"}
 ```
-However, the anonymous angle-bracket notation that delegates to the underlying constructor reveals the internal details:
+その一方で、基礎となるコンストラクタに委譲する無名の角括弧記法では内部構造があらわになります：
 ```anchor wrongTroll1
 def troll : Monster := ⟨true, "sunlight"⟩
 ```
@@ -102,7 +92,7 @@ but is expected to have type
 in the application
   Monster.mk true
 ```
-An extra set of angle brackets is required, which invokes {anchorName MythicalCreatureMk}`MythicalCreature.mk` on {anchorName troll3}`true`:
+ここでは {anchorName troll3}`true` で {anchorName MythicalCreatureMk}`MythicalCreature.mk` が起動するようにもう1つ角括弧が必要になります：
 
 ```anchor troll3
 def troll : Monster := ⟨⟨true⟩, "sunlight"⟩
@@ -125,8 +115,7 @@ but is expected to have type
 in the application
   MythicalCreature.large troll
 ```
-Dot notation can also take inheritance into account for user-defined functions.
-A small creature is one that is not large:
+ドット記法はユーザ定義関数に対しても継承を考慮にいれることができます。小さい生き物とは、大きくない生き物のことです：
 
 ```anchor small
 def MythicalCreature.small (c : MythicalCreature) : Bool := !c.large
@@ -143,12 +132,12 @@ in the application
   MythicalCreature.small troll
 ```
 
-# Multiple Inheritance
+# 多重継承
 %%%
 tag := "multiple-structure-inheritance"
 %%%
 
-A helper is a mythical creature that can provide assistance when given the correct payment:
+ヘルパーとは神話上の生き物で、適切な報酬が与えられれば援助を提供してくれます：
 
 ```anchor Helper
 structure Helper extends MythicalCreature where
@@ -156,7 +145,7 @@ structure Helper extends MythicalCreature where
   payment : String
 deriving Repr
 ```
-For example, a _nisse_ is a kind of small elf that's known to help around the house when provided with tasty porridge:
+例えば、_ニッセ_は小さな妖精の一種で、おいしいおかゆをあげると家の手伝いをしてくれると言われています：
 
 ```anchor elf
 def nisse : Helper where
@@ -165,15 +154,13 @@ def nisse : Helper where
   payment := "porridge"
 ```
 
-If domesticated, trolls make excellent helpers.
-They are strong enough to plow a whole field in a single night, though they require model goats to keep them satisfied with their lot in life.
-A monstrous assistant is a monster that is also a helper:
+もし従えることができれば、トロールは優秀なヘルパーになります。トロールは畑一面をすべて耕すのに1晩でできるほどパワフルですが、彼らの生活を満足させるためにはヤギの模型が必要です。怪物のような助っ人は、ヘルパーでもある怪物のことです：
 
 ```anchor MonstrousAssistant
 structure MonstrousAssistant extends Monster, Helper where
 deriving Repr
 ```
-A value of this structure type must fill in all of the fields from both parent structures:
+この構造体型の値は、親である両方の構造体のフィールドをすべて埋めなければなりません：
 
 ```anchor domesticatedTroll
 def domesticatedTroll : MonstrousAssistant where
@@ -183,21 +170,16 @@ def domesticatedTroll : MonstrousAssistant where
   vulnerability := "sunlight"
 ```
 
-Both of the parent structure types extend {anchorName MythicalCreature}`MythicalCreature`.
-If multiple inheritance were implemented naïvely, then this could lead to a “diamond problem”, where it would be unclear which path to {anchorName MythicalCreature}`large` should be taken from a given {anchorName MonstrousAssistant}`MonstrousAssistant`.
-Should it take {lit}`large` from the contained {anchorName Monster}`Monster` or from the contained {anchorName Helper}`Helper`?
-In Lean, the answer is that the first specified path to the grandparent structure is taken, and the additional parent structures' fields are copied rather than having the new structure include both parents directly.
+どちらの親構造体型も {anchorName MythicalCreature}`MythicalCreature` を継承しています。もし単純に多重継承を実装しようとすると、{anchorName MythicalCreature}`large` を {anchorName MonstrousAssistant}`MonstrousAssistant` から取得する際の経路が不明確になるという「菱形継承問題」が発生する可能性があります。{lit}`large` は含まれている {anchorName Monster}`Monster` と、それとも {anchorName Helper}`Helper` のどちらから取るべきしょうか？Leanでは、新しい構造体が両方の親を直接含むのではなく、最初に指定された親の親構造体へのパスが取得され、そののちに親構造で追加されたフィールドがコピーされるという解決策を取っています。
 
-This can be seen by examining the signature of the constructor for {anchorName MonstrousAssistant}`MonstrousAssistant`:
+これは {anchorName MonstrousAssistant}`MonstrousAssistant` のコンストラクタのシグネチャを調べればわかります：
 ```anchor checkMonstrousAssistantMk
 #check MonstrousAssistant.mk
 ```
 ```anchorInfo checkMonstrousAssistantMk
 MonstrousAssistant.mk (toMonster : Monster) (assistance payment : String) : MonstrousAssistant
 ```
-It takes a {anchorName Monster}`Monster` as an argument, along with the two fields that {anchorName Helper}`Helper` introduces on top of {anchorName MythicalCreature}`MythicalCreature`.
-Similarly, while {anchorName MonstrousAssistantMore}`MonstrousAssistant.toMonster` merely extracts the {anchorName Monster}`Monster` from the constructor, {anchorName printMonstrousAssistantToHelper}`MonstrousAssistant.toHelper` has no {anchorName Helper}`Helper` to extract.
-The {kw}`#print` command exposes its implementation:
+このコンストラクタは {anchorName Monster}`Monster` と、{anchorName MythicalCreature}`MythicalCreature` に {anchorName Helper}`Helper` で導入されている2つのフィールドを引数に取ります。同じように、{anchorName MonstrousAssistantMore}`MonstrousAssistant.toMonster` はコンストラクタからただ {anchorName Monster}`Monster` を取り出すだけですが、{anchorName printMonstrousAssistantToHelper}`MonstrousAssistant.toHelper` には取り出せる {anchorName Helper}`Helper` がありません。{kw}`#print` コマンドからこの実装を明らかにすることができます：
 ```anchor printMonstrousAssistantToHelper
 #print MonstrousAssistant.toHelper
 ```
@@ -205,16 +187,14 @@ The {kw}`#print` command exposes its implementation:
 @[reducible] def MonstrousAssistant.toHelper : MonstrousAssistant → Helper :=
 fun self => { toMythicalCreature := self.toMythicalCreature, assistance := self.assistance, payment := self.payment }
 ```
-This function constructs a {anchorName Helper}`Helper` from the fields of {anchorName MonstrousAssistant}`MonstrousAssistant`.
-The {lit}`@[reducible]` attribute has the same effect as writing {kw}`abbrev`.
+この関数は {anchorName MonstrousAssistant}`MonstrousAssistant` のフィールドから {anchorName Helper}`Helper` を作成しています。{lit}`@[reducible]` 属性は {kw}`abbrev` を同じ効果を持ちます。
 
-## Default Declarations
+## デフォルト宣言
 %%%
 tag := "inheritance-defaults"
 %%%
 
-When one structure inherits from another, default field definitions can be used to instantiate the parent structure's fields based on the child structure's fields.
-If more size specificity is required than whether a creature is large or not, a dedicated datatype describing sizes can be used together with inheritance, yielding a structure in which the {anchorName MythicalCreature}`large` field is computed from the contents of the {anchorName SizedCreature}`size` field:
+ある構造体が別の構造体を継承する場合、デフォルトのフィールド定義は親構造体のフィールドを子構造体のフィールドをもとにインスタンス化することができます。クリーチャーが大きいかどうかよりもより詳細なサイズが必要な場合、サイズを記述する専用のデータ型を継承と一緒に使用することができ、{anchorName MythicalCreature}`large` フィールドを {anchorName SizedCreature}`size` フィールドの内容から計算するような構造体を生み出します：
 
 ```anchor SizedCreature
 inductive Size where
@@ -227,21 +207,20 @@ structure SizedCreature extends MythicalCreature where
   size : Size
   large := size == Size.large
 ```
-This default definition is only a default definition, however.
-Unlike property inheritance in a language like C# or Scala, the definitions in the child structure are only used when no specific value for {anchorName MythicalCreature}`large` is provided, and nonsensical results can occur:
+しかし、このデフォルト定義はあくまでデフォルトで与えられる定義にすぎません。C#やScalaのような言語でのプロパティ継承とは異なり、この子構造体の定義は {anchorName MythicalCreature}`large` に特定の値が与えられない場合にのみ使用されるため、無意味な結果が生じることもあります：
 
 ```anchor nonsenseCreature
 def nonsenseCreature : SizedCreature where
   large := false
   size := .large
 ```
-If the child structure should not deviate from the parent structure, there are a few options:
+子構造が親構造から逸脱してはならない場合、いくつかの手段があります：
 
  1. Documenting the relationship, as is done for {anchorName SizedCreature}`BEq` and {anchorName MonstrousAssistantMore}`Hashable`
  2. Defining a proposition that the fields are related appropriately, and designing the API to require evidence that the proposition is true where it matters
  3. Not using inheritance at all
 
-The second option could look like this:
+2番目の選択肢は以下のような感じです：
 
 ```anchor sizesMatch
 abbrev SizesMatch (sc : SizedCreature) : Prop :=
@@ -250,8 +229,7 @@ abbrev SizesMatch (sc : SizedCreature) : Prop :=
 Note that a single equality sign is used to indicate the equality _proposition_, while a double equality sign is used to indicate a function that checks equality and returns a {anchorName MythicalCreature}`Bool`.
 {anchorName sizesMatch}`SizesMatch` is defined as an {kw}`abbrev` because it should automatically be unfolded in proofs, so that {tactic}`decide` can see the equality that should be proven.
 
-A _huldre_ is a medium-sized mythical creature—in fact, they are the same size as humans.
-The two sized fields on {anchorName huldresize}`huldre` match one another:
+_ハルダー_は中くらいの大きさの神話上の生き物です。もっと言うと人間と同じ大きさの生き物です。{anchorName huldresize}`huldre` の2つの大きさについてのフィールドは互いに一致します：
 
 ```anchor huldresize
 def huldre : SizedCreature where
@@ -262,16 +240,11 @@ example : SizesMatch huldre := by
 ```
 
 
-## Type Class Inheritance
+## 型クラスの継承
 %%%
 tag := "type-class-inheritance"
 %%%
 
-Behind the scenes, type classes are structures.
-Defining a new type class defines a new structure, and defining an instance creates a value of that structure type.
-They are then added to internal tables in Lean that allow it to find the instances upon request.
-A consequence of this is that type classes may inherit from other type classes.
+型クラスは、裏側では構造体だったのでした。新しい型クラスの定義は新しい構造体を定義し、インスタンスの定義はその構造体の値が作成されます。そしてこの値がLeanの内部テーブルに追加され、リクエストに応じてインスタンスを見つけることができるようになります。この結果、型クラスはほかの型クラスを継承することができます。
 
-Because it uses precisely the same language features, type class inheritance supports all the features of structure inheritance, including multiple inheritance, default implementations of parent types' methods, and automatic collapsing of diamonds.
-This is useful in many of the same situations that multiple interface inheritance is useful in languages like Java, C# and Kotlin.
-By carefully designing type class inheritance hierarchies, programmers can get the best of both worlds: a fine-grained collection of independently-implementable abstractions, and automatic construction of these specific abstractions from larger, more general abstractions.
+型クラスの継承は構造体のそれとまったく同じ言語機能を使用するため、型クラスの継承は多重継承、親の型のメソッドのデフォルト実装、菱形の自動的な折り畳みなどの構造体継承のすべての機能をサポートしています。これは、Java・C#・Kotlinのような言語で多重インターフェース継承が有用であることと多くの同じような状況で有用です。型クラスの継承階層を注意深く設計することで、プログラマは両方からいいとこ取りをすることができます：すなわち、独立に実装可能な抽象化をきめ細やかに行うこと、そしてより広く一般的な抽象化から特定の抽象化を自動的に構築することです。

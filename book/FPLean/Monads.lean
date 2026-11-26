@@ -18,39 +18,30 @@ open FPLean
 set_option verso.exampleProject "../examples"
 set_option verso.exampleModule "Examples.Monads"
 
-#doc (Manual) "Monads" =>
+#doc (Manual) "モナド" =>
 %%%
 tag := "monads"
+file := "Monads"
 %%%
 
-In C# and Kotlin, the {CSharp}`?.` operator is a way to look up a property or call a method on a potentially-null value.
-If the receiver is {CSharp}`null`, the whole expression is null.
-Otherwise, the underlying non-{CSharp}`null` value receives the call.
-Uses of {CSharp}`?.` can be chained, in which case the first {Kotlin}`null` result terminates the chain of lookups.
-Chaining null-checks like this is much more convenient than writing and maintaining deeply nested {kw}`if`s.
+C#とKotlinでは、{CSharp}`?.` 演算子でnullの可能性がある値に対してプロパティを検索したりメソッドを呼び出したりすることができます。レシーバが {CSharp}`null` の場合、式全体がnullになります。それ以外の場合、もとの {CSharp}`null` でない値が呼び出しを受けます。{CSharp}`?.` は連鎖して使用することができ、この場合一番初めに現れる {Kotlin}`null` の結果によって一連の処理が終了します。このようにnullチェックの連鎖させ方は、ネストの深い {kw}`if` 文を書いたりメンテしたりするよりもずっと便利です。
 
-Similarly, exceptions are significantly more convenient than manually checking and propagating error codes.
-At the same time, logging is easiest to accomplish by having a dedicated logging framework, rather than having each function return both its log results and its return value.
-Chained null checks and exceptions typically require language designers to anticipate this use case, while logging frameworks typically make use of side effects to decouple code that logs from the accumulation of the logs.
+同様に、例外はエラーコードを手作業でチェックしたり伝播させたりするよりもはるかに便利です。また、ロギングは各関数がログの結果と戻り値の両方を返すのではなく、専用のロギングフレームワークを持つことで最も簡単に実現できます。連鎖したnullチェックと例外は、通常、言語設計者側にこのユースケースを予測する必要がある一方で、ロギングフレームワークでは通常、ログの蓄積からロギングを行うコードを切り離すために副作用を利用します。
 
 # One API, Many Applications
 %%%
 tag := "monad-api-examples"
 %%%
 
-All these features and more can be implemented in library code as instances of a common API called {moduleName}`Monad`.
-Lean provides dedicated syntax that makes this API convenient to use, but can also get in the way of understanding what is going on behind the scenes.
-This chapter begins with the nitty-gritty presentation of manually nesting null checks, and builds from there to the convenient, general API.
-Please suspend your disbelief in the meantime.
+これらの機能やその他はすべて、{moduleName}`Monad` と呼ばれる共通のAPIのインスタンスとしてライブラリ化することができます。LeanはこのAPIを使うための専用の構文を提供しますが、裏で何が起こっているのかを理解することを阻害してもいます。この章では、手作業によるnullチェックのネストに関する細かい説明から始まり、そこから便利で一般的なAPIへと発展していきます。信じがたい読者におかれましては、ぜひその疑念を抱いたまま読み進めてください。
 
-## Checking for {lit}`none`: Don't Repeat Yourself
+## {lit}`none` チェック：DRY原則
 %%%
 tag := "example-option-monad"
 %%%
 
 :::paragraph
-In Lean, pattern matching can be used to chain checks for null.
-Getting the first entry from a list can just use the optional indexing notation:
+Leanにおいて、nullチェックをパターンマッチで連鎖させることができます。リストの最初の要素の取得は、ただインデックス記法を使うだけで可能です：
 
 ```anchor first
 def first (xs : List α) : Option α :=
@@ -59,8 +50,7 @@ def first (xs : List α) : Option α :=
 :::
 
 :::paragraph
-The result must be an {anchorName first}`Option` because empty lists have no first entry.
-Extracting the first and third entries requires a check that each is not {moduleName}`none`:
+空のリストは最初の要素を持たないため、この結果は {anchorName first}`Option` 型となります。最初と3番目の要素を取り出すには、それぞれ {moduleName}`none` ではないことをチェックする必要があります：
 
 ```anchor firstThird
 def firstThird (xs : List α) : Option (α × α) :=
@@ -72,7 +62,7 @@ def firstThird (xs : List α) : Option (α × α) :=
     | some third =>
       some (first, third)
 ```
-Similarly, extracting the first, third, and fifth entries requires more checks that the values are not {moduleName}`none`:
+同様に、1番目と3番目、5番目の要素の取得ではさらに {moduleName}`none` でないことのチェックが増えます：
 
 ```anchor firstThirdFifth
 def firstThirdFifth (xs : List α) : Option (α × α × α) :=
@@ -87,7 +77,7 @@ def firstThirdFifth (xs : List α) : Option (α × α × α) :=
       | some fifth =>
         some (first, third, fifth)
 ```
-And adding the seventh entry to this sequence begins to become quite unmanageable:
+そしてこの流れで7番目の要素の取得を追加するといよいよ手に負えなくなってきます：
 
 ```anchor firstThirdFifthSeventh
 def firstThirdFifthSeventh (xs : List α) : Option (α × α × α × α) :=
@@ -118,14 +108,11 @@ def andThen (opt : Option α) (next : α → Option β) : Option β :=
   | none => none
   | some x => next x
 ```
-This helper, which is used similarly to {CSharp}`?.` in C# and Kotlin, takes care of propagating {moduleName}`none` values.
-It takes two arguments: an optional value and a function to apply when the value is not {moduleName}`none`.
-If the first argument is {moduleName}`none`, then the helper returns {moduleName}`none`.
-If the first argument is not {moduleName}`none`, then the function is applied to the contents of the {moduleName}`some` constructor.
+この補助関数はC#やKotlinの {CSharp}`?.` と同じように使用され、{moduleName}`none` 値の伝播を行います。この関数は2つの引数を取ります：オプション値と、値が {moduleName}`none` でない場合に適用する関数です。第1引数が {moduleName}`none` の場合、この補助関数は {moduleName}`none` を返します。第1引数が {moduleName}`none` でない場合、第2引数の関数が {moduleName}`some` コンストラクタの中身に適用されます。
 :::
 
 :::paragraph
-Now, {anchorName firstThirdandThen}`firstThird` can be rewritten to use {anchorName firstThirdandThen}`andThen` instead of pattern matching:
+これで、{anchorName firstThirdandThen}`firstThird` はパターンマッチの代わりに {anchorName firstThirdandThen}`andThen` を使って書き換えることができます：
 
 ```anchor firstThirdandThen
 def firstThird (xs : List α) : Option (α × α) :=
@@ -133,8 +120,7 @@ def firstThird (xs : List α) : Option (α × α) :=
   andThen xs[2]? fun third =>
   some (first, third)
 ```
-In Lean, functions don't need to be enclosed in parentheses when passed as arguments.
-The following equivalent definition uses more parentheses and indents the bodies of functions:
+Leanで関数に引数を渡す際には括弧を付ける必要はありません。以下は括弧と関数の本体にインデントを付けた同等の定義です：
 
 ```anchor firstThirdandThenExpl
 def firstThird (xs : List α) : Option (α × α) :=
@@ -142,11 +128,10 @@ def firstThird (xs : List α) : Option (α × α) :=
     andThen xs[2]? (fun third =>
       some (first, third)))
 ```
-The {anchorName firstThirdandThenExpl}`andThen` helper provides a sort of “pipeline” through which values flow, and the version with the somewhat unusual indentation is more suggestive of this fact.
-Improving the syntax used to write {anchorName firstThirdandThenExpl}`andThen` can make these computations even easier to understand.
+{anchorName firstThirdandThenExpl}`andThen` 補助関数は値が流れる「パイプライン」のようなものを提供します。この事実は上記のやや変わったインデントバージョンでよりはっきりします。{anchorName firstThirdandThenExpl}`andThen` を記述する構文を改善することで、これらの計算をさらに理解しやすくすることができます。
 :::
 
-### Infix Operators
+### 中置演算子
 %%%
 tag := "defining-infix-operators"
 %%%
@@ -159,7 +144,7 @@ The exponentiation operator {lit}`^` is right associative, so {anchorTerm powFix
 Comparison operators such as {lit}`<` are non-associative, so {lit}`x < y < z` is a syntax error and requires manual parentheses.
 
 :::paragraph
-The following declaration makes {anchorName andThenOptArr}`andThen` into an infix operator:
+以下の宣言によって {anchorName andThenOptArr}`andThen` は中置演算子となります：
 
 ```anchor andThenOptArr
 infixl:55 " ~~> " => andThen
@@ -172,9 +157,7 @@ According to the declaration of {lit}`~~>`, both {lit}`+` and {lit}`*` have high
 Typically, figuring out the most convenient precedences for a group of operators requires some experimentation and a large collection of examples.
 :::
 
-Following the new infix operator is a double arrow {lit}`=>`, which specifies the named function to be used for the infix operator.
-Lean's standard library uses this feature to define {lit}`+` and {lit}`*` as infix operators that point at {moduleName}`HAdd.hAdd` and {moduleName}`HMul.hMul`, respectively, allowing type classes to be used to overload the infix operators.
-Here, however, {anchorName firstThirdandThen}`andThen` is just an ordinary function.
+新しい中置演算子の後ろに続くのは二重矢印 {lit}`=>` で、これは中置演算子に使用する名前付き関数を指定します。Leanの標準ライブラリはこの機能を使って {lit}`+` と {lit}`*` をそれぞれ {moduleName}`HAdd.hAdd` と {moduleName}`HMul.hMul` を指し示す中置演算子として定義しており、型クラスを使ってこれらの中置演算子をオーバーロードできるようにしています。しかし、ここでは {anchorName firstThirdandThen}`andThen` は普通の関数です。
 
 :::paragraph
 Having defined an infix operator for {anchorName andThenOptArr}`andThen`, {anchorName firstThirdInfix (show := firstThird)}`firstThirdInfix` can be rewritten in a way that brings the “pipeline” feeling of {moduleName}`none`-checks front and center:
@@ -185,7 +168,7 @@ def firstThirdInfix (xs : List α) : Option (α × α) :=
   xs[2]? ~~> fun third =>
   some (first, third)
 ```
-This style is much more concise when writing larger functions:
+このスタイルの方は大きな関数の記述をより簡潔にします：
 ```anchor firstThirdFifthSeventInfix
 def firstThirdFifthSeventh (xs : List α) : Option (α × α × α × α) :=
   xs[0]? ~~> fun first =>
@@ -196,17 +179,15 @@ def firstThirdFifthSeventh (xs : List α) : Option (α × α × α × α) :=
 ```
 :::
 
-## Propagating Error Messages
+## エラーメッセージの伝播
 %%%
 tag := "example-except-monad"
 %%%
 
-Pure functional languages such as Lean have no built-in exception mechanism for error handling, because throwing or catching an exception is outside of the step-by-step evaluation model for expressions.
-However, functional programs certainly need to handle errors.
-In the case of {anchorName firstThirdFifthSeventInfix}`firstThirdFifthSeventh`, it is likely relevant for a user to know just how long the list was and where the lookup failed.
+Leanのような純粋関数型言語には、エラー処理のための例外アルゴリズムが組み込まれていません。なぜなら、例外をスローしたりキャッチしたりすることは式のステップバイステップな評価モデルの範囲外であるからです。しかし、関数型プログラムでもエラー処理は必要です。{anchorName firstThirdFifthSeventInfix}`firstThirdFifthSeventh` の場合、リストがどれくらいの長さで、どこで検索に失敗したかを知ることはユーザにとって重要でしょう。
 
 :::paragraph
-This is typically accomplished by defining a datatype that can be either an error or a result, and translating functions with exceptions into functions that return this datatype:
+この実現方法として、エラーと計算結果のどちらにもなりうるデータ型を定義し、例外を持つ関数をこのデータ型を返す関数に変換することが通例です：
 
 ```anchor Except
 inductive Except (ε : Type) (α : Type) where
@@ -214,13 +195,11 @@ inductive Except (ε : Type) (α : Type) where
   | ok : α → Except ε α
 deriving BEq, Hashable, Repr
 ```
-The type variable {anchorName Except}`ε` stands for the type of errors that can be produced by the function.
-Callers are expected to handle both errors and successes, which makes the type variable {anchorName Except}`ε` play a role that is a bit like that of a list of checked exceptions in Java.
+型変数 {anchorName Except}`ε` は関数が発生させる可能性のあるエラーの型を表します。呼び出し元はエラーと成功の両方を処理することが期待されているため、型変数 {anchorName Except}`ε` はJavaのチェックされた例外のリストのような役割を果たします。
 :::
 
 :::paragraph
-Similarly to {anchorName first}`Option`, {anchorName Except}`Except` can be used to indicate a failure to find an entry in a list.
-In this case, the error type is a {moduleName}`String`:
+{anchorName first}`Option` と同様に、{anchorName Except}`Except` はリスト内のエントリが見つからなかった場合に使用することができます。この場合のエラーの型は {moduleName}`String` です：
 
 ```anchor getExcept
 def get (xs : List α) (i : Nat) : Except String α :=
@@ -228,7 +207,7 @@ def get (xs : List α) (i : Nat) : Except String α :=
   | none => Except.error s!"Index {i} not found (maximum is {xs.length - 1})"
   | some x => Except.ok x
 ```
-Looking up an in-bounds value yields an {anchorName ExceptExtra}`Except.ok`:
+範囲内の値の検索は {anchorName ExceptExtra}`Except.ok` を出力します：
 ```anchor ediblePlants
 def ediblePlants : List String :=
   ["ramsons", "sea plantain", "sea buckthorn", "garden nasturtium"]
@@ -239,7 +218,7 @@ def ediblePlants : List String :=
 ```anchorInfo success
 Except.ok "sea buckthorn"
 ```
-Looking up an out-of-bounds value yields an {anchorName ExceptExtra}`Except.error`:
+範囲外の値の検索は {anchorName ExceptExtra}`Except.error` を出力します：
 ```anchor failure
 #eval get ediblePlants 4
 ```
@@ -249,12 +228,12 @@ Except.error "Index 4 not found (maximum is 3)"
 :::
 
 :::paragraph
-A single list lookup can conveniently return a value or an error:
+1回のリストの検索はこれで結果かエラーの返却を便利にします：
 ```anchor firstExcept
 def first (xs : List α) : Except String α :=
   get xs 0
 ```
-However, performing two list lookups requires handling potential failures:
+しかし、2回の検索となると潜在的なエラーの対応が要求されます：
 ```anchor firstThirdExcept
 def firstThird (xs : List α) : Except String (α × α) :=
   match get xs 0 with
@@ -265,7 +244,7 @@ def firstThird (xs : List α) : Except String (α × α) :=
     | Except.ok third =>
       Except.ok (first, third)
 ```
-Adding another list lookup to the function requires still more error handling:
+リストの検索を追加すると、必要なエラー処理も増えます：
 ```anchor firstThirdFifthExcept
 def firstThirdFifth (xs : List α) : Except String (α × α × α) :=
   match get xs 0 with
@@ -279,7 +258,7 @@ def firstThirdFifth (xs : List α) : Except String (α × α × α) :=
       | Except.ok fifth =>
         Except.ok (first, third, fifth)
 ```
-And one more list lookup begins to become quite unmanageable:
+ここにまたリスト検索を追加するとかなり手に負えなくなってきます：
 ```anchor firstThirdFifthSeventhExcept
 def firstThirdFifthSeventh (xs : List α) : Except String (α × α × α × α) :=
   match get xs 0 with
@@ -299,9 +278,7 @@ def firstThirdFifthSeventh (xs : List α) : Except String (α × α × α × α)
 :::
 
 :::paragraph
-Once again, a common pattern can be factored out into a helper.
-Each step through the function checks for an error, and only proceeds with the rest of the computation if the result was a success.
-A new version of {anchorName andThenExcept}`andThen` can be defined for {anchorName andThenExcept}`Except`:
+繰り返しになりますが、よくあるパターンを補助関数にくくりだすことができます。関数の各ステップでエラーチェックが行われ、成功した場合のみ後続の計算が行われます。{anchorName andThenExcept}`Except` のために {anchorName andThenExcept}`andThen` の新しいバージョンを以下のように定義することができます：
 
 ```anchor andThenExcept
 def andThen (attempt : Except e α) (next : α → Except e β) : Except e β :=
@@ -320,18 +297,17 @@ def firstThird' (xs : List α) : Except String (α × α) :=
 :::
 
 :::paragraph
-In both the {anchorName first}`Option` and {anchorName andThenExcept}`Except` case, there are two repeating patterns: there is the checking of intermediate results at each step, which has been factored out into {anchorName andThenExcept}`andThen`, and there is the final successful result, which is {moduleName}`some` or {anchorName andThenExcept}`Except.ok`, respectively.
-For the sake of convenience, success can be factored out into a helper called {anchorName okExcept}`ok`:
+{anchorName first}`Option` と {anchorName andThenExcept}`Except` のどちらの場合も、2つのパターンが繰り返されています：1つは各ステップでの中間結果のチェックで、これは {anchorName andThenExcept}`andThen` にくくりだされています。もう1つは最終的な成功結果であり、それぞれ {moduleName}`some` と {anchorName andThenExcept}`Except.ok` で表されます。便宜上、成功は {anchorName okExcept}`ok` という補助関数にくくりだすことができます：
 
 ```anchor okExcept
 def ok (x : α) : Except ε α := Except.ok x
 ```
-Similarly, failure can be factored out into a helper called {anchorName failExcept}`fail`:
+同じように、失敗も {anchorName failExcept}`fail` という補助関数にくくりだすことが可能です：
 
 ```anchor failExcept
 def fail (err : ε) : Except ε α := Except.error err
 ```
-Using {anchorName okExcept}`ok` and {anchorName failExcept}`fail` makes {anchorName getExceptEffects}`get` a little more readable:
+{anchorName okExcept}`ok` と {anchorName failExcept}`fail` を使うことで、{anchorName getExceptEffects}`get` はもうちょっと読みやすくなります：
 
 ```anchor getExceptEffects
 def get (xs : List α) (i : Nat) : Except String α :=
@@ -342,7 +318,7 @@ def get (xs : List α) (i : Nat) : Except String α :=
 :::
 
 :::paragraph
-After adding the infix declaration for {anchorName andThenExceptInfix}`andThen`, {anchorName firstThirdInfixExcept}`firstThird` can be just as concise as the version that returns an {anchorName first}`Option`:
+{anchorName andThenExceptInfix}`andThen` のための中置演算子を追加することで、{anchorName firstThirdInfixExcept}`firstThird` は {anchorName first}`Option` を返すバージョンと同じくらい簡潔になります：
 
 ```anchor andThenExceptInfix
 infixl:55 " ~~> " => andThen
@@ -354,7 +330,7 @@ def firstThird (xs : List α) : Except String (α × α) :=
   get xs 2 ~~> fun third =>
   ok (first, third)
 ```
-The technique scales similarly to larger functions:
+このテクニックはより大きい関数に対しても同様にスケールアップします：
 
 ```anchor firstThirdFifthSeventInfixExcept
 def firstThirdFifthSeventh (xs : List α) : Except String (α × α × α × α) :=
@@ -367,18 +343,18 @@ def firstThirdFifthSeventh (xs : List α) : Except String (α × α × α × α)
 
 :::
 
-## Logging
+## ロギング
 %%%
 tag := "logging"
 %%%
 
 :::paragraph
-A number is even if dividing it by 2 leaves no remainder:
+ある数値が偶であるとは、2で割った時に余りがないことです：
 ```anchor isEven
 def isEven (i : Int) : Bool :=
   i % 2 == 0
 ```
-The function {anchorName sumAndFindEvensDirect}`sumAndFindEvens` computes the sum of a list while remembering the even numbers encountered along the way:
+関数 {anchorName sumAndFindEvensDirect}`sumAndFindEvens` は総和を計算しつつ、リストを進みながら偶数のみを記憶します：
 ```anchor sumAndFindEvensDirect
 def sumAndFindEvens : List Int → List Int × Int
   | [] => ([], 0)
@@ -389,10 +365,7 @@ def sumAndFindEvens : List Int → List Int × Int
 :::
 
 :::paragraph
-This function is a simplified example of a common pattern.
-Many programs need to traverse a data structure once, while both computing a main result and accumulating some kind of tertiary extra result.
-One example of this is logging: a program that is an {moduleName}`IO` action can always log to a file on disk, but because the disk is outside of the mathematical world of Lean functions, it becomes much more difficult to prove things about logs based on {moduleName}`IO`.
-Another example is a function that computes the sum of all the nodes in a tree with an inorder traversal, while simultaneously recording each nodes visited:
+この関数はプログラミングにおけるよくあるパターンのシンプルな例です。多くのプログラムはデータ構造を一度走査し、メインの結果を計算しながら脇役的な結果を蓄積する必要があります。この例の1つがロギングです：{moduleName}`IO` アクションであるプログラムは常にログをディスク上のファイルに記録することができますが、ディスクはLeanの関数の数学的世界の外側にあるため、{moduleName}`IO` に基づくログについて証明することは非常に難しくなります。別の例として、木に含まれるすべてのノードの総和を通りがけ順で計算しながら、同時に通過した各ノードを記録するような関数があります：
 
 ```anchor inorderSum
 def inorderSum : BinTree Int → List Int × Int
@@ -406,10 +379,7 @@ def inorderSum : BinTree Int → List Int × Int
 ```
 :::
 
-Both {anchorName sumAndFindEvensDirect}`sumAndFindEvens` and {anchorName inorderSum}`inorderSum` have a common repetitive structure.
-Each step of computation returns a pair that consists of a list of data that have been saved along with the primary result.
-The lists are then appended, and the primary result is computed and paired with the appended lists.
-The common structure becomes more apparent with a small rewrite of {anchorName sumAndFindEvensDirectish}`sumAndFindEvens` that more cleanly separates the concerns of saving even numbers and computing the sum:
+{anchorName sumAndFindEvensDirect}`sumAndFindEvens` と {anchorName inorderSum}`inorderSum` のどちらも共通の繰り返し構造を持ちます。計算の各ステップはメインの結果とそれに沿って貯めたデータのリストからなるペアを返却します。その後これらのリストは結合され、計算されたメインの結果とペアにされます。{anchorName sumAndFindEvensDirectish}`sumAndFindEvens` を少し書き換えるだけで偶数の保存と合計の計算をよりきれいに分けた共通の構造がよりはっきりします：
 
 ```anchor sumAndFindEvensDirectish
 def sumAndFindEvens : List Int → List Int × Int
@@ -420,14 +390,14 @@ def sumAndFindEvens : List Int → List Int × Int
     (evenHere ++ moreEven, sum + i)
 ```
 
-For the sake of clarity, a pair that consists of an accumulated result together with a value can be given its own name:
+この明確さのおかげで、値と蓄積された結果からなるペアには固有の名前を与えることできます：
 
 ```anchor WithLog
 structure WithLog (logged : Type) (α : Type) where
   log : List logged
   val : α
 ```
-Similarly, the process of saving a list of accumulated results while passing a value on to the next step of a computation can be factored out into a helper, once again named {anchorName andThenWithLog}`andThen`:
+同様に、計算の次のステップへ値を渡す際に蓄積された結果のリストを保存するプロセスは、再び {anchorName andThenWithLog}`andThen` という名前の補助関数にくくりだすことができます：
 
 ```anchor andThenWithLog
 def andThen (result : WithLog α β) (next : β → WithLog α γ) : WithLog α γ :=
@@ -435,21 +405,19 @@ def andThen (result : WithLog α β) (next : β → WithLog α γ) : WithLog α 
   let {log := nextOut, val := nextRes} := next thisRes
   {log := thisOut ++ nextOut, val := nextRes}
 ```
-In the case of errors, {anchorName okWithLog}`ok` represents an operation that always succeeds.
-Here, however, it is an operation that simply returns a value without logging anything:
+結果がエラーである場合、{anchorName okWithLog}`ok` は常に成功する操作を表します。しかし、ここではログに何も記録せずにそのまま値を返す操作です：
 
 ```anchor okWithLog
 def ok (x : β) : WithLog α β := {log := [], val := x}
 ```
-Just as {anchorName Except}`Except` provides {anchorName failExcept}`fail` as a possibility, {anchorName WithLog}`WithLog` should allow items to be added to a log.
-This has no interesting return value associated with it, so it returns {anchorName save}`Unit`:
+{anchorName Except}`Except` が処理の不確実さとして {anchorName failExcept}`fail` を提供するように、{anchorName WithLog}`WithLog` はアイテムをログに追加できるようにします。この操作には特に意味のある戻り値がないため、{anchorName save}`Unit` を返却します：
 
 ```anchor save
 def save (data : α) : WithLog α Unit :=
   {log := [data], val := ()}
 ```
 
-{anchorName WithLog}`WithLog`, {anchorName andThenWithLog}`andThen`, {anchorName okWithLog}`ok`, and {anchorName save}`save` can be used to separate the logging concern from the summing concern in both programs:
+{anchorName WithLog}`WithLog` と {anchorName andThenWithLog}`andThen` 、{anchorName okWithLog}`ok` 、{anchorName save}`save` によってロギングという関心事から総和の関心事の分離を以下のプログラムによって実現できます：
 
 ```anchor sumAndFindEvensAndThen
 def sumAndFindEvens : List Int → WithLog Int Int
@@ -469,7 +437,7 @@ def inorderSum : BinTree Int → WithLog Int Int
     andThen (inorderSum r) fun rightSum =>
     ok (leftSum + x + rightSum)
 ```
-And, once again, the infix operator helps put focus on the correct steps:
+ここでもまた、中置演算子が正しいステップに焦点を合わせるのに役立ちます：
 
 ```anchor infixAndThenLog
 infixl:55 " ~~> " => andThen
@@ -492,7 +460,7 @@ def inorderSum : BinTree Int → WithLog Int Int
     ok (leftSum + x + rightSum)
 ```
 
-## Numbering Tree Nodes
+## 木構造のノードへの採番
 %%%
 tag := "numbering-tree-nodes"
 %%%
@@ -511,7 +479,7 @@ def aTree :=
     "d"
     (branch leaf "e" leaf)
 ```
-Its inorder numbering is:
+これの通り順は以下のようになります：
 ```anchorInfo numberATree
 BinTree.branch
   (BinTree.branch
@@ -523,10 +491,7 @@ BinTree.branch
 ```
 
 :::paragraph
-Trees are most naturally processed with recursive functions, but the usual pattern of recursion on trees makes it difficult to compute an inorder numbering.
-This is because the highest number assigned anywhere in the left subtree is used to determine the numbering of a node's data value, and then again to determine the starting point for numbering the right subtree.
-In an imperative language, this issue can be worked around by using a mutable variable that contains the next number to be assigned.
-The following Python program computes an inorder numbering using a mutable variable:
+木は再帰関数で処理することが最も自然ですが、木における通常の再帰パターンでは通り順の採番を計算することは難しいです。これは、木の左側の部分木のどこかに割り当てられる最大の番号がノードのデータ値の採番を決定することに使われ、さらに右の部分木の採番の開始位置を決定することに使われるからです。命令型言語では、この問題は次に割り当てる番号を格納する可変変数を使用することで回避できます。次のPythonプログラムでは、可変変数を使って通り順の採番を計算します：
 ```includePython "../examples/inorder_python/inordernumbering.py" (anchor := code)
 class Branch:
     def __init__(self, value, left=None, right=None):
@@ -551,7 +516,7 @@ def number(tree):
 
     return helper(tree)
 ```
-The numbering of the Python equivalent of {anchorName aTree}`aTree` is:
+{anchorName aTree}`aTree` に相当するPythonの採番対象は以下のようになり：
 ```includePython "../examples/inorder_python/inordernumbering.py" (anchor := a_tree)
 a_tree = Branch("d",
                 left=Branch("c",
@@ -559,7 +524,7 @@ a_tree = Branch("d",
                             right=None),
                 right=Branch("e"))
 ```
-and its numbering is:
+これの採番結果は以下になります：
 ```command inorderpy "inorder_python" (prompt := ">>> ") (show := "number(a_tree)")
 python3 inordernumbering.py
 ```
@@ -569,13 +534,10 @@ Branch((3, 'd'), left=Branch((2, 'c'), left=Branch((0, 'a'), left=None, right=Br
 :::
 
 
-Even though Lean does not have mutable variables, a workaround exists.
-From the point of view of the rest of the world, the mutable variable can be thought of as having two relevant aspects: its value when the function is called, and its value when the function returns.
-In other words, a function that uses a mutable variable can be seen as a function that takes the mutable variable's starting value as an argument, returning a pair of the variable's final value and the function's result.
-This final value can then be passed as an argument to the next step.
+Leanには可変変数が無いにもかかわらず、回避策が存在します。違う視点から見てみると、可変変数は2つの関連した側面を持っていると考えることができます：すなわち、関数が呼び出された時の値とその関数が終了した時点での値です。言い換えれば、可変変数を使う関数は、可変変数の初期値を引数として取り、その変数の最終結果と関数の結果のペアを返す関数とみなすことができます。この最終値は次のステップの引数として渡すことができます。
 
 :::paragraph
-Just as the Python example uses an outer function that establishes a mutable variable and an inner helper function that changes the variable, a Lean version of the function uses an outer function that provides the variable's starting value and explicitly returns the function's result along with an inner helper function that threads the variable's value while computing the numbered tree:
+Pythonの例で可変変数を宣言している外部関数と、その変数を更新する内部の補助関数が使われているように、この関数は、変数の初期値を提供し、採番された木の計算中に変数の値をスレッドする内部の補助関数の結果を明示的に返す外部関数としてLean上で実装できます：
 
 ```anchor numberDirect
 def number (t : BinTree α) : BinTree (Nat × α) :=
@@ -598,7 +560,7 @@ def State (σ : Type) (α : Type) : Type :=
 :::
 
 :::paragraph
-In the case of {anchorName State}`State`, {anchorName okState}`ok` is a function that returns the input state unchanged, along with the provided value:
+{anchorName State}`State` の場合、{anchorName okState}`ok` は入力状態を変更せずに、与えられた値と一緒に返却する関数です：
 ```anchor okState
 def ok (x : α) : State σ α :=
   fun s => (s, x)
@@ -606,13 +568,12 @@ def ok (x : α) : State σ α :=
 :::
 
 :::paragraph
-When working with a mutable variable, there are two fundamental operations: reading the value and replacing it with a new one.
-Reading the current value is accomplished with a function that places the input state unmodified into the output state, and also places it into the value field:
+可変変数を扱う場合、値の読み取りと新しい値での更新との2つの基本的な演算があります。現在の値の読み取りは、入力状態を変更せずに出力状態に置き、さらにその値を値フィールドに置く関数として実装できます：
 ```anchor get
 def get : State σ σ :=
   fun s => (s, s)
 ```
-Writing a new value consists of ignoring the input state, and placing the provided new value into the output state:
+新しい値の書き込みは、入力状態を無視し、与えられた値を出力状態に設定することで構成されます：
 ```anchor set
 def set (s : σ) : State σ Unit :=
   fun _ => (s, ())
@@ -620,7 +581,7 @@ def set (s : σ) : State σ Unit :=
 :::
 
 :::paragraph
-Finally, two computations that use state can be sequenced by finding both the output state and return value of the first function, then passing them both into the next function:
+最終的に、状態を使用する2つの計算は、まず最初の関数の出力状態と戻り値を取得し、それらを次の関数に渡すことでつなげることができます：
 
 ```anchor andThenState
 def andThen (first : State σ α) (next : α → State σ β) : State σ β :=
@@ -633,7 +594,7 @@ infixl:55 " ~~> " => andThen
 :::
 
 :::paragraph
-Using {anchorName State}`State` and its helpers, local mutable state can be simulated:
+{anchorName State}`State` とその補助関数を使うことで、局所的な可変変数をシミュレートすることができます：
 
 ```anchor numberMonadicish
 def number (t : BinTree α) : BinTree (Nat × α) :=
@@ -647,15 +608,15 @@ def number (t : BinTree α) : BinTree (Nat × α) :=
       ok (BinTree.branch numberedLeft (n, x) numberedRight)
   (helper t 0).snd
 ```
-Because {anchorName State}`State` simulates only a single local variable, {anchorName get}`get` and {anchorName set}`set` don't need to refer to any particular variable name.
+{anchorName State}`State` は1つの可変変数のみをシミュレートするため、{anchorName get}`get` と {anchorName set}`set` の呼び出しで特定の変数名を指定する必要がありません。
 :::
 
-## Monads: A Functional Design Pattern
+## モナド：関数的デザインパターン
 %%%
 tag := "monad-as-design-pattern"
 %%%
 
-Each of these examples has consisted of:
+これらの例は以下のようにまとめられます：
  * A polymorphic type, such as {anchorName first}`Option`, {anchorTerm okExcept}`Except ε`, {anchorTerm save}`WithLog α`, or {anchorTerm andThenState}`State σ`
  * An operator {lit}`andThen` that takes care of some repetitive aspect of sequencing programs that have this type
  * An operator {lit}`ok` that is (in some sense) the most boring way to use the type

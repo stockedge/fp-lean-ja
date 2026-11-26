@@ -14,19 +14,17 @@ set_option verso.exampleModule "Examples.MonadTransformers.Do"
 #doc (Manual) "More do Features" =>
 %%%
 tag := "more-do-features"
+file := "More-do-Features"
 %%%
 
-Lean's {kw}`do`-notation provides a syntax for writing programs with monads that resembles imperative programming languages.
-In addition to providing a convenient syntax for programs with monads, {kw}`do`-notation provides syntax for using certain monad transformers.
+Leanの {kw}`do` 記法はモナドを使ったプログラムを書くにあたって命令型プログラミング言語と同じように書くための構文を提供しています。{kw}`do` 記法はモナドを使ったプログラムのための構文を提供するだけでなく、ある種のモナド変換子を使うための構文を提供しています。
 
-# Single-Branched {kw}`if`
+# 分岐1つの {kw}`if`
 %%%
 tag := "single-branched-if"
 %%%
 
-When working in a monad, a common pattern is to carry out a side effect only if some condition is true.
-For instance, {anchorName countLettersModify (module := Examples.MonadTransformers.Defs)}`countLetters` contains a check for vowels or consonants, and letters that are neither have no effect on the state.
-This is captured by having the {kw}`else` branch evaluate to {anchorTerm countLettersModify (module := Examples.MonadTransformers.Defs)}`pure ()`, which has no effects:
+モナドを扱うときによくあるパターンはある条件が真である場合にのみ副作用を実行することです。例えば、{anchorName countLettersModify (module := Examples.MonadTransformers.Defs)}`countLetters` は母音か子音かのチェックを含んでおり、どちらでもない文字は状態に影響を与えません。これは {kw}`else` ブランチが {anchorTerm countLettersModify (module := Examples.MonadTransformers.Defs)}`pure ()` に評価されることで捕捉されます：
 
 ```anchor countLettersModify (module := Examples.MonadTransformers.Defs)
 def countLetters (str : String) : StateT LetterCounts (Except Err) Unit :=
@@ -46,8 +44,7 @@ def countLetters (str : String) : StateT LetterCounts (Except Err) Unit :=
   loop str.toList
 ```
 
-When an {kw}`if` is a statement in a {kw}`do`-block, rather than being an expression, then {anchorTerm countLettersModify (module:=Examples.MonadTransformers.Defs)}`else pure ()` can simply be omitted, and Lean inserts it automatically.
-The following definition of {anchorName countLettersNoElse}`countLetters` is completely equivalent:
+{kw}`if` が式ではなく、{kw}`do` ブロック内の文である場合、{anchorTerm countLettersModify (module:=Examples.MonadTransformers.Defs)}`else pure ()` は単に省略することができ、Leanは自動的に補完します。以下の {anchorName countLettersNoElse}`countLetters` の定義は完全に等価です：
 
 ```anchor countLettersNoElse
 def countLetters (str : String) : StateT LetterCounts (Except Err) Unit :=
@@ -64,7 +61,7 @@ def countLetters (str : String) : StateT LetterCounts (Except Err) Unit :=
       loop cs
   loop str.toList
 ```
-A program that uses a state monad to count the entries in a list that satisfy some monadic check can be written as follows:
+状態モナドを使ってあるモナド的なチェックを満たすリストの項目を数えるプログラムは次のように書くことができます：
 
 ```anchor count
 def count [Monad m] [MonadState Nat m] (p : α → m Bool) : List α → m Unit
@@ -75,8 +72,7 @@ def count [Monad m] [MonadState Nat m] (p : α → m Bool) : List α → m Unit
     count p xs
 ```
 
-Similarly, {lit}`if not E1 then STMT...` can instead be written {lit}`unless E1 do STMT...`.
-The converse of {anchorName count}`count` that counts entries that don't satisfy the monadic check can be written by replacing {kw}`if` with {kw}`unless`:
+同様に、{lit}`if not E1 then STMT...` は代わりに {lit}`unless E1 do STMT...` と書くことができます。モナドチェックを満たさない要素をカウントする {anchorName count}`count` の逆は {kw}`if` を {kw}`unless` に置き換えて書くことができます：
 
 ```anchor countNot
 def countNot [Monad m] [MonadState Nat m] (p : α → m Bool) : List α → m Unit
@@ -87,17 +83,14 @@ def countNot [Monad m] [MonadState Nat m] (p : α → m Bool) : List α → m Un
     countNot p xs
 ```
 
-Understanding single-branched {kw}`if` and {kw}`unless` does not require thinking about monad transformers.
-They simply replace the missing branch with {anchorTerm count}`pure ()`.
-The remaining extensions in this section, however, require Lean to automatically rewrite the {kw}`do`-block to add a local transformer on top of the monad that the {kw}`do`-block is written in.
+分岐1つの {kw}`if` と {kw}`unless` を理解するのに、モナド変換子について考える必要はありません。これらは単に足りない分岐を {anchorTerm count}`pure ()` に置き換えるだけです。しかし本節の残りで紹介する拡張機能は、Leanが {kw}`do` ブロックを自動的に書き換えて、{kw}`do` ブロックが書かれているモナドの上にローカルな変換子を追加する必要があります。
 
-# Early Return
+# 早期リターン
 %%%
 tag := "early-return"
 %%%
 
-The standard library contains a function {anchorName findHuh}`List.find?` that returns the first entry in a list that satisfies some check.
-A simple implementation that doesn't make use of the fact that {anchorName findHuh}`Option` is a monad loops over the list using a recursive function, with an {kw}`if` to stop the loop when the desired entry is found:
+標準ライブラリにはあるチェックを満たすリストの最初の要素を返す {anchorName findHuh}`List.find?` という関数があります。{anchorName findHuh}`Option` がモナドであることを利用しないシンプルな実装では、再帰関数を使ってリスト上をループし、お望みの要素のところで {kw}`if` でループを止めます。
 
 ```anchor findHuhSimple
 def List.find? (p : α → Bool) : List α → Option α
@@ -109,9 +102,7 @@ def List.find? (p : α → Bool) : List α → Option α
       find? p xs
 ```
 
-Imperative languages typically sport the {kw}`return` keyword that aborts the execution of a function, immediately returning some value to the caller.
-In Lean, this is available in {kw}`do`-notation, and {kw}`return` halts the execution of a {kw}`do`-block, with {kw}`return`'s argument being the value returned from the monad.
-In other words, {anchorName findHuhFancy}`List.find?` could have been written like this:
+命令型言語では関数の実行を中断するのに通常 {kw}`return` キーワードを用いて呼び出し元に値を返します。Leanでは、これを {kw}`do` 記法で使用することができます。{kw}`return` は {kw}`do` ブロックの実行を停止し、{kw}`return` に渡された引数をそのモナドから返される値とします。つまり、{anchorName findHuhFancy}`List.find?` は以下のように書くことができます。
 
 ```anchor findHuhFancy
 def List.find? (p : α → Bool) : List α → Option α
@@ -121,14 +112,9 @@ def List.find? (p : α → Bool) : List α → Option α
     find? p xs
 ```
 
-Early return in imperative languages is a bit like an exception that can only cause the current stack frame to be unwound.
-Both early return and exceptions terminate execution of a block of code, effectively replacing the surrounding code with the thrown value.
-Behind the scenes, early return in Lean is implemented using a version of {anchorName runCatch}`ExceptT`.
-Each {kw}`do`-block that uses early return is wrapped in an exception handler (in the sense of the function {anchorName MonadExcept (module:=Examples.MonadTransformers.Defs)}`tryCatch`).
-Early returns are translated to throwing the value as an exception, and the handlers catch the thrown value and return it immediately.
-In other words, the {kw}`do`-block's original return value type is also used as the exception type.
+命令型言語の早期リターンは現在のスタックフレームを巻き戻すだけの例外に似ています。早期リターンと例外はどちらもコードブロックの実行を終了し、そのコードの結果を投げられた例外の値で効率的に置き換えます。裏側では、Leanにおいての早期リターンは {anchorName runCatch}`ExceptT` を用いて実装されています。早期リターンを用いる各 {kw}`do` ブロックは例外ハンドラ（関数 {anchorName MonadExcept (module:=Examples.MonadTransformers.Defs)}`tryCatch` において用いられる意味）でラップされています。早期リターンは例外として値を投げることに変換され、ハンドラは投げられた値をキャッチしてそのまま返します。言い換えると、{kw}`do` ブロックの元の戻り値の型は例外の型としても使われます。
 
-Making this more concrete, the helper function {anchorName runCatch}`runCatch` strips a layer of {anchorName runCatch}`ExceptT` from the top of a monad transformer stack when the exception type and return type are the same:
+これをより具体的にすると、補助関数 {anchorName runCatch}`runCatch` は例外の型と戻り値の型が同じ時にモナド変換子のスタックの一番上から {anchorName runCatch}`ExceptT` の層を取り除きます：
 
 ```anchor runCatch
 def runCatch [Monad m] (action : ExceptT α m α) : m α := do
@@ -136,7 +122,7 @@ def runCatch [Monad m] (action : ExceptT α m α) : m α := do
   | Except.ok x => pure x
   | Except.error x => pure x
 ```
-The {kw}`do`-block in {anchorName findHuh}`List.find?` that uses early return is translated to a {kw}`do`-block that does not use early return by wrapping it in a use of {anchorName desugaredFindHuh}`runCatch`, and replacing early returns with {anchorName desugaredFindHuh}`throw`:
+{anchorName findHuh}`List.find?` を {kw}`do` ブロックで早期リターンを使用する実装から使用しない実装に変換するには、{kw}`do` ブロックを {anchorName desugaredFindHuh}`runCatch` で包み、早期リターンを {anchorName desugaredFindHuh}`throw` に置き換えます：
 
 ```anchor desugaredFindHuh
 def List.find? (p : α → Bool) : List α → Option α
@@ -147,9 +133,7 @@ def List.find? (p : α → Bool) : List α → Option α
       monadLift (find? p xs)
 ```
 
-Another situation in which early return is useful is command-line applications that terminate early if the arguments or input are incorrect.
-Many programs begin with a section that validates arguments and inputs before proceeding to the main body of the program.
-The following version of {ref "running-a-program"}[the greeting program {lit}`hello-name`] checks that no command-line arguments were provided:
+早期リターンを用いた方が良い別のシチュエーションとして、引数や入力が正しくない場合に早期に終了するコマンドラインアプリがあります。多くのプログラムでは、プログラム本体に進む前に引数や入力を検証するセクションから始まります。次のバージョンの {ref "running-a-program"}[挨拶プログラム {lit}`hello-name`] はコマンドライン引数が与えられていないことをチェックします：
 ```anchor main (module := EarlyReturn)
 def main (argv : List String) : IO UInt32 := do
   let stdin ← IO.getStdin
@@ -172,7 +156,7 @@ def main (argv : List String) : IO UInt32 := do
 
   return 0
 ```
-Running it with no arguments and typing the name {lit}`David` yields the same result as the previous version:
+これを引数無しで実行し、{lit}`David` という名前を入力すると以前のものと同じ結果になります：
 ```interaction «early-return» "early-return"
 { command := "lean", args := #["--run", "EarlyReturn.lean"],
   script := #[
@@ -187,7 +171,7 @@ $ lean --run EarlyReturn.lean
 < Hello, David!
 ```
 
-Providing the name as a command-line argument instead of an answer causes an error:
+しかし入力待ちへの回答の代わりにコマンドライン引数として名前を指定するとエラーになります：
 ```interaction «early-return» "early-return"
 { command := "lean", args := #["--run", "EarlyReturn.lean", "David"],
   script := #[
@@ -198,7 +182,7 @@ $ lean --run EarlyReturn.lean David
 < Expected no arguments, but got 1
 ```
 
-And providing no name causes the other error:
+そして名前を入力しない場合は別のエラーになります：
 ```interaction «early-return» "early-return"
 { command := "lean", args := #["--run", "EarlyReturn.lean"],
   script := #[
@@ -213,7 +197,7 @@ $ lean --run EarlyReturn.lean
 < No name provided
 ```
 
-The program that uses early return avoids needing to nest the control flow, as is done in this version that does not use early return:
+上記で見たように早期リターンを使うプログラムでは制御の流れをネストする必要が無くなりますが、これを早期リターンを使わないように実装すると以下のようになります：
 ```anchor nestedmain (module := EarlyReturn)
 def main (argv : List String) : IO UInt32 := do
   let stdin ← IO.getStdin
@@ -236,10 +220,7 @@ def main (argv : List String) : IO UInt32 := do
       pure 0
 ```
 
-One important difference between early return in Lean and early return in imperative languages is that Lean's early return applies only to the current {kw}`do`-block.
-When the entire definition of a function is in the same {kw}`do` block, this difference doesn't matter.
-But if {kw}`do` occurs underneath some other structures, then the difference becomes apparent.
-For example, given the following definition of {anchorName greet}`greet`:
+早期リターンについてLeanと命令型言語でのそれの大きな違いは、Leanの早期リターンは現在の {kw}`do` ブロックのみに適用されるという点です。関数の定義全体が1つの同じ {kw}`do` ブロック内にある場合、この違いは問題になりません。しかし、{kw}`do` が他の構造体の中にある場合はその違いが明らかになります。例えば、{anchorName greet}`greet` の以下の定義について：
 
 ```anchor greet
 def greet (name : String) : String :=
@@ -247,18 +228,12 @@ def greet (name : String) : String :=
 ```
 the expression {anchorTerm greetDavid}`greet "David"` evaluates to {anchorTerm greetDavid}`"Hello, David"`, not just {anchorTerm greetDavid}`"David"`.
 
-# Loops
+# 繰り返し処理
 %%%
 tag := "loops"
 %%%
 
-Just as every program with mutable state can be rewritten to a program that passes the state as arguments, every loop can be rewritten as a recursive function.
-From one perspective, {anchorName findHuh}`List.find?` is most clear as a recursive function.
-After all, its definition mirrors the structure of the list: if the head passes the check, then it should be returned; otherwise look in the tail.
-When no more entries remain, the answer is {anchorName findHuhSimple}`none`.
-From another perspective, {anchorName findHuh}`List.find?` is most clear as a loop.
-After all, the program consults the entries in order until a satisfactory one is found, at which point it terminates.
-If the loop terminates without having returned, the answer is {anchorName findHuhSimple}`none`.
+可変状態を扱うような全てのプログラムが状態を引数として受け取るプログラムとして書けるように、すべての繰り返しは再帰関数として書くことができます。その観点で言えば、{anchorName findHuh}`List.find?` はまさに再帰関数として見ることができます。結論から言うと、その場合の定義はリストの構造を反映したものになっています：もし先頭がチェックを通過すればその要素が返されます；さもなくば後続のリストを見に行きます。もしリストに要素が1つも無ければ、結果は {anchorName findHuhSimple}`none` になります。一方で見方を変えれば、{anchorName findHuh}`List.find?` は繰り返し処理の関数として見ることができます。この関数はとどのつまり、チェックを満たすものが見つかるまで順番に要素を調べ、見つかった時点で終了するものだからです。ループが戻らずに終了した場合、結果は {anchorName findHuhSimple}`none` になります。
 
 ## Looping with ForM
 %%%
@@ -278,7 +253,7 @@ The parameter {anchorName ForM}`m` allows some desired effects and is typically 
 Usually, {anchorName ForM}`m` is allowed to be any monad, but it is possible to have a data structure that e.g. only supports looping in {anchorName printArray}`IO`.
 The method {anchorName ForM}`forM` takes a collection and an action to be run for its effects on each element from the collection, and is then responsible for running the actions.
 
-The instance for {anchorName ListForM}`List` allows {anchorName ListForM}`m` to be any monad, it sets {anchorName ForM}`γ` to be {anchorTerm ListForM}`List α`, and sets the class's {anchorName ForM}`α` to be the same {anchorName ListForM}`α` found in the list:
+このクラスの {anchorName ListForM}`List` に対するインスタンスは {anchorName ListForM}`m` としてどんなモナドでも取ることができます。{anchorName ForM}`γ` には {anchorTerm ListForM}`List α` を、クラスの {anchorName ForM}`α` にはリストに渡しているものと同じ {anchorName ListForM}`α` を設定します：
 
 ```anchor ListForM
 def List.forM [Monad m] : List α → (α → m PUnit) → m PUnit
@@ -305,7 +280,7 @@ def countLetters (str : String) : StateT LetterCounts (Except Err) Unit :=
 ```
 
 
-The instance for {anchorName ManyForM}`Many` is very similar:
+これの {anchorName ManyForM}`Many` に対するインスタンスも同じようなものになります：
 
 ```anchor ManyForM
 def Many.forM [Monad m] : Many α → (α → m PUnit) → m PUnit
@@ -318,8 +293,7 @@ instance [Monad m] : ForM m (Many α) α where
   forM := Many.forM
 ```
 
-Because {anchorName ForM}`γ` can be any type at all, {anchorName ForM}`ForM` can support non-polymorphic collections.
-A very simple collection is one of the natural numbers less than some given number, in reverse order:
+{anchorName ForM}`γ` はどんな型でもよいため、{anchorName ForM}`ForM` は多相的ではないコレクションもサポートしています。非常に単純なコレクションとして、与えられた数より小さい自然数を降順に並べたものを考えます：
 
 ```anchor AllLessThan
 structure AllLessThan where
@@ -353,7 +327,7 @@ Running {anchorName AllLessThanForMRun}`IO.println` on each number less than fiv
 0
 ```
 
-An example {anchorName ForM}`ForM` instance that works only in a particular monad is one that loops over the lines read from an IO stream, such as standard input:
+特定のモナドでのみ動作する {anchorName ForM}`ForM` インスタンスの例として、標準入力のようなIOストリームから読み込まれた行に対してループするものがあります：
 ```anchor LinesOf (module := ForMIO)
 structure LinesOf where
   stream : IO.FS.Stream
@@ -372,7 +346,7 @@ instance : ForM IO LinesOf String where
 The definition of {anchorName LinesOf (module := ForMIO)}`LinesOf.forM` is marked {kw}`partial` because there is no guarantee that the stream is finite.
 In this case, {anchorName names}`IO.FS.Stream.getLine` works only in the {anchorName countToThree}`IO` monad, so no other monad can be used for looping.
 
-This example program uses this looping construct to filter out lines that don't contain letters:
+次のサンプルプログラムではこの繰り返し構造を使って、文字を含まない行をフィルタリングします：
 ```anchor main (module := ForMIO)
 def main (argv : List String) : IO UInt32 := do
   if argv != [] then
@@ -395,7 +369,7 @@ ForMIO.lean
 expected
 test-data
 ```
-The file {lit}`test-data` contains:
+{lit}`test-data` ファイルの中身が以下の場合：
 ```file formio "formio/test-data"
 Hello!
 !!!!!
@@ -404,7 +378,7 @@ abc123
 
 Ok
 ```
-Invoking this program, which is stored in {lit}`ForMIO.lean`, yields the following output:
+{lit}`ForMIO.lean` に格納されているこのプログラムを実行すると次のような出力が得られます：
 ```commands formio "formio"
 $ lean --run ForMIO.lean < test-data
 Hello!
@@ -412,7 +386,7 @@ abc123
 Ok
 ```
 
-## Stopping Iteration
+## 繰り返し処理の停止
 %%%
 tag := "break"
 %%%
@@ -426,7 +400,7 @@ The first step is to define {anchorName OptionTExec}`OptionT.exec`, which discar
 def OptionT.exec [Applicative m] (action : OptionT m α) : m Unit :=
   action *> pure ()
 ```
-Then, failure in the {anchorName OptionTExec}`OptionT` instance of {anchorName AlternativeOptionT (module:=Examples.MonadTransformers.Defs)}`Alternative` can be used to terminate looping early:
+そして {anchorName OptionTExec}`OptionT` の {anchorName AlternativeOptionT (module:=Examples.MonadTransformers.Defs)}`Alternative` インスタンスで失敗させるようにすることで、繰り返し処理を早期に終了させることができます：
 
 ```anchor OptionTcountToThree
 def countToThree (n : Nat) : IO Unit :=
@@ -434,7 +408,7 @@ def countToThree (n : Nat) : IO Unit :=
   OptionT.exec (forM nums fun i => do
     if i < 3 then failure else IO.println i)
 ```
-A quick test demonstrates that this solution works:
+以下の簡易的なテストで、この解決策が機能することが確認できます：
 ```anchor optionTCountSeven
 #eval countToThree 7
 ```
@@ -445,9 +419,7 @@ A quick test demonstrates that this solution works:
 3
 ```
 
-However, this code is not so easy to read.
-Terminating a loop early is a common task, and Lean provides more syntactic sugar to make this easier.
-This same function can also be written as follows:
+しかし、このコードはあまり読みやすくありません。繰り返し処理を早期に終了することは一般的なタスクであることから、Leanはこれを容易に実現できるよう追加の糖衣構文を用意しています。上記の関数は以下のようにも書けます：
 
 ```anchor countToThree
 def countToThree (n : Nat) : IO Unit := do
@@ -456,7 +428,7 @@ def countToThree (n : Nat) : IO Unit := do
     if i < 3 then break
     IO.println i
 ```
-Testing it reveals that it works just like the prior version:
+試しに動かしてみると前のものと同じように動作することがはっきりするでしょう：
 ```anchor countSevenFor
 #eval countToThree 7
 ```
@@ -489,8 +461,7 @@ def List.find? (p : α → Bool) (xs : List α) : Option α := do
   failure
 ```
 
-In addition to {kw}`break`, {kw}`for` loops support {kw}`continue` to skip the rest of the loop body in an iteration.
-An alternative (but confusing) formulation of {anchorName findHuhCont}`List.find?` skips elements that don't satisfy the check:
+{kw}`break` に加え、{kw}`for` ループは繰り返し内でループ本体の残りをスキップするための {kw}`continue` をサポートしています。上記とは別の（しかしわかりづらい） {anchorName findHuhCont}`List.find?` の形式化はチェックを満たさない要素をスキップします：
 
 ```anchor findHuhCont
 def List.find? (p : α → Bool) (xs : List α) : Option α := do
@@ -538,7 +509,7 @@ def fourToEight : IO Unit := do
   for i in 2...5 do
     IO.println (i * 2)
 ```
-Running it yields:
+実行すると次を得ます：
 ```anchorInfo fourToEightOut
 4
 6
@@ -560,15 +531,14 @@ p
 :::
 
 
-Finally, {kw}`for` loops support iterating over multiple collections in parallel, by separating the {kw}`in` clauses with commas.
-Looping halts when the first collection runs out of elements, so the declaration:
+最後に、{kw}`for` ループは {kw}`in` 節をカンマで区切ることで複数のコレクションを並列に繰り返し処理することができます。繰り返しは最初のコレクションの要素がなくなると停止するので、次の宣言：
 
 ```anchor parallelLoop
 def parallelLoop := do
   for x in ["currant", "gooseberry", "rowan"], y in 'a'...'e' do
     IO.println (x, y)
 ```
-produces three lines of output:
+は以下の3行を出力します：
 ```anchor parallelLoopOut
 #eval parallelLoop
 ```
@@ -589,7 +559,7 @@ def printArray [ToString α] (xs : Array α) : IO Unit := do
 ```
 In this example, {anchorName printArray}`h` is evidence that {anchorTerm printArrayEv}`i ∈ 0...xs.size`, and the tactic that checks whether {anchorTerm printArrayEv}`xs[i]` is safe is able to transform this into evidence that {anchorTerm printArrayEv}`i < xs.size`.
 
-# Mutable Variables
+# 可変変数
 %%%
 tag := "let-mut"
 %%%
@@ -598,8 +568,7 @@ In addition to early {kw}`return`, {kw}`else`-less {kw}`if`, and {kw}`for` loops
 Behind the scenes, these mutable variables desugar to code that's equivalent to {anchorName twoStateT}`StateT`, rather than being implemented by true mutable variables.
 Once again, functional programming is used to simulate imperative programming.
 
-A local mutable variable is introduced with {kw}`let mut` instead of plain {kw}`let`.
-The definition {anchorName two}`two`, which uses the identity monad {anchorName sameBlock}`Id` to enable {kw}`do`-syntax without introducing any effects, counts to {anchorTerm two_spec}`2`:
+局所可変変数はただの {kw}`let` の代わりに {kw}`let mut` で導入します。以下の定義 {anchorName two}`two` は恒等モナド {anchorName sameBlock}`Id` を使って作用を持ち込まない {kw}`do` 記法を利用しており、{anchorTerm two_spec}`2` になります：
 
 ```anchor two
 def two : Nat := Id.run do
@@ -608,7 +577,7 @@ def two : Nat := Id.run do
   x := x + 1
   return x
 ```
-This code is equivalent to a definition that uses {anchorName twoStateT}`StateT` to add {anchorTerm twoStateT}`1` twice:
+このコードは {anchorName twoStateT}`StateT` を使って {anchorTerm twoStateT}`1` を2回加算する定義と同じです：
 
 ```anchor twoStateT
 def two : Nat :=
@@ -620,8 +589,7 @@ def two : Nat :=
   result
 ```
 
-Local mutable variables work well with all the other features of {kw}`do`-notation that provide convenient syntax for monad transformers.
-The definition {anchorName three}`three` counts the number of entries in a three-entry list:
+局所可変変数はモナド変換子のための便利な記法を提供する {kw}`do` 記法の他の全ての機能とうまく連動します。定義 {anchorName three}`three` は要素数が3つの数値リストの数を数えます：
 
 ```anchor three
 def three : Nat := Id.run do
@@ -630,7 +598,7 @@ def three : Nat := Id.run do
     x := x + 1
   return x
 ```
-Similarly, {anchorName six}`six` adds the entries in a list:
+同じように、{anchorName six}`six` はリストの要素を足し合わせます：
 
 ```anchor six
 def six : Nat := Id.run do
@@ -640,7 +608,7 @@ def six : Nat := Id.run do
   return x
 ```
 
-{anchorName ListCount}`List.count` counts the number of entries in a list that satisfy some check:
+{anchorName ListCount}`List.count` はリスト内で何らかのチェックを満たす要素の数を数えます：
 
 ```anchor ListCount
 def List.count (p : α → Bool) (xs : List α) : Nat := Id.run do
@@ -650,11 +618,7 @@ def List.count (p : α → Bool) (xs : List α) : Nat := Id.run do
   return found
 ```
 
-Local mutable variables can be more convenient to use and easier to read than an explicit local use of {anchorName twoStateT}`StateT`.
-However, they don't have the full power of unrestricted mutable variables from imperative languages.
-In particular, they can only be modified in the {kw}`do`-block in which they are introduced.
-This means, for instance, that {kw}`for`-loops can't be replaced by otherwise-equivalent recursive helper functions.
-This version of {anchorName nonLocalMut}`List.count`:
+局所可変変数は明示的にローカルで {anchorName twoStateT}`StateT` を使用するよりも使いやすく、読みやすくなります。しかし、命令型言語での無制限な可変変数のような完全な力は持っていません。特に、これらは導入された {kw}`do` ブロックの中でしか変更できません。これは、例えば {kw}`for` ループを同じ機能を持つ再帰的な補助関数に置き換えることができないことを意味します。このバージョンの {anchorName nonLocalMut}`List.count` ：
 ```anchor nonLocalMut
 def List.count (p : α → Bool) (xs : List α) : Nat := Id.run do
   let mut found := 0
@@ -665,27 +629,21 @@ def List.count (p : α → Bool) (xs : List α) : Nat := Id.run do
       go ys
   return found
 ```
-yields the following error on the attempted mutation of {anchorName nonLocalMut}`found`:
+は {anchorName nonLocalMut}`found` を更新しようとした時に次のようなエラーを出します：
 ```anchorError nonLocalMut
 Variable `found` cannot be mutated. Only variables declared using `let mut` can be mutated.
       If you did not intend to mutate but define `found`, consider using `let found` instead
 ```
-This is because the recursive function is written in the identity monad, and only the monad of the {kw}`do`-block in which the variable is introduced is transformed with {anchorName twoStateT}`StateT`.
+これは再帰関数が恒等モナドで記述され、変数が導入された {kw}`do` ブロックのモナドだけが {anchorName twoStateT}`StateT` で変換されるからです。
 
-# What counts as a {kw}`do` block?
+# どこまでを {kw}`do` ブロックとみなすか？
 %%%
 tag := "do-block-boundaries"
 %%%
 
-Many features of {kw}`do`-notation apply only to a single {kw}`do`-block.
-Early return terminates the current block, and mutable variables can only be mutated in the block that they are defined in.
-To use them effectively, it's important to know what counts as “the same block”.
+{kw}`do` 記法の多くの機能は1つの {kw}`do` ブロックにのみ適用されます。早期リターンは現在のブロックを終了させ、可変変数はそれが定義されたブロックの中でしか可変にできません。これらを効果的に使うには、何をもって「同じブロック」であるのかを知ることが重要です。
 
-Generally speaking, the indented block following the {kw}`do` keyword counts as a block, and the immediate sequence of statements underneath it are part of that block.
-Statements in independent blocks that are nonetheless contained in a block are not considered part of the block.
-However, the rules that govern what exactly counts as the same block are slightly subtle, so some examples are in order.
-The precise nature of the rules can be tested by setting up a program with a mutable variable and seeing where the mutation is allowed.
-This program has a mutation that is clearly in the same block as the mutable variable:
+一般的に言って、{kw}`do` キーワードにつづくインデントされたブロックはブロックとみなされ、その内部にある一連の文はブロックの一部となります。しかし、ブロックに含まれている独立したブロックの文は、含まれているにもかかわらず外側のブロックの一部とはみなされません。ただし、実際に何を同じブロックとみなすかはやや曖昧であるため、いくつかの例を挙げておきましょう。ルールの性質は可変変数を持つプログラムを用意し、どこで変数の更新が可能かをみることで正確にテストすることができます。以下のプログラムでは変数の更新が含まれており、このことからこの更新が可変変数と同じブロックの中にあることがはっきりします：
 
 ```anchor sameBlock
 example : Id Unit := do
@@ -693,7 +651,7 @@ example : Id Unit := do
   x := x + 1
 ```
 
-When a mutation occurs in a {kw}`do`-block that is part of a {kw}`let`-statement that defines a name using {lit}`:=`, then it is not considered to be part of the block:
+{lit}`:=` を使った {kw}`let` 文の名前定義の一部が {kw}`do` ブロックで、そのブロック中で更新が起こった場合はこの更新は外側のブロックの一部とはみなされません：
 ```anchor letBodyNotBlock
 example : Id Unit := do
   let mut x := 0
@@ -705,8 +663,7 @@ example : Id Unit := do
 Variable `x` cannot be mutated. Only variables declared using `let mut` can be mutated.
       If you did not intend to mutate but define `x`, consider using `let x` instead
 ```
-However, a {kw}`do`-block that occurs under a {kw}`let`-statement that defines a name using {lit}`←` is considered part of the surrounding block.
-The following program is accepted:
+しかし、{kw}`do` ブロックが {lit}`←` を使った {kw}`let` の名前定義内にある場合、これは外側のブロックの一部とみなされます。次のプログラムは正常に動きます：
 
 ```anchor letBodyArrBlock
 example : Id Unit := do
@@ -716,8 +673,7 @@ example : Id Unit := do
   pure other
 ```
 
-Similarly, {kw}`do`-blocks that occur as arguments to functions are independent of their surrounding blocks.
-The following program is not accepted:
+同じように、{kw}`do` ブロックが関数の引数に置かれている場合も外側のブロックから独立します。次のプログラムは正常に動きます：
 ```anchor funArgNotBlock
 example : Id Unit := do
   let mut x := 0
@@ -730,8 +686,7 @@ Variable `x` cannot be mutated. Only variables declared using `let mut` can be m
       If you did not intend to mutate but define `x`, consider using `let x` instead
 ```
 
-If the {kw}`do` keyword is completely redundant, then it does not introduce a new block.
-This program is accepted, and is equivalent to the first one in this section:
+{kw}`do` キーワードが完全に冗長である場合、新しいブロックは導入されません。次のプログラムは正常に動き、本節の最初のプログラムと等価です：
 
 ```anchor collapsedBlock
 example : Id Unit := do
@@ -739,8 +694,7 @@ example : Id Unit := do
   do x := x + 1
 ```
 
-The contents of branches under a {kw}`do` (such as those introduced by {kw}`match` or {kw}`if`) are considered to be part of the surrounding block, whether or not a redundant {kw}`do` is added.
-The following programs are all accepted:
+{kw}`do` の下にある（{kw}`match` や {kw}`if` で導入されるような）分岐の内容は冗長な {kw}`do` の有無にかかわらず、外側のブロックの一部とみなされます。以下のプログラムはすべて正常に動きます：
 
 ```anchor ifDoSame
 example : Id Unit := do
@@ -773,8 +727,7 @@ example : Id Unit := do
   | false => do
     x := 17
 ```
-Similarly, the {kw}`do` that occurs as part of the {kw}`for` and {kw}`unless` syntax is just part of their syntax, and does not introduce a fresh {kw}`do`-block.
-These programs are also accepted:
+同じように、{kw}`for` や {kw}`unless` 記法の一部として出てくる {kw}`do` は構文の一部に過ぎず、新しい {kw}`do` ブロックを導入するものではありません。以下のプログラムも正常に動きます：
 
 ```anchor doForSame
 example : Id Unit := do
@@ -791,18 +744,15 @@ example : Id Unit := do
 ```
 
 
-# Imperative or Functional Programming?
+# 命令型か関数型か？
 %%%
 tag := none
 %%%
 
-The imperative features provided by Lean's {kw}`do`-notation allow many programs to very closely resemble their counterparts in languages like Rust, Java, or C#.
-This resemblance is very convenient when translating an imperative algorithm into Lean, and some tasks are just most naturally thought of imperatively.
-The introduction of monads and monad transformers enables imperative programs to be written in purely functional languages, and {kw}`do`-notation as a specialized syntax for monads (potentially locally transformed) allows functional programmers to have the best of both worlds: the strong reasoning principles afforded by immutability and a tight control over available effects through the type system are combined with syntax and libraries that allow programs that use effects to look familiar and be easy to read.
-Monads and monad transformers allow functional versus imperative programming to be a matter of perspective.
+Leanの {kw}`do` 記法がもたらす命令的な機能によって、多くのプログラムはRustやJava、C#のような言語によるそれと同等なプログラムと非常によく似たものになります。この類似性は命令型のアルゴリズムをLeanに翻訳する際に非常に便利です。実際にいくつかのタスクでは命令的に考えるほうがとても自然です。モナドとモナド変換子の導入により、命令型プログラムを純粋関数型言語で書くことができるようになり、モナドに特化した構文である {kw}`do` 記法（局所的に変換される可能性あり）により関数型プログラマは2つの長所を得ることができます：不変性と型システムを通じて利用可能な作用を厳密に制御することによって得られる強力な推論原理と、作用を使用するプログラムを見慣れたものにし読みやすくする構文とライブラリのコンビです。モナドとモナド変換子によって関数型プログラミングと命令型プログラミングの違いは見方の問題に帰着します。
 
 
-# Exercises
+# 演習問題
 %%%
 tag := "monad-transformer-do-exercises"
 %%%
