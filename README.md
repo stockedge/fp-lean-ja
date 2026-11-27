@@ -25,14 +25,20 @@ The build runs in [`ci.yml`](.github/workflows/ci.yml) and hands the HTML to [`d
 
 ## 日本語版(このフォーク)について
 
-(この節は `ja-verso` ブランチの暫定版です。移植の途中で、内容は今後変わります。)
+このブランチ(`ja-verso`)は、[leanprover/fp-lean](https://github.com/leanprover/fp-lean)(Verso 版)の日本語訳です。原著は David Thrane Christiansen による *Functional Programming in Lean* で、Copyright Microsoft Corporation 2023 および Lean FRO, LLC 2023-2026 です。公式の翻訳ではありません。
 
-このブランチ(`ja-verso`)は、upstream の Verso 版(`book/FPLean/*.lean`)に日本語訳を載せる試みです。英語版は [leanprover/fp-lean](https://github.com/leanprover/fp-lean) で、このリポジトリは [stockedge/fp-lean-ja](https://github.com/stockedge/fp-lean-ja) のブランチです。公式の翻訳ではありません。旧 mdBook 版の日本語訳は `main` ブランチにあります。
-
-* 原著: *Functional Programming in Lean*、David Thrane Christiansen。Copyright Microsoft Corporation 2023 および Lean FRO, LLC 2023-2026。
-* ライセンス: [クリエイティブ・コモンズ 表示 4.0 国際(CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.ja)。upstream と同じです。原著者と Lean FRO への帰属表示を残してください。変更(日本語訳、ビルド設定の変更)は、git の履歴で確認できます。
-* 日本語訳の元は、[lean-ja/fp-lean-ja](https://github.com/lean-ja/fp-lean-ja)(アーカイブ済み)の翻訳者の方々による訳です。git の履歴にコミット作者として記録されている名前は、Seasawher、s-taiga、Kitamado、aconite-ac、aconite、Yuki Imamura、imamuray、ihuku、Ondanaoto、nesken7777 です(翻訳以外のコミットも含みます)。
-* 流用している訳の出典(lean-ja/fp-lean-ja を元にしたフォークの `gemini-retranslate` ブランチ)には、原書に訳がなかった箇所を Google の Gemini 4 Hydrogen で機械翻訳した部分と、訳の誤り 10 項目を Anthropic の Claude で直した部分が含まれます。人によるレビューはしていません。
-* このブランチには、まだ機械翻訳の文は入っていません。upstream の更新で新しくなった段落や、変わった段落は、今後 Gemini 4 Hydrogen などの AI で訳して埋める予定です。それまで、その段落は英語のままです。
-* 訳文の対応は、upstream の `5c905a9`(Verso 版)の段落ごとに、旧訳の英文と完全に一致したものだけを流用しています。流用できなかった段落は、現時点では英語のままのものがあります。
-* ビルド方法は上の説明と同じです(`book` ディレクトリで `lake exe fp-lean`)。
+* ライセンス: [クリエイティブ・コモンズ 表示 4.0 国際(CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.ja)。upstream と同じで、上の原著のライセンス表記はそのまま維持しています。原著者と Lean FRO への帰属表示を残してください。変更(日本語訳、ビルド設定の変更)は git の履歴で確認できます。
+* 訳の出所(全 2,760 段落):
+  * 旧 mdBook 版の訳の再利用 1,896 段落。元は [lean-ja/fp-lean-ja](https://github.com/lean-ja/fp-lean-ja)(アーカイブ済み)の翻訳者の方々による訳です。git の履歴にコミット作者として記録されている名前は、Seasawher、s-taiga、Kitamado、aconite-ac、aconite、Yuki Imamura、imamuray、ihuku、Ondanaoto、nesken7777 です(翻訳以外のコミットも含みます)。
+  * Gemini 4 Hydrogen(agy 経由)による改訂または新訳 864 段落(旧訳の英文と一致しなかった段落、旧訳になかった段落、レビュー後の再訳を含む)。
+  * Claude による独立レビューと、機械的な用語の統一・体裁の整形。
+  * 段落ごとの出所は [`translation/provenance.jsonl`](translation/provenance.jsonl) にあります。用語の統一の記録は `translation/term_unify_log.md`、`{deftech}` の対応は `translation/deftech_terms.md` です。
+* **人によるレビューはまだしていません。**
+* 旧 mdBook 版の日本語訳は `main` ブランチにあります。そちらにはリリース `ja-complete-2026-11`(PDF)があります。このブランチ(`ja-verso`)の PDF はまだ作っていません。
+* ビルド方法: `cd book && lake exe fp-lean --depth 2`(Lean のツールチェーンは upstream の指定どおり)。出力は `book/_out/html-multi` です。
+* 既知の問題:
+  * 軽微な訳の揺れがあります。
+  * 「強制」と「型強制」が混在しています(coercion の訳)。
+  * コード内のコメントは英語のままです。
+  * 見出しの ID が `_` の列になっています(日本語の見出しから ID を作れないため)。
+  * 新しく加えた用語は、レビューが必要です。
