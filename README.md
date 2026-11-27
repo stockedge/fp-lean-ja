@@ -25,7 +25,7 @@ The build runs in [`ci.yml`](.github/workflows/ci.yml) and hands the HTML to [`d
 
 ## 日本語版(このフォーク)について
 
-このブランチ(`ja-verso`)は、[leanprover/fp-lean](https://github.com/leanprover/fp-lean)(Verso 版)の日本語訳です。原著は David Thrane Christiansen による *Functional Programming in Lean* で、Copyright Microsoft Corporation 2023 および Lean FRO, LLC 2023-2026 です。公式の翻訳ではありません。
+このリポジトリの `main` ブランチ(開発ブランチ `ja-verso` と同じ内容)は、[leanprover/fp-lean](https://github.com/leanprover/fp-lean)(Verso 版)の日本語訳です。原著は David Thrane Christiansen による *Functional Programming in Lean* で、Copyright Microsoft Corporation 2023 および Lean FRO, LLC 2023-2026 です。公式の翻訳ではありません。
 
 * ライセンス: [クリエイティブ・コモンズ 表示 4.0 国際(CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/deed.ja)。upstream と同じで、上の原著のライセンス表記はそのまま維持しています。原著者と Lean FRO への帰属表示を残してください。変更(日本語訳、ビルド設定の変更)は git の履歴で確認できます。
 * 訳の出所(全 2,760 段落):
@@ -34,7 +34,7 @@ The build runs in [`ci.yml`](.github/workflows/ci.yml) and hands the HTML to [`d
   * Claude による独立レビューと、機械的な用語の統一・体裁の整形。
   * 段落ごとの出所は [`translation/provenance.jsonl`](translation/provenance.jsonl) にあります。用語の統一の記録は `translation/term_unify_log.md`、`{deftech}` の対応は `translation/deftech_terms.md` です。
 * **人によるレビューはまだしていません。**
-* 旧 mdBook 版の日本語訳は `main` ブランチにあります。そちらにはリリース `ja-complete-2026-11`(PDF)があります。このブランチ(`ja-verso`)の PDF はまだ作っていません。
+* 旧 mdBook 版の日本語訳は、`mdbook-legacy` ブランチ(タグ `mdbook-legacy-2026-11`)に保存してあります。旧版の PDF はリリース `ja-complete-2026-11` にあります。この Verso 版の PDF とビルド済み HTML は、リリース `ja-verso-2026-11` にあります。
 * ビルド方法: `cd book && lake exe fp-lean --depth 2`(Lean のツールチェーンは upstream の指定どおり)。出力は `book/_out/html-multi` です。
 * 既知の問題:
   * 軽微な訳の揺れがあります。
