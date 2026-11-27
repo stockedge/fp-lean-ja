@@ -223,7 +223,7 @@ def zeroX (p : Point) : Point :=
 
 しかし、この実装の仕方には欠点があります。まず、構造体に新しいフィールドを追加するとき、フィールドを更新しているすべての個所を修正しなければならず、保守が困難になります。第2に、構造体に同じ型のフィールドが複数含まれている場合、コピー&ペーストのコーディングによってフィールドの内容を重複させてしまったり、入れ替えてしまったりする現実的なリスクがあります。最後に、定型文を書かなければならないのでプログラムが長くなってしまいます。
 
-Lean には、構造体の一部のフィールドを置き換え、残りをそのままにする便利な構文があります。これには、構造体の初期化で {kw}`with` キーワードを使います。変更しないフィールドの元になる値は {kw}`with` の前に書き、新しいフィールドはその後に書きます。たとえば、{anchorName zeroX}`zeroX` は新しい {anchorName Point}`x` の値だけで書けます：
+Lean には、構造体の一部のフィールドを置き換え、残りをそのままにする便利な構文があります。これには、構造体の初期化で {kw}`with` キーワードを使います。変更しないフィールドの参照元は {kw}`with` の前に置き、新しいフィールドは後ろに置きます。たとえば、{anchorName zeroX}`zeroX` は新しい {anchorName Point}`x` の値だけを使って次のように書けます：
 
 ```anchor zeroX
 def zeroX (p : Point) : Point :=
@@ -333,7 +333,7 @@ Point.y : Point → Float
 ```
 
 
-実際、波括弧を使った構造体の構築構文は、裏で構造体のコンストラクタの呼び出しに変換されます。{anchorName addPoints}`x` という構文も、先ほどの {anchorName addPoints}`addPoints` の定義では同様に {anchorName addPoints}`x` アクセサの呼び出しに変換されます。つまり、{anchorTerm originx}`#eval origin.x` と {anchorTerm originx1}`#eval Point.x origin` はどちらも以下を返します。
+実際、波括弧を使った構造体の構築構文は、内部で構造体のコンストラクタの呼び出しに変換されます。同様に、{anchorName addPoints}`x` という構文も、先ほどの {anchorName addPoints}`addPoints` の定義では {anchorName addPoints}`x` アクセサの呼び出しに変換されます。つまり、{anchorTerm originx}`#eval origin.x` と {anchorTerm originx1}`#eval Point.x origin` はどちらも以下を返します
 
 ```anchorInfo originx1
 0.000000

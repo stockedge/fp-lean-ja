@@ -140,7 +140,7 @@ unsolved goals
 lst : List α
 ⊢ (splitList lst).fst.length ≤ lst.length ∧ (splitList lst).snd.length ≤ lst.length
 ```
-{anchorName splitList}`splitList` はリスト上において構造的に再帰的であるため、証明は帰納法を使うべきです。{anchorName splitList}`splitList` についての構造的な再帰は帰納法による証明に完璧に合致します：帰納法の基底ケースは再帰の基底ケースに、帰納法のステップは再帰呼び出しに一致します。{kw}`induction` タクティクは2つのゴールを与えます：
+{anchorName splitList}`splitList` はリスト上において構造的に再帰的であるため、証明は帰納法を使うべきです。{anchorName splitList}`splitList` についての構造的な再帰は帰納法による証明に完璧に合致します：帰納法の基底ケースは再帰の基底ケースに、帰納ステップは再帰呼び出しに一致します。{kw}`induction` タクティクは2つのゴールを与えます：
 ```anchor splitList_shorter_le1a
 theorem splitList_shorter_le (lst : List α) :
     (splitList lst).fst.length ≤ lst.length ∧

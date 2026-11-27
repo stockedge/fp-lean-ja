@@ -195,4 +195,4 @@ Blast off!
 
 これは {moduleName (module := Examples.HelloWorld)}`IO` アクションを実行することによって生成される出力であり、アクション自体の不透明な表現ではありません。言い換えれば、{moduleName (module := Examples.HelloWorld)}`IO` アクションに対して {moduleTerm (module := Examples.HelloWorld)}`#eval` は指定された式の_評価_と、結果のアクションの値の_実行_をどちらも行います。
 
-{moduleName (module := Examples.HelloWorld)}`IO` アクションを {moduleTerm (module := Examples.HelloWorld)}`#eval` で手早くテストする方が、プログラム全体をコンパイルして実行するよりはるかに便利です。ただし、いくつかの制限があります。たとえば、標準入力から読み取ると、単に空の入力が返されます。さらに、{moduleName (module := Examples.HelloWorld)}`IO` アクションは、Lean がユーザに提供する診断情報を更新する必要が生じるたびに再実行されます。これは予測できないタイミングで起こる可能性があります。たとえば、ファイルの読み書きを行うアクションは、予期せず実行されることがあります。
+{moduleName (module := Examples.HelloWorld)}`IO` アクションを {moduleTerm (module := Examples.HelloWorld)}`#eval` で手早くテストする方が、プログラム全体をコンパイルして実行するよりずっと便利な場合があります。ただし、いくつかの制限があります。たとえば、標準入力から読み取っても空の入力が返されるだけです。また、{moduleName (module := Examples.HelloWorld)}`IO` アクションは、Lean がユーザに提供する診断情報を更新する必要が生じるたびに再実行されます。この再実行は、予測できないタイミングで起こる可能性があります。たとえば、ファイルを読み書きするアクションは、予期せず読み書きを行ってしまうことがあります。

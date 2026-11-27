@@ -34,7 +34,7 @@ structure PPoint (α : Type) where
 
 :::
 
-関数定義の引数を定義される名前の直後に書くのと同じように、構造体の引数も構造体の名前の直後に書きます。Lean では、これ以上具体的な名前が思い浮かばないときは、型引数の名前にギリシャ文字を使うのが慣例です。{anchorTerm PPoint}`Type` は他の型を記述する型なので、{anchorName Nat}`Nat`、{anchorTerm fragments}`List String`、{anchorTerm fragments}`PPoint Int` の型はすべて {anchorTerm PPoint}`Type` です。
+関数定義の引数が定義される名前のすぐ後ろに書かれるのと同じように、構造体の引数も構造体の名前のすぐ後ろに書かれます。Lean では、より具体的な名前が思い浮かばないときに、型引数の名前としてギリシャ文字を使うのが慣例です。{anchorTerm PPoint}`Type` は他の型を記述する型です。そのため、{anchorName Nat}`Nat`、{anchorTerm fragments}`List String`、{anchorTerm fragments}`PPoint Int` の型はすべて {anchorTerm PPoint}`Type` です。
 
 :::paragraph
 {anchorName fragments}`List` 型のように、{anchorName PPoint}`PPoint` も引数に特定の型を指定することで使用できます：
@@ -464,7 +464,7 @@ def sevens : String × Int × Nat := ("VII", 7, 4 + 3)
 def sevens : String × (Int × Nat) := ("VII", (7, 4 + 3))
 ```
 
-つまり、3つ以上の型の直積と対応するコンストラクタはすべて、実際には裏側で入れ子になった直積と入れ子になったペアです。
+言い換えると、3つ以上の型の積と対応するコンストラクタはすべて、裏側では実際に入れ子になった積と入れ子になったペアです。
 
 :::
 

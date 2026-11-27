@@ -73,7 +73,7 @@ tag := "arithmetic-classes"
 tag := "bitwise-classes"
 %%%
 
-Lean には、型クラスを使ってオーバーロードされた標準的なビット演算子がいくつも含まれています。{anchorTerm UInt8}`UInt8`、{anchorTerm UInt16}`UInt16`、{anchorTerm UInt32}`UInt32`、{anchorTerm UInt64}`UInt64`、{anchorTerm USize}`USize` などの固定幅型のインスタンスがあります。後者は現在のプラットフォームでのワードのサイズで、通常は 32 ビットまたは 64 ビットです。次のビット演算子がオーバーロードされています。
+Lean には、型クラスでオーバーロードされた標準的なビット演算子がいくつか含まれています。{anchorTerm UInt8}`UInt8`、{anchorTerm UInt16}`UInt16`、{anchorTerm UInt32}`UInt32`、{anchorTerm UInt64}`UInt64`、{anchorTerm USize}`USize` などの固定幅の型向けのインスタンスがあります。後者は現在のプラットフォームのワードサイズで、通常は32ビットまたは64ビットです。次のビット演算子がオーバーロードされています：
 
 :::table +header
 *

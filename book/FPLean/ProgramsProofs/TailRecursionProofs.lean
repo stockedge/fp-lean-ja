@@ -47,7 +47,7 @@ xs : List Nat
 ⊢ NonTail.sum xs = Tail.sum xs
 ```
 
-このゴールは引数 {anchorName sumEq1}`xs` の帰納法によって証明できます。どちらの {lit}`sum` 関数も、空のリストに適用すると基底ケースに対応する {anchorTerm TailSum}`0` を返します。入力リストの先頭に数値を追加すると、両方の関数でその数値を計算結果に加算します。これは帰納法のステップに対応します。{anchorTerm sumEq2a}`induction` タクティクを実行すると、2つのゴールが得られます：
+このゴールは引数 {anchorName sumEq1}`xs` の帰納法によって証明できます。どちらの {lit}`sum` 関数も、空のリストに適用すると基底ケースに対応する {anchorTerm TailSum}`0` を返します。入力リストの先頭に数値を追加すると、両方の関数でその数値を計算結果に加算します。これは帰納ステップに対応します。{anchorTerm sumEq2a}`induction` タクティクを実行すると、2つのゴールが得られます：
 ```anchor sumEq2a
 theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
   funext xs
@@ -78,7 +78,7 @@ theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
   | cons y ys ih => skip
 ```
 
-帰納法のステップを解く最初のステップはゴールを単純化することで、{anchorTerm sumEq4}`simp` によって {anchorName sumEq4}`NonTail.sum` と {anchorName sumEq4}`Tail.sum` を展開します：
+帰納ステップを解く最初のステップはゴールを単純化することで、{anchorTerm sumEq4}`simp` によって {anchorName sumEq4}`NonTail.sum` と {anchorName sumEq4}`Tail.sum` を展開します：
 ```anchor sumEq4
 theorem non_tail_sum_eq_tail_sum : NonTail.sum = Tail.sum := by
   funext xs
@@ -159,7 +159,7 @@ ys : List Nat
 ih : n + Tail.sum ys = Tail.sumHelper n ys
 ⊢ n + Tail.sum (y :: ys) = Tail.sumHelper n (y :: ys)
 ```
-これは帰納法のステップであるため、ゴールは帰納法の仮定 {anchorName sumEqHelperBad2}`ih` と一致するまで単純化する必要があります。{anchorName sumEqHelperBad2}`Tail.sum` と {anchorName sumEqHelperBad2}`Tail.sumHelper` の定義を使って単純化すると、以下のようになります：
+これは帰納ステップであるため、ゴールは帰納法の仮定 {anchorName sumEqHelperBad2}`ih` と一致するまで単純化する必要があります。{anchorName sumEqHelperBad2}`Tail.sum` と {anchorName sumEqHelperBad2}`Tail.sumHelper` の定義を使って単純化すると、以下のようになります：
 ```anchor sumEqHelperBad2
 theorem helper_add_sum_accum (xs : List Nat) (n : Nat) :
     n + Tail.sum xs = Tail.sumHelper n xs := by
@@ -211,7 +211,7 @@ unsolved goals
 case nil
 ⊢ ∀ (n : Nat), n + NonTail.sum [] = Tail.sumHelper n []
 ```
-{anchorName nonTailEqHelper1a}`cons` の帰納法のステップでは、帰納法の仮定と具体的なゴールの両方に「全ての {lit}`n` について～」が含まれます：
+{anchorName nonTailEqHelper1a}`cons` の帰納ステップでは、帰納法の仮定と具体的なゴールの両方に「全ての {lit}`n` について～」が含まれます：
 ```anchorError nonTailEqHelper1b
 unsolved goals
 case cons

@@ -66,7 +66,7 @@ def main : IO Unit :=
 tag := "lakefiles"
 %%%
 
-{lit}`lakefile.toml` は配布用の Lean コードの首尾一貫したコレクションである_パッケージ_を記述します。これは {lit}`npm` や {lit}`nuget` パッケージ、Rust のクレートと似ています。パッケージはいくつかのライブラリや実行可能ファイルを含むことができます。[Lake のドキュメント](https://lean-lang.org/doc/reference/latest/find/?domain=Verso.Genre.Manual.section&name=lake-config-toml) では、Lake の設定で利用可能なオプションについて説明されています。生成された {lit}`lakefile.toml` には以下が含まれています：
+{lit}`lakefile.toml` は配布用の Lean コードの首尾一貫したコレクションである_パッケージ_を記述します。これは {lit}`npm` や {lit}`nuget` パッケージ、Rust のクレートと似ています。パッケージはいくつかのライブラリや実行可能ファイルを含むことができます。[Lake のドキュメント](https://lean-lang.org/doc/reference/latest/find/?domain=Verso.Genre.Manual.section&name=lake-config-toml)では、Lake の設定で利用可能なオプションについて説明されています。生成された {lit}`lakefile.toml` には以下が含まれています：
 ```file lake "first-lake/greeting/lakefile.toml" "lakefile.toml"
 name = "greeting"
 version = "0.1.0"

@@ -31,7 +31,7 @@ Unix の標準ユーティリティである {lit}`cat` はいくつかのコマ
 tag := "example-cat-start"
 %%%
 
-{lit}`feline` を実装する最初のステップは、パッケージを作成し、コードの構成を決めることです。今回はプログラムが非常にシンプルなため、すべてのコードを {lit}`Main.lean` に配置します。まず、{lit}`lake new feline` を実行します。Lakefile を編集してライブラリを削除します。そして、生成されたライブラリコードを削除し、{lit}`Main.lean` からその参照を削除します。この作業が終わると、{lit}`lakefile.toml` の内容は次のようになります。
+{lit}`feline` を実装する最初のステップは、パッケージを作成し、コードの構成を決めることです。今回はプログラムが非常にシンプルなので、すべてのコードを {lit}`Main.lean` に配置します。まずは {lit}`lake new feline` を実行します。次に、Lakefile を編集してライブラリを削除します。また、生成されたライブラリコードを削除し、{lit}`Main.lean` にあるそれへの参照も削除します。この作業が終わると、{lit}`lakefile.toml` の内容は次のようになっているはずです。
 
 ```plainFile "feline/1/lakefile.toml"
 name = "feline"

@@ -57,7 +57,7 @@ inductive MyList (α : Type) : Type where
   | nil : MyList α
   | cons : α → MyList α → MyList α
 ```
-{anchorTerm MyList1Type}`MyList` 自体は {anchorTerm MyList1Type}`Type → Type` です。そのため、実際の型を格納するためには使えません。そうすると引数が {anchorTerm SomeTypes}`Type` になり、その引数が {anchorTerm SomeTypes}`Type 1` になるためです：
+{anchorTerm MyList1Type}`MyList` 自体は {anchorTerm MyList1Type}`Type → Type` です。つまり、実際の型を格納するには使えません。格納しようとすると、引数は {anchorTerm SomeTypes}`Type` になり、それが {anchorTerm SomeTypes}`Type 1` だからです：
 ```anchor myListNat1Err
 def myListOfNat : MyList Type :=
   .cons Nat .nil

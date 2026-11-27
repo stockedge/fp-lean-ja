@@ -203,7 +203,7 @@ instance : Coe (NonEmptyList α) (List α) where
 ```
 これによって空でないリストに {moduleName}`List` のすべてのAPIの利用が許可されます。
 
-一方で、空リストを表せる非空リストは存在しないため、{anchorTerm coeNope}`Coe (List α) (NonEmptyList α)` のインスタンスを書くことはできません。この制限は、_依存強制_（dependent coercions）と呼ばれる別バージョンの強制を使うことで回避できます。依存強制は、ある型から別の型へ強制できるかどうかが、どの値を強制するかに依存する場合に使えます。{anchorName OfNat}`OfNat` 型クラスがオーバーロードされる特定の {moduleName}`Nat` をパラメータとして取るのと同様に、依存強制も強制される値をパラメータとして取ります：
+一方で、{anchorTerm coeNope}`Coe (List α) (NonEmptyList α)` のインスタンスを書くことはできません。空リストを表現できる非空リストが存在しないためです。この制約は、_依存型強制_（dependent coercions）と呼ばれる別のバージョンの型強制を使うことで回避できます。依存型強制は、ある型から別の型へ型強制できるかどうかが、どの具体的な値が型強制されるかによって決まる場合に使えます。{anchorName OfNat}`OfNat` 型クラスがオーバーロードされる具体的な {moduleName}`Nat` をパラメータとして受け取るのと同じように、依存型強制も、型強制される値をパラメータとして受け取ります：
 
 ```anchor CoeDep
 class CoeDep (α : Type) (x : α) (β : Type) where
@@ -255,7 +255,7 @@ def foldMap (M : Monoid) (f : α → M.Carrier) (xs : List α) : M.Carrier :=
 
 {anchorName CoeMonoid}`CoeSort` クラスは {anchorName CoePosNat}`Coe` クラスと似ていますが、強制の対象は {anchorTerm chapterIntro}`Type` や {anchorTerm chapterIntro}`Prop` といった_ソート_（sort）でなければなりません。Leanにおいて_ソート_という用語は型自体を分類する型を指します。ここで分類される型は、それ自体がデータを分類する型を分類する {anchorTerm Coe}`Type` と、それ自体が根拠の真偽を分類する命題を分類する {anchorTerm chapterIntro}`Prop` です。型の不一致が発生した時に {anchorName CoePosNat}`Coe` がチェックされるように、{anchorName CoeMonoid}`CoeSort` はソートが期待されるコンテキストでソート以外のものが提示されたときに使用されます。
 
-モノイドから台集合への型強制では、台集合を取り出します：
+モノイドから台集合への型強制は、台を取り出します：
 
 ```anchor CoeMonoid
 instance : CoeSort Monoid Type where
@@ -478,7 +478,7 @@ Hint: Type class instance resolution failures can be inspected with the `set_opt
 tag := "coercion-design-considerations"
 %%%
 
-型強制は、責任を持って使うべき強力なツールです。一方で、型強制を使うと、モデル化するドメインの日常的なルールに API を自然に沿わせられます。これにより、手動の変換関数が煩雑に入り乱れた状態になるか、明快なプログラムになるかの違いが生まれます。Abelson と Sussman が『計算機プログラムの構造と解釈』（MIT Press、1996年）の序文で述べているように、
+型強制は強力なツールであり、責任を持って使うべきです。一方、型強制を使うと、モデル化対象のドメインが持つ日常的なルールに、API が自然に沿うようになります。これにより、手動の変換関数が乱雑に並んだ煩雑な状態になるか、明快なプログラムになるかの違いが生まれます。Abelson と Sussman が『計算機プログラムの構造と解釈』（MIT Press、1996年）の序文で書いているように、
 
 > プログラムは人間が読むために書かれ、機械が実行するために付随的に書かれなければならない。 （Programs must be written for people to read, and only incidentally for machines to execute.）
 

@@ -240,7 +240,7 @@ inductive Nat.le (n : Nat) : Nat → Prop
 ```
 パラメータ {anchorName NatLe}`n` は小さい方の数であり、添字は {anchorName NatLe}`n` 以上となるはずの数です。両方の数値が等しい場合は {anchorName NatLe}`refl` コンストラクタを使用し、添字が {anchorName NatLe}`n` より大きい場合は {anchorName NatLe}`step` コンストラクタを使用します。
 
-根拠の観点からは、$`n \leq k` の証明とは、ある数 $`d` を見つけて $`n + d = m` が成り立つようにすることです。Lean では、この証明は {anchorName leNames}`Nat.le.refl` コンストラクタを $`d` 個の {anchorName leNames}`Nat.le.step` で包んだものになります。{anchorName NatLe}`step` コンストラクタはそれぞれインデックス引数に1を加えます。そのため、$`d` 個の {anchorName NatLe}`step` コンストラクタを重ねると、大きい方の数に $`d` が足されます。たとえば、4が7以下であるという根拠は、3つの {anchorName NatLe}`step` で {anchorName NatLe}`refl` を包んだものになります：
+根拠の観点から見ると、$`n \leq k` の証明は、ある数 $`d` を見つけて $`n + d = m` が成り立つようにすることです。Lean では、証明は 1 つの {anchorName leNames}`Nat.le.refl` コンストラクタを $`d` 個の {anchorName leNames}`Nat.le.step` で包んだ形になります。各 {anchorName NatLe}`step` コンストラクタは、インデックス引数に 1 を加えます。そのため、$`d` 個の {anchorName NatLe}`step` コンストラクタは大きい方の数に $`d` を加えます。たとえば、4 が 7 以下であることの根拠は、3 つの {anchorName NatLe}`step` で 1 つの {anchorName NatLe}`refl` を囲んだ形になります：
 
 ```anchor four_le_seven
 theorem four_le_seven : 4 ≤ 7 :=

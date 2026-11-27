@@ -36,7 +36,7 @@ Lean4そのものについては以下のリソースで記述されています
 tag := none
 %%%
 
-[コミュニティサイト](https://leanprover-community.github.io/learn.html) では、数学者のための幅広い学習リソースが利用可能です。
+[コミュニティサイト](https://leanprover-community.github.io/learn.html)では、数学者のための幅広い学習リソースが利用可能です。
 
 # 計算機科学における依存型の利用
 %%%

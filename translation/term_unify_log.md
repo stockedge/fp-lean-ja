@@ -157,3 +157,40 @@
 | TypeClasses/StandardClasses:L348 | R4 | リンクの直後の空白を除く | {moduleName}`BEq` や {moduleName}`Hashable` のようなクラスのインスタンスを手作業で実装するのは非常に面倒です。Lean には_インスタンス | {moduleName}`BEq` や {moduleName}`Hashable` のようなクラスのインスタンスを手作業で実装するのは非常に面倒です。Lean には_インスタンス | gemini-revised |
 
 合計: 134 unit(R3 50 / R4 88)
+
+
+# 修正波(Phase 7.4)(第 2 回): 用語統一(R3)と体裁の機械整形(R4)
+
+日本語散文の中だけを置換。コード片(バッククォート)・ロール・見出しの骨格は対象外。provenance の status に `term-unified`(R3)/`format-fixed`(R4)を付与。
+
+| id | 種別 | 置換 | 置換前(先頭 90 字) | 置換後(先頭 90 字) | source |
+|---|---|---|---|---|---|
+| GettingToKnow:L35 | R4 | リンクの直後の空白を除く | Python・Haskell・JavaScript などのさまざまな言語が、REPL（read-eval-print-loop）を提供しています。REPL は対話的なトップレベル、 | Python・Haskell・JavaScript などのさまざまな言語が、REPL（read-eval-print-loop）を提供しています。REPL は対話的なトップレベル、 | gemini-revised |
+| HelloWorld/StartingAProject:L80 | R4 | リンク `[…](URL)` の直後の空白を除く | {lit}`lakefile.toml` は配布用の Lean コードの首尾一貫したコレクションである_パッケージ_を記述します。これは {lit}`npm` や {lit}`nu | {lit}`lakefile.toml` は配布用の Lean コードの首尾一貫したコレクションである_パッケージ_を記述します。これは {lit}`npm` や {lit}`nu | gemini-revised |
+| MonadTransformers/ReaderIO:L443 | R3 | エフェクト→作用 | この節では、自前の {anchorName ConfigIO}`ConfigIO` 型を {anchorName MonadMyReaderT}`ReaderT` に置き換えても、 | この節では、自前の {anchorName ConfigIO}`ConfigIO` 型を {anchorName MonadMyReaderT}`ReaderT` に置き換えても、 | gemini-revised |
+| Monads/Arithmetic:L22 | R4 | リンク `[…](URL)` の直後の空白を除く | すべての言語で同じ作用が提供されているとは限りません。例えば、一部の言語だけが例外の機構を持ちます。他の言語には [Icon言語における複数値検索](https://www2.cs | すべての言語で同じ作用が提供されているとは限りません。例えば、一部の言語だけが例外の機構を持ちます。他の言語には [Icon言語における複数値検索](https://www2.cs | gemini-revised |
+| Monads/Do:L22 | R4 | リンクの直後の空白を除く | {ref "hello-world"}[ハローワールド!] では、{kw}`do` 記法は {anchorName names}`IO` アクションの組み合わせのために用いられてい | {ref "hello-world"}[ハローワールド!]では、{kw}`do` 記法は {anchorName names}`IO` アクションの組み合わせのために用いられていま | gemini-revised |
+| NextSteps:L41 | R4 | リンク `[…](URL)` の直後の空白を除く | [コミュニティサイト](https://leanprover-community.github.io/learn.html) では、数学者のための幅広い学習リソースが利用可能です。 | [コミュニティサイト](https://leanprover-community.github.io/learn.html)では、数学者のための幅広い学習リソースが利用可能です。 | gemini-revised |
+| ProgramsProofs/ArraysTermination:L263 | R3 | 証拠→根拠, 証拠→根拠 | 証拠の観点から見ると、$`n \leq k` の証明は、ある数 $`d` を見つけて $`n + d = m` が成り立つようにすることです。Lean では、証明は 1 つの {a | 根拠の観点から見ると、$`n \leq k` の証明は、ある数 $`d` を見つけて $`n + d = m` が成り立つようにすることです。Lean では、証明は 1 つの {a | gemini-revised |
+| ProgramsProofs/Inequalities:L162 | R3 | 帰納法のステップ→帰納ステップ | {anchorName splitList}`splitList` はリスト上において構造的に再帰的であるため、証明は帰納法を使うべきです。{anchorName splitLis | {anchorName splitList}`splitList` はリスト上において構造的に再帰的であるため、証明は帰納法を使うべきです。{anchorName splitLis | reused |
+| ProgramsProofs/InsertionSort:L217 | R3 | 帰納法のステップ→帰納ステップ | {anchorName insertionSortLoop}`insertSorted` は挿入される要素のインデックスに対して構造的に再帰的であるため、証明はインデックスに対する | {anchorName insertionSortLoop}`insertSorted` は挿入される要素のインデックスに対して構造的に再帰的であるため、証明はインデックスに対する | reused |
+| ProgramsProofs/InsertionSort:L224 | R3 | 帰納法のステップ→帰納ステップ | この自然言語の定理文をLeanに翻訳し、本章のテクニックを使って進めば、基底ケースの証明と帰納法のステップを進めるには十分です： | この自然言語の定理文をLeanに翻訳し、本章のテクニックを使って進めば、基底ケースの証明と帰納ステップを進めるには十分です： | reused |
+| ProgramsProofs/InsertionSort:L235 | R3 | 帰納法のステップ→帰納ステップ | 帰納法のステップ中で {anchorName insert_sorted_size_eq_0}`insertSorted` を使って単純化することで {anchorName ins | 帰納ステップ中で {anchorName insert_sorted_size_eq_0}`insertSorted` を使って単純化することで {anchorName inser | reused |
+| ProgramsProofs/InsertionSort:L335 | R3 | 帰納法のステップ→帰納ステップ | {anchorTerm insert_sorted_size_eq_3}`induction` タクティクに {anchorTerm insert_sorted_size_eq_3 | {anchorTerm insert_sorted_size_eq_3}`induction` タクティクに {anchorTerm insert_sorted_size_eq_3 | reused |
+| ProgramsProofs/TailRecursionProofs:L57 | R3 | 帰納法のステップ→帰納ステップ | このゴールは引数 {anchorName sumEq1}`xs` の帰納法によって証明できます。どちらの {lit}`sum` 関数も、空のリストに適用すると基底ケースに対応する  | このゴールは引数 {anchorName sumEq1}`xs` の帰納法によって証明できます。どちらの {lit}`sum` 関数も、空のリストに適用すると基底ケースに対応する  | reused |
+| ProgramsProofs/TailRecursionProofs:L91 | R3 | 帰納法のステップ→帰納ステップ | 帰納法のステップを解く最初のステップはゴールを単純化することで、{anchorTerm sumEq4}`simp` によって {anchorName sumEq4}`NonTail | 帰納ステップを解く最初のステップはゴールを単純化することで、{anchorTerm sumEq4}`simp` によって {anchorName sumEq4}`NonTail.s | reused |
+| ProgramsProofs/TailRecursionProofs:L173 | R3 | 帰納法のステップ→帰納ステップ | これは帰納法のステップであるため、ゴールは帰納法の仮定 {anchorName sumEqHelperBad2}`ih` と一致するまで単純化する必要があります。{anchorNa | これは帰納ステップであるため、ゴールは帰納法の仮定 {anchorName sumEqHelperBad2}`ih` と一致するまで単純化する必要があります。{anchorName | reused |
+| ProgramsProofs/TailRecursionProofs:L233 | R3 | 帰納法のステップ→帰納ステップ | {anchorName nonTailEqHelper1a}`cons` の帰納法のステップでは、帰納法の仮定と具体的なゴールの両方に「全ての {lit}`n` について～」が含ま | {anchorName nonTailEqHelper1a}`cons` の帰納ステップでは、帰納法の仮定と具体的なゴールの両方に「全ての {lit}`n` について～」が含まれま | reused |
+| TacticsInductionProofs:L48 | R3 | 帰納法のステップ→帰納ステップ | ある文を_すべての_自然数についてチェックすることは不可能であるため、帰納法は原理的にはどのような自然数にも拡張できる証明を書く手段を提供します。例えば、3という値について具体的な | ある文を_すべての_自然数についてチェックすることは不可能であるため、帰納法は原理的にはどのような自然数にも拡張できる証明を書く手段を提供します。例えば、3という値について具体的な | reused |
+| TacticsInductionProofs:L93 | R3 | 帰納法のステップ→帰納ステップ, 帰納法のステップ→帰納ステップ | {anchorTerm plusR_ind_zero_left_1}`induction` タクティクを使用した結果得られた2つのゴールは数学的帰納法の説明における基底ケースと帰納 | {anchorTerm plusR_ind_zero_left_1}`induction` タクティクを使用した結果得られた2つのゴールは数学的帰納法の説明における基底ケースと帰納 | reused |
+| TacticsInductionProofs:L114 | R3 | 帰納法のステップ→帰納ステップ | 2つ目は帰納法のステップについて示しています： | 2つ目は帰納ステップについて示しています： | reused |
+| TacticsInductionProofs:L122 | R3 | 帰納法のステップ→帰納ステップ | 帰納法のステップにて、ダガーが付いたアクセスできない名前は {lit}`succ` の後に置いた名前、すなわち {anchorName plusR_ind_zero_left_2a | 帰納ステップにて、ダガーが付いたアクセスできない名前は {lit}`succ` の後に置いた名前、すなわち {anchorName plusR_ind_zero_left_2a}` | reused |
+| TacticsInductionProofs:L205 | R3 | 帰納法のステップ→帰納ステップ | {anchorName plusR_zero_left_golf_1}`plusR_zero_left` の帰納法のステップは単純化のためのタクティク {tactic}`simp` | {anchorName plusR_zero_left_golf_1}`plusR_zero_left` の帰納ステップは単純化のためのタクティク {tactic}`simp` を | reused |
+| TacticsInductionProofs:L290 | R3 | 帰納法のステップ→帰納ステップ | {tactic}`simp` はこの証明の基底ケースの完成と帰納法のステップを進めることの両方を行うことができるため、{kw}`induction` と {kw}`<;>` と一緒 | {tactic}`simp` はこの証明の基底ケースの完成と帰納ステップを進めることの両方を行うことができるため、{kw}`induction` と {kw}`<;>` と一緒に使 | reused |
+| TacticsInductionProofs:L295 | R3 | 帰納法のステップ→帰納ステップ | この結果、ゴールはただ1つ、変換された帰納法のステップだけとなります： | この結果、ゴールはただ1つ、変換された帰納ステップだけとなります： | reused |
+| TacticsInductionProofs:L321 | R3 | 帰納法のステップ→帰納ステップ | 数学的帰納法は {anchorName others}`Nat.zero` の基底ケースと {anchorName others}`Nat.succ` の帰納法のステップを提供する | 数学的帰納法は {anchorName others}`Nat.zero` の基底ケースと {anchorName others}`Nat.succ` の帰納ステップを提供すること | reused |
+| TacticsInductionProofs:L329 | R3 | 帰納法のステップ→帰納ステップ | その文がとある任意に選ばれた木 {anchorName TreeCtors}`l` と {anchorName TreeCtors}`r` について成り立つという仮定の下で {an | その文がとある任意に選ばれた木 {anchorName TreeCtors}`l` と {anchorName TreeCtors}`r` について成り立つという仮定の下で {an | gemini-revised |
+| TacticsInductionProofs:L356 | R3 | 帰納法のステップ→帰納ステップ | 帰納法のステップでは、左と右の部分木のコピーをしても枝の数に影響がないという仮定を許し、これらの部分木を含んだ木をコピーしても全体の枝の数が保たれるという証明を要求します： | 帰納ステップでは、左と右の部分木のコピーをしても枝の数に影響がないという仮定を許し、これらの部分木を含んだ木をコピーしても全体の枝の数が保たれるという証明を要求します： | reused |
+| TacticsInductionProofs:L379 | R3 | 帰納法のステップ→帰納ステップ | 帰納法のステップでは、ゴールの中に帰納法の仮定とすぐに一致するものはありません。{anchorName mirror_count_2}`BinTree.count` と {anch | 帰納ステップでは、ゴールの中に帰納法の仮定とすぐに一致するものはありません。{anchorName mirror_count_2}`BinTree.count` と {anchor | reused |
+
+合計: 27 unit(R3 22 / R4 5)

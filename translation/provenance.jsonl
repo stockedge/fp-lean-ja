@@ -575,7 +575,7 @@
 {"file": "FunctorApplicativeMonad/Universes.lean", "line": 70, "id": "FunctorApplicativeMonad/Universes:L70", "source": "gemini-revised", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Universes.lean", "line": 77, "id": "FunctorApplicativeMonad/Universes:L77", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Universes.lean", "line": 82, "id": "FunctorApplicativeMonad/Universes:L82", "source": "gemini-revised", "status": "ok"}
-{"file": "FunctorApplicativeMonad/Universes.lean", "line": 91, "id": "FunctorApplicativeMonad/Universes:L91", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'its argument would be Type, which is a Type 1' で Type 1 なのは『引数の Type』なのに、「この関数型は Type 1 となり」と主語を取り違えていた。『MyList の引数が Type になり、その Type 自体が Type 1 であるため、MyList に実際の型を入れられない』という因果を正しく表す。"}}
+{"file": "FunctorApplicativeMonad/Universes.lean", "line": 91, "id": "FunctorApplicativeMonad/Universes:L91", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-high", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'its argument would be Type, which is a Type 1' で、'which' は直前の 'Type'(引数)を指す関係詞節であり、'Type : Type 1' という事実を述べている。この関係を日本語として自然に読める文にすること(前々回の訳は 'which' の指す先を取り違え、前回の訳は日本語として崩れていた)。"}}
 {"file": "FunctorApplicativeMonad/Universes.lean", "line": 108, "id": "FunctorApplicativeMonad/Universes:L108", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Universes.lean", "line": 122, "id": "FunctorApplicativeMonad/Universes:L122", "source": "reused", "status": "ok"}
 {"file": "FunctorApplicativeMonad/Universes.lean", "line": 125, "id": "FunctorApplicativeMonad/Universes:L125", "source": "reused", "status": "ok"}
@@ -610,7 +610,7 @@
 {"file": "GettingToKnow.lean", "line": 23, "id": "GettingToKnow:L23", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow.lean", "line": 28, "id": "GettingToKnow:L28", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow.lean", "line": 31, "id": "GettingToKnow:L31", "source": "reused", "status": "ok"}
-{"file": "GettingToKnow.lean", "line": 35, "id": "GettingToKnow:L35", "source": "gemini-revised", "status": "ok:term-unified"}
+{"file": "GettingToKnow.lean", "line": 35, "id": "GettingToKnow:L35", "source": "gemini-revised", "status": "ok:term-unified,format-fixed"}
 {"file": "GettingToKnow.lean", "line": 40, "id": "GettingToKnow:L40", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 14, "id": "GettingToKnow/Conveniences:L14", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Conveniences.lean", "line": 19, "id": "GettingToKnow/Conveniences:L19", "source": "reused", "status": "ok"}
@@ -790,7 +790,7 @@
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 176, "id": "GettingToKnow/FunctionsDefinitions:L176", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 183, "id": "GettingToKnow/FunctionsDefinitions:L183", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 190, "id": "GettingToKnow/FunctionsDefinitions:L190", "source": "reused", "status": "ok:other-file"}
-{"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 204, "id": "GettingToKnow/FunctionsDefinitions:L204", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳は最後の文で否定を落としていた(誤り)。原文の最後の文は、このオーバーロードを可能にする機能が、オーバーロードを探す前に、定義済みの名前をすべてその定義に置き換えることはしない、と述べており、その『置き換えない』ことが上のエラーメッセージの原因である。否定を保ち、『前に』の係り先を明確にすること。"}}
+{"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 204, "id": "GettingToKnow/FunctionsDefinitions:L204", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳は最後の文の 'does not replace' の否定が落ち、原文と逆の趣旨になっていた(誤り)。否定を保ち、'before looking for overloading' の係り先も正しく訳す。"}}
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 210, "id": "GettingToKnow/FunctionsDefinitions:L210", "source": "reused", "status": "ok:other-file"}
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 216, "id": "GettingToKnow/FunctionsDefinitions:L216", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/FunctionsDefinitions.lean", "line": 219, "id": "GettingToKnow/FunctionsDefinitions:L219", "source": "reused", "status": "ok:other-file"}
@@ -802,7 +802,7 @@
 {"file": "GettingToKnow/Polymorphism.lean", "line": 21, "id": "GettingToKnow/Polymorphism:L21", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 26, "id": "GettingToKnow/Polymorphism:L26", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 32, "id": "GettingToKnow/Polymorphism:L32", "source": "reused", "status": "ok"}
-{"file": "GettingToKnow/Polymorphism.lean", "line": 44, "id": "GettingToKnow/Polymorphism:L44", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'when no more specific name suggests itself' を「引数自体から示唆される具体的な名前がない場合」と訳していた(正しくは、これ以上具体的な名前が思い浮かばないとき、の意味)。"}}
+{"file": "GettingToKnow/Polymorphism.lean", "line": 44, "id": "GettingToKnow/Polymorphism:L44", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'when no more specific name suggests itself' を誤訳していた('suggests itself' の主語を取り違えていた)。"}}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 49, "id": "GettingToKnow/Polymorphism:L49", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 56, "id": "GettingToKnow/Polymorphism:L56", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 62, "id": "GettingToKnow/Polymorphism:L62", "source": "gemini-revised", "status": "ok"}
@@ -851,7 +851,7 @@
 {"file": "GettingToKnow/Polymorphism.lean", "line": 516, "id": "GettingToKnow/Polymorphism:L516", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 526, "id": "GettingToKnow/Polymorphism:L526", "source": "reused", "status": "ok:format-fixed"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 536, "id": "GettingToKnow/Polymorphism:L536", "source": "reused", "status": "ok:format-fixed"}
-{"file": "GettingToKnow/Polymorphism.lean", "line": 547, "id": "GettingToKnow/Polymorphism:L547", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'all products of more than two types' を「2つ以上の型を持つ」と訳していた(more than two は『3つ以上』。2 つの型の直積は通常の Prod)。"}}
+{"file": "GettingToKnow/Polymorphism.lean", "line": 547, "id": "GettingToKnow/Polymorphism:L547", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'all products of more than two types' の 'more than two' の数の扱いを誤っていた。"}}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 557, "id": "GettingToKnow/Polymorphism:L557", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 563, "id": "GettingToKnow/Polymorphism:L563", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Polymorphism.lean", "line": 571, "id": "GettingToKnow/Polymorphism:L571", "source": "reused", "status": "ok"}
@@ -942,7 +942,7 @@
 {"file": "GettingToKnow/Structures.lean", "line": 227, "id": "GettingToKnow/Structures:L227", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 232, "id": "GettingToKnow/Structures:L232", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 243, "id": "GettingToKnow/Structures:L243", "source": "reused", "status": "ok"}
-{"file": "GettingToKnow/Structures.lean", "line": 248, "id": "GettingToKnow/Structures:L248", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'The source of unchanged fields occurs before the with, and the new fields occur after.' の前半(変更しないフィールドの元になる値は with の前に書く)が欠けていた。また文末が半角コロン「:」だった(全角「：」を使う)。"}}
+{"file": "GettingToKnow/Structures.lean", "line": 248, "id": "GettingToKnow/Structures:L248", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'The source of unchanged fields occurs before the with, and the new fields occur after.' の前半が欠け、後半のみを訳していた。両方を訳す。また文末のコロンは全角「：」を使う(前回は半角だった)。"}}
 {"file": "GettingToKnow/Structures.lean", "line": 258, "id": "GettingToKnow/Structures:L258", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "GettingToKnow/Structures.lean", "line": 266, "id": "GettingToKnow/Structures:L266", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "GettingToKnow/Structures.lean", "line": 298, "id": "GettingToKnow/Structures:L298", "source": "reused", "status": "ok"}
@@ -953,7 +953,7 @@
 {"file": "GettingToKnow/Structures.lean", "line": 332, "id": "GettingToKnow/Structures:L332", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 343, "id": "GettingToKnow/Structures:L343", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 353, "id": "GettingToKnow/Structures:L353", "source": "reused", "status": "ok"}
-{"file": "GettingToKnow/Structures.lean", "line": 374, "id": "GettingToKnow/Structures:L374", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'the prior definition of addPoints' の 'prior' を「戦術の」と誤訳していた(正しくは『先ほどの』『前の』の意味)。"}}
+{"file": "GettingToKnow/Structures.lean", "line": 374, "id": "GettingToKnow/Structures:L374", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'the prior definition of addPoints' の 'prior' の意味を取り違えていた(全く別の意味の語に訳していた)。"}}
 {"file": "GettingToKnow/Structures.lean", "line": 382, "id": "GettingToKnow/Structures:L382", "source": "gemini-revised", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 397, "id": "GettingToKnow/Structures:L397", "source": "reused", "status": "ok"}
 {"file": "GettingToKnow/Structures.lean", "line": 399, "id": "GettingToKnow/Structures:L399", "source": "reused", "status": "ok"}
@@ -1012,7 +1012,7 @@
 {"file": "HelloWorld/Cat.lean", "line": 28, "id": "HelloWorld/Cat:L28", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/Cat.lean", "line": 32, "id": "HelloWorld/Cat:L32", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/Cat.lean", "line": 36, "id": "HelloWorld/Cat:L36", "source": "reused", "status": "ok"}
-{"file": "HelloWorld/Cat.lean", "line": 41, "id": "HelloWorld/Cat:L41", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'delete the generated library code and the reference to it from Main.lean' を「…その参照を Main.lean も削除します」と訳していて助詞が崩れていた(Main.lean から参照を削除する)。"}}
+{"file": "HelloWorld/Cat.lean", "line": 41, "id": "HelloWorld/Cat:L41", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'delete the generated library code and the reference to it from Main.lean' の 'from Main.lean' の係り先を取り違え、助詞が崩れていた。"}}
 {"file": "HelloWorld/Cat.lean", "line": 57, "id": "HelloWorld/Cat:L57", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/Cat.lean", "line": 62, "id": "HelloWorld/Cat:L62", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/Cat.lean", "line": 64, "id": "HelloWorld/Cat:L64", "source": "gemini-revised", "status": "ok"}
@@ -1075,7 +1075,7 @@
 {"file": "HelloWorld/Conveniences.lean", "line": 194, "id": "HelloWorld/Conveniences:L194", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/Conveniences.lean", "line": 200, "id": "HelloWorld/Conveniences:L200", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/Conveniences.lean", "line": 210, "id": "HelloWorld/Conveniences:L210", "source": "reused", "status": "ok"}
-{"file": "HelloWorld/Conveniences.lean", "line": 213, "id": "HelloWorld/Conveniences:L213", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'the diagnostic information that it provides to users' の 'diagnostic information' を「新参情報」と誤訳していた(診断情報の意味)。"}}
+{"file": "HelloWorld/Conveniences.lean", "line": 213, "id": "HelloWorld/Conveniences:L213", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'the diagnostic information that it provides to users' の 'diagnostic information' を意味不明な語に誤訳していた。"}}
 {"file": "HelloWorld/RunningAProgram.lean", "line": 17, "id": "HelloWorld/RunningAProgram:L17", "source": "reused", "status": "ok"}
 {"file": "HelloWorld/RunningAProgram.lean", "line": 23, "id": "HelloWorld/RunningAProgram:L23", "source": "reused", "status": "ok:term-unified"}
 {"file": "HelloWorld/RunningAProgram.lean", "line": 32, "id": "HelloWorld/RunningAProgram:L32", "source": "reused", "status": "ok"}
@@ -1397,7 +1397,7 @@
 {"file": "MonadTransformers/ReaderIO.lean", "line": 23, "id": "MonadTransformers/ReaderIO:L23", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 33, "id": "MonadTransformers/ReaderIO:L33", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 48, "id": "MonadTransformers/ReaderIO:L48", "source": "reused", "status": "ok:other-file"}
-{"file": "MonadTransformers/ReaderIO.lean", "line": 53, "id": "MonadTransformers/ReaderIO:L53", "source": "gemini-new", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["reused", "ok:other-file"], "reason": "前回の訳の誤り: 'the prefix string accumulates indicators of being in a directory' を「そのディレクトリを接頭辞文字列に蓄積していきます」と訳していて、『ディレクトリの中にいることを示す印が、接頭辞文字列に蓄積されていく』の意味が出ていなかった。"}}
+{"file": "MonadTransformers/ReaderIO.lean", "line": 53, "id": "MonadTransformers/ReaderIO:L53", "source": "gemini-new", "status": "ok:fixwave", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-medium", "was": ["reused", "ok:other-file"], "reason": "前回の訳の誤り: 'the prefix string accumulates indicators of being in a directory' の意味(何が何に蓄積されるのか)を取り違えていた。"}}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 63, "id": "MonadTransformers/ReaderIO:L63", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 67, "id": "MonadTransformers/ReaderIO:L67", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 76, "id": "MonadTransformers/ReaderIO:L76", "source": "reused", "status": "ok:other-file"}
@@ -1456,7 +1456,7 @@
 {"file": "MonadTransformers/ReaderIO.lean", "line": 418, "id": "MonadTransformers/ReaderIO:L418", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 426, "id": "MonadTransformers/ReaderIO:L426", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 440, "id": "MonadTransformers/ReaderIO:L440", "source": "reused", "status": "ok:other-file"}
-{"file": "MonadTransformers/ReaderIO.lean", "line": 443, "id": "MonadTransformers/ReaderIO:L443", "source": "gemini-revised", "status": "ok:fixwave,term-unified", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-high", "was": ["gemini-revised", "ok"], "reason": "前回の訳は、文末の 'Just as some functions work in any monad, others can work in any monad that provides a certain type of state, or a certain type of exceptions, ...' が主語・修飾が崩れていて意味が通らなかった。また 'they can be confident in their initial understanding' を「そのため理解が容易になります」と訳しており、原文(自分の最初の理解に自信を持てる)とずれていた。段落全体を整った文で訳す。"}}
+{"file": "MonadTransformers/ReaderIO.lean", "line": 443, "id": "MonadTransformers/ReaderIO:L443", "source": "gemini-revised", "status": "ok:fixwave,term-unified", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-high", "was": ["gemini-revised", "ok"], "reason": "前回の訳は、文末の 'Just as some functions work in any monad, others can work in any monad that provides a certain type of state, or a certain type of exceptions, ...' の主語・修飾が崩れて意味が通らなかった。また 'they can be confident in their initial understanding' の意味を取り違えていた。段落全体を整った文で訳す。"}}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 451, "id": "MonadTransformers/ReaderIO:L451", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 456, "id": "MonadTransformers/ReaderIO:L456", "source": "reused", "status": "ok:other-file"}
 {"file": "MonadTransformers/ReaderIO.lean", "line": 461, "id": "MonadTransformers/ReaderIO:L461", "source": "reused", "status": "ok:other-file"}
@@ -1619,14 +1619,14 @@
 {"file": "Monads.lean", "line": 653, "id": "Monads:L653", "source": "reused", "status": "ok"}
 {"file": "Monads.lean", "line": 658, "id": "Monads:L658", "source": "reused", "status": "ok"}
 {"file": "Monads.lean", "line": 659, "id": "Monads:L659", "source": "gemini-revised", "status": "ok"}
-{"file": "Monads.lean", "line": 660, "id": "Monads:L660", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳「この型を持つプログラム列における繰り返される側面のケアを行う」は直訳調で意味が取りにくかった。'takes care of some repetitive aspect of sequencing programs' は、プログラムを順に連結するときの繰り返しになる部分を引き受ける、という意味。自然な日本語の名詞句にする(箇条書きの 1 項目)。"}}
+{"file": "Monads.lean", "line": 660, "id": "Monads:L660", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳は 'takes care of some repetitive aspect of sequencing programs' が直訳調で意味が取りにくかった。自然な日本語の名詞句にする(箇条書きの 1 項目)。"}}
 {"file": "Monads.lean", "line": 661, "id": "Monads:L661", "source": "gemini-revised", "status": "ok"}
 {"file": "Monads.lean", "line": 662, "id": "Monads:L662", "source": "gemini-revised", "status": "ok"}
 {"file": "Monads.lean", "line": 664, "id": "Monads:L664", "source": "gemini-revised", "status": "ok"}
 {"file": "Monads/Arithmetic.lean", "line": 13, "id": "Monads/Arithmetic:L13", "source": "reused", "status": "ok"}
 {"file": "Monads/Arithmetic.lean", "line": 18, "id": "Monads/Arithmetic:L18", "source": "reused", "status": "ok"}
 {"file": "Monads/Arithmetic.lean", "line": 21, "id": "Monads/Arithmetic:L21", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳は「どの作用を使うか使うかについて」と語が重複していた(箇条書きの 1 項目)。"}}
-{"file": "Monads/Arithmetic.lean", "line": 22, "id": "Monads/Arithmetic:L22", "source": "gemini-revised", "status": "ok"}
+{"file": "Monads/Arithmetic.lean", "line": 22, "id": "Monads/Arithmetic:L22", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "Monads/Arithmetic.lean", "line": 24, "id": "Monads/Arithmetic:L24", "source": "reused", "status": "ok"}
 {"file": "Monads/Arithmetic.lean", "line": 26, "id": "Monads/Arithmetic:L26", "source": "reused", "status": "ok"}
 {"file": "Monads/Arithmetic.lean", "line": 32, "id": "Monads/Arithmetic:L32", "source": "reused", "status": "ok"}
@@ -1739,7 +1739,7 @@
 {"file": "Monads/Class.lean", "line": 125, "id": "Monads/Class:L125", "source": "reused", "status": "ok"}
 {"file": "Monads/Class.lean", "line": 131, "id": "Monads/Class:L131", "source": "gemini-revised", "status": "ok"}
 {"file": "Monads/Class.lean", "line": 142, "id": "Monads/Class:L142", "source": "reused", "status": "ok"}
-{"file": "Monads/Class.lean", "line": 148, "id": "Monads/Class:L148", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'its parameter' を「引数」と訳していた(parameter は「パラメータ」、type argument は「型引数」と訳し分ける)。また 'expect a single type argument — that is, it should be a Type → Type' を「引数がただの型であること」と訳していて誤り(Monad クラスのパラメータが、型引数を 1 つ取る型、つまり Type → Type であることを要求する、の意味)。"}}
+{"file": "Monads/Class.lean", "line": 148, "id": "Monads/Class:L148", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'its parameter' の訳語が用語集の parameter/argument の訳し分けに反していた。また 'expect a single type argument — that is, it should be a Type → Type' の意味を取り違えていた。この部分を原文に忠実に訳し直す。"}}
 {"file": "Monads/Class.lean", "line": 161, "id": "Monads/Class:L161", "source": "reused", "status": "ok"}
 {"file": "Monads/Class.lean", "line": 173, "id": "Monads/Class:L173", "source": "gemini-revised", "status": "ok"}
 {"file": "Monads/Class.lean", "line": 186, "id": "Monads/Class:L186", "source": "reused", "status": "ok:format-fixed"}
@@ -1784,7 +1784,7 @@
 {"file": "Monads/Conveniences.lean", "line": 189, "id": "Monads/Conveniences:L189", "source": "reused", "status": "ok"}
 {"file": "Monads/Do.lean", "line": 13, "id": "Monads/Do:L13", "source": "reused", "status": "ok"}
 {"file": "Monads/Do.lean", "line": 18, "id": "Monads/Do:L18", "source": "reused", "status": "ok"}
-{"file": "Monads/Do.lean", "line": 22, "id": "Monads/Do:L22", "source": "gemini-revised", "status": "ok:term-unified"}
+{"file": "Monads/Do.lean", "line": 22, "id": "Monads/Do:L22", "source": "gemini-revised", "status": "ok:term-unified,format-fixed"}
 {"file": "Monads/Do.lean", "line": 25, "id": "Monads/Do:L25", "source": "reused", "status": "ok"}
 {"file": "Monads/Do.lean", "line": 30, "id": "Monads/Do:L30", "source": "reused", "status": "ok"}
 {"file": "Monads/Do.lean", "line": 35, "id": "Monads/Do:L35", "source": "reused", "status": "ok"}
@@ -1852,7 +1852,7 @@
 {"file": "NextSteps.lean", "line": 31, "id": "NextSteps:L31", "source": "gemini-revised", "status": "ok"}
 {"file": "NextSteps.lean", "line": 33, "id": "NextSteps:L33", "source": "reused", "status": "ok"}
 {"file": "NextSteps.lean", "line": 36, "id": "NextSteps:L36", "source": "reused", "status": "ok"}
-{"file": "NextSteps.lean", "line": 41, "id": "NextSteps:L41", "source": "gemini-revised", "status": "ok"}
+{"file": "NextSteps.lean", "line": 41, "id": "NextSteps:L41", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "NextSteps.lean", "line": 43, "id": "NextSteps:L43", "source": "reused", "status": "ok"}
 {"file": "NextSteps.lean", "line": 48, "id": "NextSteps:L48", "source": "gemini-revised", "status": "ok"}
 {"file": "NextSteps.lean", "line": 52, "id": "NextSteps:L52", "source": "reused", "status": "ok"}
@@ -1907,7 +1907,7 @@
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 248, "id": "ProgramsProofs/ArraysTermination:L248", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 253, "id": "ProgramsProofs/ArraysTermination:L253", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 260, "id": "ProgramsProofs/ArraysTermination:L260", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/ArraysTermination.lean", "line": 263, "id": "ProgramsProofs/ArraysTermination:L263", "source": "gemini-revised", "status": "ok:fixwave,term-unified", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'a Nat.le.refl constructor wrapped by d instances of Nat.le.step' を「step の d についてのインスタンスでラップされた」と訳していて、『d 個の step で包まれた refl』の意味が出ていなかった。また 'some number d such that n + d = m' を「d である数」と訳していて不自然だった。"}}
+{"file": "ProgramsProofs/ArraysTermination.lean", "line": 263, "id": "ProgramsProofs/ArraysTermination:L263", "source": "gemini-revised", "status": "ok:fixwave,term-unified", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳は 'a Nat.le.refl constructor wrapped by d instances of Nat.le.step' の構造(d instances of step wrap a refl)が読み取れない訳になっており、'some number d such that n + d = m' も不自然だった。原文の構造が伝わるように訳し直す。"}}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 274, "id": "ProgramsProofs/ArraysTermination:L274", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 283, "id": "ProgramsProofs/ArraysTermination:L283", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/ArraysTermination.lean", "line": 290, "id": "ProgramsProofs/ArraysTermination:L290", "source": "reused", "status": "ok"}
@@ -2032,7 +2032,7 @@
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 24, "id": "ProgramsProofs/InsertionSort:L24", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 28, "id": "ProgramsProofs/InsertionSort:L28", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 32, "id": "ProgramsProofs/InsertionSort:L32", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/InsertionSort.lean", "line": 38, "id": "ProgramsProofs/InsertionSort:L38", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'compared to a tracing garbage collector' を「ガベージコレクションの追跡に対して」と訳していた('tracing garbage collector' はトレーシング GC という GC の方式名)。"}}
+{"file": "ProgramsProofs/InsertionSort.lean", "line": 38, "id": "ProgramsProofs/InsertionSort:L38", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'a tracing garbage collector' を誤読していた('tracing' はガベージコレクションの方式を表す語)。"}}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 43, "id": "ProgramsProofs/InsertionSort:L43", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 47, "id": "ProgramsProofs/InsertionSort:L47", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 48, "id": "ProgramsProofs/InsertionSort:L48", "source": "gemini-revised", "status": "ok"}
@@ -2056,7 +2056,7 @@
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 200, "id": "ProgramsProofs/InsertionSort:L200", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 217, "id": "ProgramsProofs/InsertionSort:L217", "source": "reused", "status": "ok:term-unified"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 224, "id": "ProgramsProofs/InsertionSort:L224", "source": "reused", "status": "ok:term-unified"}
-{"file": "ProgramsProofs/InsertionSort.lean", "line": 235, "id": "ProgramsProofs/InsertionSort:L235", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/InsertionSort.lean", "line": 235, "id": "ProgramsProofs/InsertionSort:L235", "source": "reused", "status": "ok:term-unified"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 252, "id": "ProgramsProofs/InsertionSort:L252", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 264, "id": "ProgramsProofs/InsertionSort:L264", "source": "gemini-new", "status": "ok"}
 {"file": "ProgramsProofs/InsertionSort.lean", "line": 304, "id": "ProgramsProofs/InsertionSort:L304", "source": "reused", "status": "ok"}
@@ -2197,13 +2197,13 @@
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 45, "id": "ProgramsProofs/TailRecursionProofs:L45", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 57, "id": "ProgramsProofs/TailRecursionProofs:L57", "source": "reused", "status": "ok:term-unified"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 82, "id": "ProgramsProofs/TailRecursionProofs:L82", "source": "reused", "status": "ok:term-unified"}
-{"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 91, "id": "ProgramsProofs/TailRecursionProofs:L91", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 91, "id": "ProgramsProofs/TailRecursionProofs:L91", "source": "reused", "status": "ok:term-unified"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 108, "id": "ProgramsProofs/TailRecursionProofs:L108", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 117, "id": "ProgramsProofs/TailRecursionProofs:L117", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 126, "id": "ProgramsProofs/TailRecursionProofs:L126", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 144, "id": "ProgramsProofs/TailRecursionProofs:L144", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 157, "id": "ProgramsProofs/TailRecursionProofs:L157", "source": "reused", "status": "ok:term-unified"}
-{"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 173, "id": "ProgramsProofs/TailRecursionProofs:L173", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 173, "id": "ProgramsProofs/TailRecursionProofs:L173", "source": "reused", "status": "ok:term-unified"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 191, "id": "ProgramsProofs/TailRecursionProofs:L191", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 195, "id": "ProgramsProofs/TailRecursionProofs:L195", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 200, "id": "ProgramsProofs/TailRecursionProofs:L200", "source": "reused", "status": "ok"}
@@ -2211,7 +2211,7 @@
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 212, "id": "ProgramsProofs/TailRecursionProofs:L212", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 219, "id": "ProgramsProofs/TailRecursionProofs:L219", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 227, "id": "ProgramsProofs/TailRecursionProofs:L227", "source": "reused", "status": "ok"}
-{"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 233, "id": "ProgramsProofs/TailRecursionProofs:L233", "source": "reused", "status": "ok"}
+{"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 233, "id": "ProgramsProofs/TailRecursionProofs:L233", "source": "reused", "status": "ok:term-unified"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 242, "id": "ProgramsProofs/TailRecursionProofs:L242", "source": "reused", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 244, "id": "ProgramsProofs/TailRecursionProofs:L244", "source": "gemini-revised", "status": "ok"}
 {"file": "ProgramsProofs/TailRecursionProofs.lean", "line": 251, "id": "ProgramsProofs/TailRecursionProofs:L251", "source": "reused", "status": "ok"}
@@ -2339,7 +2339,7 @@
 {"file": "TacticsInductionProofs.lean", "line": 40, "id": "TacticsInductionProofs:L40", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 44, "id": "TacticsInductionProofs:L44", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 45, "id": "TacticsInductionProofs:L45", "source": "gemini-revised", "status": "ok:term-unified"}
-{"file": "TacticsInductionProofs.lean", "line": 46, "id": "TacticsInductionProofs:L46", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳は 'some arbitrarily chosen number n' の number を「整数」と訳していたが、帰納法の対象は自然数(Nat)なので誤り(箇条書きの 1 項目)。"}}
+{"file": "TacticsInductionProofs.lean", "line": 46, "id": "TacticsInductionProofs:L46", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-high", "was": ["gemini-revised", "ok"], "reason": "前回の訳は 'some arbitrarily chosen number n' の 'number' を、帰納法の対象(Nat)に合わない語に訳していた(箇条書きの 1 項目)。また強調 _induction step_ の訳語が用語集の induction step の訳と違っていた(強調の中の語は用語集が自動では効かないので、用語集を見て合わせること)。"}}
 {"file": "TacticsInductionProofs.lean", "line": 48, "id": "TacticsInductionProofs:L48", "source": "reused", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 52, "id": "TacticsInductionProofs:L52", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 57, "id": "TacticsInductionProofs:L57", "source": "reused", "status": "ok"}
@@ -2350,8 +2350,8 @@
 {"file": "TacticsInductionProofs.lean", "line": 93, "id": "TacticsInductionProofs:L93", "source": "reused", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 97, "id": "TacticsInductionProofs:L97", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 107, "id": "TacticsInductionProofs:L107", "source": "reused", "status": "ok:term-unified"}
-{"file": "TacticsInductionProofs.lean", "line": 114, "id": "TacticsInductionProofs:L114", "source": "reused", "status": "ok"}
-{"file": "TacticsInductionProofs.lean", "line": 122, "id": "TacticsInductionProofs:L122", "source": "reused", "status": "ok"}
+{"file": "TacticsInductionProofs.lean", "line": 114, "id": "TacticsInductionProofs:L114", "source": "reused", "status": "ok:term-unified"}
+{"file": "TacticsInductionProofs.lean", "line": 122, "id": "TacticsInductionProofs:L122", "source": "reused", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 124, "id": "TacticsInductionProofs:L124", "source": "gemini-revised", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 136, "id": "TacticsInductionProofs:L136", "source": "reused", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 143, "id": "TacticsInductionProofs:L143", "source": "reused", "status": "ok"}
@@ -2362,7 +2362,7 @@
 {"file": "TacticsInductionProofs.lean", "line": 192, "id": "TacticsInductionProofs:L192", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 195, "id": "TacticsInductionProofs:L195", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 200, "id": "TacticsInductionProofs:L200", "source": "reused", "status": "ok"}
-{"file": "TacticsInductionProofs.lean", "line": 205, "id": "TacticsInductionProofs:L205", "source": "reused", "status": "ok"}
+{"file": "TacticsInductionProofs.lean", "line": 205, "id": "TacticsInductionProofs:L205", "source": "reused", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 217, "id": "TacticsInductionProofs:L217", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 234, "id": "TacticsInductionProofs:L234", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 247, "id": "TacticsInductionProofs:L247", "source": "reused", "status": "ok"}
@@ -2371,7 +2371,7 @@
 {"file": "TacticsInductionProofs.lean", "line": 280, "id": "TacticsInductionProofs:L280", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 285, "id": "TacticsInductionProofs:L285", "source": "gemini-revised", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 290, "id": "TacticsInductionProofs:L290", "source": "reused", "status": "ok:term-unified"}
-{"file": "TacticsInductionProofs.lean", "line": 295, "id": "TacticsInductionProofs:L295", "source": "reused", "status": "ok"}
+{"file": "TacticsInductionProofs.lean", "line": 295, "id": "TacticsInductionProofs:L295", "source": "reused", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 303, "id": "TacticsInductionProofs:L303", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 309, "id": "TacticsInductionProofs:L309", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 311, "id": "TacticsInductionProofs:L311", "source": "reused", "status": "ok"}
@@ -2379,13 +2379,13 @@
 {"file": "TacticsInductionProofs.lean", "line": 321, "id": "TacticsInductionProofs:L321", "source": "reused", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 326, "id": "TacticsInductionProofs:L326", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 328, "id": "TacticsInductionProofs:L328", "source": "gemini-revised", "status": "ok:term-unified"}
-{"file": "TacticsInductionProofs.lean", "line": 329, "id": "TacticsInductionProofs:L329", "source": "gemini-revised", "status": "ok"}
+{"file": "TacticsInductionProofs.lean", "line": 329, "id": "TacticsInductionProofs:L329", "source": "gemini-revised", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 331, "id": "TacticsInductionProofs:L331", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 339, "id": "TacticsInductionProofs:L339", "source": "reused", "status": "ok:format-fixed"}
 {"file": "TacticsInductionProofs.lean", "line": 349, "id": "TacticsInductionProofs:L349", "source": "reused", "status": "ok:term-unified"}
-{"file": "TacticsInductionProofs.lean", "line": 356, "id": "TacticsInductionProofs:L356", "source": "reused", "status": "ok"}
+{"file": "TacticsInductionProofs.lean", "line": 356, "id": "TacticsInductionProofs:L356", "source": "reused", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 370, "id": "TacticsInductionProofs:L370", "source": "reused", "status": "ok:term-unified"}
-{"file": "TacticsInductionProofs.lean", "line": 379, "id": "TacticsInductionProofs:L379", "source": "reused", "status": "ok"}
+{"file": "TacticsInductionProofs.lean", "line": 379, "id": "TacticsInductionProofs:L379", "source": "reused", "status": "ok:term-unified"}
 {"file": "TacticsInductionProofs.lean", "line": 400, "id": "TacticsInductionProofs:L400", "source": "reused", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 422, "id": "TacticsInductionProofs:L422", "source": "gemini-revised", "status": "ok"}
 {"file": "TacticsInductionProofs.lean", "line": 436, "id": "TacticsInductionProofs:L436", "source": "reused", "status": "ok"}
@@ -2433,14 +2433,14 @@
 {"file": "TypeClasses/Coercions.lean", "line": 212, "id": "TypeClasses/Coercions:L212", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 217, "id": "TypeClasses/Coercions:L217", "source": "gemini-revised", "status": "ok:format-fixed"}
 {"file": "TypeClasses/Coercions.lean", "line": 226, "id": "TypeClasses/Coercions:L226", "source": "reused", "status": "ok:other-file"}
-{"file": "TypeClasses/Coercions.lean", "line": 228, "id": "TypeClasses/Coercions:L228", "source": "gemini-new", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["reused", "ok:other-file"], "reason": "前回の訳の誤り: 'depends on which particular value is being coerced' を「特定の値の強制がどのように行われるかということに依存する」と訳していた(正しくは『どの値を強制するか』に依存する、の意味)。"}}
+{"file": "TypeClasses/Coercions.lean", "line": 228, "id": "TypeClasses/Coercions:L228", "source": "gemini-new", "status": "ok:fixwave", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-medium", "was": ["reused", "ok:other-file"], "reason": "前回の訳の誤り: 'depends on which particular value is being coerced' の依存先を取り違えていた。"}}
 {"file": "TypeClasses/Coercions.lean", "line": 237, "id": "TypeClasses/Coercions:L237", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 245, "id": "TypeClasses/Coercions:L245", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 250, "id": "TypeClasses/Coercions:L250", "source": "gemini-revised", "status": "ok"}
 {"file": "TypeClasses/Coercions.lean", "line": 275, "id": "TypeClasses/Coercions:L275", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 286, "id": "TypeClasses/Coercions:L286", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 290, "id": "TypeClasses/Coercions:L290", "source": "reused", "status": "ok:other-file"}
-{"file": "TypeClasses/Coercions.lean", "line": 294, "id": "TypeClasses/Coercions:L294", "source": "gemini-new", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["reused", "ok:other-file"], "reason": "前回の訳「その台の展開で行われます」は 'extracts the carrier' の訳として不自然だった(台集合を取り出す、の意味)。"}}
+{"file": "TypeClasses/Coercions.lean", "line": 294, "id": "TypeClasses/Coercions:L294", "source": "gemini-new", "status": "ok:fixwave", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-high", "was": ["reused", "ok:other-file"], "reason": "前回の訳は 'The coercion from a monoid into its carrier set' の 'coercion' をカタカナ語にしていて、本書の他の箇所の訳語と合っていなかった。カタカナ語にせず、本書の他の箇所と同じ漢語の訳語を使うこと。"}}
 {"file": "TypeClasses/Coercions.lean", "line": 300, "id": "TypeClasses/Coercions:L300", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 310, "id": "TypeClasses/Coercions:L310", "source": "reused", "status": "ok:other-file,format-fixed"}
 {"file": "TypeClasses/Coercions.lean", "line": 319, "id": "TypeClasses/Coercions:L319", "source": "reused", "status": "ok:other-file"}
@@ -2471,7 +2471,7 @@
 {"file": "TypeClasses/Coercions.lean", "line": 512, "id": "TypeClasses/Coercions:L512", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 517, "id": "TypeClasses/Coercions:L517", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 533, "id": "TypeClasses/Coercions:L533", "source": "reused", "status": "ok:other-file"}
-{"file": "TypeClasses/Coercions.lean", "line": 538, "id": "TypeClasses/Coercions:L538", "source": "gemini-new", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["reused", "ok:other-file"], "reason": "前回の訳の誤り: 'a bureaucratic mess of manual conversion functions' を「官僚的な濫用」と訳していた(mess は混乱・ごちゃごちゃ。bureaucratic は用語集どおり「煩雑な」)。"}}
+{"file": "TypeClasses/Coercions.lean", "line": 538, "id": "TypeClasses/Coercions:L538", "source": "gemini-new", "status": "ok:fixwave", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-medium", "was": ["reused", "ok:other-file"], "reason": "前回の訳の誤り: 'a bureaucratic mess of manual conversion functions' の 'bureaucratic' と 'mess' の意味を取り違えていた。用語集に従うこと。"}}
 {"file": "TypeClasses/Coercions.lean", "line": 543, "id": "TypeClasses/Coercions:L543", "source": "reused", "status": "ok:other-file,format-fixed"}
 {"file": "TypeClasses/Coercions.lean", "line": 545, "id": "TypeClasses/Coercions:L545", "source": "reused", "status": "ok:other-file"}
 {"file": "TypeClasses/Coercions.lean", "line": 549, "id": "TypeClasses/Coercions:L549", "source": "reused", "status": "ok:other-file"}
@@ -2662,7 +2662,7 @@
 {"file": "TypeClasses/StandardClasses.lean", "line": 40, "id": "TypeClasses/StandardClasses:L40", "source": "gemini-new", "status": "ok"}
 {"file": "TypeClasses/StandardClasses.lean", "line": 41, "id": "TypeClasses/StandardClasses:L41", "source": "gemini-revised", "status": "ok"}
 {"file": "TypeClasses/StandardClasses.lean", "line": 74, "id": "TypeClasses/StandardClasses:L74", "source": "reused", "status": "ok"}
-{"file": "TypeClasses/StandardClasses.lean", "line": 79, "id": "TypeClasses/StandardClasses:L79", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2", "mode": "translate(C) + correction hint", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'the size of words on the current platform' の word を「文字」と誤訳していた(機械語の『ワード』のこと)。"}}
+{"file": "TypeClasses/StandardClasses.lean", "line": 79, "id": "TypeClasses/StandardClasses:L79", "source": "gemini-revised", "status": "ok:fixwave", "fixwave": {"round": "R1R2b", "mode": "translate(C) + correction hint(誤りの範囲だけを述べた指示)", "model": "gemini-4-hydrogen-medium", "was": ["gemini-revised", "ok"], "reason": "前回の訳の誤り: 'the size of words on the current platform' の 'words' を誤訳していた(自然言語の文字ではなく、機械語の単位)。"}}
 {"file": "TypeClasses/StandardClasses.lean", "line": 86, "id": "TypeClasses/StandardClasses:L86", "source": "gemini-new", "status": "ok"}
 {"file": "TypeClasses/StandardClasses.lean", "line": 87, "id": "TypeClasses/StandardClasses:L87", "source": "gemini-new", "status": "ok"}
 {"file": "TypeClasses/StandardClasses.lean", "line": 88, "id": "TypeClasses/StandardClasses:L88", "source": "gemini-revised", "status": "ok"}

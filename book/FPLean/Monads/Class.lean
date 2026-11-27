@@ -138,7 +138,7 @@ def mapM [Monad m] (f : α → m β) : List α → m (List β)
 :::
 
 :::paragraph
-{ref "numbering-tree-nodes"}[本章の導入]で説明したように、{anchorTerm StateEx}`State σ α` は {anchorName StateEx}`σ` 型の可変変数を使い、{anchorName StateEx}`α` 型の値を返すプログラムを表します。こうしたプログラムは、実際には開始状態から値と最終状態のペアへの関数です。{anchorName StateMonad}`Monad` クラスでは、パラメータが型引数を1つ取ること、つまり {anchorTerm StateEx}`Type → Type` であることが要求されます。そのため、{anchorName StateMonad}`State` のインスタンスでは状態の型 {anchorName StateMonad}`σ` を指定する必要があり、これがインスタンスのパラメータになります：
+{ref "numbering-tree-nodes"}[本章の導入]で説明したように、{anchorTerm StateEx}`State σ α` は型 {anchorName StateEx}`σ` の変更可能な変数を使い、型 {anchorName StateEx}`α` の値を返すプログラムを表します。これらのプログラムは、実際には開始状態から値と最終状態のペアへの関数です。{anchorName StateMonad}`Monad` クラスでは、そのパラメータが1つの型引数を取ること、つまり {anchorTerm StateEx}`Type → Type` であることが要求されます。そのため、{anchorName StateMonad}`State` のインスタンスには状態の型 {anchorName StateMonad}`σ` を指定する必要があり、それがインスタンスのパラメータになります：
 
 ```anchor StateMonad
 instance : Monad (State σ) where

@@ -49,7 +49,7 @@ $ doug
 tag := "reader-io-implementation"
 %%%
 
-内部では、{lit}`doug` はディレクトリ構造を再帰的にたどりながら、設定値を下位へ渡します。この設定には2つのフィールドがあります。{anchorName Config}`useASCII` では、構造を示すために Unicode の罫線文字を使うか、ASCII の縦線とダッシュ文字を使うかを決めます。また、{anchorName Config}`currentPrefix` には、出力の各行に前置する文字列が入ります。現在のディレクトリが深くなるにつれて、ディレクトリ内にいることを示すインジケータが前置文字列に蓄積されていきます。この設定は構造体です：
+内部では、{lit}`doug` はディレクトリ構造を再帰的にたどりながら、設定値を下へ渡します。この設定には2つのフィールドがあります。{anchorName Config}`useASCII` は、構造を示すために Unicode の罫線文字を使うか、ASCII の縦線とダッシュの文字を使うかを決めます。{anchorName Config}`currentPrefix` には、出力の各行に前置する文字列が入ります。現在のディレクトリが深くなるにつれて、前置文字列にはディレクトリ内にいることを示すインジケータが蓄積されます。この設定は構造体です：
 
 ```anchor Config
 structure Config where
@@ -395,7 +395,7 @@ partial def dirTree (path : System.FilePath) : ConfigIO Unit := do
 {anchorName locally}`locally` を {anchorName readerTDirTree}`withReader` に置き換えた以外は、以前のものと同じです。
 
 
-この節では、自前の {anchorName ConfigIO}`ConfigIO` 型を {anchorName MonadMyReaderT}`ReaderT` に置き換えても、コードの行数はそれほど減りませんでした。しかし、標準ライブラリの構成要素を使ってコードを書き直すと、長期的な利点が得られます。まず、{anchorName MyReaderT}`ReaderT` を知っている読者は、{anchorName ConfigIO}`Monad` の {anchorName ConfigIO}`ConfigIO` 用インスタンスを理解してモナド自体の意味をさかのぼるのに、時間をかける必要がありません。代わりに、自分の最初の理解に自信を持てます。次に、モナドにさらなる作用（たとえば各ディレクトリのファイル数を数えて最後に件数を表示する状態作用など）を追加する場合も、コードの変更がはるかに少なくて済みます。ライブラリが提供するモナド変換子と {anchorName MonadLiftReaderT}`MonadLift` インスタンスがうまく連携するからです。最後に、標準ライブラリに含まれる型クラスの集まりを使うと、さまざまなモナドで動作する多相コードを書けます。モナド変換子を適用した順序のような詳細を気にする必要もありません。任意のモナドで動作する関数があるのと同様に、特定の型の状態や特定の型の例外を提供する任意のモナドで動作する関数もあります。特定の具体的なモナドが状態や例外を提供する_方法_を、個別に記述する必要はありません。
+この節では、自前の {anchorName ConfigIO}`ConfigIO` 型を {anchorName MonadMyReaderT}`ReaderT` に置き換えても、コードの行数はそれほど減りませんでした。しかし、標準ライブラリの構成要素を使ってコードを書き直すと、長期的な利点があります。まず、{anchorName MyReaderT}`ReaderT` を知っている読者は、{anchorName ConfigIO}`Monad` の {anchorName ConfigIO}`ConfigIO` 用インスタンスを時間をかけて理解し、モナド自体の意味を逆算する必要がありません。代わりに、最初の理解に自信を持てます。次に、モナドにさらなる作用を追加する際も、コードの変更がはるかに少なく済みます。たとえば、各ディレクトリのファイルを数えて最後に件数を表示する状態作用を追加するような場合です。ライブラリで提供されているモナド変換子と {anchorName MonadLiftReaderT}`MonadLift` インスタンスが、うまく連携して動作するためです。最後に、標準ライブラリに含まれる型クラスの集まりを使うと、さまざまなモナドで動作する多相コードを書けます。モナド変換子の適用順序といった細部を気にする必要はありません。任意のモナドで動作する関数があるのと同様に、ある型の状態や、ある型の例外を提供する任意のモナドで動作できる関数もあります。特定の具体的なモナドが状態や例外を提供する_方法_を詳しく記述する必要はありません。
 
 # 演習問題
 %%%
